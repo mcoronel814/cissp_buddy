@@ -1,0 +1,62 @@
+[
+  {
+    "id": "d5-c01",
+    "domainId": 5,
+    "front": "What do identification, authentication, authorization, and accountability each do?",
+    "back": "Identification claims an identity.\nAuthentication proves that claim.\nAuthorization decides what the proven identity may do.\nAccountability needs a unique identity and a log of the action."
+  },
+  {
+    "id": "d5-c02",
+    "domainId": 5,
+    "front": "Why are two passwords not multifactor authentication?",
+    "back": "Both are something the person knows.\nA factor is a category: know, have, or are.\nRepeating one category is still one factor.\nMultifactor needs evidence from two different categories."
+  },
+  {
+    "id": "d5-c03",
+    "domainId": 5,
+    "front": "What do FAR, FRR, and CER mean for a biometric matcher?",
+    "back": "FAR, the false accept rate, is how often an impostor is admitted.\nFRR, the false reject rate, is how often a legitimate user is turned away.\nCER is the crossover where those curves meet.\nA lower CER is a better balanced matcher."
+  },
+  {
+    "id": "d5-c04",
+    "domainId": 5,
+    "front": "What is wrong with a matcher tuned so an impostor is almost never admitted?",
+    "back": "The false-accept rate can be very low while the false-reject rate is miserable.\nLegitimate people get locked out.\nLockouts hurt availability.\nOn a safety-sensitive door they hurt safety too, especially if people bypass the control."
+  },
+  {
+    "id": "d5-c05",
+    "domainId": 5,
+    "front": "One line each: DAC, MAC, RBAC, ABAC, and rule-based access control.",
+    "back": "DAC: the owner grants access.\nMAC: the system enforces labels, and the user cannot pass access downward.\nRBAC: permissions sit on roles, and people sit in roles.\nABAC: attributes of the user, the resource, and the context.\nRule-based: system rules such as time of day. A rule is not a role."
+  },
+  {
+    "id": "d5-c06",
+    "domainId": 5,
+    "front": "What is privilege creep, and what cuts it back?",
+    "back": "Rights left in place after a person changes jobs.\nEach move adds access and nothing removes the old access.\nTrust in the person is not the control.\nReview access against the current job and remove what that job does not need."
+  },
+  {
+    "id": "d5-c07",
+    "domainId": 5,
+    "front": "What is an orphan account, and what does a service account still need?",
+    "back": "An orphan account is a live identity with no responsible owner.\nIt is usually a deprovisioning failure after someone leaves.\nDisable it rather than leave it for the next person.\nA service account also needs a living owner for its purpose, rights, and secret."
+  },
+  {
+    "id": "d5-c08",
+    "domainId": 5,
+    "front": "What does single sign-on concentrate, and what does federation leave local?",
+    "back": "Single sign-on is one authentication for many applications, so the identity provider is a high-value target.\nFederation means another party asserts identity.\nTrust only as far as the agreement.\nYou still authorize locally. SAML and OpenID Connect carry the assertion. They do not grant your permissions."
+  },
+  {
+    "id": "d5-c09",
+    "domainId": 5,
+    "front": "Why does a shared root password fail, and what replaces it?",
+    "back": "The log names root, not a person, so accountability is gone.\nUse an individual administrative account.\nElevate it just in time, then drop it.\nLog the privileged session so the action has a named actor."
+  },
+  {
+    "id": "d5-c10",
+    "domainId": 5,
+    "front": "What tradeoff does account lockout make, and what should set a session timeout?",
+    "back": "Lockout resists online guessing.\nIt also lets someone lock a legitimate user out by trying.\nThe threshold has to balance those two results.\nSession idle time should match the sensitivity of the data and the action, not one global convenience window."
+  }
+]

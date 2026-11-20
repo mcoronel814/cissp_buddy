@@ -1,0 +1,344 @@
+[
+  {
+    "id": "d5-001",
+    "domainId": 5,
+    "stem": "During a clinic rollout, a nurse taps a badge that shows her name and then enters a password at the medication cabinet. The charge nurse asks security to finish authentication by deciding which patient charts the nurse may open. The security manager is asked what has already happened and what is still undecided. Which response is accurate?",
+    "choices": [
+      "The badge claimed an identity and the password proved it. Chart access is still a separate authorization decision.",
+      "The badge authorized the charts. The password only created the accountability record for the pharmacy system.",
+      "The password both identified her and authorized every chart, because a successful login is the same control as an allow decision on the data.",
+      "Identification, authentication, and authorization are three labels for one login success, so no further decision is required."
+    ],
+    "correctIndex": 0,
+    "explanation": "Identification is the claim presented by the badge. Authentication is the proof supplied by the password. Authorization is a separate decision about which charts that proven identity may open, and nobody has made it yet.",
+    "choiceRationales": [
+      "This follows the sequence: a claim, then proof, then an allow-or-deny decision that is still open.",
+      "A name on a badge does not grant chart rights, and a password proves identity rather than recording what she later does.",
+      "A successful login proves who is at the cabinet. It does not decide which records that person may open.",
+      "The three words are different controls. Treating them as one step skips the decision about what is allowed."
+    ]
+  },
+  {
+    "id": "d5-002",
+    "domainId": 5,
+    "stem": "A bank wire desk requires a long password. After a fraud scare, a product owner proposes multifactor protection by adding a second, shorter password that changes every month. Funding is on hold until the security manager says whether the design is actually multifactor. What should the manager conclude?",
+    "choices": [
+      "It is multifactor because two secrets are harder to guess than one, so the factor count equals the number of passwords.",
+      "It is the same factor twice. Both values are something the clerk knows, so this is not multifactor authentication.",
+      "It is multifactor only if the second password is stored in a different database from the first password.",
+      "It is multifactor because a password that rotates counts as something the clerk has rather than something the clerk knows."
+    ],
+    "correctIndex": 1,
+    "explanation": "Factors are categories of evidence: something you know, something you have, or something you are. Two passwords are both knowledge, even when one of them changes on a schedule. A second secret can add effort for an attacker, but it does not become a second factor.",
+    "choiceRationales": [
+      "Guessing difficulty is not the definition. Two items from the knowledge category are still one factor used twice.",
+      "Both secrets are something the clerk knows, so the design repeats one factor instead of combining two categories.",
+      "Storage location does not change the category. A password remains something the person knows.",
+      "Rotation does not turn a password into possession. Something you have would be a device or token the clerk holds."
+    ]
+  },
+  {
+    "id": "d5-003",
+    "domainId": 5,
+    "stem": "Facilities is comparing two fingerprint readers for a server-room door. Each vendor sheet plots false accepts against false rejects. Reader A crosses at a higher error rate than reader B. The director asks which single comparison best describes the more balanced matcher. What should the security manager use?",
+    "choices": [
+      "Pick the reader whose curves cross higher, because a higher meeting point means the device is more forgiving and therefore safer for a busy room.",
+      "Ignore where the curves meet and choose the reader whose false-accept number is printed in a larger type size.",
+      "Prefer the lower crossover error rate, the point where the two error curves meet.",
+      "Prefer any reader that never rejects a genuine user, even if the two curves do not meet at all."
+    ],
+    "correctIndex": 2,
+    "explanation": "The crossover error rate is where the false-accept curve and the false-reject curve meet. That point describes the balance of the matcher. A lower crossing is a better balance, not a harsher or kinder setting by itself.",
+    "choiceRationales": [
+      "A higher crossing is a worse balance. Forgiveness is not what the meeting point measures, and it is not automatically safer.",
+      "Typography is not a performance measure. The operating balance is where the two error curves meet.",
+      "The lower crossover is the better balanced matcher because that is where false accepts and false rejects are traded evenly at a smaller error.",
+      "A matcher that never rejects anyone has not shown a balance. It has pushed one error to an extreme the crossover is meant to describe."
+    ]
+  },
+  {
+    "id": "d5-004",
+    "domainId": 5,
+    "stem": "A laboratory sets a retina reader on the chemical storage door so strict that an impostor is almost never admitted. Genuine scientists are rejected most mornings and have started propping the door. Safety officers worry about both the inventory and the people stuck outside. What is the right reading of this setting?",
+    "choices": [
+      "The setting is ideal for any dangerous room, because driving the false-accept rate as close to zero as the hardware allows is always worth the rejects.",
+      "The setting is acceptable if the purchase order calls the reader high assurance, regardless of how often genuine staff are refused.",
+      "Remove the reader and admit everyone so the door never delays a scientist, since any reject means biometrics should be abandoned.",
+      "The setting locks legitimate staff out. A very low false-accept rate with a miserable false-reject rate hurts availability and safety."
+    ],
+    "correctIndex": 3,
+    "explanation": "False accept means admitting the wrong person. False reject means turning away the right person. Driving false accepts toward zero by rejecting almost everyone creates lockouts, and the propped door shows people bypassing the control. The strict point is an availability and safety problem, not a free improvement.",
+    "choiceRationales": [
+      "Minimizing false accepts while ignoring false rejects misses the lockouts and the bypass those lockouts encourage.",
+      "A purchasing label does not describe this operating point. The repeated rejects are the evidence that matters.",
+      "The lesson is not to drop the control or to admit everyone. The two error rates need a balance the staff will actually live with.",
+      "The strict point buys fewer false accepts by denying legitimate users, and the propped door shows the availability and safety cost."
+    ]
+  },
+  {
+    "id": "d5-005",
+    "domainId": 5,
+    "stem": "The owner of a research share wants to grant a partner read access for one week and remove it herself on Friday. The platform lets resource owners set and revoke permissions on their own objects. A teammate calls this mandatory control because the files are sensitive. Which description should the security manager give?",
+    "choices": [
+      "This is discretionary access control. The owner decides who receives access and can grant or revoke it.",
+      "This is mandatory access control, because sensitivity alone means the system, not the owner, chooses who is added.",
+      "This is role-based access control, because a one-week grant is a role even though no role was defined.",
+      "This is attribute-based access control, because Friday is an attribute of the partner rather than a decision by the owner."
+    ],
+    "correctIndex": 0,
+    "explanation": "Discretionary access control leaves the grant with the owner of the resource. The owner can pass access to the partner and later take it back. Sensitivity of the content does not by itself turn that choice into a label enforced by the system.",
+    "choiceRationales": [
+      "The owner is choosing who may read the share and for how long, which is the discretionary model.",
+      "Mandatory control would have the system enforce labels. A sensitive topic does not rename an owner grant.",
+      "No role was defined and no permissions were attached to one. A temporary grant by the owner is not a role.",
+      "A calendar date the owner picked is not an attribute evaluation of user, resource, and context."
+    ]
+  },
+  {
+    "id": "d5-006",
+    "domainId": 5,
+    "stem": "An engineer cleared for internal use tries to copy a restricted design file to a partner cleared only for public material. The engineer owns the folder and expects to approve the copy. The system blocks it because the file label is above the partner clearance. The engineer calls the block a bug. What should the manager say?",
+    "choices": [
+      "The engineer is right. Ownership always includes the right to lower a label and hand the file to anyone the owner chooses.",
+      "The system is enforcing labels. The user cannot simply pass access downward to someone who lacks the clearance.",
+      "The block is a role failure, because the partner was never placed in the engineering role that owns the design.",
+      "The block is a password failure. Labels are comments in a document and cannot stop a copy the owner wants."
+    ],
+    "correctIndex": 1,
+    "explanation": "Mandatory access control is enforced by the system using labels, not by the file owner's preference. A person who can read a higher label cannot choose to hand that access to someone cleared lower. Ownership of the folder does not override the label policy.",
+    "choiceRationales": [
+      "Ownership does not include a private right to downgrade a label. That is the opposite of a mandatory model.",
+      "The system, not the owner, is applying the label, and the downward grant is exactly what that model refuses.",
+      "The block is about clearance and label, not about whether the partner was added to a job role.",
+      "A label that stops the copy is being enforced. It is not a failed password and it is not mere commentary."
+    ]
+  },
+  {
+    "id": "d5-007",
+    "domainId": 5,
+    "stem": "A hospital retypes individual permissions whenever a nurse changes wards. The identity lead proposes a ward-nurse role, attaching the needed permissions to that role, and moving people into or out of it. The operations director asks what model that proposal is. What is the accurate answer?",
+    "choices": [
+      "Discretionary access control, because each nurse would still own her charts and grant them personally to the next shift.",
+      "Mandatory access control, because a job title is the same thing as a clearance label on a record.",
+      "Role-based access control. Permissions sit on the role, and people receive them by being placed in the role.",
+      "Rule-based access control, because the word nurse is a system rule evaluated at login like a time-of-day check."
+    ],
+    "correctIndex": 2,
+    "explanation": "Role-based access control assigns permissions to roles and assigns people to those roles. A ward change should be a role change, not a fresh pile of one-off grants. A job role is neither a mandatory clearance label nor a system rule such as the clock.",
+    "choiceRationales": [
+      "The proposal does not leave each nurse to grant her own charts. It moves grants onto a role the organization defines.",
+      "A job title is not a classification label, and the system is not comparing clearances in this design.",
+      "Permissions belong to the ward-nurse role, and access follows membership in that role.",
+      "Naming a role is not the same as a system rule. Time of day would be a rule, and nurse is a role."
+    ]
+  },
+  {
+    "id": "d5-008",
+    "domainId": 5,
+    "stem": "The trading platform denies every order-entry login from 20:00 to 06:00 local time, including people who hold the trader role. A project manager calls the control role-based because only traders use that screen. The access architect disagrees. Which explanation should the security manager back?",
+    "choices": [
+      "It is role-based access control, because any restriction that mentions a job is a permission stored on a role.",
+      "It is discretionary access control, because an administrator picked 20:00 and each trader can ignore the clock.",
+      "It is mandatory access control, because a clock time is a classification label applied to the person.",
+      "It is rule-based access control. A system rule such as time of day is not the same model as permissions on roles."
+    ],
+    "correctIndex": 3,
+    "explanation": "Rule-based access control enforces system rules such as time of day, including against people who already hold a valid role. Role-based access control would ask whether the person is in the trader role and what that role permits. A schedule that blocks even valid traders is a rule, not a role.",
+    "choiceRationales": [
+      "Mentioning traders does not make the clock a role permission. The deny hits people who already have the role.",
+      "A system rule the traders cannot waive is not an owner grant, and they are not free to ignore it.",
+      "Time of day is not a clearance label. Mandatory control compares labels, not the trading schedule.",
+      "The platform is applying a time rule on top of any role. That is rule-based access control, not RBAC."
+    ]
+  },
+  {
+    "id": "d5-009",
+    "domainId": 5,
+    "stem": "A claims system must allow a processor to open a file only when the processor handles that line of business, the file is in the same region, and the request comes from the corporate network during a shift. The team debates hard-coding a role for every combination. Which model fits the requirement?",
+    "choices": [
+      "Attribute-based access control, using attributes of the person, the file, and the context of the request.",
+      "Discretionary access control, because each processor should own the regional files and share them ad hoc.",
+      "Mandatory access control, because region and shift are classification labels the user may downgrade at will.",
+      "Account lockout, because the three checks are really a threshold on failed login attempts."
+    ],
+    "correctIndex": 0,
+    "explanation": "Attribute-based access control evaluates attributes of the user, the resource, and the context together. Line of business, file region, network, and shift are those attributes. A role for every combination fights the requirement instead of expressing it.",
+    "choiceRationales": [
+      "The decision uses who the processor is, what the file is, and the situation of the request, which is the attribute model.",
+      "The requirement is not an owner handing out files one by one. It is a policy over attributes.",
+      "Region and shift are not clearance labels, and the user is not being asked to downgrade them.",
+      "None of the three checks counts failed passwords. Lockout is a different control."
+    ]
+  },
+  {
+    "id": "d5-010",
+    "domainId": 5,
+    "stem": "An auditor finds a finance manager who moved from payroll to tax to accounts payable and still holds all three sets of rights. Nothing malicious has been observed. Her director says the extra rights are harmless because she is trusted. What is the condition, and what should be done?",
+    "choices": [
+      "This is an orphan account. Delete the person and keep the old rights attached to a shared mailbox.",
+      "This is privilege creep from job changes without removal. Review the access and take away what the current job does not need.",
+      "This is a federation fault. The extra rights were asserted by another company and cannot be changed locally.",
+      "This is a false reject from the badge reader. Recalibrate the reader so roles stop accumulating."
+    ],
+    "correctIndex": 1,
+    "explanation": "Privilege creep is access that stays behind after a person changes jobs. Trust in the person is not a control for unused authority. The response is an access review and removal of rights the current job does not require.",
+    "choiceRationales": [
+      "She is still employed and still using a named identity. An orphan is a live account with no owner, and keeping the rights would make the problem worse.",
+      "The rights accumulated across moves and were never removed. Review them against the current job and revoke the rest.",
+      "Nothing in the case says another organization asserted these rights. Local jobs granted them, and local review can remove them.",
+      "Role accumulation is not a biometric error. Recalibrating a reader does not revoke old permissions."
+    ]
+  },
+  {
+    "id": "d5-011",
+    "domainId": 5,
+    "stem": "Ninety days after a contractor's last day, her named VPN account still accepts the old password. The exit checklist was closed with no identity task. Nobody in the business claims the account. What failure is this, and what is the fix?",
+    "choices": [
+      "This is single sign-on working as designed. Leave the account so the next contractor can reuse the same login.",
+      "This is mandatory access control. Raise the account's label instead of disabling the login.",
+      "This is an orphan account from a deprovisioning failure. Disable it, and name an owner for any account that must remain.",
+      "This is a low crossover error rate. Recalibrate the VPN so the correct password is harder to reject."
+    ],
+    "correctIndex": 2,
+    "explanation": "An orphan account is a live identity with nobody responsible for it, here because removal never happened when the contractor left. That is a failure on the way out, not a useful spare login. Disable the account, and do not leave active access without an owner.",
+    "choiceRationales": [
+      "Reuse of a departed person's login is shared access, not single sign-on. It keeps a credential alive with no owner.",
+      "A label change does not retire a leaver account. Mandatory control is not the failure described here.",
+      "The person is gone, the account is live, and no owner claims it. That is failed deprovisioning, and disablement is the immediate fix.",
+      "Crossover error rate describes a biometric matcher. It has nothing to do with a password that still works after exit."
+    ]
+  },
+  {
+    "id": "d5-012",
+    "domainId": 5,
+    "stem": "Leadership wants one login for email, payroll, and the code host, and likes the fewer prompts. The security manager must state the risk that arrives with that convenience before the program is approved. Which point should shape the design?",
+    "choices": [
+      "Single sign-on removes local authorization, because one login means every application must trust every user equally.",
+      "Single sign-on is risky only when each application keeps its own password, which is the opposite of this proposal.",
+      "Single sign-on lowers risk by making the identity provider unimportant, since users authenticate once and the applications no longer depend on that provider.",
+      "The identity provider becomes a high-value target, because one authentication opens many applications."
+    ],
+    "correctIndex": 3,
+    "explanation": "Single sign-on means one authentication serves many applications. That can reduce password sprawl, but a compromise of that authentication or of the identity provider reaches every connected application. The provider has to be treated as a high-value system.",
+    "choiceRationales": [
+      "One authentication does not erase authorization. Each application can still decide what the proven person may do.",
+      "The concentration risk appears because passwords are no longer separate. Separate passwords are a different problem, not the definition of this one.",
+      "The provider becomes more important, not less. Every connected application depends on that one authentication.",
+      "One successful authentication reaches email, payroll, and the code host, so the provider is a high-value target."
+    ]
+  },
+  {
+    "id": "d5-013",
+    "domainId": 5,
+    "stem": "A retailer will let supplier staff sign in through the supplier identity system. The draft treats the supplier assertion as enough to approve purchase-order changes inside the retailer. The agreement covers only authentication of named supplier employees. What should the security manager insist on?",
+    "choices": [
+      "Let the supplier assert identity within the agreement, and make the authorization decision locally.",
+      "Accept the assertion as both identity and full local authority, because federation transfers ownership of the retailer's permissions.",
+      "Refuse any trust at all. Federation means the retailer must store and verify the supplier passwords itself.",
+      "Trust the assertion for every supplier employee, including people the agreement never named, so the integration is not slowed."
+    ],
+    "correctIndex": 0,
+    "explanation": "Federation means another party asserts identity. It does not hand that party your authorization decisions. Trust extends only as far as the agreement, and the retailer still decides what a proven supplier employee may change.",
+    "choiceRationales": [
+      "The supplier can prove who the person is, within the agreement. The retailer still allows or denies purchase-order changes.",
+      "An assertion is not a transfer of the retailer's permission model. Authorizing locally is the point federation does not give away.",
+      "Federation exists so you do not have to hold the other party's passwords. Refusing the agreement entirely is not required by the model.",
+      "People outside the agreement are outside the trust. Convenience does not widen the population the retailer agreed to accept."
+    ]
+  },
+  {
+    "id": "d5-014",
+    "domainId": 5,
+    "stem": "Production support shares one root password on a sealed card. Whoever is on call uses it, and the log shows only root. After a bad change, nobody can say who typed it. Leadership asks for a privileged-access approach that restores accountability. What should the manager require?",
+    "choices": [
+      "Keep the shared root password, and ask each person to mention their name in a chat channel after they use the card.",
+      "Issue individual admin accounts, elevate them only when needed, and log the privileged session.",
+      "Replace the password with one shared biometric so the whole team still signs in as the same root identity.",
+      "Stop logging administrative sessions so the shared password cannot appear in the log store."
+    ],
+    "correctIndex": 1,
+    "explanation": "A shared root password makes the actor indistinguishable, so accountability fails even when the change itself is logged as root. Privileged access practice uses an individual administrative identity, elevates it for the task, and records the session. A side chat does not repair a shared identity.",
+    "choiceRationales": [
+      "A chat note is voluntary and separate from the action. The system record still names root, not a person.",
+      "A named admin account, just-in-time elevation, and a session log tie the change to one person.",
+      "A shared biometric used as one root identity still does not name which person acted.",
+      "Removing logs destroys the record accountability needs. It does not make a shared password safer."
+    ]
+  },
+  {
+    "id": "d5-015",
+    "domainId": 5,
+    "stem": "A nightly batch runs as svc-invoices. The person who created it left two years ago. The password is unknown, the account is a local administrator, and no ticket names a responsible team. What is the first managerial control to put on this account?",
+    "choices": [
+      "Post the password in the team channel so night operators can use svc-invoices interactively.",
+      "Delete it this hour even if invoices stop, because every service account is a former human login.",
+      "Assign a living owner who is accountable for its purpose, its rights, and its credential lifecycle.",
+      "Enroll the account in push-prompt multifactor so the unattended job can tap Approve each night."
+    ],
+    "correctIndex": 2,
+    "explanation": "Service accounts are not people, but they still need a named owner. That owner is accountable for why the account exists, what it may do, and how its secret is handled. An unowned administrator account is orphaned privilege, not a harmless batch detail.",
+    "choiceRationales": [
+      "Publishing the secret and inviting interactive use widens a shared credential. It does not create accountability.",
+      "Blind deletion may be right later if the job is dead, but someone must own that decision first. The missing control is ownership.",
+      "A living owner is the control that makes purpose, rights, and the secret someone's job.",
+      "An unattended job cannot complete an interactive prompt, and enrollment would not name an owner anyway."
+    ]
+  },
+  {
+    "id": "d5-016",
+    "domainId": 5,
+    "stem": "Repeated failed logins hit the customer portal. The response team wants a lockout after one failure. Support points out that a stranger could then lock every customer by trying once. The product owner asks for an honest description of the tradeoff. Which description is right?",
+    "choices": [
+      "Lockout has no availability cost. A threshold of one only stops guessing and cannot be aimed at a known account.",
+      "Set the threshold to zero so the account locks before any attempt, which removes both guessing and support calls.",
+      "Lockout is an extra authentication factor. A tighter threshold adds something the customer has.",
+      "A tighter lockout resists guessing and also lets someone lock a real user out by trying. Balance both."
+    ],
+    "correctIndex": 3,
+    "explanation": "Account lockout slows online guessing, but each failure also brings a real customer closer to being shut out. Someone who does not need to succeed can still cause the lockout. The threshold balances guessing resistance against availability. It is not a free control and it is not a factor.",
+    "choiceRationales": [
+      "A threshold of one makes a single try enough to deny the real customer. That is an availability cost.",
+      "Locking before any attempt denies the account entirely. It does not balance guessing against use.",
+      "Lockout does not prove identity. It is a reaction to failures, not something the user knows, has, or is.",
+      "Tighter lockout helps against guessing and creates a way to lock out the legitimate user. The threshold has to balance those outcomes."
+    ]
+  },
+  {
+    "id": "d5-017",
+    "domainId": 5,
+    "stem": "One idle timeout of eight hours is proposed for every session, from the cafeteria kiosk to the wire-transfer console. The kiosk team wants the long window so guests are not annoyed. Treasury wants something much shorter. What principle should set the timers?",
+    "choices": [
+      "Match the idle timeout to the sensitivity of the data and the action, not one convenience target for every session.",
+      "Use the longest timeout anywhere, because an open session is not an access problem once login succeeded.",
+      "Use one minute on the kiosk and eight hours on the wire desk, so the stricter users receive the most time.",
+      "Remove timeouts and rely on the network password alone, because asking again always weakens accountability."
+    ],
+    "correctIndex": 0,
+    "explanation": "A session left open is access left open. Higher-impact actions, such as moving money, justify a shorter idle time than a low-sensitivity kiosk. One company-wide number hides that difference. Timeout does not replace the original authentication, but it limits how long that session stays usable.",
+    "choiceRationales": [
+      "Sensitivity of the data and the action is the right basis. The kiosk and the wire desk should not share a convenience number.",
+      "An unattended session is still usable access. Login success does not make the duration irrelevant.",
+      "This pairing is backwards. The higher-impact console needs the shorter idle time, not the longer one.",
+      "Dropping timeouts leaves proved sessions open. Reauthentication does not erase the accountability of a unique identity and a log."
+    ]
+  },
+  {
+    "id": "d5-018",
+    "domainId": 5,
+    "stem": "A hiring manager asks identity staff to copy Jordan's access for a new analyst. Jordan has nine years of exceptions from three prior teams. The analyst job description matches only the current junior-analyst work. What should identity staff do?",
+    "choices": [
+      "Copy every permission Jordan holds so the analyst is productive on day one, and schedule a review for next year.",
+      "Grant the role that matches the new job. Do not copy another person's accumulated exceptions.",
+      "Create one shared login for Jordan and the analyst so their access stays identical without extra roles.",
+      "Skip provisioning until a full review cycle ends, and let Jordan share a password with the analyst in the meantime."
+    ],
+    "correctIndex": 1,
+    "explanation": "Access on arrival should follow the job, usually through a role, not the history of a coworker. Copying a long-tenured person copies privilege creep on day one. A shared login would also break accountability, because later actions would not tie to one identity.",
+    "choiceRationales": [
+      "Copying Jordan imports years of exceptions the new job does not need, and a review next year leaves that authority in place.",
+      "The junior-analyst role matches the job. Jordan's personal exceptions are not part of that job.",
+      "A shared login cannot show which person acted. Identical access does not require identical identity.",
+      "Informal password sharing is an unowned credential. Waiting does not justify it, and the role can be granted now."
+    ]
+  }
+]

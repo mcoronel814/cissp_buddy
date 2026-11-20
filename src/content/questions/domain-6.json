@@ -1,0 +1,306 @@
+[
+  {
+    "id": "d6-001",
+    "domainId": 6,
+    "stem": "A vendor runs an automated check against the storefront, matching versions and known weaknesses, and labels the PDF a penetration test because a person scheduled it. No goal was set beyond running the checks, and no rules of engagement were written. The steering group asks the security manager to classify the work before it is filed. What is it?",
+    "choices": [
+      "A vulnerability scan. Scheduling it does not turn an automated search for known weaknesses into a penetration test.",
+      "A penetration test, because any scheduled security activity that produces a PDF is an authorized attempt to meet a goal.",
+      "An independent audit against a stated criterion. The scanner default profile is that criterion.",
+      "A completed risk acceptance. An automated report closes the exposures it lists."
+    ],
+    "correctIndex": 0,
+    "explanation": "A vulnerability scan finds known weaknesses automatically. A person starting the job does not change that into a penetration test. A penetration test is an authorized attempt to meet a goal under rules of engagement, which this work never defined.",
+    "choiceRationales": [
+      "The work matched known weaknesses automatically and had no goal or rules of engagement, so it is a vulnerability scan.",
+      "A PDF and a calendar entry are not a goal or rules of engagement. The label on the cover does not change the method.",
+      "Nobody checked practice against a stated criterion, and a scanner profile is not an independent audit.",
+      "A list of matches does not accept risk, name an owner, or set an expiry. It does not close the exposures."
+    ]
+  },
+  {
+    "id": "d6-002",
+    "domainId": 6,
+    "stem": "A penetration test was authorized to learn whether an outside party could reach the payroll database from the partner portal, inside two weeks and a written list of forbidden actions. The team did not reach payroll. The sponsor wants the final line to say the company has no material access risk anywhere. What can the report support?",
+    "choices": [
+      "The broad sentence. Missing one goal shows that goal is impossible on every other path as well.",
+      "Only a statement about that goal, that scope, those rules, and that window. It is not a full inventory of risk.",
+      "A claim that every application was checked for known weaknesses, because a penetration test is a complete vulnerability scan.",
+      "An independent audit opinion against the full control catalog, because any authorized test is an audit."
+    ],
+    "correctIndex": 1,
+    "explanation": "A penetration test supports a conclusion about its goal under its rules of engagement. Not reaching payroll in this window does not inventory every access risk in the company. Systems and paths outside the agreement were not tested.",
+    "choiceRationales": [
+      "Failure to meet one scoped goal is not proof that no other path exists, and it says nothing about risks nobody tried.",
+      "The report can speak to the partner-portal goal, the forbidden actions, and the two weeks. It cannot clear the rest of the company.",
+      "This engagement was not an automated search for known weaknesses, and it did not cover every application.",
+      "There is no stated audit criterion and no independent opinion against the control catalog. A test is not an audit by default."
+    ]
+  },
+  {
+    "id": "d6-003",
+    "domainId": 6,
+    "stem": "The director of accounts payable offers to audit the payables approval control she operates and to issue the opinion her team will rely on. She knows the process better than anyone else. Internal audit can instead check the same control against the written criterion, or the director can lead a broader advisory review. Which arrangement matches which word?",
+    "choices": [
+      "The director's own opinion is the audit, because subject-matter expertise outweighs independence.",
+      "Both activities are audits. Advisory and independent mean the same thing when a criterion is written down.",
+      "The independent check against the criterion is the audit. The director's review can be an assessment, not an independent audit.",
+      "Neither activity can be an audit unless a vulnerability scanner writes the opinion."
+    ],
+    "correctIndex": 2,
+    "explanation": "An audit checks work against a stated criterion and is independent of the people who operate the control. The director's knowledge is valuable, but her opinion on her own control is not independent. That review can still be a useful assessment. It is advisory, not an audit.",
+    "choiceRationales": [
+      "Expertise does not replace independence. The operator of the control cannot issue the audit opinion on it.",
+      "An advisory review and an independent check are different jobs. Writing a criterion down does not make the operator independent.",
+      "Independence plus the written criterion is the audit. The director can assess and advise without that opinion being an audit.",
+      "A scanner is neither required nor sufficient for an audit. The defining pieces are the criterion and independence."
+    ]
+  },
+  {
+    "id": "d6-004",
+    "domainId": 6,
+    "stem": "The monitoring queue shows an alert for a payroll server. Analysts check, and the reported condition is not there. The next week a real configuration drift on the benefits server produces no alert at all. In the lessons meeting, which pairing should the manager use?",
+    "choices": [
+      "Both events are false positives, because any surprise during the week counts as a positive result from the tool.",
+      "Both events are false negatives, because the team felt unsure after each one and uncertainty defines the error.",
+      "The payroll alert is a false negative, and the quiet benefits server is a false positive.",
+      "The payroll alert is a false positive. The missed drift on the benefits server is a false negative."
+    ],
+    "correctIndex": 3,
+    "explanation": "A false positive is an alert with no real issue behind it, which is the payroll item. A false negative is a real issue that produced no alert, which is the benefits drift. The names describe the tool's mistake, not how anxious the analysts felt.",
+    "choiceRationales": [
+      "The benefits drift had no alert, so it is not a false positive. Surprise is not the definition.",
+      "The payroll alert fired on a condition that was not real, so it is not a false negative. Feeling unsure does not classify the error.",
+      "This pairing is reversed. The alert with nothing behind it is the false positive, and the missed real drift is the false negative.",
+      "Payroll was an alert without an issue, and the benefits drift was an issue without an alert. That is a false positive followed by a false negative."
+    ]
+  },
+  {
+    "id": "d6-005",
+    "domainId": 6,
+    "stem": "A scan reports a serious weakness on the billing host. Engineers reproduce it during a maintenance window. The product owner then asks to drop the ticket because the issue is confirmed and writing it down will alarm the steering group two weeks before go-live. What should happen to the ticket?",
+    "choices": [
+      "Keep it open and visible. Validation confirms the work. It does not retire the record.",
+      "Close it as a false positive. Reproducing the weakness shows the scanner imagined the condition.",
+      "Close it as risk accepted by the engineers who reproduced it, with no review date and no business owner.",
+      "Move the notes to a personal notebook and delete the tracking item so the official queue stays calm before launch."
+    ],
+    "correctIndex": 0,
+    "explanation": "Validation tells you the finding is real. It is not a reason to erase it. A confirmed issue that disappears before launch has been buried, which hides the decision from the people who should make it. The ticket stays visible until it is fixed or formally accepted.",
+    "choiceRationales": [
+      "Reproduction confirms the condition. The record stays open so the finding cannot vanish ahead of go-live.",
+      "A reproduced weakness is the opposite of a false positive. Closing it under that label misstates the evidence.",
+      "Engineers who reproduced a bug are not automatically the risk owners, and acceptance without an expiry is not complete.",
+      "A private notebook removes the finding from management view. That is burial, not tracking."
+    ]
+  },
+  {
+    "id": "d6-006",
+    "domainId": 6,
+    "stem": "A validated exposure on the customer portal will miss the release freeze if it is fixed now. A senior analyst offers to accept the risk in the ticket and close it, with no end date, so the launch review looks clear. The business owner of the portal has not been asked. What should the security manager require instead?",
+    "choices": [
+      "Allow the analyst to close it. The person closest to the finding is the risk owner, and an open-ended acceptance stays flexible.",
+      "If the risk is accepted, the portal business owner must accept it, with an expiry, and the item stays visible until then.",
+      "Delete the evidence so the freeze meeting is not distracted. Silence from the owner is the same as acceptance.",
+      "Forbid every acceptance. The only legitimate disposition is to break the freeze and fix the item, with no other option allowed."
+    ],
+    "correctIndex": 1,
+    "explanation": "Risk acceptance is a real disposition, but it is a decision by the person who carries the risk, not a courtesy close by the analyst. It needs an expiry so it returns for a new look. Until that decision is recorded, the finding stays visible. Silent closure buries it.",
+    "choiceRationales": [
+      "The analyst does not own the portal's risk, and an acceptance with no end date never comes back for review.",
+      "The business owner can accept it, the acceptance must expire, and the item remains visible rather than disappearing for the launch review.",
+      "Deleting evidence and treating silence as a decision hides the exposure. That is burial, not acceptance.",
+      "Acceptance by the right owner is legitimate. The failure here is the unnamed, endless close, not the existence of acceptance as a choice."
+    ]
+  },
+  {
+    "id": "d6-007",
+    "domainId": 6,
+    "stem": "The leaver process disabled every departed account inside one business day this quarter, and that slide is green. In the same quarter, twelve privileged accounts of former administrators remain active because they were mistagged as service accounts. Operations wants to report only the green slide. What should the security manager add?",
+    "choices": [
+      "Nothing. A perfect process indicator means the related risk indicator is green as well.",
+      "Replace the leaver slide with the count of passwords longer than fourteen characters. That count is the risk indicator for orphaned admin access.",
+      "Keep the green performance result, and also report the live privileged accounts as a risk indicator that is not green.",
+      "Recolor the leaver slide red. A performance indicator is invalid whenever any risk exists anywhere in the company."
+    ],
+    "correctIndex": 2,
+    "explanation": "Closing leaver accounts on time is a performance indicator, and it can be truly green. Privileged accounts that still belong to people who left are a risk indicator, and they are not fine. A green process measure does not cancel a red risk. Reporting only the green number hides what the quarter actually left open.",
+    "choiceRationales": [
+      "The process met its target and the risk remains. One result does not force the other to match.",
+      "Password length does not describe these twelve accounts. Swapping in an unrelated count hides both the real performance and the real risk.",
+      "The on-time leaver rate can stay green while the orphaned privileged accounts are reported as risk that has not moved.",
+      "The leaver process did what it measured. Painting it red pretends the process failed and still does not name the twelve accounts."
+    ]
+  },
+  {
+    "id": "d6-008",
+    "domainId": 6,
+    "stem": "Internal audit will sample access reviews. The new cloud personnel system is documented and calm. The twenty-year-old billing platform is where exceptions pile up, and the plan excludes it so the work finishes before the board meeting. What does that sample support?",
+    "choices": [
+      "Assurance for both systems, because any sample may stand in for every system the company owns.",
+      "Assurance for billing specifically, because skipping a system is the same as finding no exceptions on it.",
+      "A penetration test of billing, because sampling access reviews is an authorized attempt to reach payroll.",
+      "A statement about the cloud personnel reviews only. Leaving out messy billing is not assurance about billing."
+    ],
+    "correctIndex": 3,
+    "explanation": "A sample supports a statement about the population it actually includes. Excluding the system where exceptions pile up can make the work tidy and still say nothing reliable about that system. Speed before a meeting does not turn a narrowed sample into assurance for what was skipped.",
+    "choiceRationales": [
+      "A sample does not automatically represent systems that were kept out of it. Billing was not in the population examined.",
+      "Absence from the sample is not a clean result. No one looked, so no one can claim there were no exceptions.",
+      "Reading access reviews is not a penetration test, and excluding billing does not test billing.",
+      "The sample can speak to the cloud personnel reviews that were included. It cannot assure the billing platform that was avoided."
+    ]
+  },
+  {
+    "id": "d6-009",
+    "domainId": 6,
+    "stem": "After a disputed funds transfer, responders pull logs from the banking gateway and the identity system. The gateway records the transfer but not which administrator approved the override. The identity clock is eleven minutes ahead of the gateway, and the approval event the procedure required was never enabled. The team still wants to say the log review cleared the staff. What is the honest conclusion?",
+    "choices": [
+      "The review cannot clear anyone yet. The useful approval event was not logged, and the clocks do not agree.",
+      "The review clears the staff, because an event that was not logged is an event that did not happen.",
+      "The review clears the staff if the clocks are averaged. An eleven-minute gap is too small to affect who approved what.",
+      "The review is a penetration test of the gateway, so a confusing log is as strong as a goal the testers failed to meet."
+    ],
+    "correctIndex": 0,
+    "explanation": "Log review can examine only what was recorded, and it can order events only when clocks agree. The approval the procedure cared about was never logged, and the two systems disagree by eleven minutes. That record cannot support a clearance of the staff.",
+    "choiceRationales": [
+      "The missing approval event and the unsynchronized clocks mean the review lacks the record it would need to clear anyone.",
+      "A disabled event means the log is silent, not that the approval did not occur. Silence is not evidence of innocence.",
+      "Averaging clocks does not repair order. Eleven minutes is enough to mis-sequence a transfer and an approval.",
+      "Reading logs after a transfer is not a penetration test, and confusion in the log is not a passed test."
+    ]
+  },
+  {
+    "id": "d6-010",
+    "domainId": 6,
+    "stem": "Procurement waves a service organization's SOC 2 report and says the finance platform can skip the company's own review of how it will be configured, who will be administrators, and which data will be uploaded. The report is current and the vendor is well known. What is the report's proper place in the decision?",
+    "choices": [
+      "It waives the company's residual risk. A current report means the way the company deploys the service is already covered.",
+      "It is evidence about the provider's controls and an input to the vendor decision. It does not waive the company's own risk.",
+      "It replaces the contract, because a controls report is the same thing as an acceptance of liability by the provider.",
+      "It matters only if the company copies the provider control list into local procedures and then stops all further review."
+    ],
+    "correctIndex": 1,
+    "explanation": "A SOC 2 report is evidence about a service organization's controls. It can inform whether to use the provider. It does not describe how this company will configure, staff, or load the service, and it does not waive the risk that remains in that use.",
+    "choiceRationales": [
+      "The report does not cover the company's administrators, configuration, or data choices. Those remain the company's risk.",
+      "Use the report as input about the provider's controls, then still decide the residual risk of this deployment.",
+      "A controls report is not a contract and it is not a transfer of liability. Procurement still needs its own decision.",
+      "Copying a control list and stopping review throws away both the report's limits and the company's own responsibilities."
+    ]
+  },
+  {
+    "id": "d6-011",
+    "domainId": 6,
+    "stem": "The program closed 96 of 100 findings this month, and the remediation rate is the headline. The four still open include a publicly reachable administrative interface that has waited six weeks. The ninety-six were wording, banner, and other low-impact items. How should the manager present progress?",
+    "choices": [
+      "Lead with 96 percent. Severity is a technical detail that makes an executive report harder to read.",
+      "Report a rate of zero until every item of every severity is closed. Partial work may not be described at all.",
+      "Do not let the unweighted rate stand as success. Show that low-impact items moved and that the severe interface is still open.",
+      "Count only the closed banners. An administrative interface is an operations matter, not part of remediation."
+    ],
+    "correctIndex": 2,
+    "explanation": "A remediation rate that ignores severity treats a banner the same as an exposed administrative interface. The percentage can look excellent while the item that matters sits for six weeks. Progress reporting should show severity, including what is still open. That is the opposite of hiding the interface to protect the headline.",
+    "choiceRationales": [
+      "The unweighted percentage is a vanity metric here. It hides the severe item behind a pile of low-impact closures.",
+      "Partial progress is real and should be described. Refusing to report it is not the same as weighting by severity.",
+      "Say that the low-impact work closed and that the reachable administrative interface is still open. The headline rate is not success.",
+      "Leaving the severe item out of the metric is how a vanity rate is built. Operations ownership does not erase it."
+    ]
+  },
+  {
+    "id": "d6-012",
+    "domainId": 6,
+    "stem": "A contracted test team wants to start Monday and decide midweek whether production payments are in bounds. They also want to keep copies of any data they encounter until their own project ends. Nobody is named who can halt the work if checkout starts to fail. What must management settle before anyone starts?",
+    "choices": [
+      "Nothing up front. Skilled testers set scope after they see the network, and data rules can follow the first findings.",
+      "Only the start date. Mailing a data policy later is enough, because findings matter more than handling rules.",
+      "Cancel the work. An outside party must never look at systems the company owns, even with a written scope.",
+      "Scope, data-handling rules, and an emergency stop. Management owns the scope and sets it before the test."
+    ],
+    "correctIndex": 3,
+    "explanation": "Third-party tests need a scope, rules for what data may be collected and kept, and a named way to stop if production stumbles. Those are management decisions made before the start, not discoveries the testers make midweek. Skipping them leaves both the data and the service unprotected.",
+    "choiceRationales": [
+      "Scope is not the tester's to invent after they arrive. Seeing the network is not authority to add production payments.",
+      "A policy mailed after data has already been copied does not govern that data. Handling rules have to exist first.",
+      "Outside testing can be legitimate. The failure is unbounded work, not the mere fact of a contractor.",
+      "Management must fix the scope, the data rules, and who can stop the test. The team does not settle those on Monday by starting."
+    ]
+  },
+  {
+    "id": "d6-013",
+    "domainId": 6,
+    "stem": "Reviewers read the checkout service source and note a permission check that one older path never calls. A separate team runs the deployed build and finds the live service trusting a debug setting that is not in the source they were given. The release manager asks whether the source review alone was enough. What is the right conclusion?",
+    "choices": [
+      "No. Source review and runtime testing see different defects, and each result covers only what that method observed.",
+      "Yes. A careful reading of source proves the running configuration, the integrations, and every path the demo never took.",
+      "Yes, once the reviewers are senior. Seniority turns a source reading into evidence about the deployed settings.",
+      "No, but only because runtime testing should replace source review and be the only method next time."
+    ],
+    "correctIndex": 0,
+    "explanation": "Reading source can show a missing check on a path a short demo never takes. Running the built system can show configuration and behavior that the source package did not contain. Each method supports a different observation. Neither one makes the other unnecessary, and neither one proves the whole service is safe.",
+    "choiceRationales": [
+      "The missing check and the debug setting were found by different methods. Each claim stops at what that method could see.",
+      "The debug setting was not in the source the reviewers had. Source reading did not prove the live configuration.",
+      "Seniority does not change what a method can observe. A source review still does not see a setting that was not in the source.",
+      "Dropping source review would miss defects like the path that never calls the check. Runtime work does not replace it."
+    ]
+  },
+  {
+    "id": "d6-014",
+    "domainId": 6,
+    "stem": "The quarterly scan of the address ranges in the inventory returns no findings. Several appliances were never added to that inventory, and the scanner checks are a year out of date. The CIO asks whether the company may tell the board it has no significant weaknesses. What should the manager say?",
+    "choices": [
+      "Yes. A scan with an empty result is a penetration test that met every reasonable goal the board might care about.",
+      "No. A clean scan is not proof the organization is secure. It speaks only to the checks it ran on the targets it reached.",
+      "Yes, if the slide uses the word audit. An empty scanner report satisfies any criterion the board might hold.",
+      "No, but only because scanners cannot run unattended. Have a person click the same checks and the board claim will then hold."
+    ],
+    "correctIndex": 1,
+    "explanation": "A vulnerability scan reports known weaknesses it is built to see, on targets it actually reached. An empty result does not cover appliances left out of the inventory or weaknesses the outdated checks cannot recognize. It is not proof that significant weaknesses are absent, and it is not a penetration test or an audit.",
+    "choiceRationales": [
+      "An empty automated check is not a penetration test, and it did not meet a goal about every weakness the board might mean.",
+      "The clean result is limited to old checks on listed addresses. Missing appliances and stale checks keep it from being a proof of security.",
+      "Renaming the slide an audit does not create a criterion or independence, and it does not fill in the gaps in coverage.",
+      "Who clicks start is not the limit. The same incomplete inventory and stale checks would still not support the board claim."
+    ]
+  },
+  {
+    "id": "d6-015",
+    "domainId": 6,
+    "stem": "The detection team is tired of alerts that lead nowhere. They tighten the rules until the queue is almost empty, and leadership praises the calm. A later incident shows a condition the old rules would have raised and the new rules ignore. What trade did the tuning actually make?",
+    "choices": [
+      "It removed both kinds of error. A quiet queue means false positives and false negatives fell together.",
+      "It traded false negatives for false positives. The empty queue means more alerts are now firing on real issues.",
+      "It traded false positives for a greater chance of false negatives. Less noise was bought by missing a real condition.",
+      "It made no trade. Tuning changes the color of a dashboard and cannot change which conditions are seen."
+    ],
+    "correctIndex": 2,
+    "explanation": "False positives are alerts with no real issue, and false negatives are real issues with no alert. Tightening rules reduced the noise and, in this incident, also stopped a real condition from alerting. Tuning trades one error for the other. A calm queue is not evidence that both errors disappeared.",
+    "choiceRationales": [
+      "The later incident was missed, so both errors did not fall. The quiet queue hid a false negative.",
+      "The queue got emptier, not louder. The team reduced false positives and increased the chance of false negatives.",
+      "Noise went down and a real condition no longer alerted. That is the false-positive versus false-negative trade.",
+      "The missed incident shows the rules changed what could be seen. Tuning is not cosmetic."
+    ]
+  },
+  {
+    "id": "d6-016",
+    "domainId": 6,
+    "stem": "On day two of an agreed test of the marketing site, the lead tester reports a path toward the payroll network and intends to follow it that afternoon. Payroll was excluded in the signed scope. The tester says skilled judgment should outrun the paperwork. Who decides whether payroll is in bounds?",
+    "choices": [
+      "The tester decides. Scope becomes a suggestion once work has started and a new path appears.",
+      "The most junior analyst watching the test decides, because tactical calls belong at the keyboard.",
+      "Nobody needs to decide. A path that exists is in scope by the fact that it can be reached.",
+      "Management decides. The signed scope stays in force until management changes it."
+    ],
+    "correctIndex": 3,
+    "explanation": "Management owns the scope of a third-party test. A path the tester finds interesting does not rewrite the agreement. Payroll stays out of bounds until management changes the scope, with whatever new rules that change requires. Following it anyway is a governance failure before it is a finding.",
+    "choiceRationales": [
+      "Skill does not transfer ownership of scope. The tester cannot promote an excluded network in the middle of the job.",
+      "Seniority of the watcher is not the rule. Scope is a management decision, not a tactical habit at the keyboard.",
+      "Reachability is not authorization. The signed exclusion still applies to a path that happens to exist.",
+      "Management owns the scope. It remains the signed marketing-site scope until management itself changes it."
+    ]
+  }
+]

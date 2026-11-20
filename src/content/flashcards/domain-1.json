@@ -1,0 +1,62 @@
+[
+  {
+    "id": "d1-c01",
+    "domainId": 1,
+    "front": "What is the order and the force of policy, standard, procedure, guideline, and baseline?",
+    "back": "Policy: mandatory intent.\nStandard: mandatory method.\nProcedure: steps for one task.\nGuideline: recommended, not mandatory.\nBaseline: a minimum configuration at a point in time."
+  },
+  {
+    "id": "d1-c02",
+    "domainId": 1,
+    "front": "How do you get SLE and ALE?",
+    "back": "SLE = asset value x exposure factor.\nALE = SLE x annualized rate of occurrence.\nCompare a control's yearly cost to the ALE it actually removes, not to the full asset value."
+  },
+  {
+    "id": "d1-c03",
+    "domainId": 1,
+    "front": "Name the four treatments and what each leaves you holding.",
+    "back": "Avoid: stop the activity.\nMitigate: reduce likelihood or impact.\nTransfer: move a defined slice, usually by contract.\nAccept: keep the residual on purpose.\nResidual risk remains after all of them."
+  },
+  {
+    "id": "d1-c04",
+    "domainId": 1,
+    "front": "Who may accept a risk that sits above appetite?",
+    "back": "The owner who is authorized to take the business consequence.\nNot a technician in chat, and not the vendor.\nRecord it. Give it an end. Insurance does not replace the signature."
+  },
+  {
+    "id": "d1-c05",
+    "domainId": 1,
+    "front": "Due care versus due diligence?",
+    "back": "Due care is doing what a reasonable organization would do.\nDue diligence is checking, over time, that those actions still happen and still work.\nA policy with no review is care without diligence."
+  },
+  {
+    "id": "d1-c06",
+    "domainId": 1,
+    "front": "What do separation of duties, job rotation, and mandatory vacation each catch?",
+    "back": "Separation of duties stops one person finishing a sensitive process alone.\nRotation moves people through the job so habits become visible.\nMandatory vacation forces a real absence and a second person to run the work."
+  },
+  {
+    "id": "d1-c07",
+    "domainId": 1,
+    "front": "Awareness, training, and a single lunch session.",
+    "back": "Awareness is broad and has to be repeated.\nTraining is role-specific practice of the task.\nOne lunch can start awareness. It does not train the people who execute the risky process."
+  },
+  {
+    "id": "d1-c08",
+    "domainId": 1,
+    "front": "RPO, RTO, and MTD. Which number constrains which?",
+    "back": "RPO is how much data you can afford to lose, measured in time.\nRTO is how long you can take to restore.\nMTD is the most downtime the business can survive.\nRTO has to fit inside MTD."
+  },
+  {
+    "id": "d1-c09",
+    "domainId": 1,
+    "front": "When is qualitative analysis the honest method?",
+    "back": "When you do not have reliable loss amounts.\nUse a shared scale for impact and likelihood.\nDo not print the ranks later as if they were annualized dollars."
+  },
+  {
+    "id": "d1-c10",
+    "domainId": 1,
+    "front": "Appetite versus tolerance?",
+    "back": "Appetite is the risk you are willing to live with as a steady state.\nTolerance is what you will bear for a defined exception.\nAn exception needs an authorized owner and an expiry."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "d6-c01",
+    "domainId": 6,
+    "front": "How is a vulnerability scan different from a penetration test?",
+    "back": "A vulnerability scan finds known weaknesses automatically.\nA penetration test is an authorized attempt to meet a goal under rules of engagement.\nScheduling a scan does not make it a penetration test.\nA clean scan is not proof that you are secure."
+  },
+  {
+    "id": "d6-c02",
+    "domainId": 6,
+    "front": "How is an audit different from an assessment?",
+    "back": "An audit checks practice against a stated criterion.\nThe audit is independent of the people who operate the control.\nAn assessment can be broader and can advise.\nThe control owner's own review can assess. It is not an independent audit."
+  },
+  {
+    "id": "d6-c03",
+    "domainId": 6,
+    "front": "What can a penetration test support, and what does it not inventory?",
+    "back": "It can support a statement about its goal, its scope, its rules, and its window.\nIt is not a full inventory of risk.\nMissing the goal is not proof the goal is impossible another way.\nTargets left out of scope stay outside the claim."
+  },
+  {
+    "id": "d6-c04",
+    "domainId": 6,
+    "front": "What is a false positive, what is a false negative, and what does tuning trade?",
+    "back": "A false positive is an alert with no real issue.\nA false negative is a real issue with no alert.\nTuning moves weight from one error toward the other.\nA demand for zero noise is also a choice to risk more silence."
+  },
+  {
+    "id": "d6-c05",
+    "domainId": 6,
+    "front": "After a critical finding is validated, what is real acceptance and what is burial?",
+    "back": "Validation confirms the issue. It does not close it.\nKeep it tracked until it is fixed or formally accepted.\nAcceptance needs the owner who carries the risk, plus an expiry.\nA silent close with no name and no end date buries the finding."
+  },
+  {
+    "id": "d6-c06",
+    "domainId": 6,
+    "front": "How does a KPI differ from a KRI, and can one be green while the other is red?",
+    "back": "A KPI asks whether the process is performing.\nA KRI asks whether the risk is moving.\nYes. Leavers can be disabled on time while critical exposures stay open.\nA green performance number does not cancel a red risk."
+  },
+  {
+    "id": "d6-c07",
+    "domainId": 6,
+    "front": "Why is a remediation rate that ignores severity a vanity metric?",
+    "back": "Low-impact closures raise the percentage.\nA severe item can sit untouched while the rate looks healthy.\nWeight progress by what would hurt.\nSay what is still open. A count that hides severity does not show the risk."
+  },
+  {
+    "id": "d6-c08",
+    "domainId": 6,
+    "front": "When is a sample not assurance, and when does a log review fail before it starts?",
+    "back": "A sample that skips the messy system says nothing reliable about that system.\nAssurance has to cover the population you claim to speak for.\nLog review fails if the useful events were never logged.\nIt also fails if clocks are not synchronized, because the order of events cannot be trusted."
+  },
+  {
+    "id": "d6-c09",
+    "domainId": 6,
+    "front": "What is a SOC 2 report good for, and what does it not waive?",
+    "back": "It is evidence about a service organization's controls.\nIt is an input to a vendor decision.\nIt does not waive your own residual risk.\nIt does not describe how you configured, staffed, or loaded the service."
+  },
+  {
+    "id": "d6-c10",
+    "domainId": 6,
+    "front": "What must be set before a third-party test, and how do source review and runtime testing differ?",
+    "back": "Management sets scope, data-handling rules, and an emergency stop.\nThe tester does not widen scope mid-job.\nSource review can show a defect on a path a short run never takes.\nRuntime testing can show configuration and behavior the source alone does not prove."
+  }
+]

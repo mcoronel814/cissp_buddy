@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --panel: #111827;
+  --raised: #161b22;
+  --line: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --green: #3fb950;
+  --cyan: #56b6c2;
+  --amber: #d29922;
+  --wrong: #f85149;
+  --on-accent: #0d1117;
+  --grid: rgba(86, 182, 194, 0.045);
+  --ok-bg: rgba(63, 185, 80, 0.12);
+  --bad-bg: rgba(248, 81, 73, 0.12);
+  --amber-bg: rgba(210, 153, 34, 0.12);
+}
+
+html.light {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --raised: #eef1f4;
+  --line: #d0d7de;
+  --text: #1f2328;
+  --muted: #57606a;
+  --green: #1a7f37;
+  --cyan: #0e7490;
+  --amber: #9a6700;
+  --wrong: #cf222e;
+  --on-accent: #ffffff;
+  --grid: rgba(14, 116, 144, 0.055);
+  --ok-bg: rgba(26, 127, 55, 0.1);
+  --bad-bg: rgba(207, 34, 46, 0.08);
+  --amber-bg: rgba(154, 103, 0, 0.1);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, ui-monospace, monospace;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-attachment: fixed;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(86, 182, 194, 0.35);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.term {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.card-scene {
+  perspective: 1200px;
+}
+
+.card-inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.section-anchor {
+  scroll-margin-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition: none;
+  }
+}

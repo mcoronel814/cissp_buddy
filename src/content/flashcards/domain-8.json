@@ -1,0 +1,62 @@
+[
+  {
+    "id": "d8-c01",
+    "domainId": 8,
+    "front": "When is a security behavior a requirement rather than a late finding?",
+    "back": "If the product must enforce it, it is a requirement with a test.\nFinding the design flaw in production is the expensive path."
+  },
+  {
+    "id": "d8-c02",
+    "domainId": 8,
+    "front": "What three questions does concept-level threat modeling answer?",
+    "back": "What you protect, from whom, and where the boundary is.\nIt does not produce an attack procedure."
+  },
+  {
+    "id": "d8-c03",
+    "domainId": 8,
+    "front": "What is injection, and which two controls match it?",
+    "back": "Untrusted data is treated as a query or a command.\nUse parameterized queries and a least-privilege database account."
+  },
+  {
+    "id": "d8-c04",
+    "domainId": 8,
+    "front": "What is cross-site scripting, and what reduces it?",
+    "back": "Untrusted content runs in someone else's browser.\nEncode on output. A content security policy is the backstop."
+  },
+  {
+    "id": "d8-c05",
+    "domainId": 8,
+    "front": "Why is hiding a button not access control?",
+    "back": "The server authorizes every request, including one that names an object directly.\nA hidden control does not stop a caller who sends the request anyway."
+  },
+  {
+    "id": "d8-c06",
+    "domainId": 8,
+    "front": "How should a password be stored, and how should it not?",
+    "back": "As a slow salted hash that cannot be read back.\nNot as encryption, plaintext, or a log line. Forgotten passwords are reset."
+  },
+  {
+    "id": "d8-c07",
+    "domainId": 8,
+    "front": "What can SAST, DAST, dependency review, and manual review each see?",
+    "back": "SAST reads code and misses runtime configuration.\nDAST runs the app and misses paths it did not exercise.\nDependency review inventories libraries. Manual review can catch design issues tools do not name."
+  },
+  {
+    "id": "d8-c08",
+    "domainId": 8,
+    "front": "A secret was committed, then deleted in a later commit. What now?",
+    "back": "Rotate it. History, clones, and backups may still hold the value.\nSecrets do not belong in source control."
+  },
+  {
+    "id": "d8-c09",
+    "domainId": 8,
+    "front": "What must an API decide after the credential checks out?",
+    "back": "Whether this caller may act on this specific object.\nAuthentication names the caller. Authorization allows or refuses the object."
+  },
+  {
+    "id": "d8-c10",
+    "domainId": 8,
+    "front": "Which data-handling shortcuts fail even when they look efficient?",
+    "back": "Dev, test, and production stay separate. Production data in dev is a data-handling failure.\nLogs record security events and omit passwords and full card numbers.\nDisk encryption does not replace a least-privilege database account."
+  }
+]

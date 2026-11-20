@@ -1,0 +1,287 @@
+[
+  {
+    "id": "d2-001",
+    "domainId": 2,
+    "stem": "A marketing lead wants every customer export labeled Internal so the team can move faster. The records include account numbers and home addresses. Security is asked who is allowed to set the classification, and whether Internal is a fair label. What is the right call?",
+    "choices": [
+      "The data owner classifies. Account numbers and home addresses are not Internal just because a faster label is convenient. The owner has to pick a level the handling rules can actually protect.",
+      "The person who exports the file classifies it, because possession is ownership.",
+      "The storage vendor classifies it, because the file will sit in their bucket.",
+      "Classification is optional once the file is encrypted."
+    ],
+    "correctIndex": 0,
+    "explanation": "Classification is the owner's decision about how much harm disclosure or loss would cause, and therefore how the data must be handled. The person who clicked export is not the owner. A vendor who stores the file is not the owner. Encryption does not choose the label. A convenient low label on clearly sensitive records is a misclassification.",
+    "choiceRationales": [
+      "The owner sets the label, and the label has to match the harm. Convenience is not a classification method.",
+      "Holding a copy does not make someone the owner. The owner is accountable for the classification decision.",
+      "Hosting the bytes does not transfer the classification decision. The business that owns the records still classifies them.",
+      "Encryption is a handling control for a chosen label. It is not a substitute for choosing the label."
+    ]
+  },
+  {
+    "id": "d2-002",
+    "domainId": 2,
+    "stem": "The data owner has marked a pricing workbook Confidential. An analyst asks the security team to decide, file by file, who may print it and whether it may leave the building. The team already has a custodian for that store. Who should apply the handling rules?",
+    "choices": [
+      "The analyst, because they understand the workbook better than any control owner.",
+      "The custodian applies the handling rules the classification requires. The owner does not re-decide each print job.",
+      "The receptionist, because printing happens at the front desk.",
+      "Nobody. A classification label replaces handling rules."
+    ],
+    "correctIndex": 1,
+    "explanation": "The owner decides the classification. The custodian is responsible for keeping and handling the asset in line with that decision: access, storage, transmission, and disposal. Re-litigating every print in a security meeting is not the model. The label does not enforce itself.",
+    "choiceRationales": [
+      "Knowing the content does not assign the handling duty. The analyst is a user of the data.",
+      "The custodian carries out the handling the owner's classification demands. That is the split.",
+      "A desk where paper emerges is not the role accountable for the handling standard.",
+      "The label is how you know which handling applies. Someone still has to apply it."
+    ]
+  },
+  {
+    "id": "d2-003",
+    "domainId": 2,
+    "stem": "A confidential extract is copied onto a laptop for a client visit. The file name is notes-final.xlsx, and nothing on the file or the device says how it must be handled. The owner insists the classification still exists in a register. What is missing at the point of use?",
+    "choices": [
+      "A second classification. The register entry is enough on the road.",
+      "Ownership. A file without a watermark has no owner.",
+      "Labeling. The classification has to be visible where the file is handled, or the person holding the laptop cannot apply the right rules.",
+      "A public classification, so the missing label stops being a problem."
+    ],
+    "correctIndex": 2,
+    "explanation": "Classification is the decision. Labeling is how that decision shows up on the asset people actually touch. A register entry nobody sees on the laptop does not tell the traveler whether the file can sit in a hotel inbox or be left on a screen. The label is what makes the handling rule usable.",
+    "choiceRationales": [
+      "Another entry in a system the traveler is not looking at does not change what the file shows them.",
+      "The owner can exist without a watermark. What failed is the visible mark, not the existence of an owner.",
+      "Without a label at the point of handling, the classification cannot be followed by the person who has the copy.",
+      "Downgrading to public to avoid labeling would misstate the data. The fix is to mark it, not to pretend it is harmless."
+    ]
+  },
+  {
+    "id": "d2-004",
+    "domainId": 2,
+    "stem": "A team encrypts database backups and then treats the live database, the admin laptops, and the support chat logs as covered by that same control. Customer records are queried all day by the application. Which statement should the security manager put in the review?",
+    "choices": [
+      "Encryption of the backup covers data in use, because the records came from the same database.",
+      "Encryption of the backup covers data in transit between the application and the database.",
+      "One encrypted copy means every other copy can stay unclassified.",
+      "The backup encryption protects that backup at rest. It does not protect queries in use, or traffic in transit, unless those paths have their own controls."
+    ],
+    "correctIndex": 3,
+    "explanation": "Data is handled differently at rest, in transit, and in use. A control on one state does not follow the data into the others. Encrypted backups are a rest control for those backup files. Live queries are data in use. The connection to the database is data in transit. Each needs a decision of its own.",
+    "choiceRationales": [
+      "Using a record is not the same state as storing a backup. The backup key does not wrap a query result on a screen or in memory.",
+      "Transit protection is a property of the channel. A backup file's encryption does not become that channel.",
+      "Classification follows the data, not the one copy someone remembered to encrypt.",
+      "Rest, transit, and use are separate. The backup control stops at the backup."
+    ]
+  },
+  {
+    "id": "d2-005",
+    "domainId": 2,
+    "stem": "Legal has a retention schedule that says support recordings are kept 18 months and then destroyed. Operations has been keeping them indefinitely because storage is cheap and someone might ask someday. What is the risk decision?",
+    "choices": [
+      "Destroy them on the schedule. Holding data you no longer have a reason to keep enlarges the breach, the discovery scope, and the handling burden.",
+      "Keep them. Cheap storage removes the reason for a retention schedule.",
+      "Keep them, but rename the bucket so the schedule no longer matches the folder.",
+      "The schedule applies only to paper. Recordings are exempt because they are digital."
+    ],
+    "correctIndex": 0,
+    "explanation": "Retention is a decision about how long a purpose justifies keeping data, followed by destruction you can stand behind. Keeping everything because disk is cheap ignores that every extra month is more data to protect, more data to produce, and more data to lose. Renaming a folder to dodge the schedule is not compliance with it. The medium does not exempt the recording.",
+    "choiceRationales": [
+      "Follow the schedule and destroy on time. Indefinite retention is a larger set of records to lose or to hand over.",
+      "Price per gigabyte is not the risk. The schedule exists because keeping the recordings has a cost in exposure, not just in invoices.",
+      "Changing a name so the rule does not match is evading the schedule, not applying it.",
+      "The schedule is about the information and its purpose. A digital recording is still the recording."
+    ]
+  },
+  {
+    "id": "d2-006",
+    "domainId": 2,
+    "stem": "A clinic is retiring laptops that stored patient schedules. Someone suggests running a degausser over the solid-state drives and then donating the machines. The drives are encrypted, but the keys have been escrowed in a ticket the whole team can read. What should happen instead?",
+    "choices": [
+      "Degauss the SSDs. Degaussing is the universal wipe for every modern drive.",
+      "Do not degauss and call it done. Degaussing does not erase an SSD. Use a method that actually sanitizes flash, or destroy the media, and treat the escrowed keys as already exposed.",
+      "Donate them after deleting the visible folders. File deletion is enough for patient data.",
+      "Format the drives with a quick format. A quick format destroys flash the way shredding destroys paper."
+    ],
+    "correctIndex": 1,
+    "explanation": "Degaussing works by scrambling magnetic domains. An SSD does not store data that way, so a degausser does not sanitize it. Deleting files or quick-formatting typically leaves the data recoverable. For this classification, the media needs a sanitization method that matches flash, or physical destruction. Keys sitting in a widely read ticket also mean the encryption cannot be treated as the only barrier.",
+    "choiceRationales": [
+      "Degaussing is for magnetic media. It is the wrong tool for an SSD, not a universal one.",
+      "Use a sanitization method that works on flash, or destroy the drive. And do not treat encryption as sufficient when the key was broadly available.",
+      "Deleting what the operating system shows does not meet a destroy or purge outcome for patient schedules.",
+      "A quick format mostly updates bookkeeping. It is not destruction of the flash contents."
+    ]
+  },
+  {
+    "id": "d2-007",
+    "domainId": 2,
+    "stem": "Facilities wants one disposal instruction for every drive in a closet: some are old spinning disks from a lab that held public test data, and some are drives from the finance server. They ask if 'delete the files' can be the standard for all of them. What should the instruction depend on?",
+    "choices": [
+      "The brand of the drive. Newer brands can use deletion. Older brands need shredding.",
+      "The day of the week the closet is cleaned.",
+      "The classification of what the media held, and the type of media. Public test data and finance data do not justify the same end state, and magnetic disks and flash do not fail the same way.",
+      "Whether the drive still spins up. If it powers on, deletion is enough for any data."
+    ],
+    "correctIndex": 2,
+    "explanation": "Sanitization is chosen from the data's classification and from how the media stores bits. Clear, purge, and destroy are different end states. Public test files may tolerate a weaker end state than finance data. A spinning disk and an SSD do not respond to the same physical methods. One deletion step for the whole closet ignores both facts.",
+    "choiceRationales": [
+      "Brand is not the decision. What was stored, and how the media works, are.",
+      "The calendar does not change the sensitivity of the finance server's drives.",
+      "Match the method to the classification and to the media. The closet does not get one casual deletion rule.",
+      "Powering on is irrelevant. Recoverable data on a working drive is the problem deletion often fails to solve."
+    ]
+  },
+  {
+    "id": "d2-008",
+    "domainId": 2,
+    "stem": "A product manager wants the signup form to require a government ID, a date of birth, and a mailing address for a service that only needs an email address to function. They say extra fields will be useful later. Which privacy principle is the objection based on?",
+    "choices": [
+      "The company should collect as much as possible while the form is open, then decide the purpose afterward.",
+      "If the user can see the fields, notice is satisfied and minimization no longer applies.",
+      "Retention limits mean the extra fields must be kept forever so the purpose can be invented later.",
+      "Collect what the stated purpose needs. Extra identifiers enlarge the data the company must protect, correct, and eventually destroy, without serving the service."
+    ],
+    "correctIndex": 3,
+    "explanation": "Minimization means you collect what you have a purpose for, and you do not stockpile identifiers because they might be handy. The purpose here is an account reached by email. Government ID and date of birth are a different, heavier set of duties. Notice on a long form does not make the extra collection appropriate.",
+    "choiceRationales": [
+      "Purpose comes before collection. Gathering first and inventing a reason later is the opposite of that order.",
+      "Showing a field tells the person you are asking. It does not justify asking for something the service does not need.",
+      "A retention limit is a ceiling, not a reason to keep unnecessary data forever.",
+      "If the purpose is an email account, collect what that purpose needs. Extra identity documents add risk without adding the service."
+    ]
+  },
+  {
+    "id": "d2-009",
+    "domainId": 2,
+    "stem": "A baseline says every server gets a host firewall, full-disk encryption, and a smart-card login. The system under review is a public status page with no stored customer data, running on a platform that has no local login. An engineer wants to mark the smart-card control as not applicable, and to keep encryption because the disk still exists. Which words describe those two moves?",
+    "choices": [
+      "Scoping removes the smart-card control because there is no local login to protect. Keeping encryption, or adjusting how it is met, is tailoring the baseline to this system.",
+      "Both moves are scoping, and scoping means deleting every control that looks inconvenient.",
+      "Both moves are tailoring, and tailoring means the baseline no longer exists.",
+      "Neither word applies. A baseline must be implemented verbatim or not at all."
+    ],
+    "correctIndex": 0,
+    "explanation": "Scoping decides which requirements apply to this system. A control aimed at local interactive login does not apply where that login does not exist. Tailoring is how an applicable control is adjusted to the system without pretending the requirement vanished. Encryption can still apply to the disk and be met in a way that fits the platform. Dropping controls because they are annoying is neither term.",
+    "choiceRationales": [
+      "The login control is out of scope. Encryption stays in scope and may be tailored in how it is implemented.",
+      "Scoping is about applicability, not convenience, and it is not the name for both decisions.",
+      "Tailoring adjusts a control that still applies. It does not erase the baseline, and it is not the reason a non-applicable control is removed.",
+      "Baselines are selected and adjusted. Verbatim implementation on a system that lacks the feature is how you get fake compliance."
+    ]
+  },
+  {
+    "id": "d2-010",
+    "domainId": 2,
+    "stem": "Customer records move to a vendor that will host the application. The contract says the vendor operates the platform. A project manager concludes the vendor is now the data owner because the servers are theirs. What should the security manager correct?",
+    "choices": [
+      "The project manager is right. Whoever pays for the disks owns the data.",
+      "Ownership stays with the business that decides the purpose and the classification. The vendor is a custodian or processor of hosted data, and the company still has to require handling that matches the label.",
+      "Ownership moves to the vendor's auditor, because an audit report creates title.",
+      "Ownership disappears in a hosted service, so classification can stop."
+    ],
+    "correctIndex": 1,
+    "explanation": "Putting data on someone else's systems does not move the ownership decision. The business still decides why the data exists and how sensitive it is. The vendor handles it under contract. The company's job is to pick a classification and require handling, location, retention, and return or destruction terms that match. An audit report is evidence, not title.",
+    "choiceRationales": [
+      "Paying for infrastructure does not decide the purpose of the records or the harm from losing them.",
+      "The business remains the owner. The vendor handles the data and must be held to the owner's classification.",
+      "An auditor examines controls. The report does not make the auditor the owner of the customer's records.",
+      "Hosted data is still data. Classification and ownership do not stop at the contract signature."
+    ]
+  },
+  {
+    "id": "d2-011",
+    "domainId": 2,
+    "stem": "A press-release archive is classified Public. An engineer argues that public data needs no controls at all, and proposes turning off integrity checks and allowing anyone to edit the archive in place. Communications is worried the company could publish a release it did not write. What still applies?",
+    "choices": [
+      "Nothing. Public means anonymous write access is acceptable.",
+      "Only encryption. Public data must be encrypted so search engines cannot read it.",
+      "Integrity and authenticity still matter. Anyone-can-edit fails even when confidentiality is not the concern.",
+      "Only a retention schedule. Public data cannot be protected without making it confidential."
+    ],
+    "correctIndex": 2,
+    "explanation": "Public describes who may read it, not whether it must remain the statement the company actually made. Integrity controls, and a clear source of authority for changes, still apply. Encryption aimed at stopping readers would fight the purpose of a public archive. The absence of a confidentiality need is not the absence of every control.",
+    "choiceRationales": [
+      "Read access for the world is not write access for the world. The archive can be tampered with under that proposal.",
+      "Encrypting a public archive so it cannot be read defeats the classification. Confidentiality is not the failed property here.",
+      "The harm is a release the company did not issue. Protect integrity and control who can change the archive.",
+      "Retention may also apply, but it is not the control that stops an unauthorized edit. And public data can still be protected for integrity."
+    ]
+  },
+  {
+    "id": "d2-012",
+    "domainId": 2,
+    "stem": "Production records are classified Confidential. Nightly backups of those records are stored with a label of Internal because the backup team considers backups an IT artifact rather than the data. An auditor asks whether that label is consistent. What is the defect?",
+    "choices": [
+      "Backups are always Public because they are copies, and copies cannot be confidential.",
+      "The backup should be labeled one level above Confidential, because copies are more sensitive than originals.",
+      "Internal is correct if the backup volume is encrypted, regardless of what is inside.",
+      "The backup carries the same classification as the data it contains. Calling it an IT artifact does not lower the handling requirements."
+    ],
+    "correctIndex": 3,
+    "explanation": "A copy is still the data. If the records are Confidential, the backup that can restore those records is Confidential and has to be handled, stored, and destroyed under that rule. Encryption is a way to meet handling. It does not pick a lower label. Copies are not automatically more sensitive, and they are not automatically public.",
+    "choiceRationales": [
+      "A copy that restores confidential records is not public. The sensitivity traveled with the information.",
+      "There is no rule that a backup outranks its source. It should not be labeled below the source either.",
+      "Encryption supports the handling of whatever the label is. It is not a reason to relabel downward.",
+      "Classify the backup as you classify the data it holds. The team's nickname for the job does not change the contents."
+    ]
+  },
+  {
+    "id": "d2-013",
+    "domainId": 2,
+    "stem": "An application keeps card data encrypted on disk and uses TLS on the wire. Support staff can open a console that shows the full card number in the clear while they troubleshoot. The project calls the environment fully protected. Which state did they skip?",
+    "choices": [
+      "Data in use. The console exposes the value while it is being handled, which neither the disk encryption nor the channel encryption covers.",
+      "Data at rest. Disk encryption never protects stored card data.",
+      "Data in transit. TLS does not protect a network path.",
+      "Data at rest and in transit are both uncovered, and the console is irrelevant."
+    ],
+    "correctIndex": 0,
+    "explanation": "Rest and transit have controls in this design. The gap is use: the moment the application or a person handles the value in the clear. A support console that prints the full number is that moment. Closing it means the workflow should not display the whole value, and access to the console should be as tight as the classification demands.",
+    "choiceRationales": [
+      "The unprotected state is use. Disk and TLS do not cover a cleartext value on a support screen.",
+      "Disk encryption is exactly a rest control. The claim that it never protects stored data is backward.",
+      "TLS is a transit control. The hole is not the wire.",
+      "Rest and transit are the parts this design did address. The console is the part it did not."
+    ]
+  },
+  {
+    "id": "d2-014",
+    "domainId": 2,
+    "stem": "A lease is ending and the landlord will keep the office shredder bins for a week before a unknown recycling firm collects them. The bins hold documents up to Confidential. Facilities asks if that handoff is an acceptable end of life. What should be required?",
+    "choices": [
+      "Yes. Once paper is in a bin, classification no longer applies.",
+      "No. End of life has to preserve the classification until destruction is done by a method and a party the company can account for. A week of untracked custody does not.",
+      "Yes, if someone writes Recycled on the bin. The word is the destruction record.",
+      "No, unless the documents are reclassified to Public the night before the move."
+    ],
+    "correctIndex": 1,
+    "explanation": "Destruction is the last handling step, not a moment when the label falls off. Confidential paper needs a chain the company can stand behind: who had it, and what destruction method was used. An unnamed recycler and a week of landlord custody is a gap, not an end state. Relabeling the night before to avoid the duty is a false classification.",
+    "choiceRationales": [
+      "The bin is still handling. The classification applies until the information is actually destroyed.",
+      "Accountable custody and a destruction method that matches the label are the requirement. This handoff has neither.",
+      "A marker-pen label is not a certificate of destruction and does not identify the party who destroyed anything.",
+      "Downgrading data so a weak disposal becomes allowed is misclassification, not end-of-life handling."
+    ]
+  },
+  {
+    "id": "d2-015",
+    "domainId": 2,
+    "stem": "A custodian refuses a researcher's request to copy a Restricted dataset onto a personal laptop. The researcher says ownership should let any employee override a custodian, and they are an employee. The data owner is on leave and has not approved the copy. Who is right about the roles?",
+    "choices": [
+      "The researcher is right. Any employee can act as owner when the owner is away.",
+      "The custodian is right to refuse. Handling follows the classification unless the owner authorizes an exception. Employment alone is not ownership.",
+      "The laptop owner is the data owner for any file that touches the laptop.",
+      "The custodian becomes the owner by refusing, so the dataset should be reclassified on the spot."
+    ],
+    "correctIndex": 1,
+    "explanation": "The owner is the role that may allow a handling exception. The custodian's job is to apply the rules, including saying no when a request would break them. Being an employee, or owning the laptop hardware, does not confer the data-owner role. A refusal does not transfer ownership either. The copy waits for the owner.",
+    "choiceRationales": [
+      "Absence does not promote every employee into the owner role. Exception authority has to be explicit.",
+      "The custodian enforces the label. An exception is the owner's to grant, not the requester's to assume.",
+      "Hardware ownership is not data ownership. The dataset's owner is unchanged by which disk it might be copied to.",
+      "Enforcing a rule does not make the custodian the owner, and it is not a reclassification event."
+    ]
+  }
+]

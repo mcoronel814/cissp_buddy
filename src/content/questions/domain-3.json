@@ -1,0 +1,344 @@
+[
+  {
+    "id": "d3-001",
+    "domainId": 3,
+    "stem": "A regional bank lets every loan officer open any applicant file, including files outside that officer's branch. The wider right was added so peak season would not generate extra tickets. Audit found no duty that needs the whole portfolio. What should change first?",
+    "choices": [
+      "Limit each officer to assigned files, with a short-lived exception only when coverage truly crosses branches.",
+      "Add a banner that asks officers not to open files outside their own branch.",
+      "Encrypt the database at rest and leave the officer role exactly as wide as it is today.",
+      "Require a VPN client before the origination system will load for anyone."
+    ],
+    "correctIndex": 0,
+    "explanation": "Least privilege means the standing grant matches the work, not the convenience of never filing a ticket. A banner does not remove the excess right. Encryption and a VPN protect other paths, but an officer who is already allowed in can still read every file.",
+    "choiceRationales": [
+      "This shrinks the standing authorization to assigned files and keeps cross-branch access as a deliberate, temporary exception.",
+      "A reminder leaves the excessive grant in place. People under time pressure will still open whatever the screen allows.",
+      "Encryption protects stored data if media is stolen. It does not decide which authenticated officer may open which application.",
+      "A VPN is a network gate. It does not correct an application role that is broader than the job."
+    ]
+  },
+  {
+    "id": "d3-002",
+    "domainId": 3,
+    "stem": "A benefits portal is one process that serves pages, queries the member database, and writes logs with operating-system administrator rights. A fault in the page handler was enough to read member rows and change logs. Leadership wants a useful barrier to remain even if that handler fails again. Which design matches the request?",
+    "choices": [
+      "Turn logging off so a bad handler has less material it can alter or erase after the fact.",
+      "Separate the page handler, database access, and logging, and give each only the rights it needs.",
+      "Move the same combined process onto a faster host so faults are shorter when they happen.",
+      "Publish the source and keep the single all-powerful process so reviewers can see it."
+    ],
+    "correctIndex": 1,
+    "explanation": "Defense in depth assumes one layer will fail and puts a different barrier behind it. Splitting the work limits how far a fault in the page handler can reach. Removing logs destroys evidence, and a faster host or a public code drop does not create a second barrier.",
+    "choiceRationales": [
+      "Stopping logs removes an evidence source. The handler can still query the database with administrator rights.",
+      "Separate components with narrow rights mean a break in the page layer does not automatically become database and log control.",
+      "Hardware speed does not change the fact that one component holds every privilege the system has.",
+      "Visible source can help a review. Visibility is not a barrier between the handler and the member data."
+    ]
+  },
+  {
+    "id": "d3-003",
+    "domainId": 3,
+    "stem": "A hardware lab keeps unreleased boards behind a badge door on the same power circuit as the lock. Facilities wants a power loss or fire alarm to keep the lock engaged so visitors cannot walk in during an evacuation. Security notes that an open door exposes the boards. The safety officer objects. What should the door do?",
+    "choices": [
+      "Fail secure: hold the lock shut on power loss so board confidentiality outranks evacuation.",
+      "Silence the fire alarm until a guard can stand at the door and watch who passes.",
+      "Fail the door open on alarm or power loss so people can exit. Life safety outranks secrecy of the boards.",
+      "Prop the door open during all business hours so the lock is never part of an incident."
+    ],
+    "correctIndex": 2,
+    "explanation": "A lock that stays shut when power or the alarm fails can trap people. For an occupied room the door should fail open, even though that exposes the boards. People safety outranks confidentiality. Disabling the alarm gambles with detection, and propping the door open all day drops the control when there is no emergency.",
+    "choiceRationales": [
+      "Fail secure protects the boards and can trap occupants. Confidentiality does not outrank the ability to leave.",
+      "Disabling the alarm to wait for a guard removes the warning that should both release the door and start evacuation.",
+      "On alarm or power loss the lock releases so occupants can leave. Exposure of the boards is the accepted cost.",
+      "A door that is always open does not protect the lab in normal hours. Release should be tied to the emergency."
+    ]
+  },
+  {
+    "id": "d3-004",
+    "domainId": 3,
+    "stem": "An orders API checks the caller's permission on the first call of a session and stores an allowed flag. Later calls trust that flag even when the caller switches the order number. A test changed only the order number after the first check and received another customer's order. Which principle did the design miss?",
+    "choices": [
+      "Open design, because the permission rule was never printed in a handbook or posted for an outside design review before go-live.",
+      "Economy of mechanism, because storing one flag is a smaller machine than evaluating the policy on every later call.",
+      "Psychological acceptability, because signing in again for every order number would annoy returning customers and increase drop-off.",
+      "Complete mediation. Each request is a new access and must be decided on its own, not waved through by an earlier allow."
+    ],
+    "correctIndex": 3,
+    "explanation": "Complete mediation means every access is authorized against the object being touched, at the time it is touched. A cached allow from a different order is not a check of the current one. Open design, economy of mechanism, and acceptability describe reviewability, simplicity, and whether people will tolerate a control. None of them excuses skipping the later check.",
+    "choiceRationales": [
+      "Open design says secrecy of the mechanism is not what makes it safe. This failure is a skipped check, not a hidden diagram.",
+      "A smaller cache is simpler, and that simplicity is what dropped the check. Simplicity is not a reason to authorize the wrong order.",
+      "Usability matters, but an extra login is not the bug. The bug is trusting a stale allow for a new order.",
+      "The second request was a new access. It needed its own decision against that order, not a remembered flag."
+    ]
+  },
+  {
+    "id": "d3-005",
+    "domainId": 3,
+    "stem": "A door-controller vendor says the product is safe because customers are not given the wiring notes. The lock behavior is ordinary, and facilities wants its own engineer to review it. The vendor calls that review a risk. Which principle answers the vendor?",
+    "choices": [
+      "Open design: a sound mechanism stays sound when the design is known.",
+      "Fail open: if the notes ever leak, every door on the campus should unlock for the rest of the year.",
+      "Salted hashing: store the wiring notes as a password hash inside the badge database so the diagram cannot be read back.",
+      "No write down: staff who have seen the notes must not brief anyone who holds a lower clearance."
+    ],
+    "correctIndex": 0,
+    "explanation": "Open design treats secrecy of the blueprint as a weak control. Reviewers should be able to inspect the mechanism, and protection should come from the mechanism itself, such as authentication and key handling, not from hiding the diagram. The other options misuse fail-open, password storage, and a confidentiality rule.",
+    "choiceRationales": [
+      "If the design only works while it is secret, it is already fragile. The lock logic should survive inspection.",
+      "A leaked diagram is not an evacuation signal. Fail open is about behavior on failure, not about publishing notes.",
+      "Hashing is for secrets you later verify, such as passwords. A wiring diagram is not a password, and hashing it does not secure the door.",
+      "No write down is a confidentiality flow rule. It does not answer whether hiding a design is the control."
+    ]
+  },
+  {
+    "id": "d3-006",
+    "domainId": 3,
+    "stem": "Analytics racks sit in a general workroom. A pantry sink is on the floor above, air handling is shared with the loading dock, and visitors walk between the racks to reach a conference table. The same hosts are scheduled to run a long-lived key-handling job beside short-term contractor workloads. Leadership wants a placement decision, not a study of how leakage would be measured.",
+    "choices": [
+      "Leave the racks in the workroom and post a notice asking visitors not to look at the equipment or set drinks on the machines.",
+      "Move sensitive processing into a controlled zone with proper environmental protection, and do not share that platform with untrusted workloads.",
+      "Point a stronger fan at the racks, keep the shared hosts, and call the walkway a reception area.",
+      "Shut the sink off on weekends only, when fewer visitors are booked into the conference table."
+    ],
+    "correctIndex": 1,
+    "explanation": "Sensitive processing needs a zone: who can walk up to it, whether water and dirty air can reach it, and who else runs on the same platform. Leakage risk from shared hardware is managed by what you process where, not by describing a measurement. A fan and a weekend sink plan ignore access and co-tenancy.",
+    "choiceRationales": [
+      "A notice does not stop a leak, dock exhaust, or a visitor at the console. The placement is unchanged.",
+      "Zoning covers access, water, and air, and keeping untrusted work off those hosts addresses the shared-platform exposure.",
+      "Extra cooling does not create a boundary. Contractors would still share the key-handling hosts.",
+      "A pipe can fail on any day. Weekend shutoff also ignores the walk-in path and the shared hosts."
+    ]
+  },
+  {
+    "id": "d3-007",
+    "domainId": 3,
+    "stem": "A new file-sharing service was installed over a weekend. It arrived with public links allowed, external invites on for every folder, and a default group that includes every employee. The project plan says the team will tighten settings after a month of use. What is the sounder start?",
+    "choices": [
+      "Leave the arrival settings. Users will report a bad link if they happen to notice one.",
+      "Disable audit logging so the loose first month cannot be reconstructed or questioned later.",
+      "Begin closed. Turn on external sharing only where a named owner accepts that exposure.",
+      "Give every employee administrator rights so the later lockdown can be performed by anyone who is nearby."
+    ],
+    "correctIndex": 2,
+    "explanation": "Secure defaults start from a closed posture and add exposure on purpose. A month of open sharing is a month of uncontrolled copies. Turning off logs hides the trail, and widening administrator rights makes the arrival state worse rather than safer.",
+    "choiceRationales": [
+      "Waiting for users to notice assumes they both see the exposure and know it is wrong. The product is already sharing.",
+      "Removing logs does not close the shares. It only makes misuse harder to see after the fact.",
+      "A closed start means nothing leaves until someone accountable opts in. That is a secure default.",
+      "Broad administrator rights are the opposite of a safe starting configuration."
+    ]
+  },
+  {
+    "id": "d3-008",
+    "domainId": 3,
+    "stem": "A program office labels papers Restricted, Confidential, or Secret. Staff may read at their clearance and below. A Confidential weekly brief is read by a wider group, and reviewers keep finding Secret detail pasted into it. The rule they want is: do not read above your level, and do not copy higher material down into a lower document. Which model is that?",
+    "choices": [
+      "Biba, which stops a high-integrity subject from reading low-integrity input so the brief stays accurate.",
+      "Clark-Wilson, which requires a well-formed transaction and a second person before any ledger line can post.",
+      "Brewer-Nash, which separates advisors once they have seen a competing client's data room.",
+      "Bell-LaPadula: no read up and no write down, to protect confidentiality."
+    ],
+    "correctIndex": 3,
+    "explanation": "Bell-LaPadula is a confidentiality model. A subject may not read above their clearance and may not write sensitive content down into a lower label where more people can read it. Biba uses the opposite arrows to protect integrity. Clark-Wilson and Brewer-Nash solve well-formed change and conflict-of-interest problems, not this lattice.",
+    "choiceRationales": [
+      "Biba's no-read-down rule protects integrity from bad input. This office is trying to stop secrets from reaching a wider audience.",
+      "Clark-Wilson constrains how data may change and who may perform each step. It is not a clearance lattice.",
+      "Brewer-Nash limits access when two datasets create a conflict of interest. These labels are classification levels, not competing clients.",
+      "No read up keeps staff inside their clearance. No write down keeps Secret content out of the Confidential brief."
+    ]
+  },
+  {
+    "id": "d3-009",
+    "domainId": 3,
+    "stem": "A plant controller treats setpoint files as high integrity. A maintenance laptop edits a local scratch sheet that nobody trusts. Engineers want the controller to refuse that sheet, and they want the laptop unable to push values into the setpoint store. Which model states the rule?",
+    "choices": [
+      "Biba: no read down and no write up.",
+      "Bell-LaPadula, because the setpoints are more secret than the scratch sheet and must not be written down.",
+      "Chinese Wall, because the laptop and the controller belong to rival maintenance firms that bid the same outage work.",
+      "A shared administrator password stored on both machines so either side can repair the other quickly during a shift change."
+    ],
+    "correctIndex": 0,
+    "explanation": "Biba is an integrity model. A high-integrity subject does not read untrusted lower input, and a low-integrity subject does not write upward into trusted data. Bell-LaPadula has the wrong goal and the wrong arrows. A shared password would remove the barrier instead of enforcing it.",
+    "choiceRationales": [
+      "The controller must not trust the scratch sheet, and the laptop must not overwrite setpoints. Those are no read down and no write up.",
+      "Nothing in the scenario is about hiding setpoints from a lower clearance. The harm is corruption, not disclosure.",
+      "There is no conflict-of-interest class between two clients. The systems differ in how much their data can be trusted.",
+      "A shared password lets either machine act as the other. That destroys separation instead of enforcing an integrity model."
+    ]
+  },
+  {
+    "id": "d3-010",
+    "domainId": 3,
+    "stem": "In the accounts system a clerk can draft a journal entry but cannot post it. Posting is a separate program that refuses the entry unless debits equal credits, then records the drafter and the approver. The approver is never the drafter. Which model fits?",
+    "choices": [
+      "Bell-LaPadula, because journal lines carry labels and must not be copied into a lower classification.",
+      "Clark-Wilson: constrained data changes only through well-formed transactions, with duties separated.",
+      "Biba, because the clerk is forbidden to read the draft that the clerk just typed into the form.",
+      "Brewer-Nash, because two general-ledger accounts are commercial rivals and cannot be seen by the same clerk."
+    ],
+    "correctIndex": 1,
+    "explanation": "Clark-Wilson protects integrity by allowing changes to constrained items only through programs that enforce the rules, and by splitting duties so one person does not both prepare and approve. Equal debits and credits are the well-formed check. The other models are about labels or conflicts, which this posting rule is not.",
+    "choiceRationales": [
+      "Nothing here is a clearance label or a ban on writing to a lower classification. The control is how an entry is allowed to change.",
+      "The post program is the well-formed transaction, and the drafter cannot approve it. That is Clark-Wilson.",
+      "The clerk is allowed to create a draft. The limit is on posting it alone, not on a ban against reading downward.",
+      "The two sides of an entry are not competing clients. A conflict rule does not explain the balanced-post check."
+    ]
+  },
+  {
+    "id": "d3-011",
+    "domainId": 3,
+    "stem": "A consultancy keeps data rooms for two suppliers chasing the same government award. After a consultant opens supplier A's pricing, the system blocks that person from supplier B for the rest of the pursuit. The firm is not using clearance labels. It wants to keep one pursuit from tainting the other. Which model is this?",
+    "choices": [
+      "Bell-LaPadula, with supplier A treated as a higher classification than supplier B for the rest of the quarter.",
+      "Biba, with supplier B treated as low-integrity input the moment anyone on the team opens supplier A.",
+      "Brewer-Nash, the Chinese Wall: access depends on which conflict class the person has already seen.",
+      "Clark-Wilson, because the block is a program that refuses to post unless two money columns balance."
+    ],
+    "correctIndex": 2,
+    "explanation": "Brewer-Nash limits access so a person who has seen one side of a conflict cannot reach the other side. The classes are conflict-of-interest groups, not clearance levels or integrity labels. Clark-Wilson is about well-formed updates and separated duties, not rival datasets.",
+    "choiceRationales": [
+      "The suppliers are rivals, not higher and lower classifications. No read up would be the wrong rule for this block.",
+      "Seeing A does not make B low integrity. It makes B a conflict, so integrity arrows do not describe the refusal.",
+      "Once the consultant is exposed to A, B is behind the wall. That is the Chinese Wall rule.",
+      "No ledger invariant is being checked. The decision is based on a conflict class, not a well-formed transaction."
+    ]
+  },
+  {
+    "id": "d3-012",
+    "domainId": 3,
+    "stem": "A payroll vendor places a weekly census file on an internal share. Staff who already use the share are supposed to read it. Finance only needs to know the copy they opened is the copy the vendor produced, not a file someone edited on the share. They do not need to hide the contents. What should they ask for?",
+    "choices": [
+      "Encrypt the file with a key that is stored in the same folder so finance can decrypt it without a second channel.",
+      "A screenshot of the spreadsheet so later editors cannot sort the rows or change a formula in place.",
+      "The vendor login password written into the file header so any analyst can act as the vendor and re-download.",
+      "A hash of the file, delivered on a separate path, and checked before the file is used."
+    ],
+    "correctIndex": 3,
+    "explanation": "A hash is the direct integrity check: if the file changes, the digest will not match. Encryption aims at confidentiality, and a key sitting beside the file protects nothing. A picture and a shared password do not prove the vendor's bytes arrived unchanged.",
+    "choiceRationales": [
+      "Encryption hides content. Staff must read the file, and a key in the same folder is available to anyone who can edit the file.",
+      "A screenshot can be altered or replaced. The image format is not proof of what the vendor sent.",
+      "Sharing the vendor password gives away an identity. It does not tie this file to a known digest.",
+      "Comparing a separately delivered hash shows whether the share copy still matches what the vendor produced."
+    ]
+  },
+  {
+    "id": "d3-013",
+    "domainId": 3,
+    "stem": "Counsel will rely on a lease amendment only if a named director approved that exact wording. A shared team password is not enough, because any of eight people could have typed it. The director's signing key sits on a token that only the director can unlock. What provides the evidence counsel wants?",
+    "choices": [
+      "A digital signature over the amendment, checked with the director's public key.",
+      "Encryption of the amendment under a key the whole counsel distribution list already shares for ordinary mail.",
+      "A hash of the file kept in the same directory as the amendment, with no binding to a person and no separate channel.",
+      "A mailbox rule that files any message containing the word approved into the matter folder automatically."
+    ],
+    "correctIndex": 0,
+    "explanation": "A signature made with a private key that stays with the director ties that person to that exact content and supports non-repudiation. Encryption shows who can read, not who approved. A hash stored beside the file can be replaced with the file, and a keyword rule is trivial to satisfy without the director.",
+    "choiceRationales": [
+      "Checking the signature with the director's public key shows that the private key in that director's custody was used on this text.",
+      "Encryption provides confidentiality for the recipients. It does not identify which person approved the wording.",
+      "A co-located hash can be replaced along with the file. It names no signer and adds no separate trust.",
+      "Anyone can put the word approved in a message. The rule does not authenticate the director."
+    ]
+  },
+  {
+    "id": "d3-014",
+    "domainId": 3,
+    "stem": "The new customer portal must let people regain access when they forget a password. A developer wants to store the password so support can read it aloud after a short quiz. Security blocks that design before it ships. What should the account record hold instead?",
+    "choices": [
+      "The password encrypted under a key the support console can use on every call so staff can read it back after the quiz.",
+      "A salted hash from a slow password function. Support resets access and never sees the old secret.",
+      "The password reversed in a text column so a casual reader does not immediately recognize it as a password.",
+      "An unsalted fast hash so identical passwords across many accounts are easy to group and compare."
+    ],
+    "correctIndex": 1,
+    "explanation": "Passwords should be verified, not recovered. A salt stops identical passwords from sharing one digest, and a slow function raises the cost of guessing. Encryption that support can undo means support, and anyone who takes that key, holds every password. Reversing text is not a control.",
+    "choiceRationales": [
+      "If support can decrypt the password, the secret is recoverable by design. That is the outcome security blocked.",
+      "The record stores a verifier, not the password, and a reset replaces it. Salt and a slow function are what make the verifier fit for passwords.",
+      "Reversal is reversible by anyone who can read the column. It is not hashing and it is not access control.",
+      "A fast unsalted hash is what large guessing lists are built against. Same passwords produce the same digest."
+    ]
+  },
+  {
+    "id": "d3-015",
+    "domainId": 3,
+    "stem": "Two warehouses exchange a multi-gigabyte inventory image each night. A symmetric cipher handles the volume quickly, but staff have been emailing the shared secret whenever a site is rebuilt. Architects suggest a fresh symmetric key for each run, wrapped with the receiving site's public key, while the bulk file uses the symmetric key. Why does that split make sense?",
+    "choices": [
+      "Asymmetric encryption of the entire image is always faster than a symmetric cipher, so the wrap step is only for show.",
+      "Once a public key is used, neither side needs to protect a private key on the next rebuild or ever again.",
+      "The fast cipher carries the bulk data. The public key is used only to deliver that short-lived secret.",
+      "A public key remains a private secret as long as both sites receive it in the same email as the inventory image."
+    ],
+    "correctIndex": 2,
+    "explanation": "Symmetric encryption is the practical way to protect large volumes, but both sides must have the key. Asymmetric encryption is slower and is used here only to wrap that short-lived key so it is not mailed in the clear. The private key still has to stay private. Calling the public key a secret reverses the terms.",
+    "choiceRationales": [
+      "The usual tradeoff is the opposite. Asymmetric operations cost more, which is why they are not used on the whole image.",
+      "Wrapping a session key does not retire private-key custody. Whoever holds the receiving private key can unwrap runs sent to it.",
+      "Bulk speed comes from the symmetric cipher. The asymmetric step only protects delivery of the short key.",
+      "A public key is meant to be public. Emailing the private key, or treating the public key as the secret, gives the design away."
+    ]
+  },
+  {
+    "id": "d3-016",
+    "domainId": 3,
+    "stem": "A partner certificate binds their billing name to a public key and is still inside its validity dates. On Monday the partner reports that the laptop holding the matching private key was stolen. Systems that trust the certificate have not been told. What should happen now, and what problem remains after this incident?",
+    "choices": [
+      "Wait for the expiration date. A stolen private key stops being accepted as soon as the laptop leaves the building, even if no one is notified.",
+      "Ask the partner to change their legal name so the old name-to-key binding is no longer a correct description of the company.",
+      "Publish the private key on a revocation list so other companies can encrypt to the thief without using the old certificate.",
+      "Revoke now. Expiry will not arrive in time. Private-key custody stays the hard problem on the next key too."
+    ],
+    "correctIndex": 3,
+    "explanation": "A certificate is a CA's binding of a name to a public key for a stated period. If the private key is gone, that binding is no longer safe, so verifiers need revocation rather than a wait until expiry. Custody of private keys remains the hard problem, because the next laptop can fail the same way.",
+    "choiceRationales": [
+      "Expiration is a planned end date, not a response to theft. Verifiers that never hear of the theft will keep trusting the key.",
+      "The name was not the failure. The private key that matches a still-valid certificate left the partner's control.",
+      "A revocation list identifies certificates that must not be trusted. Publishing the private key would spread the compromise.",
+      "Revocation tells verifiers the binding is no longer good. Keeping the replacement private key in the partner's control is still the difficult part."
+    ]
+  },
+  {
+    "id": "d3-017",
+    "domainId": 3,
+    "stem": "Field laptops often return with extra startup items that staff installed. A few later sent traffic the approved build never included. The platform team wants each machine to measure its startup chain and to withhold trust in the environment if a measured component no longer matches. They are not asking for build steps. What is the control idea?",
+    "choices": [
+      "Measured boot anchored in a hardware root: check the chain before you treat the system as trustworthy.",
+      "A longer login banner that warns staff not to install tools they downloaded over a weekend.",
+      "Full-disk encryption by itself, which proves which programs actually ran during startup on that boot.",
+      "Remove the disk so the laptop cannot be used in the field and therefore cannot drift from the build."
+    ],
+    "correctIndex": 0,
+    "explanation": "A TPM or similar hardware root can hold measurements of the boot chain so later software can see whether startup components still match what was expected. That is a check before trust, not a login banner. Disk encryption protects stored data if a drive leaves, but it does not prove the boot path was the one you approved.",
+    "choiceRationales": [
+      "The platform measures each stage and compares it with a known chain before the system is treated as intact.",
+      "A banner does not measure firmware, a boot loader, or later components. It is a request, not a check.",
+      "Disk encryption keeps data confidential if the drive is removed. A machine can still boot a changed stack and then unlock.",
+      "Taking the disk away avoids use. It is not a measured chain, and it abandons the field work the laptops exist to do."
+    ]
+  },
+  {
+    "id": "d3-018",
+    "domainId": 3,
+    "stem": "A team moved the case archive onto a hosted platform and closed the security review with one line: the provider handles security. A later pass found a storage area open to anyone with the link, an administrative role granted to the whole department, and backups that held readable identity documents. The provider's building and host controls were not the items in the finding. What is the right split?",
+    "choices": [
+      "The provider failed alone. Once a workload is hosted, identity rules, link exposure, and backup contents are no longer decisions the customer is allowed to get wrong.",
+      "The customer failed the settings they control. The provider secures the platform they offer, not every rule and file you place on it.",
+      "Nobody failed. A link-based store stays private until a stranger can guess a long address by hand.",
+      "The backup tool failed by definition, because every hosted backup is encrypted with a key no customer can ever mismanage."
+    ],
+    "correctIndex": 1,
+    "explanation": "Shared responsibility gives the provider the platform they operate and leaves the customer with configuration, identities, and data. An open link, a wide administrative role, and a readable backup are customer settings. Saying the provider handles security erases the split the finding just demonstrated.",
+    "choiceRationales": [
+      "Hosting does not transfer every decision. The customer still chose the link setting, the role, and what the backup contained.",
+      "The provider secures the platform they offer. The customer secures what they configure and what they put in it, which is what the finding lists.",
+      "An open link is exposure by configuration. Hoping nobody guesses it is not a control and is not the provider's silent promise.",
+      "Nothing in the scenario says the platform encrypts every backup under a key the customer cannot mishandle. The readable documents were still the customer's data-handling choice."
+    ]
+  }
+]

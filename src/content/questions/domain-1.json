@@ -1,0 +1,382 @@
+[
+  {
+    "id": "d1-001",
+    "domainId": 1,
+    "stem": "A new regional office is opening, and the local director wants a one-page note that tells staff which Wi-Fi they may use and which file share is forbidden. The security manager is asked which kind of document that note actually is, and which document should have settled the rule first. What is the right structure?",
+    "choices": [
+      "The binding intent belongs in a policy. A standard then states the required networks and shares. A procedure is the steps for joining them. A guideline would only recommend.",
+      "A guideline is enough, because network choice is a local preference and should stay optional.",
+      "A procedure should come first and state the company's intent, with the policy written later if an audit asks.",
+      "A baseline is the only mandatory document. Policy, standard, and procedure are all optional commentary."
+    ],
+    "correctIndex": 0,
+    "explanation": "A policy states what must be true and why, and it is mandatory. A standard then names the required way to meet it. A procedure is the ordered steps for one task. A guideline recommends without binding anyone. The director's one-page note is closer to a procedure or a local instruction, and it should trace back to a policy and a standard rather than invent the rule.",
+    "choiceRationales": [
+      "This stacks the documents in the order that keeps intent, required method, and steps distinct.",
+      "Which network may carry company data is not a preference. A guideline does not bind the office.",
+      "A procedure tells someone how to do a task. It does not replace the policy that says what the company requires.",
+      "A baseline is a minimum configuration captured at a point in time. It does not sit above policy."
+    ]
+  },
+  {
+    "id": "d1-002",
+    "domainId": 1,
+    "stem": "A warehouse values finished goods at $80,000. A roof leak would destroy half of them, and the facilities lead expects that kind of leak once every 10 years. A vendor offers monitoring for $6,000 a year and says it removes the risk. The finance partner wants a quantitative recommendation before any contract. What should the security manager say?",
+    "choices": [
+      "Buy it. The asset is worth $80,000, which is more than $6,000, so the control pays for itself.",
+      "The single-loss figure is $40,000 and the annualized loss is $4,000. A $6,000 control costs more than the annualized loss, so the numbers alone do not justify it.",
+      "The annualized loss is $80,000 times 0.1, or $8,000, so the control is a bargain.",
+      "Decline it because quantitative risk never supports a physical control."
+    ],
+    "correctIndex": 1,
+    "explanation": "Single loss expectancy is asset value times exposure factor: $80,000 times 0.5 is $40,000. Annualized loss expectancy is that figure times the annualized rate of occurrence: $40,000 times 0.1 is $4,000. The service costs $6,000 a year, which is more than the loss it is being asked to offset, and a promise to remove the risk entirely is not a residual of zero. On these numbers the purchase does not pay for itself.",
+    "choiceRationales": [
+      "Comparing the control's price to the full asset value ignores how often the loss happens and how much of the asset is exposed.",
+      "SLE is $40,000 and ALE is $4,000. Spending $6,000 a year exceeds the annualized loss, so a purely quantitative case fails.",
+      "That math skips the exposure factor. Half of $80,000 is the single loss, and only then do you multiply by 0.1.",
+      "Quantitative analysis can support a control when the loss avoided is larger than the cost. These particular numbers do not."
+    ]
+  },
+  {
+    "id": "d1-003",
+    "domainId": 1,
+    "stem": "A clinic's imaging archive is valued at $250,000. The disaster lead estimates that a storage-room fire would destroy 40 percent of the archive. She asks for the single-loss figure to put in the risk register before anyone discusses how often fires happen. Which figure is the single loss, and which mistake should the manager stop?",
+    "choices": [
+      "The single loss is $250,000, because exposure factor is only used when you compute a yearly number.",
+      "The single loss is $100,000 times the annual rate, so the rate has to be chosen first.",
+      "The single loss is $100,000. Multiplying by how often the fire happens produces the annualized loss, which is a later step.",
+      "The single loss is $250,000 times 40, because the exposure factor is applied as a whole number."
+    ],
+    "correctIndex": 2,
+    "explanation": "Single loss expectancy is asset value times exposure factor. $250,000 times 0.40 is $100,000. That is the loss if the fire happens once. The annualized rate of occurrence is not part of the single-loss figure. It is used afterward, when you multiply to get the annualized loss.",
+    "choiceRationales": [
+      "The exposure factor is what turns asset value into a single-event loss. Leaving it out treats every incident as a total loss.",
+      "The rate of occurrence belongs in the annualized loss, not in the single-event figure.",
+      "SLE is $250,000 times 0.40, which is $100,000. Frequency comes in only when you annualize.",
+      "An exposure factor of 40 percent is 0.40, not 40. Using 40 inflates the loss by two orders of magnitude."
+    ]
+  },
+  {
+    "id": "d1-004",
+    "domainId": 1,
+    "stem": "A product launch would leave customer data exposed beyond the level the risk committee has said it will accept. The engineering director wants to ship Friday and writes in chat that security can accept the gap because the board wants the date. No committee record exists. What should the security manager require before the launch?",
+    "choices": [
+      "Ship, and let the next annual audit decide whether the gap was real.",
+      "Have the engineering director accept the risk in the same chat thread so there is a timestamp.",
+      "Transfer the decision to the hosting vendor, because the service runs on their platform.",
+      "Hold the launch until treatment brings the residual risk inside appetite, or until the owner who is allowed to accept business risk records an explicit exception."
+    ],
+    "correctIndex": 3,
+    "explanation": "Risk above the organization's appetite is not a technician's or a security manager's private waiver. The person who owns the business outcome has to accept it explicitly, or the release waits until the residual risk is brought back inside what the organization will tolerate. A chat message from someone who wants the date is not that decision.",
+    "choiceRationales": [
+      "An audit looks backward. It does not authorize a known gap that already sits above appetite.",
+      "The engineering director may own the schedule. That does not mean the company has given them authority to accept this risk, and a chat line is a weak record even if they did.",
+      "The vendor shares responsibility for the platform. The business impact of the customer data remains with the company that decided to launch.",
+      "Either treat the risk until it fits inside appetite, or get a recorded acceptance from the owner who is actually allowed to take it."
+    ]
+  },
+  {
+    "id": "d1-005",
+    "domainId": 1,
+    "stem": "Finance offers to bind a cyber insurance policy so a customer portal can launch before the unfinished access review. The residual risk is still above appetite. The CFO says the premium means the risk has been handled. How should the security manager describe what the policy does and does not do?",
+    "choices": [
+      "Insurance can transfer some financial impact. It does not by itself reduce likelihood, and it is not a recorded acceptance of a risk that still sits above appetite.",
+      "Once the premium is paid, the residual risk is zero because the carrier now owns the incident.",
+      "Insurance is a preventive control, so the access review can be dropped from the launch criteria.",
+      "Insurance replaces the policy exception process, so no owner has to accept anything."
+    ],
+    "correctIndex": 0,
+    "explanation": "A policy can move part of the financial consequence to a carrier, within the coverage terms. It does not fix the unfinished access review, it does not make the likelihood zero, and paying a premium is not the same decision as an authorized owner accepting risk above appetite. The launch criteria are still unmet.",
+    "choiceRationales": [
+      "Transfer of some dollar impact is real. Treating the premium as acceptance, or as a fix for the control gap, is the mistake.",
+      "The carrier does not take the operational incident, the regulatory exposure, or the customer's trust. Residual risk remains.",
+      "A contract that pays after a loss is not a control that stops the loss. The access review is still the relevant treatment.",
+      "Exception authority stays inside the company. A carrier does not vote on the organization's risk appetite."
+    ]
+  },
+  {
+    "id": "d1-006",
+    "domainId": 1,
+    "stem": "A business unit wants to collect government ID numbers for a marketing draw. Legal and security both say the company has no process that can protect that data, and no customer need that requires it. The unit asks which treatment fits. What should the manager recommend?",
+    "choices": [
+      "Accept the collection and buy a larger storage volume so the files are less likely to fill a disk.",
+      "Avoid the risk by not collecting the ID numbers. The draw can use a contact method the company already knows how to protect.",
+      "Mitigate by storing the IDs in a spreadsheet with a stronger file name.",
+      "Transfer the risk by emailing the IDs to a personal account so they are no longer on company systems."
+    ],
+    "correctIndex": 1,
+    "explanation": "When the activity itself creates a risk the organization cannot protect and does not need, the clean treatment is to stop doing the activity. That is avoidance. Mitigation would reduce the risk while still collecting the data. Moving the file to a personal account increases the exposure. Extra disk does not address the sensitivity.",
+    "choiceRationales": [
+      "Capacity is not a treatment for sensitive data the company should not have collected.",
+      "Not collecting the identifier removes the risk instead of trying to babysit it. That is avoidance, and it still lets the draw happen.",
+      "A file name is not a control. The data would still be collected and still unprotected.",
+      "Putting regulated identifiers on a personal account is not transfer. It is a new, less governed copy."
+    ]
+  },
+  {
+    "id": "d1-007",
+    "domainId": 1,
+    "stem": "A company must keep operating a payment process that regulators require. The process cannot be stopped, and the internal team cannot build the control this quarter. A qualified processor will run the process under a contract that makes them liable for their handling, while the company keeps ownership of the customer relationship. Which treatment is this?",
+    "choices": [
+      "Avoidance, because another company is now involved.",
+      "Acceptance, because the company chose not to build the control itself.",
+      "Transfer, paired with a contract. The activity continues, and a defined slice of the impact moves to the processor.",
+      "A guideline, because contracts are optional recommendations."
+    ],
+    "correctIndex": 2,
+    "explanation": "The activity cannot be avoided, and the company is not simply living with the untreated risk. It is shifting a defined part of the impact to another party by contract, while the process continues. That is transfer. Ownership of the customer relationship, and the duty to oversee the processor, stay with the company.",
+    "choiceRationales": [
+      "Avoidance would mean stopping the process. The process is still running.",
+      "Choosing a processor is not the same as accepting the untreated risk. A contract is moving part of the impact.",
+      "The process continues and a contracted party takes a defined share of the consequence. That is transfer, and oversight remains.",
+      "A contract used as a risk treatment is not a guideline. Guidelines do not bind, and they are not this decision."
+    ]
+  },
+  {
+    "id": "d1-008",
+    "domainId": 1,
+    "stem": "After a company deploys encryption and tighter access on a file store, a director tells the board the risk is gone. The security manager is asked to correct the record. Which statement is accurate?",
+    "choices": [
+      "Residual risk is whatever the vendor's brochure lists as covered.",
+      "Residual risk is only the risk that insurance will pay.",
+      "Once two controls are in place, residual risk is defined as zero.",
+      "Residual risk is what remains after treatment. It can be small enough to accept, but it is not automatically zero."
+    ],
+    "correctIndex": 3,
+    "explanation": "Treatment changes likelihood or impact. It does not erase every way the asset can still be harmed. What is left is residual risk. Leadership can accept a residual that sits inside appetite. Claiming it is zero because two controls exist overstates what those controls did.",
+    "choiceRationales": [
+      "A brochure is marketing. Residual risk is what is left in this environment after the controls you actually run.",
+      "Insurance addresses some financial impact after an event. It is not the definition of what risk remains.",
+      "Control count is not a formula for zero. Each control fails in some conditions, and some threats were never in scope.",
+      "Residual risk is the remainder after treatment. Acceptance is a separate decision about whether that remainder is tolerable."
+    ]
+  },
+  {
+    "id": "d1-009",
+    "domainId": 1,
+    "stem": "A legacy billing platform cannot support the company's standard of unique admin accounts. Replacing it is eighteen months away. Auditors will ask what the company is doing in the meantime. Which answer describes a compensating control?",
+    "choices": [
+      "A monitored break-glass process, with a named owner and a review of every use, until the platform can enforce unique accounts.",
+      "A written note that the standard does not apply to old systems, with no other change.",
+      "Turning off logging so the shared account produces fewer alerts.",
+      "Giving every administrator the shared password and relying on trust."
+    ],
+    "correctIndex": 0,
+    "explanation": "A compensating control is a substitute that reduces the same risk when the preferred control cannot be used yet. Unique accounts are the standard. A tightly monitored, attributed break-glass path is a weaker but real substitute while the platform is replaced. Ignoring the standard, or widening the shared password, does not compensate.",
+    "choiceRationales": [
+      "This stands in for unique accounts by limiting use and creating a record a reviewer can attribute. That is compensation, with an end date implied by the replacement.",
+      "Declaring the standard optional removes the requirement. It does not reduce the risk the standard was written to address.",
+      "Less logging hides the activity. It does not substitute for accountability.",
+      "Spreading the shared secret makes the original problem worse."
+    ]
+  },
+  {
+    "id": "d1-010",
+    "domainId": 1,
+    "stem": "A manager wants a control that will stop unauthorized payroll changes before they post, and a second control that will notice if one gets through. The team keeps proposing cameras and warning banners. Which pair matches the two outcomes?",
+    "choices": [
+      "Two warning banners. Both are preventive because they mention the policy.",
+      "Separation of duties on the payroll change, which is preventive, and a reconciliation of posted changes, which is detective.",
+      "A yearly audit only. An audit is preventive because people fear it.",
+      "A camera in the hallway, which prevents the change, and a policy poster, which detects it."
+    ],
+    "correctIndex": 1,
+    "explanation": "A preventive control stops the unwanted action. Splitting who can submit a payroll change from who can approve it does that. A detective control finds the action after or as it happens. Reconciling what posted against what was approved does that. Banners and cameras may deter or record, but they do not by themselves perform those two jobs.",
+    "choiceRationales": [
+      "A banner can deter. It does not stop a determined or mistaken change, and two of them are not a detective control.",
+      "Separation of duties blocks a single person from completing the change. Reconciliation finds a change that should not have posted.",
+      "An audit is detective and after the fact. Fear of it may deter, but the audit itself does not stop Friday's change.",
+      "A camera records. A poster communicates. Neither one is the control that stops or reconciles the payroll entry."
+    ]
+  },
+  {
+    "id": "d1-011",
+    "domainId": 1,
+    "stem": "After a breach, the board asks whether leadership acted with due care, and whether the company practiced due diligence. The general counsel wants those phrases used precisely in the briefing. Which distinction should the security manager use?",
+    "choices": [
+      "The two phrases mean the same thing, so either one covers both the decision and the follow-through.",
+      "Due diligence is the first policy draft. Due care is the insurance certificate.",
+      "Due care is doing what a reasonable organization would do. Due diligence is checking, over time, that those actions are actually happening and still work.",
+      "Due care is a customer duty only. Due diligence applies only to buying a company."
+    ],
+    "correctIndex": 2,
+    "explanation": "Due care is the reasonable action itself: having the policy, the control, the training, the response path. Due diligence is the ongoing verification that the action is real and still fit for purpose: reviews, tests, metrics, and follow-up when they fail. A board can have approved the right program and still have failed to check that it ran.",
+    "choiceRationales": [
+      "Collapsing the terms hides the common failure mode, which is a sound plan that nobody checks.",
+      "A draft and a certificate can be evidence of activity. They are not the definitions of the two duties.",
+      "Care is the reasonable doing. Diligence is the repeated checking that the doing is real and still effective.",
+      "Both duties show up across security decisions, vendor oversight, and operations. They are not confined to one transaction type."
+    ]
+  },
+  {
+    "id": "d1-012",
+    "domainId": 1,
+    "stem": "One engineer can create a vendor in the payment system, approve the vendor, and release the payment. The engineer is trusted and overworked. Leadership asks for the management control that addresses this design, not a tool brand. What should be required?",
+    "choices": [
+      "A longer password for that engineer, because the risk is authentication.",
+      "A poster that asks staff to be careful with vendor records.",
+      "Job rotation once every five years, with no change to who can complete a payment.",
+      "Separation of duties, so no single person can create the vendor and also release the money."
+    ],
+    "correctIndex": 3,
+    "explanation": "The failure mode is that one person can complete a sensitive process alone. Separation of duties splits that process so a second person has to take part. A longer password does not split the process. A poster does not either. Rotation can reveal fraud later, but it leaves today's payment completable by one person.",
+    "choiceRationales": [
+      "Authentication strength does not fix a process that one authenticated person can finish alone.",
+      "A reminder is not a control that forces a second person into the payment path.",
+      "Rotation can surface hidden activity over time. It does not stop a single person from completing this payment today.",
+      "Splitting create, approve, and release means one person cannot both invent a vendor and pay them. That is the control that matches the risk."
+    ]
+  },
+  {
+    "id": "d1-013",
+    "domainId": 1,
+    "stem": "A payroll clerk has not taken time off in four years and refuses coverage, saying nobody else knows the job. Management considers that loyalty. The security manager is asked what risk the unused leave is hiding and which practice addresses it.",
+    "choices": [
+      "Mandatory vacation forces the work to be done by someone else for a stretch, which is when unauthorized or idiosyncratic activity tends to surface.",
+      "The unused leave is a capacity issue only. Security has nothing to say until a fraud is proven.",
+      "The right control is to give the clerk sole access permanently so the process stays stable.",
+      "The right control is a guideline that suggests vacation but lets the clerk decline every year."
+    ],
+    "correctIndex": 0,
+    "explanation": "Someone who cannot be absent is also someone whose work is never seen by a second pair of hands. Mandatory vacation, paired with real coverage, is how organizations notice payments, access, or shortcuts that only work while one person is present. It is a personnel control, not a reward program.",
+    "choiceRationales": [
+      "Requiring a real absence, with someone else running the process, is what makes hidden activity visible.",
+      "Waiting for proven fraud skips the point of the control, which is to notice the problem while it is still a process risk.",
+      "Sole access with no absence makes the risk worse and removes accountability checks.",
+      "A suggestion the clerk can refuse is a guideline in name only. It does not force the coverage that reveals the issue."
+    ]
+  },
+  {
+    "id": "d1-014",
+    "domainId": 1,
+    "stem": "An administrator is terminated for cause at 4 p.m. The manager plans to collect the laptop tomorrow and remove access during next week's joiner-mover-leaver run. The security manager is pulled in. What should happen to access?",
+    "choices": [
+      "Wait for the weekly run so the removal is handled by the same workflow as ordinary departures.",
+      "Remove access now, including remote accounts, shared credentials the person knew, and tokens, and collect company devices before they leave the building.",
+      "Leave access in place so the person can write a handover document from home over the weekend.",
+      "Change the person's password but leave active sessions and the VPN profile alone until IT returns on Monday."
+    ],
+    "correctIndex": 1,
+    "explanation": "A for-cause termination is a moment when access should end with the employment, not on the next batch cycle. That includes accounts, sessions, tokens, and any shared secret the person knew, plus the devices that hold company data. A handover can be done with a supervised export. It does not require a weekend of live access.",
+    "choiceRationales": [
+      "A weekly batch is appropriate for a planned, low-conflict departure that was already queued. It is too slow for a for-cause exit the same afternoon.",
+      "Access and devices should be pulled at the time of termination, and shared secrets the person knew have to be rotated.",
+      "Live access after a for-cause exit extends the period of uncontrolled use. Handover material can be collected under supervision.",
+      "A password change leaves existing sessions and other authenticators working. Removal has to cover the ways in, not just one secret."
+    ]
+  },
+  {
+    "id": "d1-015",
+    "domainId": 1,
+    "stem": "Staff keep clicking lookalike payment emails. Leadership wants a single lunch-and-learn and then considers the problem closed. The security manager is asked what the organization still does not have. Which description is the useful one?",
+    "choices": [
+      "Awareness, training, and education are the same activity, so one lunch session satisfies all three.",
+      "The lunch session is training because food was provided, and no further role-based work is needed.",
+      "A short session can raise awareness. People who move money still need training on the specific process, and repeating the message is what keeps awareness from fading.",
+      "Education is satisfied by a poster. Training is satisfied by a policy acknowledgment click."
+    ],
+    "correctIndex": 2,
+    "explanation": "Awareness is the broad, repeated reminder of what the risk looks like and what to do. Training is the deeper, role-specific practice of the task, such as how this company verifies a payment change. One lunch can start awareness. It does not train the payment team, and it will not stick if it never happens again.",
+    "choiceRationales": [
+      "The three are different depths. Treating them as one event is how organizations get a sign-in sheet and no change in behavior.",
+      "Catering does not turn a general briefing into role-based training.",
+      "Awareness can start in a short session, but it has to be repeated, and the people who execute the risky process still need training on that process.",
+      "A poster and a click-through acknowledgment are thin even as awareness. Neither one is training on how to verify a payment change."
+    ]
+  },
+  {
+    "id": "d1-016",
+    "domainId": 1,
+    "stem": "A business says it can tolerate being down for 72 hours, and it can recreate no more than 4 hours of orders from paper tickets. The proposed recovery site would be ready in 5 days, and backups run nightly. Which targets are missed?",
+    "choices": [
+      "Both targets are met, because 5 days is a recovery plan and nightly backups are a backup plan.",
+      "Only the backup schedule matters. Downtime targets are an IT preference.",
+      "The 72-hour figure is an RPO and the nightly backup already beats it, so the 5-day site is acceptable.",
+      "The 5-day site misses the 72-hour recovery time. Nightly backups can lose up to about 24 hours of data, which misses the 4-hour data-loss window."
+    ],
+    "correctIndex": 3,
+    "explanation": "The maximum tolerable downtime here is 72 hours, so the recovery time objective has to fit inside that window. A site that takes 5 days misses it. The recovery point objective is 4 hours of data. A nightly backup can lose close to a day of orders, which misses that window. Naming the backup a plan does not make the numbers fit.",
+    "choiceRationales": [
+      "Having some plan is not the same as meeting the time and data-loss limits the business set.",
+      "The downtime limit is a business limit. IT does not get to treat it as optional.",
+      "The 72 hours is about how long the business can be down, which is a recovery time problem, not a data-loss problem.",
+      "Five days is longer than 72 hours, so the recovery time fails. A nightly backup is coarser than a 4-hour data-loss limit, so the recovery point fails too."
+    ]
+  },
+  {
+    "id": "d1-017",
+    "domainId": 1,
+    "stem": "A team must rank forty vendor risks before Friday. They have no reliable loss amounts, and inventing dollar figures would be theater. They do have a shared scale for impact and likelihood. Which approach is honest, and what should they not pretend?",
+    "choices": [
+      "Use a qualitative scale now, say so, and do not present the ranks as if they were annualized loss figures.",
+      "Assign a dollar value to every cell so the register looks quantitative, even if the dollars are guesses.",
+      "Skip ranking. Only ALE is a real risk method, and without it no decision is allowed.",
+      "Use the asset's purchase price as the ALE for every vendor so the math is easy."
+    ],
+    "correctIndex": 0,
+    "explanation": "Qualitative analysis uses scales when money values are not reliable. That is a legitimate way to prioritize. It becomes misleading when someone later prints the ranks as if they were annualized losses. Guessed dollars are not quantitative analysis. They are qualitative analysis wearing a currency symbol.",
+    "choiceRationales": [
+      "A stated scale is the right tool when loss data is weak, as long as nobody pretends the output is an ALE.",
+      "Invented currency is not a quantitative method. It hides uncertainty instead of ranking it.",
+      "Qualitative ranking is a real method. Waiting for perfect loss data would leave forty risks unordered.",
+      "Purchase price is not an annualized loss. It ignores exposure and how often the event happens."
+    ]
+  },
+  {
+    "id": "d1-018",
+    "domainId": 1,
+    "stem": "A new hire in facilities is given domain admin on the first day because the ticket said 'same access as the rest of IT.' The hire's job is badge printing. Which principle did the provisioning break, and what should replace it?",
+    "choices": [
+      "Separation of duties. The fix is a second domain admin account for the same person.",
+      "Least privilege. Access should start from what badge printing requires, and anything more needs a separate, justified grant.",
+      "Due diligence. The fix is to let the access stand and review it in three years.",
+      "Open design. Admin rights should be published on the intranet so the grant is transparent."
+    ],
+    "correctIndex": 1,
+    "explanation": "Least privilege means the person gets the access the job needs, and no standing access beyond that. Copying an IT admin bundle onto a facilities role violates it. A second admin account would double down. A review three years out does not correct today's grant. Publishing the design is a different principle and does not fix the grant.",
+    "choiceRationales": [
+      "Separation of duties splits a sensitive process across people. Another admin account for the same person does not do that, and it is not the principle that failed.",
+      "The hire received far more access than badge printing requires. Start from the job, then add only what a real need justifies.",
+      "Checking years later is not diligence, and it leaves an excessive grant in place. The grant should be corrected now.",
+      "Open design means the security of a mechanism should not depend on secrecy of its design. It is not a reason to hand out admin rights."
+    ]
+  },
+  {
+    "id": "d1-019",
+    "domainId": 1,
+    "stem": "A consultant asks the security manager to hide a known control failure from a client so the contract renews. The failure affects the client's ability to protect customer data. The consultant says the duty is to the firm that pays the invoice. What is the sound professional response?",
+    "choices": [
+      "Hide the finding. Loyalty to the paying firm outranks the people the failed control was meant to protect.",
+      "Soften the wording until the finding is technically present but no reader would notice it.",
+      "Refuse to conceal it. The duty runs to the people who would be harmed, and a competent report says what the failure is and what should happen next.",
+      "Disclose it only if the client signs an extra paid workshop. Otherwise omit it."
+    ],
+    "correctIndex": 2,
+    "explanation": "A security professional's duty does not stop at the invoice. Concealing a control failure that leaves other people exposed trades their safety for a renewal. The honest act is to report the failure clearly, including what needs to change. Burying it in soft language is the same concealment with extra steps.",
+    "choiceRationales": [
+      "The paying relationship matters, and it does not outrank the obligation to deal honestly with a failure that puts others at risk.",
+      "A finding written so it will not be seen is still a hidden finding.",
+      "Say what failed and what should be done. Competence and honesty both point at a clear report, not a buried one.",
+      "Holding a material failure until someone pays extra is not a disclosure. It is leverage."
+    ]
+  },
+  {
+    "id": "d1-020",
+    "domainId": 1,
+    "stem": "The risk committee has said it will not accept customer-data incidents that are both likely and severe. A team proposes a temporary exception that is unlikely but would still be severe if it happened, and only for 30 days, with a named executive sponsor. Where does this sit relative to appetite and tolerance?",
+    "choices": [
+      "It is inside appetite, because the committee has already debated customer data.",
+      "It is forbidden. Anything severe is outside appetite no matter how unlikely or how short the window.",
+      "Appetite and tolerance are marketing words. The sponsor's title is the only criterion.",
+      "It may fit inside tolerance as a bounded exception, even though it is outside ordinary appetite. The sponsor has to record it, and it has to expire."
+    ],
+    "correctIndex": 3,
+    "explanation": "Appetite is the ongoing level of risk the organization wants to live with. Tolerance is the amount it will bear for a time, often as a specific exception with an owner and an end date. A short, sponsored, unlikely-but-severe gap can be a tolerance decision. It is not automatically inside appetite, and it is not automatically forbidden. What it cannot be is informal.",
+    "choiceRationales": [
+      "A prior debate about the topic is not a grant of appetite for this gap. Appetite here excluded likely and severe cases, and this proposal still needs its own decision.",
+      "Severe is not an automatic veto. Likelihood, duration, and an explicit acceptance are part of whether tolerance covers it.",
+      "The words name different decisions: what you live with every day, and what you will bear briefly under named conditions.",
+      "A recorded, expiring exception from the right sponsor is how a risk outside day-to-day appetite can still be tolerated for a defined window."
+    ]
+  }
+]

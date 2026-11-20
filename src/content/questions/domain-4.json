@@ -1,0 +1,344 @@
+[
+  {
+    "id": "d4-001",
+    "domainId": 4,
+    "stem": "A retailer put the card database, the public website, and the store register network on one internal subnet because a single route was easier. A compromised register could open a session straight to the database host. Leadership wants the layout fault named before anyone debates a product. What was wrong?",
+    "choices": [
+      "There was no trust boundary, so one foothold was already a path to the data.",
+      "The website certificate should have been issued for a longer lifetime so browsers would trust the store.",
+      "The database should have been placed on the same wireless network as guests so routing would be even simpler.",
+      "Card data should have been copied onto every register each morning so the database host could be powered off."
+    ],
+    "correctIndex": 0,
+    "explanation": "Trust boundaries limit blast radius. When registers, a public site, and card data share a network, one compromise can reach the data without crossing a control. A longer certificate and further flattening do not create the missing boundary. Copying card data onto every register enlarges the blast radius.",
+    "choiceRationales": [
+      "The layout gave an untrusted device a direct path to the data. The fault is the missing boundary, not a missing brand of firewall.",
+      "Certificate lifetime does not separate a register from a database. It only speaks to how long a name binding lasts.",
+      "Putting the database on guest wireless removes still more of the boundary. Easier routing is how the flat design happened.",
+      "Replicating card data to every register multiplies where the data sits. It does not contain a compromised register."
+    ]
+  },
+  {
+    "id": "d4-002",
+    "domainId": 4,
+    "stem": "A firewall in front of a new billing service was installed with a final rule that allows any inbound and any outbound traffic, so a pilot would not get stuck. Months later that rule is still there. Change tickets keep adding narrower allows above it. How should the rule base work?",
+    "choices": [
+      "Keep the final allow-any and add specific allows above it so the documentation looks tight during an audit.",
+      "End on deny. Each allow is an owned exception with a reason, and the pilot allow-any is removed.",
+      "Delete the firewall and rely on the billing application to recognize every bad caller by itself.",
+      "Replace the firewall with a hub so every packet is repeated to every port and no rule can block the pilot."
+    ],
+    "correctIndex": 1,
+    "explanation": "Default deny means traffic is refused unless a rule permits it. An allow is an exception you can name, own, and remove. A permanent allow-any underneath makes the specific rules optional. Removing the firewall leaves the service with no network policy at all.",
+    "choiceRationales": [
+      "Allows above a final allow-any never have to fire for traffic the catch-all already accepts. The policy is theater.",
+      "Traffic is refused unless a specific, owned allow says otherwise. The pilot exception does not get to live forever.",
+      "The application may still need to authorize callers, but that does not replace a network default of refuse.",
+      "A hub does not judge traffic. Removing the decision is not a stricter rule base."
+    ]
+  },
+  {
+    "id": "d4-003",
+    "domainId": 4,
+    "stem": "A team is choosing a control for a custom application protocol. They need to know which side started a conversation and whether return packets belong to it. They do not need the device to interpret the payload. They also refuse a device that terminates and rebuilds every session, because the latency budget is already tight. Which control matches?",
+    "choices": [
+      "A packet filter that judges each packet alone and keeps no memory of the conversation it might belong to.",
+      "An application proxy that terminates the session, reads the payload, and opens a new session toward the service.",
+      "A stateful firewall that tracks the conversation and checks that return traffic belongs to it.",
+      "A hub that copies every frame to every port so each endpoint can decide without a central policy."
+    ],
+    "correctIndex": 2,
+    "explanation": "A packet filter sees a packet and forgets it, so it cannot tie a reply to the side that started the flow. A stateful firewall remembers the flow, which is what this team needs, at moderate cost. An application proxy can see payload meaning because it terminates the session, and that costs the latency they said they cannot spend.",
+    "choiceRationales": [
+      "Judging packets one by one does not remember which side started the conversation or which replies belong to it.",
+      "A proxy can interpret the application, but it terminates and rebuilds the session. That is the cost they refused.",
+      "Flow tracking answers who started the conversation and whether the return traffic matches, without requiring payload interpretation.",
+      "Repeating every frame to every port removes the decision point. It does not track legitimate return traffic."
+    ]
+  },
+  {
+    "id": "d4-004",
+    "domainId": 4,
+    "stem": "Overnight a sensor on the plant network dropped traffic it scored as bad. The drops included telemetry the line controllers send every few seconds, and a line halted. The sensor had been deployed so it could block. Operations still wants the scoring, and they will not accept another halt from a wrong score. What change fits?",
+    "choices": [
+      "Turn the sensor off and delete the alert history so the halt cannot be reviewed on Monday.",
+      "Leave it blocking, raise the score until the line stays up, and stop assigning anyone to the alert queue.",
+      "Move the same blocker onto the public marketing site only, on the theory that a halt there is free.",
+      "Keep detection and alerting on that path. Do not let an automatic wrong decision become an outage."
+    ],
+    "correctIndex": 3,
+    "explanation": "An intrusion detection system reports. An intrusion prevention system can block, and a false block is an availability incident. On a path where a bad block stops the line, alerting without inline blocking keeps the signal without giving the sensor a kill switch. Silencing the sensor or ignoring alerts throws away the detection the plant still wants.",
+    "choiceRationales": [
+      "Deleting history hides the mistake and removes the scoring operations said they still want.",
+      "A higher threshold with nobody watching is neither reliable blocking nor useful detection. The line is hoping.",
+      "Moving the blocker does not answer the plant path. A wrong block is still an availability incident wherever it sits.",
+      "Detection and alerting preserve the score. Taking away the automatic drop means a wrong score cannot halt the line."
+    ]
+  },
+  {
+    "id": "d4-005",
+    "domainId": 4,
+    "stem": "After a mailbox was misused, the same session could reach file servers, the badge database, and a lab of test machines. The office is one flat network, which staff describe as simpler to operate. The review says the network failed open in practice. What does that mean, and what is the direction of the fix?",
+    "choices": [
+      "A compromised host was already inside every zone. Segment so one foothold is not a path to all of them.",
+      "The office firewall failed open because it was powered on. Powering it off is what fail closed means.",
+      "Flat networks are required before a zero trust idea can apply, so the layout should stay and the name should change.",
+      "Print one wireless passphrase on every badge so segmentation lives in a key people already carry."
+    ],
+    "correctIndex": 0,
+    "explanation": "A flat network has no internal choke points, so compromise of one node is compromise of the neighborhood. That is failing open in practice: the design does not contain the blast. Segmentation creates zones an ordinary session should not cross. Powering gear off, renaming the network, or sharing a passphrase does not build those zones.",
+    "choiceRationales": [
+      "Without internal boundaries, the mailbox session could walk to every system. Segmentation is how that walk gets a decision in the middle.",
+      "Powering a firewall off is not a containment design. Fail open here describes a flat inside, not a power switch.",
+      "Zero trust does not require a flat network, and renaming a flat network does not create zones.",
+      "A shared passphrase is a group secret. It does not place file servers, badges, and lab machines in different segments."
+    ]
+  },
+  {
+    "id": "d4-006",
+    "domainId": 4,
+    "stem": "An architecture slide says the corporate network is trusted, so any packet from that address range may call payroll with no further check. A stolen laptop on the office VPN was enough to query payroll. Which idea corrects the slide?",
+    "choices": [
+      "Trust the packet when the source address belongs to an office printer, because printers sit indoors and are therefore safe callers.",
+      "Do not trust a packet only because of the network it came from. Authenticate and authorize the request itself.",
+      "Rename the subnet to a zero trust product and leave the payroll check exactly as the slide describes it.",
+      "Remove user authentication from payroll so the network location is the only identity the service will ever see."
+    ],
+    "correctIndex": 1,
+    "explanation": "Zero trust is an idea, not a product name: a source network is not sufficient proof. The payroll call still needs its own authentication and authorization. Renaming the subnet or trusting a printer address repeats the mistake on the slide. Removing user authentication makes the network location the only identity, which is the failure that just happened.",
+    "choiceRationales": [
+      "A printer address is still a source network fact. It does not prove the request is an authorized payroll action.",
+      "Source network is not enough. The service has to know who is calling and whether that caller may perform this action.",
+      "Painting a product phrase on an unchanged rule does not change what the service trusts. The idea is the check, not the label.",
+      "Dropping user authentication leaves location as identity. That is the slide's error, stated again as a fix."
+    ]
+  },
+  {
+    "id": "d4-007",
+    "domainId": 4,
+    "stem": "A clinic enabled TLS on the patient portal and marked the application security review complete. The same week a report page let any signed-in clerk download every patient row. A stolen laptop backup held those exports in the clear. Why was the TLS change not the end of the review?",
+    "choices": [
+      "TLS only applies to mail routing, so the portal session was never protected and the review should have picked a different protocol.",
+      "TLS replaces authentication, because the certificate is the user and the clerk's login no longer matters.",
+      "TLS protects that session on the wire. It does not fix the report page, and it does not protect the backup at rest.",
+      "TLS is a guest-isolation feature for wireless, so it was applied to the wrong kind of network."
+    ],
+    "correctIndex": 2,
+    "explanation": "TLS provides confidentiality and integrity for the transport session between client and service. The clerk was already inside a legitimate session, and the flaw was authorization in the application. The backup is data at rest, which that TLS session never covered. Finishing the review at the certificate left both gaps open.",
+    "choiceRationales": [
+      "TLS is not limited to mail. The portal can use it, and this incident happened inside a session that may already have been protected in transit.",
+      "A certificate can authenticate a service. It does not turn into the clerk's identity or replace an authorization check on the report.",
+      "Transit protection stops at the session. The page still authorized too much, and the laptop backup was never in that session.",
+      "TLS is not wireless guest isolation. Mislabeling it does not explain why the review stopped too early."
+    ]
+  },
+  {
+    "id": "d4-008",
+    "domainId": 4,
+    "stem": "Remote clinicians use a VPN into the clinic. The client sends only clinic-bound traffic through the tunnel. Everything else goes straight out the local network, including from a coffee shop. A clinician's browser reached a personal file site with no clinic filtering, while the chart application still used the tunnel. What decision is this?",
+    "choices": [
+      "It is a site-to-site tunnel, because the laptop software looks similar to what two clinics would use between buildings.",
+      "It is a full tunnel, because the chart application was protected and that is the only traffic that matters.",
+      "The tunnel removes any need to authenticate the clinician, because reaching the concentrator proves the person.",
+      "It is split tunnel on a remote-access VPN. Some traffic never hits clinic controls, and that is a risk decision."
+    ],
+    "correctIndex": 3,
+    "explanation": "Remote-access VPN connects a person to the network. Site-to-site connects two networks. Split tunnel sends only some destinations through the corporate path, so the rest skips corporate filtering and logging. That can be a legitimate choice, but it is a conscious risk decision, not proof that the laptop's other traffic was inspected.",
+    "choiceRationales": [
+      "A person joining from a laptop is remote access, not a tunnel between two sites. Similar client software does not change the path.",
+      "Full tunnel would send the laptop's traffic through the clinic path. Here the personal browsing explicitly did not.",
+      "A tunnel is not a person. The clinician still has to be authenticated, and the personal traffic never entered that control.",
+      "Only clinic destinations used the tunnel. The coffee-shop path bypassed clinic controls, which someone must accept or stop."
+    ]
+  },
+  {
+    "id": "d4-009",
+    "domainId": 4,
+    "stem": "A clinic guest network uses one pre-shared key printed on a wall card and rotated yearly. The suite is a current WPA generation. Guests can still see one another's shared folders, and a former contractor still knows the key. Leadership believes the WPA version settled both identity and isolation. What is still wrong?",
+    "choices": [
+      "A shared key is not a per-person identity, and the WPA generation is not itself a guest-isolation design.",
+      "Current WPA requires a site-to-site VPN from each phone back to the guest printer before any traffic is allowed.",
+      "The card should be reprinted in a smaller font so fewer guests can read the same key during a visit.",
+      "Isolation is automatic whenever any certificate exists anywhere in the building, including on an unrelated server."
+    ],
+    "correctIndex": 0,
+    "explanation": "A pre-shared key proves knowledge of a group secret, not which person joined. Anyone who has the card, including people who left, presents the same identity until the key changes. A modern WPA generation protects the radio link and does not by itself stop guests from reaching each other, so isolation remains a separate design choice.",
+    "choiceRationales": [
+      "The wall card is a group secret, so leavers and strangers who saw it are interchangeable. Link protection did not create isolation or per-person identity.",
+      "A site-to-site VPN is not what WPA requires, and it would not turn a printed key into a person.",
+      "A smaller font does not change the fact that everyone who can read it shares one identity for up to a year.",
+      "A certificate somewhere in the building does not isolate guest devices from each other. Isolation has to be designed on that network."
+    ]
+  },
+  {
+    "id": "d4-010",
+    "domainId": 4,
+    "stem": "Before a laptop may join the office network, a check confirms the disk is encrypted and a current patch level is present. The project write-up calls this user authentication. A tester joined with a machine that passed the check while signed in as a local account the company does not issue. What did the control actually do?",
+    "choices": [
+      "It proved the person's company identity, because an encrypted disk can only belong to an employee in good standing.",
+      "It was a posture check before join. It did not authenticate the user.",
+      "It replaced firewall rules, because a laptop that passes health may send any traffic to any internal host.",
+      "It revoked that person's certificates for the rest of the quarter and forced a new key ceremony."
+    ],
+    "correctIndex": 1,
+    "explanation": "This control gated admission on machine posture. A healthy image is not a person. User authentication still has to establish who is at the keyboard. Posture does not grant unlimited internal traffic and it does not revoke certificates.",
+    "choiceRationales": [
+      "Disk encryption says something about the copy of the data at rest. It does not name the account that just signed in locally.",
+      "The check ran before the machine could join, and it looked at health facts. The unknown local account shows the user was never authenticated.",
+      "A healthy laptop is not a reason to allow every destination. Network policy still has work to do after admission.",
+      "Nothing in the check revoked certificates or scheduled a ceremony. Those are different controls, and they did not run."
+    ]
+  },
+  {
+    "id": "d4-011",
+    "domainId": 4,
+    "stem": "Finance keeps paying invoices that arrive from a lookalike domain one character off the real supplier. Separately, other messages claim to be from the real supplier domain and are not. Staff want one control that, by itself, both stops the lookalike and lets receivers reject forged mail that pretends to be the real domain. What is the accurate expectation?",
+    "choices": [
+      "SPF rewrites a lookalike domain back to the real supplier name before the message is shown to finance.",
+      "DKIM encrypts the invoice so a lookalike sender cannot display the same logo or the same payment total.",
+      "SPF, DKIM, and DMARC help receivers spot spoofing of a real domain. They do not catch a lookalike name. DMARC is the receiver policy.",
+      "DMARC is a sender-side filter that blocks outbound wire transfers when an invoice total looks unusual."
+    ],
+    "correctIndex": 2,
+    "explanation": "SPF and DKIM give a receiver evidence about whether mail claiming a domain was authorized by that domain. DMARC tells the receiver what to do with failures. A lookalike domain is a different name, so records on the real domain do not seize it. Paying the cousin name is a process problem, not something alignment solves by itself.",
+    "choiceRationales": [
+      "SPF does not rewrite other people's domain names. It publishes which systems may send for a domain you control.",
+      "DKIM is a signature receivers can check, not encryption of the invoice and not a block on similar logos.",
+      "The trio helps receivers detect spoofing of the real domain, and DMARC is how the receiver is told to treat failure. A one-character cousin is a different domain.",
+      "DMARC does not approve or block wire transfers. It is a policy for receivers handling mail that fails domain checks."
+    ]
+  },
+  {
+    "id": "d4-012",
+    "domainId": 4,
+    "stem": "A public status page receives more traffic than the origin can answer, and customers cannot read it. Nothing was stolen. The team wants an availability plan and does not need a description of how the flood is produced. Which response matches the risk?",
+    "choices": [
+      "Shrink the origin link so fewer customers can attempt to connect during the rest of the day.",
+      "Disable monitoring so the outage does not page anyone and the night shift can stay focused on other work.",
+      "Move the administrative login onto the same overloaded page so staff can watch the flood from home without a separate path.",
+      "Use upstream capacity and filtering, and decide in the incident what to keep online, shift, or shed."
+    ],
+    "correctIndex": 3,
+    "explanation": "A distributed denial of service is an availability risk. Capacity and filtering in front of the origin absorb or drop what the origin cannot serve, and an incident decision names what must stay reachable. Shrinking the link, blinding monitors, or placing administration on the flooded path makes the outage harder to run.",
+    "choiceRationales": [
+      "A smaller link reduces legitimate capacity as well. You have joined the outage instead of absorbing it upstream.",
+      "Silencing monitors does not restore the page. It only delays the decision about what to shed or move.",
+      "Administration on the saturated path is likely to fail with the page, and it adds an exposed management entry where you least want one.",
+      "Upstream capacity and filtering address the volume. The incident call decides what remains reachable when the origin is still short."
+    ]
+  },
+  {
+    "id": "d4-013",
+    "domainId": 4,
+    "stem": "Three paths need protection. Administrators need an interactive shell to a jump host. Customer browsers need a session to a web application. Two data centers need every IP conversation between a pair of gateways protected, no matter which application is inside. Which mapping fits all three?",
+    "choices": [
+      "SSH for the admin shell, TLS for the browser session, and IPsec for the gateway-to-gateway IP path.",
+      "TLS for the admin shell only, SSH between the gateways, and IPsec for the customer browser.",
+      "IPsec in the browser, a shared wireless key for the shell, and a mail authentication record between the data centers.",
+      "A remote-access client on each customer's laptop, and no protection between the two data centers at all."
+    ],
+    "correctIndex": 0,
+    "explanation": "Pick the protection that matches the path: SSH for an administrative shell, TLS for the browser application session, and IPsec for IP packets between gateways. IPsec does not require each application to participate. Swapping them leaves at least one path with the wrong kind of protection.",
+    "choiceRationales": [
+      "Each control matches the path: an admin shell, an application session, and IP traffic between sites.",
+      "The browser session is the TLS path, not the IPsec path. The gateways need an IP-layer control, not an admin shell protocol.",
+      "A wireless key and a mail record do not protect an admin shell or a data-center path. IPsec is not the browser's application session.",
+      "Customer laptops are not the data-center path. Leaving the gateways with nothing misses the third requirement entirely."
+    ]
+  },
+  {
+    "id": "d4-014",
+    "domainId": 4,
+    "stem": "Every server in a fleet accepts administrative logins from the internet so on-call staff can reach them from home. The proposal puts administrative entry on one jump host. Engineers may reach the fleet only after they sign in there. What does that improve, and what does it not replace?",
+    "choices": [
+      "It removes the need to authenticate anyone, because being able to route to the jump host is proof of identity.",
+      "It cuts how many hosts offer an admin door to the outside. Strong authentication is still required.",
+      "It encrypts data at rest on every server behind it, because a front door encrypts disks it does not store.",
+      "It replaces segmentation, because a single host means a flat network behind it is no longer a blast-radius problem."
+    ],
+    "correctIndex": 1,
+    "explanation": "A bastion or jump host is a narrow door. Instead of every server exposing an administrative path, one hardened host does, and further access happens from there. That shrinks what is reachable from the outside. It is not authentication by itself, it does not encrypt disks, and the networks behind it can still be too flat.",
+    "choiceRationales": [
+      "Routing to a host does not identify a person. The jump host without strong authentication is still a wide door, just a single one.",
+      "Fewer exposed admin entries is the gain. Whoever arrives still has to be authenticated strongly before they go further.",
+      "Sitting in front of servers does not encrypt their disks. Data at rest is a different control on the data.",
+      "A jump host does not carve the inside into zones. Systems behind it can still reach each other too freely."
+    ]
+  },
+  {
+    "id": "d4-015",
+    "domainId": 4,
+    "stem": "Workstations may open any outbound connection. Inbound rules are tight. After a mailbox compromise, a copy of the customer list was sent to an outside host and nothing on the network path objected. What outbound posture matches the discipline the inbound side was supposed to have?",
+    "choices": [
+      "Default deny outbound as well. Allow the destinations the business actually needs, and own those exceptions.",
+      "Allow all outbound forever. Inbound deny is enough, because information only matters when it is arriving.",
+      "Block name lookup and leave every numeric destination allowed so the list of rules stays short.",
+      "Publish the customer list on the website so a copy leaving the network is no longer different from normal use."
+    ],
+    "correctIndex": 0,
+    "explanation": "A default of allow outbound means data can leave on any path the compromised session chooses. Default deny outbound makes each departure an exception with an owner, the same idea as inbound. Blocking only name lookup leaves numeric destinations open. Publishing the list abandons the control instead of placing it.",
+    "choiceRationales": [
+      "Outbound traffic should be refused unless a needed destination is explicitly allowed. That is the same default-deny idea applied to the direction data left.",
+      "Inbound strictness does not watch the path the customer list used. Departure is its own direction.",
+      "Name lookup is one way to refer to a destination, not the only way. Allowing every numeric target keeps the wide door.",
+      "Publishing the list makes the loss normal. It does not put a decision on the outbound path."
+    ]
+  },
+  {
+    "id": "d4-016",
+    "domainId": 4,
+    "stem": "Partners upload lab results to a web application over a protected channel. Files are then stored for a report job. A proposal says the only inspection should live on the partner laptop. Last month a bad file was stored because that laptop check was skipped. Where should the enforcing control sit?",
+    "choices": [
+      "Only on the partner laptop, because that is where the file is first created and the partner is closest to the content.",
+      "At the service that accepts the upload, on a path the file must cross, not only on a device you do not control.",
+      "Inside the report job, after the file has already been stored and other jobs may already have read it.",
+      "On the guest wireless passphrase, because some partners travel and might use a phone on the way to the office."
+    ],
+    "correctIndex": 1,
+    "explanation": "A check on a device you do not operate can be skipped, and then you have no control. The enforcing point belongs on a path the upload must cross, which is the service that accepts it. Checking only after the file has been stored and reused is late. A wireless passphrase does not inspect an upload.",
+    "choiceRationales": [
+      "The laptop check was already skipped once. A control that depends on someone else's device is a hope, not an enforcement point.",
+      "The accepting service is on the path every upload crosses, and you operate it. That is where a skippable laptop check has to be backed up.",
+      "By the time the report job runs, the bad file is already stored and may already have been reused. That is detection after the write, if it runs at all.",
+      "A guest passphrase does not see lab files and does not sit on the upload path from partners."
+    ]
+  },
+  {
+    "id": "d4-017",
+    "domainId": 4,
+    "stem": "Server administration and ordinary user traffic share the same switches and the same address plan. When a workstation incident saturated the office network, on-call staff lost their path to the consoles as well. The review says administration should not depend on the user network staying healthy. What design direction is that?",
+    "choices": [
+      "Publish console addresses on the public website so staff can reach them without using the office network at all.",
+      "Give every user the administration password for the routers so they can repair the saturated path themselves.",
+      "Keep a separate management path so a user-network incident does not take away administration.",
+      "Turn remote administration off permanently and wait until the next scheduled visit to the building."
+    ],
+    "correctIndex": 2,
+    "explanation": "The management path was in the same blast radius as the user network, so one saturation took both. A separate management path keeps administration reachable when the office network is not. Publishing consoles, sharing router passwords, or abandoning remote administration either widens exposure or gives up the ability to respond.",
+    "choiceRationales": [
+      "Putting console addresses on a public site exposes administration further. It does not create a separated, healthy path.",
+      "Sharing the router password makes every user an administrator of the network. That enlarges the incident, it does not contain it.",
+      "A distinct management path means saturation of user traffic does not have to strand the people who must respond.",
+      "Waiting for a building visit may be too late, and it abandons remote response instead of separating it from the user path."
+    ]
+  },
+  {
+    "id": "d4-018",
+    "domainId": 4,
+    "stem": "An allowed flow to a vendor API stays open all day. Inside that flow, a misused integration account requested far more records than the job needs. The stateful firewall permitted the packets because they belonged to an allowed conversation. What limit is showing, and what kind of control would see the request itself?",
+    "choices": [
+      "The firewall failed open because stateful devices are incapable of tracking conversations at all.",
+      "Replace it with a packet filter that forgets each packet, which will understand the API better than flow tracking does.",
+      "Move the API to a pre-shared wireless key so the firewall can treat the vendor name as a radio identity.",
+      "A stateful device can tie packets to a flow and still not understand the request. Seeing the request takes a control that inspects that protocol, at a higher cost."
+    ],
+    "correctIndex": 3,
+    "explanation": "Stateful tracking answered the question it can answer: these packets belonged to a permitted conversation. It did not understand the application request inside that conversation. A packet filter sees even less. Interpreting the request requires something that understands the protocol, such as a proxy or the application itself, and that understanding costs more than flow memory.",
+    "choiceRationales": [
+      "The device did track the conversation, which is why the packets were allowed. The gap is application meaning, not missing flow state.",
+      "A packet filter keeps no conversation and still does not understand an API request. Replacing state with less context moves backward.",
+      "A wireless key is not an API inspector and does not belong on this path between the integration and the vendor.",
+      "Flow membership was already satisfied. A control that terminates or otherwise understands the protocol is what can see the excessive request, and you pay for that visibility."
+    ]
+  }
+]

@@ -1,0 +1,287 @@
+[
+  {
+    "id": "d8-001",
+    "domainId": 8,
+    "stem": "A product team finishes a claims portal and schedules production for Friday. Security, invited for the first time, finds that any signed-in user can open any claim by changing a number in the address, and that rule was never in the backlog. Fixing it means a server-side authorization check and a delay. The sponsor asks why this is not just a scan finding. What is the real miss?",
+    "choices": [
+      "Authorization was a missing requirement, so the design shipped without it. Finding that at the production door is the expensive path.",
+      "The portal is acceptable if the control that lists other people's claims stays hidden in the interface.",
+      "Requirements of this kind can wait for the first customer complaint, because only live traffic can reveal a design flaw.",
+      "Friday's deploy should proceed, with a banner that tells users not to edit the address bar."
+    ],
+    "correctIndex": 0,
+    "explanation": "Security requirements are requirements. An authorization rule that was never written down was never designed, estimated, or tested. Discovering it at the production door means rework under a date, which costs more than writing the rule when the claim object was first drawn. Hiding a control in the interface does not enforce it.",
+    "choiceRationales": [
+      "The flaw is a requirement the backlog never held. Late discovery is expensive because design, build, and test have to be reopened.",
+      "Hiding a control does not stop a user who already knows how the address is shaped. The server has to refuse the other claim.",
+      "Live traffic can reveal defects, but it is a poor time to learn that one user can read another customer's claim. The requirement belongs in the original design.",
+      "A banner asks the user to behave. It does not implement authorization, and shipping a known cross-customer read repeats the expensive path on purpose."
+    ]
+  },
+  {
+    "id": "d8-002",
+    "domainId": 8,
+    "stem": "Before any vendor is chosen, an architect runs a workshop for a new benefits site. She asks what the site must protect, which outsiders and careless neighbors to assume, and where the boundary sits relative to the payroll system it will call. A developer asks for a step-by-step break-in writeup so the notes look thorough. What should the workshop produce instead?",
+    "choices": [
+      "A catalog of sample inputs aimed at confusing the payroll call, stored beside the requirements.",
+      "A concept-level model of what to protect, from whom, and where the boundary is.",
+      "A decision to skip design review, because a boundary that can be described in one meeting does not need to be written down.",
+      "A production test booked before any requirements exist, so the notes can cite a tool run."
+    ],
+    "correctIndex": 1,
+    "explanation": "Threat modeling at this stage names what you protect, from whom, and where trust stops. That is enough to drive requirements and design. A procedure for breaking in is not a design artifact. Testing a system that does not exist yet cannot replace the model.",
+    "choiceRationales": [
+      "Sample attack inputs are the wrong artifact to store beside requirements. The workshop should name assets, actors, and the boundary.",
+      "Those three questions are the model you can act on before code exists. They shape requirements without becoming an attack guide.",
+      "A boundary that sounds clear is exactly what the workshop should write down. Skipping the record because it feels obvious is how unspoken trust becomes a later flaw.",
+      "A production test needs a built system and a defined scope. It does not answer what is in bounds or what must be protected before a vendor is chosen."
+    ]
+  },
+  {
+    "id": "d8-003",
+    "domainId": 8,
+    "stem": "A search box on an inventory app builds a database statement by joining the typed text into the statement. The application account can read and write every table, including payroll, because the installer left it that way. A reviewer flags the pattern. Which response matches the defect?",
+    "choices": [
+      "Encrypt the search text where it is stored, and give the application account a second password.",
+      "Move the search box to another page so the statement looks shorter to a reviewer.",
+      "Use parameterized queries, and cut the database account down to what the search actually needs.",
+      "Store the statement in a slow hash so the database will reject any alteration."
+    ],
+    "correctIndex": 2,
+    "explanation": "Injection is untrusted data treated as a query or a command. Parameterized queries keep the typed text in the data channel so it does not become part of the statement. A least-privilege database account limits what that channel can reach. Hashing the statement, relocating the box, or encrypting stored search text does not change how the query is built.",
+    "choiceRationales": [
+      "Encryption at rest does not stop the application from joining input into a live statement, and a second password is not least privilege.",
+      "A shorter-looking statement on a new page is the same defect. The database still receives a statement the user helped write.",
+      "Parameterized queries keep untrusted text out of the statement structure, and a least-privilege account limits what a mistake can reach.",
+      "A hash is for checking a secret later, not for sending a query. Hashing the statement would break search rather than make the pattern safe."
+    ]
+  },
+  {
+    "id": "d8-004",
+    "domainId": 8,
+    "stem": "A community forum stores comments and later shows them on a profile page. A comment contains markup. Other members' browsers treat that markup as page code and run it in their own sessions. Which response addresses the defect?",
+    "choices": [
+      "Disable transport protection so the markup cannot travel in encrypted form.",
+      "Ask members to avoid punctuation, and enforce the request with a banner on the compose page.",
+      "Encrypt the comment store with a disk key that the web server already knows.",
+      "Encode the comment when it is written into the page, and keep a content security policy as a backstop."
+    ],
+    "correctIndex": 3,
+    "explanation": "Cross-site scripting is untrusted content executing in someone else's browser. Encoding on the way out makes the browser show the comment as text. A content security policy limits what a missed page is allowed to run. Disk encryption, a banner, and removing transport protection do not change how the browser interprets the comment.",
+    "choiceRationales": [
+      "Removing transport protection exposes the session. It does not decide whether a stored comment is treated as code when the page is built.",
+      "A banner is not an enforcement control, and punctuation is not the defect. The page must not treat comments as instructions.",
+      "Disk encryption can help if the media is stolen. The server decrypts before rendering, so the browser may still run the comment.",
+      "Output encoding makes the comment display as text, and a content security policy is the backstop when a template forgets to encode."
+    ]
+  },
+  {
+    "id": "d8-005",
+    "domainId": 8,
+    "stem": "A billing screen hides the refund action from clerks. A clerk who resubmits a refund request seen in a supervisor's history still succeeds, as long as the clerk is logged in. The request names the customer's account. Quality says the screen is correct because the action is hidden. What is the defect?",
+    "choices": [
+      "Broken access control. The server must authorize the refund and that account on every request. Hiding the action is not a control.",
+      "A missing disk-encryption key on the clerk's workstation.",
+      "Injection, because the account value in the request happens to be a number.",
+      "A content security policy that is too strict for clerk browsers."
+    ],
+    "correctIndex": 0,
+    "explanation": "Broken access control shows up when the server trusts the screen. Every request, including one that names an object directly, needs a server-side check that this caller may do this action to this account. The hidden action is a convenience. The history example shows the browser is not the authority.",
+    "choiceRationales": [
+      "The refund succeeded for a caller the screen had already decided should not see it. The server has to authorize that action on that account.",
+      "Workstation disk encryption would not inspect a refund request. The application allowed the request, which is an authorization miss, not a lost key.",
+      "A number in a request is not automatically injection, which would mean the value was treated as a query or a command. Here the server failed to check permission.",
+      "A content security policy constrains what a page may load and run. It does not decide whether a clerk may refund an account."
+    ]
+  },
+  {
+    "id": "d8-006",
+    "domainId": 8,
+    "stem": "A registration service stores customer passwords so support can read them back when a caller is stuck. The column is encrypted with a key the application holds, and the design note calls that hashing. A reviewer disagrees. What should replace this design?",
+    "choices": [
+      "Keep reversible encryption, but paste the key into a source comment so more people can recover a password during an outage.",
+      "Store a slow salted hash. Support resets a forgotten password instead of reading it back.",
+      "Keep the password in plaintext, but only inside the application log, which has an access list.",
+      "Reverse the letters of the password so a quick glance does not reveal it."
+    ],
+    "correctIndex": 1,
+    "explanation": "Passwords are verified with a slow salted hash, not by decrypting a stored secret. Encryption is reversible by whoever holds the key, which is why support can read the password today, and that capability should not exist. A reset flow replaces the read-it-back feature. A log is a particularly bad place for a password.",
+    "choiceRationales": [
+      "Putting the key in source control makes the reversible store easier to abuse. More people who can recover customer passwords is the opposite of the control.",
+      "A slow salted hash is not something support can turn back into the password. Forgotten passwords are reset, not revealed.",
+      "A log is not a password store, and plaintext fails even behind an access list. Logs are copied and retained in places that list does not follow.",
+      "Letter reversal is a disguise a person can undo immediately. It is not a salt and it is not a slow hash."
+    ]
+  },
+  {
+    "id": "d8-007",
+    "domainId": 8,
+    "stem": "A new analytics store is created from a template. The template leaves a default admin login in place, lets any internet address list objects, returns full error detail to browsers, and turns on a sample dashboard nobody requested. The team says application code review passed, so the store is fine. What class of problem remains?",
+    "choices": [
+      "Broken cryptography, because a detailed error page is a form of encryption.",
+      "Only a missing content security policy on the sample dashboard.",
+      "Misconfiguration: default credentials, open storage, verbose production errors, and a feature that is not needed.",
+      "A missing threat model, which is the same artifact as a cloud template."
+    ],
+    "correctIndex": 2,
+    "explanation": "Misconfiguration is the deployed shape of the system, not a line a code review necessarily saw. Default logins, world-listable storage, detailed errors in production, and unused features each expand who can act and what they can learn. Passing a code review does not configure the store.",
+    "choiceRationales": [
+      "A detailed error is a disclosure of internals, not cryptography. The fix is to stop sending that detail to browsers.",
+      "A content security policy does not remove a default login, close a public listing, or turn off a feature you do not need.",
+      "Each item left on by the template is misconfiguration. Remove the default login, close the listing, quiet the errors, and drop the unused dashboard.",
+      "A threat model reasons about assets, actors, and boundaries, while a template is only a configuration source. A template can still ship insecure defaults after a good model."
+    ]
+  },
+  {
+    "id": "d8-008",
+    "domainId": 8,
+    "stem": "A dependency scan lists forty libraries in a shipping service. Several are marked review only because a newer version exists. The list does not say whether the service calls the affected code, and the build file floats to whatever is newest. The release manager wants either to stop every such release or to ignore the list. What is the sound use of it?",
+    "choices": [
+      "Ignore the list. If the service compiled, the components are acceptable.",
+      "Block every release that contains any library, because components are untrusted as a class.",
+      "Replace the scan with a verbal promise from the person who copied the library files into the tree.",
+      "Pin the versions you ship, treat the inventory as a queue, and decide reachability separately from the mere presence of a library."
+    ],
+    "correctIndex": 3,
+    "explanation": "Knowing the components you ship starts with pinned versions so a floating tag cannot change the product overnight. A scanner inventory is a list to triage, not by itself a ruling that the service is exploitable or that the release must stop. Someone still decides whether the flagged condition is reachable and what the due date is.",
+    "choiceRationales": [
+      "Compilation shows the build resolved something. It does not pin what that something was, and it does not say whether a flagged library matters.",
+      "A modern service is not shipped with zero libraries. The control is to know which ones, at which versions, not to ban dependencies as a class.",
+      "A verbal promise does not name versions and cannot be rechecked next week. The inventory has to live with the build.",
+      "Pinned versions make the inventory real, and the scan feeds a decision. Presence on a list is not a conclusion that this service can be abused through that library."
+    ]
+  },
+  {
+    "id": "d8-009",
+    "domainId": 8,
+    "stem": "The release pipeline builds the clinic portal and publishes the artifact production runs. Several engineers can edit the pipeline with no review, and production does not check a signature. Last month an unreviewed edit changed the build steps. What does a pipeline other people cannot silently change require?",
+    "choices": [
+      "Reviewed pipeline changes, plus signed artifacts that production actually checks.",
+      "A zip password mailed in the same message as the artifact.",
+      "Permission for anyone to edit the pipeline if the file name contains the word release.",
+      "No pipeline at all, with each release compiled on a laptop that keeps no record of the steps."
+    ],
+    "correctIndex": 0,
+    "explanation": "Signed artifacts let production check that the bits are the bits the pipeline produced. That check is hollow if people can silently alter the pipeline that produces them. The pair is a change-controlled pipeline and a signature production verifies. A mailed password, a file name, and an unrecorded laptop build provide neither property.",
+    "choiceRationales": [
+      "Review on the pipeline stops silent edits, and a signature production verifies ties the running artifact to that pipeline.",
+      "A password mailed with the file is shared knowledge, not a signature. Anyone who sees the message can produce a matching archive.",
+      "A word in a file name is not access control. The failure here is that unreviewed edits were possible.",
+      "An unrecorded laptop build removes the source of trust entirely. Production would have nothing reliable to check."
+    ]
+  },
+  {
+    "id": "d8-010",
+    "domainId": 8,
+    "stem": "A team wants to keep only one kind of review. Static review has been flagging risky patterns in code, while a scan of the running test site has been finding settings that exist only in the deployed configuration. A library list shows an outdated component the scanners do not execute, and a design argument remains about whether the refund decision belongs in the client. Which statement is accurate?",
+    "choices": [
+      "Static review sees runtime configuration, so the dynamic scan is redundant and can be retired.",
+      "Static review misses runtime configuration, dynamic review misses paths it did not exercise, a library list is an inventory, and manual review can catch a design issue tools do not name.",
+      "A library list proves the outdated component is reachable, so the other reviews no longer add information.",
+      "Manual review is only for spelling, because tools already understand whether a design decision is sound."
+    ],
+    "correctIndex": 1,
+    "explanation": "SAST reads code without running it, so a production-only setting is invisible to it. DAST sees a running app and only the routes it actually hits. Dependency review names libraries and does not by itself prove a flaw is reachable. People can still catch a decision, such as a refund rule left in the client, that the tools are not guaranteed to name.",
+    "choiceRationales": [
+      "Static review does not execute the deployed environment. A configuration that appears only at runtime can pass it, which is why the dynamic scan is not redundant.",
+      "Each method has a blind spot, so the team needs the set aimed at what each one can see rather than a single favorite.",
+      "An inventory entry is not a reachability proof. Treating it as one discards both the design question and the runtime question.",
+      "Manual review is how you challenge a design the tools have no name for, such as an authorization decision left in the client. Spelling is incidental."
+    ]
+  },
+  {
+    "id": "d8-011",
+    "domainId": 8,
+    "stem": "A developer commits a cloud token so a test script runs on a new laptop. The commit reaches the main branch and is cloned by the team. A later commit deletes the line, and the developer says the problem is gone because the latest file no longer shows the token. What still has to happen?",
+    "choices": [
+      "Nothing further. Deleting the line removes the token from history and from every clone.",
+      "Rename the repository so older clones can no longer authenticate.",
+      "Rotate the token. Treat history, clones, and backups as places the secret has already been.",
+      "Encrypt the developer's laptop and leave the token active, because the deleting commit shows good intent."
+    ],
+    "correctIndex": 2,
+    "explanation": "Secrets do not belong in source control. Removing the line from the latest file does not remove it from history or from machines that already pulled it. The token has to be rotated so those copies stop working. A rename or encrypting one laptop does not invalidate a credential that has already spread.",
+    "choiceRationales": [
+      "The later commit hides the line from a casual look at the latest file, but history and clones still contain it. Deletion is not rotation.",
+      "The token, not the repository name, is what grants access. Existing clones keep the value regardless of a rename.",
+      "The safe assumption is that the secret left inside the repository. Rotating it makes the leaked value useless.",
+      "Encrypting one laptop does not touch clones already elsewhere, and good intent does not expire a token. The token has to be replaced."
+    ]
+  },
+  {
+    "id": "d8-012",
+    "domainId": 8,
+    "stem": "To reproduce a bug, an engineer copies a full production customer database into the shared development environment. Every contractor on the project can reach that environment, logging is verbose, and people take snapshots onto laptops. The engineer calls it efficient and urgent. What rule does the copy break?",
+    "choices": [
+      "The rule that development must use the same host name as production.",
+      "The rule that test data must be larger than production so performance looks worse than real life.",
+      "The rule that contractors are not allowed to use laptops on this project.",
+      "Dev, test, and production stay separate. Production data in a development environment is a data-handling failure."
+    ],
+    "correctIndex": 3,
+    "explanation": "Environments stay separate so a loose development network is not suddenly holding real customer data. Urgency does not reclassify that data. The sound path is a sanitized or synthetic set that still reproduces the bug, in an environment whose access matches the sensitivity. A shared host name or a laptop ban does not state the rule that broke.",
+    "choiceRationales": [
+      "Host names are an operational detail. Matching production's name in development would create its own confusion, but it is not the rule this copy broke.",
+      "There is no sound rule that test data must exceed production. Size is not the question of whether real customer rows belong in development.",
+      "Contractors can use managed laptops under a real policy. The failure is placing production data where the development access model was not built to hold it.",
+      "The environments are separate for this reason. A full customer copy in shared development, especially one that lands on laptops, is a data-handling failure even when the bug is real."
+    ]
+  },
+  {
+    "id": "d8-013",
+    "domainId": 8,
+    "stem": "A partner API checks a client credential and then returns whatever account identifier the caller supplies. Logging shows the partner's real identity. The team says the API is authorized because it is authenticated. A tester from that partner reads another customer's orders. What is missing?",
+    "choices": [
+      "Authorization of the specific object. A valid caller is not allowed to read every account.",
+      "A slow password hash applied to the account identifier.",
+      "Disk encryption on the API server, which would have blocked the tester.",
+      "Removal of credentials so the API is easier for partners to call."
+    ],
+    "correctIndex": 0,
+    "explanation": "APIs need both checks: authentication answers who is calling, and authorization answers whether this caller may have this object. A strong client credential with no object check is how one partner reads another's orders. Hashing the identifier, encrypting the disk, or deleting credentials does not make that decision.",
+    "choiceRationales": [
+      "The tester was a real, authenticated partner and still received someone else's orders. The server never authorized the object named in the request.",
+      "Account identifiers are not passwords. Hashing them would break lookup and would not answer whether this partner may see this account.",
+      "Disk encryption protects media if the server is carried off. It does not inspect a request the application itself chose to answer.",
+      "Removing credentials drops the authentication this API already does. The gap is the missing per-object decision."
+    ]
+  },
+  {
+    "id": "d8-014",
+    "domainId": 8,
+    "stem": "A payments service logs each checkout so fraud review can reconstruct the session. The line includes the customer's password, the full card number, and whether authorization succeeded. The standard says security events belong in the log. A developer says the line complies because the action is security-relevant. What change fits the standard?",
+    "choices": [
+      "Drop logging entirely so no sensitive value can ever appear in a file.",
+      "Keep the security event and drop the password and the full card number.",
+      "Encrypt the password into the log using a key stored on the same line.",
+      "Keep the full card number and remove only the password, because a card in a log is harmless if the outcome is present."
+    ],
+    "correctIndex": 1,
+    "explanation": "Logs should record security events: who acted, what they attempted, and how it ended. They must not become a second copy of secrets or full payment card numbers, which then spread into log tools and backups. Stopping all logging blinds fraud review. Putting a key on the same line, or keeping the card while dropping only the password, still leaves data the log should not hold.",
+    "choiceRationales": [
+      "A silent service cannot support fraud review or an incident timeline. The standard asks for the security event, not for an empty file.",
+      "The event stays useful without the two values the log is not allowed to keep. Reviewers can still see the attempt and the result.",
+      "A key sitting beside the protected value is not protection. The password does not belong in the log in a form that can be turned back into the password.",
+      "The standard excludes both the password and the full card number. Keeping the card reverses the rule rather than meeting it."
+    ]
+  },
+  {
+    "id": "d8-015",
+    "domainId": 8,
+    "stem": "A clinic will buy a scheduling product instead of building one. The demo looks finished. Procurement asks what security still needs answered before signature, since the clinic will not write the code. Which questions are the point of that review?",
+    "choices": [
+      "Only the color of the screens, because purchased software leaves the clinic's security scope once a contract is signed.",
+      "Whether the vendor's sales office has a nicer lobby than the clinic, as a stand-in for operational maturity.",
+      "How updates arrive, what the clinic can do if the vendor disappears, and whether the clinic may test the product before relying on it.",
+      "A contract term that forbids every future update so the installed version can never change."
+    ],
+    "correctIndex": 2,
+    "explanation": "Bought software still enters the clinic's operations. The buyer needs the update path, a way to continue if the vendor is gone, and the right to test before real reliance. A signed contract does not answer those questions by itself. Refusing all updates freezes flaws in place, and the sales lobby is not a security property.",
+    "choiceRationales": [
+      "Purchase changes who writes the code, but it does not remove the need to understand updates, exit, and test rights. The product the clinic will run stays in scope.",
+      "The vendor's sales office says nothing about how a fix arrives or whether appointments can be recovered if the company closes.",
+      "Those three questions cover the ongoing trust: the update channel, the exit if the vendor vanishes, and the right to test before real reliance.",
+      "Blocking every update leaves the clinic unable to receive fixes. The useful question is how updates arrive and how they are checked, not whether change is forbidden."
+    ]
+  }
+]

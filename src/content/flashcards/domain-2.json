@@ -1,0 +1,62 @@
+[
+  {
+    "id": "d2-c01",
+    "domainId": 2,
+    "front": "Who classifies data, and who handles it?",
+    "back": "The owner classifies, based on harm.\nThe custodian applies storage, access, transmission, and disposal rules.\nA user does not become the owner by holding a copy."
+  },
+  {
+    "id": "d2-c02",
+    "domainId": 2,
+    "front": "What is labeling for?",
+    "back": "Labeling makes the classification visible where the asset is handled.\nA register entry nobody sees does not tell a traveler which rules apply.\nThe label is not a second classification. It shows the one you already made."
+  },
+  {
+    "id": "d2-c03",
+    "domainId": 2,
+    "front": "Rest, transit, and use. Why does one control fail to cover all three?",
+    "back": "Rest is stored. Transit is on a path. Use is while someone or something handles the value.\nDisk encryption does not wrap a cleartext console.\nTLS does not classify the file it delivered."
+  },
+  {
+    "id": "d2-c04",
+    "domainId": 2,
+    "front": "Why is keeping data forever a risk decision?",
+    "back": "Retention follows a purpose, then destruction.\nEvery extra month is more to lose, produce, and protect.\nCheap disk is not a reason to ignore the schedule."
+  },
+  {
+    "id": "d2-c05",
+    "domainId": 2,
+    "front": "Clear, purge, and destroy. Where does degaussing fit?",
+    "back": "Clear overwrites or logically sanitizes for ordinary reuse.\nPurge is meant to resist laboratory recovery.\nDestroy makes the media unusable.\nDegaussing is for magnetic media. It does not wipe an SSD."
+  },
+  {
+    "id": "d2-c06",
+    "domainId": 2,
+    "front": "What does minimization change on a signup form?",
+    "back": "Collect what the stated purpose needs.\nExtra identifiers add protection, correction, and destruction duties.\nShowing the field is notice, not a justification for the field."
+  },
+  {
+    "id": "d2-c07",
+    "domainId": 2,
+    "front": "Scoping versus tailoring a baseline?",
+    "back": "Scoping removes requirements that do not apply to this system.\nTailoring adjusts how an applicable requirement is met.\nInconvenience is neither. The baseline does not vanish."
+  },
+  {
+    "id": "d2-c08",
+    "domainId": 2,
+    "front": "Who owns data that a vendor hosts?",
+    "back": "The business that decides purpose and classification still owns it.\nThe vendor is a custodian or processor.\nThe contract has to require handling that matches the label, including return or destruction."
+  },
+  {
+    "id": "d2-c09",
+    "domainId": 2,
+    "front": "What controls still apply to public data?",
+    "back": "Public speaks to who may read it.\nIntegrity still matters. So does who may change it.\nA press archive the world can edit is not a harmless archive."
+  },
+  {
+    "id": "d2-c10",
+    "domainId": 2,
+    "front": "How should a backup be classified?",
+    "back": "The same as the data it can restore.\nA copy is not automatically public, and not automatically a level higher.\nEncryption is a handling method, not a lower label."
+  }
+]

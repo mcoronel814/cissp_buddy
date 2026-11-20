@@ -1,0 +1,344 @@
+[
+  {
+    "id": "d7-001",
+    "domainId": 7,
+    "stem": "A facilities alarm reports smoke in the records room of a regional clinic. The night supervisor sees that a failed badge reader is holding the fire door shut, and two staff members are still inside. The incident plan ranks life safety ahead of asset protection. What should the supervisor do first?",
+    "choices": [
+      "Get the people out, then call emergency services.",
+      "Keep the fire door locked so smoke stays in the records room until the fire crew arrives and decides.",
+      "Photograph the room for the insurance file before anyone moves a box or opens the door.",
+      "Power down the badge system from the security closet so its logs cannot be overwritten by the alarm."
+    ],
+    "correctIndex": 0,
+    "explanation": "People leave before records, logs, or door hardware are protected. A lock that traps occupants fails the first duty of operations, even when the same failure creates a property or evidence problem. Once the staff are out and emergency services are called, the plan can deal with the alarm, the door, and any later review.",
+    "choiceRationales": [
+      "Life safety outranks a lock, a photograph, and a log. The plan already puts egress first, and the supervisor is carrying that out.",
+      "Holding the door to limit smoke can trap the two people still inside. Smoke control is not a reason to block egress during an alarm.",
+      "Insurance photos can wait until people are safe. Stopping to document the room delays the only action that matters in the first minute.",
+      "Cutting power to the badge system is an unplanned change and may not even release the door. The immediate need is to get the staff out."
+    ]
+  },
+  {
+    "id": "d7-002",
+    "domainId": 7,
+    "stem": "A help-desk analyst reports that a payroll workstation is altering shared folders and showing a demand for payment. The on-call lead has not confirmed which process started it. Legal has said the machine may matter if the company brings a claim. The analyst wants to reimage the laptop immediately so payroll can work in the morning. What should the lead do?",
+    "choices": [
+      "Approve the reimage so the activity stops and payroll still meets tomorrow's cutoff without a longer outage.",
+      "Isolate the workstation from other systems and leave the disk intact until the evidence decision is recorded.",
+      "Let the analyst keep working on the machine so the lead can watch what it does next before choosing a response.",
+      "Have the analyst contact the payment demand and negotiate a short delay before anyone else is notified."
+    ],
+    "correctIndex": 1,
+    "explanation": "Containment does not require a finished diagnosis. Separating the host limits further damage while the disk remains available for whoever legal authorizes to examine it. Reimaging first destroys the record legal said might matter, and negotiating with the demanding party is outside the plan.",
+    "choiceRationales": [
+      "A rebuild can be the right recovery step later, but doing it first erases the disk legal asked to consider. Containment and a recorded evidence decision come before that rebuild.",
+      "Isolation stops the spread without a perfect root cause, and leaving the disk untouched respects the possible evidence hold.",
+      "Continued use keeps the path open to other shares and changes the state you might need later. Watching is not containment.",
+      "Security does not freelance contact with a demanding party. Whether anyone communicates or pays is a decision the plan assigns with legal and executives."
+    ]
+  },
+  {
+    "id": "d7-003",
+    "domainId": 7,
+    "stem": "A SOC analyst believes a finance contractor copied a customer mailing list to a personal cloud account. The analyst wants to pose as the contractor's manager in chat to confirm intent before writing anything down. The incident plan says suspected insider cases go to the duty manager, who brings in HR and legal before any interview or covert step. The export is a single non-regulated list. What is the right next step?",
+    "choices": [
+      "Run the covert chat, then hand HR a transcript if the contractor admits the copy.",
+      "Disable every contractor account in finance tonight so the situation cannot grow beyond one list.",
+      "Open the case with the duty manager and let HR and legal decide interviews and access changes.",
+      "Wait until the export includes regulated data, because the plan applies only after a formal breach determination."
+    ],
+    "correctIndex": 2,
+    "explanation": "Investigations that involve a person go through HR and legal. Security does not invent a covert conversation because it might produce a cleaner admission. The duty manager still opens the case. Waiting for regulated data is not a precondition for following the plan.",
+    "choiceRationales": [
+      "A covert chat is a freelance investigation. It can spoil the case and put the company outside its own HR process.",
+      "A broad account cutoff may later be a containment option, but it is wider than the reported export and it is not the analyst's call.",
+      "The plan already names who decides. The analyst reports the facts and does not test intent in secret or pick a sanction.",
+      "The plan covers suspected misuse of company data even when the file is not regulated. Waiting for a worse export lets a small case grow."
+    ]
+  },
+  {
+    "id": "d7-004",
+    "domainId": 7,
+    "stem": "Counsel asks security to hand a seized laptop to an outside reviewer. The laptop has stayed in a locked cabinet, and two people have signed that log. The reviewer will work from a copy and will not keep the original. What must the handoff capture so the copy's history stays defensible?",
+    "choices": [
+      "Only the reviewer's final opinion, because the cabinet log already explains the entire life of the laptop.",
+      "A screenshot of the desktop, offered as proof that nobody used the laptop after it was taken.",
+      "The contractor's statement that the laptop was company property, signed and attached to the cabinet log.",
+      "Who took the item, when, how it was protected from change, and a hash of the copy that was reviewed."
+    ],
+    "correctIndex": 3,
+    "explanation": "Chain of custody records possession and protection, not a conclusion about guilt. Each transfer names the person, the time, and how the item was kept from being altered. A hash of the working copy lets a later reader check that the copy reviewed is the copy that was prepared.",
+    "choiceRationales": [
+      "The cabinet log covers only the time in the cabinet. It does not document the transfer to the reviewer or the integrity of the copy the reviewer used.",
+      "A desktop image is not a custody record. It says little about who held the machine or whether the working copy later changed.",
+      "Who owns the hardware is a separate fact. It does not show each holder or whether the reviewed copy stayed intact.",
+      "Custody is who held the item, when, and how it was protected from change. A hash is the check that the reviewed copy remained intact."
+    ]
+  },
+  {
+    "id": "d7-005",
+    "domainId": 7,
+    "stem": "After a log platform upgrade, the operations manager shows a dashboard that groups failed logins, malware alerts, and firewall denies into single cases. The queue has grown for three weeks. Nobody is assigned to close or escalate items, because the team treated the correlation rules as the process. What is still missing?",
+    "choices": [
+      "A named owner for the alert queue, with a path to escalate cases the rules cannot close.",
+      "More correlation rules, on the view that the platform itself replaces a human queue once the grouping looks complete.",
+      "Turning the dashboard off until every log source is certified complete by the infrastructure team.",
+      "Console access for every employee so unanswered alerts can be crowd-sourced across the company."
+    ],
+    "correctIndex": 0,
+    "explanation": "A SIEM correlates related events so an analyst sees one case instead of dozens of lines. Correlation does not staff the queue, assign a due time, or decide which case becomes an incident. The missing piece is an owner and an escalation path.",
+    "choiceRationales": [
+      "Correlation only assembles the case. Someone still has to own the queue, work the items, and escalate what the rules cannot judge.",
+      "More rules can reduce noise, but they do not assign responsibility. A platform is not a substitute for the person accountable for the queue.",
+      "Incomplete sources are a tuning problem. Shutting off visibility does not create an owner, and it hides the cases already waiting.",
+      "Broad console access spreads sensitive operational detail and still leaves no single owner. A crowd is not a queue process."
+    ]
+  },
+  {
+    "id": "d7-006",
+    "domainId": 7,
+    "stem": "A payment gateway certificate expires on a Saturday and card authorizations fail. The on-call engineer replaces the certificate, traffic recovers, and the engineer files nothing because the window was unplanned. On Monday the change board asks how to treat the work. What does a sound change practice require?",
+    "choices": [
+      "Treat the work as invisible, because production is healthy and a ticket would only create noise for the board.",
+      "Record the emergency change now and review it after the fact.",
+      "Put the expired certificate back so the work can be requested through the normal board before it is allowed to exist.",
+      "Freeze all certificate work for a quarter so the missed window is not repeated by any other team."
+    ],
+    "correctIndex": 1,
+    "explanation": "Emergency changes are still changes. Request, assess, approve, implement, verify, and back out can be compressed, but the record and the later review are not optional. Reversing a working fix to satisfy a form recreates the outage. A freeze does not document what happened.",
+    "choiceRationales": [
+      "A healthy system does not erase an unplanned production change. Without a record, the next person cannot see what was replaced or how to back it out.",
+      "An emergency change still gets a record and a review after the fact. That review checks side effects and improves the next planned renewal.",
+      "Restoring the expired certificate returns the outage so a form can be filled in a preferred order. The emergency path is to restore service, then document and review.",
+      "A freeze does not assess this change, verify it, or leave a back-out note. Discipline here is a record, not a ban on the next renewal."
+    ]
+  },
+  {
+    "id": "d7-007",
+    "domainId": 7,
+    "stem": "A scan flags a library flaw on a warehouse scheduling server. The vendor patch is six weeks away. The system owner wants to mark the item accepted in the tool and move on, with no named acceptor and no other reduction in exposure. Policy says every finding has an owner and a due date. What should happen instead?",
+    "choices": [
+      "Close the finding, because a patch that does not exist yet cannot remain an open risk on the queue.",
+      "Assign the finding to the scanner vendor, since that vendor's tool is what created the ticket in the first place.",
+      "Keep an owner and a due date, and if the fix waits, record a risk acceptance and a compensating control when one is practical.",
+      "Remove the server from the network until the patch ships, no matter what that does to warehouse operations."
+    ],
+    "correctIndex": 2,
+    "explanation": "A vulnerability queue is a managed list, not a scanner dump. A delay is allowed when the business accepts the risk in writing and, where practical, something else reduces exposure until the patch lands. Closing the item because the patch is late hides the risk. The scanner vendor does not own the server.",
+    "choiceRationales": [
+      "The flaw exists whether or not a patch is on a calendar. Closing the row pretends the due date was met.",
+      "The tool reported the condition, but the system owner or a named delegate owns the decision and the date. The scanner vendor does not accept risk for this warehouse.",
+      "Owners and due dates stay in place. A delay is an explicit acceptance, with a compensating control when one is practical, not a silent close.",
+      "Disconnecting the server might fit a severe exposed flaw, but it is not automatic for every delayed patch. Impact and acceptance are recorded against the queue item."
+    ]
+  },
+  {
+    "id": "d7-008",
+    "domainId": 7,
+    "stem": "A finance director says the nightly backup is enough because the job has reported success for a year. Every copy sits on the same online, domain-joined file server the job writes to. Nobody has restored a payroll file since the job was created. Encryption of online systems is on the risk register. What is the operational gap?",
+    "choices": [
+      "There is no gap, because a year of successful job logs is itself proof that a restore would work.",
+      "A second folder on that same server would meet the need for a copy an attacker cannot alter.",
+      "Backups should stop until an outside consultant designs a perfect long-term archive.",
+      "Keep more than one copy, including one offline or immutable, and perform a real restore test."
+    ],
+    "correctIndex": 3,
+    "explanation": "A successful backup job shows that files were written, not that they can be restored, and not that an attacker who encrypts online systems will miss them. Operations wants more than one copy, at least one of which is offline or immutable, and a restore someone has actually performed. An untested backup is a hope.",
+    "choiceRationales": [
+      "A green job log is not a restore. Until someone brings a file back and checks it, the organization has a copy procedure, not evidence it works.",
+      "A second folder on the same online server is still one failure domain. One administrative compromise can reach both copies.",
+      "Stopping backups removes the only copy you have. The gap is copy design and a tested restore, not a pause.",
+      "Resilience here is multiple copies, a copy the attacker does not take along with production, and a restore test rather than a year of green checkmarks."
+    ]
+  },
+  {
+    "id": "d7-009",
+    "domainId": 7,
+    "stem": "A membership co-op can lose at most one hour of registration data and must take new members again within eight hours of a site loss. Leadership wants the cheapest alternate site. A cold site would take days to equip. A warm site can be ready inside a day if data is already replicating, and a hot site would be ready in minutes at a cost the co-op will not accept. Which choice fits?",
+    "choices": [
+      "Select the warm site, because it can meet the eight-hour target at an accepted cost while replication is aimed at the one-hour data loss.",
+      "Select the cold site, because the lowest price outranks a restore target whenever leadership asks for the cheapest option on the market.",
+      "Select the hot site, because an availability decision is correct only when it buys the fastest recovery regardless of cost or the stated target.",
+      "Skip an alternate site and rely on the one-hour data target alone, since protecting data is the same thing as resuming operations."
+    ],
+    "correctIndex": 0,
+    "explanation": "RPO is how much data the business can afford to lose, here one hour, and RTO is how long it can wait to operate again, here eight hours. The business sets both. Warm meets the eight-hour clock without buying a hot site the co-op will not pay for, while cold misses the clock.",
+    "choiceRationales": [
+      "The warm option satisfies the eight-hour RTO at an accepted cost, with replication aimed at the one-hour RPO. Hot is faster than required and outside the budget.",
+      "Cheapest is not the rule. A cold site that takes days misses the restore target the business already set.",
+      "Hot fits when the RTO is very short and the cost is accepted. Buying it by reflex ignores the eight-hour target and the budget.",
+      "RPO does not restore a site. Data-loss tolerance and time to operate are different numbers, and both have to be met."
+    ]
+  },
+  {
+    "id": "d7-010",
+    "domainId": 7,
+    "stem": "The continuity lead spends three hours with managers discussing who would declare a move to the alternate office. Decisions are written down. The lead tells the board the company has proved it can meet a four-hour RTO. No systems were started at the other site. What did the exercise actually show?",
+    "choices": [
+      "The four-hour RTO was met, because the discussion itself finished in three hours and the minutes were complete.",
+      "Managers practiced decisions. The session did not show that the other site can run, so it did not prove the RTO.",
+      "A discussion equals a failover test when the attendance sheet is signed by every manager who spoke.",
+      "The RTO should be rewritten to three hours, matching the length of the meeting that just occurred."
+    ],
+    "correctIndex": 1,
+    "explanation": "A tabletop exercises decisions: who declares, who calls, and in what order. A failover test shows the other site actually comes up and can do the work. Finishing a meeting inside the RTO window does not mean systems and data were restored inside that window.",
+    "choiceRationales": [
+      "The three hours were discussion time, not restoration time. An RTO is met by running the service, not by ending a meeting.",
+      "The session tested judgment and roles. Only a failover, or an equivalent live run, shows the alternate site runs inside the RTO.",
+      "Signed minutes make the decisions auditable. They do not start systems, move traffic, or measure a restore.",
+      "The business sets the RTO. An exercise does not quietly rewrite it to match how long people sat in a room."
+    ]
+  },
+  {
+    "id": "d7-011",
+    "domainId": 7,
+    "stem": "A reporter calls the service desk during a customer-data incident and asks whether names were taken. An agent who has seen the incident channel gives a partial account that later proves wrong. Executives learn about the quote from the evening news. The plan names a short list of people who may speak outside the company. What failed?",
+    "choices": [
+      "The reporter placed the call to the service desk instead of asking the switchboard for an executive.",
+      "The agent should have invented a calmer version of events so the published quote would age more gracefully.",
+      "Someone outside the named spokesperson list spoke for the company.",
+      "The plan should have banned every public comment for the life of any incident, including comments by the named speakers."
+    ],
+    "correctIndex": 2,
+    "explanation": "The plan names who may speak so customers and others hear one accurate account. A partial early quote from outside that list becomes the story even after it is corrected. The rule is not silence forever. It is a designated speaker using approved facts.",
+    "choiceRationales": [
+      "Reporters call whoever answers. The control is internal: staff route media questions to the people the plan names.",
+      "Inventing a softer story is still an unauthorized statement, and it adds a falsehood the company will have to correct.",
+      "The plan already named the speakers. The failure is that an agent outside that list gave a public account.",
+      "The plan exists so the company can speak, through the right person, when it should. A total ban leaves rumor as the only public record."
+    ]
+  },
+  {
+    "id": "d7-012",
+    "domainId": 7,
+    "stem": "An online booking service slows every Friday afternoon. CPU and connection counts climb until checkout times out, then recover after the rush. There is no attack indicator and no failed change from that morning. Leadership calls it a security incident only after customers complain. What control is actually missing?",
+    "choices": [
+      "A new firewall rule, on the theory that a timeout is always evidence of an intrusion that filtering will stop.",
+      "An immediate rewrite of the booking application before anyone measures the Friday peak.",
+      "Disabling the performance alerts so the on-call rotation is not disturbed by an ordinary weekly rush.",
+      "Capacity monitoring with thresholds and a response, because running out of room is an availability failure."
+    ],
+    "correctIndex": 3,
+    "explanation": "Availability includes having enough capacity for the load you actually get. Watching CPU, connections, and checkout time, then acting before the timeout, is an operations control. A firewall rule does not add capacity, and silencing alerts hides the trend that predicts the next Friday.",
+    "choiceRationales": [
+      "Nothing in the pattern indicates an intrusion. Treating every slowdown as an attack aims the team at the wrong control and leaves the load untouched.",
+      "A rewrite might help later. The missing control is visibility and a response to a known peak, which does not require a rebuild to start.",
+      "Silencing the signal makes the next peak a surprise. Monitoring is how operations sees the shortage early enough to add capacity or shed load on purpose.",
+      "Capacity is part of keeping the service up. Thresholds and a planned response turn a repeating Friday failure into a managed load problem."
+    ]
+  },
+  {
+    "id": "d7-013",
+    "domainId": 7,
+    "stem": "Six weeks after a contained mail-gateway outage, the same bad change happens again. The first event was identified, contained, cleaned up, and restored the same day. Nobody wrote after-action notes, and the change checklist was not updated. Which part of the cycle was skipped, and why does that matter?",
+    "choices": [
+      "The learn step. Without it, the organization repeats a failure it already paid to understand.",
+      "The identify step. A repeat means the first event was never a real incident and should be deleted from the record.",
+      "Containment. Restoring service the same day proves the team moved too quickly to have contained anything.",
+      "Eradication. Putting the gateway back into service is the same activity as removing the cause and updating the checklist."
+    ],
+    "correctIndex": 0,
+    "explanation": "The cycle runs prepare, identify, contain, eradicate, recover, and learn. Recovery puts the service back. Learning changes the checklist, the detection, or the training so the same path is harder next time. Skipping the write-up leaves the conditions in place, which is why the second outage looks like the first.",
+    "choiceRationales": [
+      "The technical steps happened and the lesson was not captured. Learning is what turns a closed incident into a changed procedure.",
+      "A second event does not erase the first, and identify already happened. The failure is that nothing durable changed afterward.",
+      "Same-day restoration can be good recovery. Speed does not prove containment was skipped, and it does not replace a lessons review.",
+      "Eradication removes the cause and recovery restores service. Updating the checklist so the bad change cannot sail through again is the learn step."
+    ]
+  },
+  {
+    "id": "d7-014",
+    "domainId": 7,
+    "stem": "A branch manager finds a shared PC showing another customer's record and wants it wiped and reissued before Monday. The customer has already complained to a regulator. The security duty officer is on the phone. The plan says preservation, when an outside review is likely, sits with legal advised by the duty officer. What should the duty officer tell the manager?",
+    "choices": [
+      "Wipe the PC. Once the screen has been seen, customer confidence matters more than anything left on the disk.",
+      "Do not wipe it yet. Isolate the PC and let legal make the preservation call.",
+      "Have the manager copy interesting files to a removable drive and then wipe the PC so Monday still looks normal.",
+      "Leave the PC in daily use so the branch can watch whether the other customer's record appears again."
+    ],
+    "correctIndex": 1,
+    "explanation": "When legal or a regulator may need the machine, the duty officer does not authorize a wipe to make the branch look tidy. Isolation limits further use while legal decides whether the disk stays intact. An ad hoc copy onto removable media is uncontrolled handling, and continued use changes the machine.",
+    "choiceRationales": [
+      "Appearance is not the preservation standard. A wipe before legal decides can destroy what an outside reviewer will ask for.",
+      "Impact has crossed into an external complaint. The plan assigns the keep-or-wipe decision to legal, and isolation contains the PC without destroying the disk.",
+      "An ad hoc copy is not a custody process, and the wipe that follows still destroys the original before the people authorized to decide have spoken.",
+      "Leaving the PC in service continues the exposure and lets ordinary use overwrite what might need to be shown later."
+    ]
+  },
+  {
+    "id": "d7-015",
+    "domainId": 7,
+    "stem": "A firewall change was requested, assessed, and approved for Tuesday night. After implementation, remote clinics cannot reach imaging. The engineer says the window is closed, so the rule must stay until the next board meeting. The request already contains a ten-minute back-out. What should operations do?",
+    "choices": [
+      "Leave the rule in place so an approved change is not undone without a fresh board slot next month.",
+      "Delete the entire firewall policy and rebuild it from memory before the clinics open.",
+      "Run the documented back-out, verify clinic access, and record the result on the same change.",
+      "Wait for users to invent a workaround and close the change as successful because it was approved."
+    ],
+    "correctIndex": 2,
+    "explanation": "Approval is not the end of the change path. After implementation the team verifies the outcome, and if verification fails, the written back-out returns the environment to a known state as part of the same change. Rebuilding a policy from memory is a second, larger change. A prior approval does not make a broken clinic path acceptable.",
+    "choiceRationales": [
+      "The board approved a change that included a back-out for this case. Refusing to use it turns a short recovery into an extended outage.",
+      "Removing the whole policy is not the assessed back-out. It widens the impact and skips the verify step already written on the request.",
+      "Verify follows implement. The back-out on the request is how you return to a known state when verification fails, and the record stays with the change.",
+      "User workarounds hide a failed verification. Closing the change as successful would be inaccurate and would leave imaging broken."
+    ]
+  },
+  {
+    "id": "d7-016",
+    "domainId": 7,
+    "stem": "A new plant opens with a copied incident plan from headquarters. It still lists a retired on-call vendor, a phone bridge that was shut down, and a war room in another state. During a power event the local lead loses forty minutes finding a living contact. Which phase was weak?",
+    "choices": [
+      "Eradication, because the power event was never deleted from the plant's timeline after service returned.",
+      "Recovery, because any delay at all is defined as a missed recovery-time target no matter what the business set.",
+      "Identification, because a plan should stay unread until the technical cause is already known.",
+      "Preparation. A plan with dead contacts and a room you cannot use is not ready when the clock starts."
+    ],
+    "correctIndex": 3,
+    "explanation": "Preparation is the work done before the event: current contacts, a way to assemble, access to the plan, and roles people have actually seen. Identification cannot start cleanly if the lead is hunting a disconnected bridge. This failure happened because the plan was a stale copy, not because recovery math was applied to a phone search.",
+    "choiceRationales": [
+      "Eradication removes a cause from an environment. A stale contact list is a readiness failure, not something you delete from a timeline after the fact.",
+      "Forty minutes of hunting a bridge is wasted preparation, not a measurement of how fast the plant was restored. An RTO is not a ban on every delay.",
+      "The plan is what lets people identify, contain, and call the right roles under pressure. Waiting until the cause is known to discover that the plan is dead leaves the lead alone.",
+      "Preparation means the plan works on the day you need it. Retired vendors, a dead bridge, and a distant war room show this copy was never made local or current."
+    ]
+  },
+  {
+    "id": "d7-017",
+    "domainId": 7,
+    "stem": "Log review shows a nurse opened a neighbor's chart with no care relationship. Privacy and HR are already assigned under the plan. A security analyst wants to disable the nurse's access and send a written reprimand tonight so the message is immediate. The analyst does not supervise the nurse. What is the analyst's proper role?",
+    "choices": [
+      "Preserve the access record for HR and privacy, and leave employment action and further account decisions to those owners.",
+      "Issue the reprimand, because whoever can see the log owns discipline for anyone who appears in it.",
+      "Delete the chart-access record so the neighbor is not embarrassed if the story spreads inside the hospital.",
+      "Post the nurse's name in the department channel so the rest of the staff treats it as a warning."
+    ],
+    "correctIndex": 0,
+    "explanation": "When the subject is a person, HR and privacy own the employment path. Security protects the record those owners need and carries out access changes they authorize. Discipline and public shaming sit outside that job and can damage both the person and the case.",
+    "choiceRationales": [
+      "The plan already assigned HR and privacy. The analyst supports them with a preserved record and does not invent a sanction.",
+      "Being able to read a log is not the authority to reprimand an employee. Employment action sits with HR and the person's management, with privacy involved because this is a chart.",
+      "Deleting the access record destroys the fact HR and privacy need. It also looks like concealment if a later reviewer asks what happened.",
+      "Naming the nurse in a channel is a public sanction with no process. It spreads sensitive context and bypasses the people the plan named."
+    ]
+  },
+  {
+    "id": "d7-018",
+    "domainId": 7,
+    "stem": "A peer hospital lost both its file server and the cloud folder that stayed in sync with it. This hospital's IT lead wants the same sync product as the resilience plan. The client runs with a powerful domain token and keeps every version online. The lead calls the other city an offline copy. What is the gap?",
+    "choices": [
+      "There is no gap, because storing the copy in another city makes it immutable by definition.",
+      "The extra copy is still online and writable by the same kind of administrative credential, so it is not offline or immutable.",
+      "Backups can be skipped entirely if the hospital is willing to describe its data-loss tolerance as multi-day without writing that down.",
+      "The only acceptable fix is to abandon remote storage as a class and keep every future copy in the same building as the file server."
+    ],
+    "correctIndex": 1,
+    "explanation": "Geography is not immutability. A sync target that an administrative token can encrypt or delete sits in the same blast radius as the file server. An offline or immutable copy is one the attacker does not reach with the credentials that just took production. Remote storage can still be part of a sound design when that separation exists and restores are tested.",
+    "choiceRationales": [
+      "Distance does not stop a credential that is allowed to write to both places. Immutable means that same path cannot alter or delete the copy.",
+      "The proposed copy stays online and is writable by a powerful token. That fails the need for a copy an attacker will not take along with production.",
+      "A long data-loss window, even if accepted in writing, does not protect the copies you keep. This proposal has not stated that acceptance anyway.",
+      "Remote storage can be sound if a copy is unreachable from the production admin path and restores are tested. The mistake is the sync design, not the fact of a remote location."
+    ]
+  }
+]
