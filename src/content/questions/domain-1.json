@@ -2,6 +2,7 @@
   {
     "id": "d1-001",
     "domainId": 1,
+    "sectionId": "governance-documents",
     "stem": "A new regional office is opening, and the local director wants a one-page note that tells staff which Wi-Fi they may use and which file share is forbidden. The security manager is asked which kind of document that note actually is, and which document should have settled the rule first. What is the right structure?",
     "choices": [
       "The binding intent belongs in a policy. A standard then states the required networks and shares. A procedure is the steps for joining them. A guideline would only recommend.",
@@ -21,6 +22,7 @@
   {
     "id": "d1-002",
     "domainId": 1,
+    "sectionId": "risk-in-numbers",
     "stem": "A warehouse values finished goods at $80,000. A roof leak would destroy half of them, and the facilities lead expects that kind of leak once every 10 years. A vendor offers monitoring for $6,000 a year and says it removes the risk. The finance partner wants a quantitative recommendation before any contract. What should the security manager say?",
     "choices": [
       "Buy it. The asset is worth $80,000, which is more than $6,000, so the control pays for itself.",
@@ -40,6 +42,7 @@
   {
     "id": "d1-003",
     "domainId": 1,
+    "sectionId": "risk-in-numbers",
     "stem": "A clinic's imaging archive is valued at $250,000. The disaster lead estimates that a storage-room fire would destroy 40 percent of the archive. She asks for the single-loss figure to put in the risk register before anyone discusses how often fires happen. Which figure is the single loss, and which mistake should the manager stop?",
     "choices": [
       "The single loss is $250,000, because exposure factor is only used when you compute a yearly number.",
@@ -59,6 +62,7 @@
   {
     "id": "d1-004",
     "domainId": 1,
+    "sectionId": "treating-risk",
     "stem": "A product launch would leave customer data exposed beyond the level the risk committee has said it will accept. The engineering director wants to ship Friday and writes in chat that security can accept the gap because the board wants the date. No committee record exists. What should the security manager require before the launch?",
     "choices": [
       "Ship, and let the next annual audit decide whether the gap was real.",
@@ -78,6 +82,7 @@
   {
     "id": "d1-005",
     "domainId": 1,
+    "sectionId": "treating-risk",
     "stem": "Finance offers to bind a cyber insurance policy so a customer portal can launch before the unfinished access review. The residual risk is still above appetite. The CFO says the premium means the risk has been handled. How should the security manager describe what the policy does and does not do?",
     "choices": [
       "Insurance can transfer some financial impact. It does not by itself reduce likelihood, and it is not a recorded acceptance of a risk that still sits above appetite.",
@@ -97,6 +102,7 @@
   {
     "id": "d1-006",
     "domainId": 1,
+    "sectionId": "treating-risk",
     "stem": "A business unit wants to collect government ID numbers for a marketing draw. Legal and security both say the company has no process that can protect that data, and no customer need that requires it. The unit asks which treatment fits. What should the manager recommend?",
     "choices": [
       "Accept the collection and buy a larger storage volume so the files are less likely to fill a disk.",
@@ -116,6 +122,7 @@
   {
     "id": "d1-007",
     "domainId": 1,
+    "sectionId": "treating-risk",
     "stem": "A company must keep operating a payment process that regulators require. The process cannot be stopped, and the internal team cannot build the control this quarter. A qualified processor will run the process under a contract that makes them liable for their handling, while the company keeps ownership of the customer relationship. Which treatment is this?",
     "choices": [
       "Avoidance, because another company is now involved.",
@@ -135,6 +142,7 @@
   {
     "id": "d1-008",
     "domainId": 1,
+    "sectionId": "treating-risk",
     "stem": "After a company deploys encryption and tighter access on a file store, a director tells the board the risk is gone. The security manager is asked to correct the record. Which statement is accurate?",
     "choices": [
       "Residual risk is whatever the vendor's brochure lists as covered.",
@@ -154,6 +162,7 @@
   {
     "id": "d1-009",
     "domainId": 1,
+    "sectionId": "treating-risk",
     "stem": "A legacy billing platform cannot support the company's standard of unique admin accounts. Replacing it is eighteen months away. Auditors will ask what the company is doing in the meantime. Which answer describes a compensating control?",
     "choices": [
       "A monitored break-glass process, with a named owner and a review of every use, until the platform can enforce unique accounts.",
@@ -173,6 +182,7 @@
   {
     "id": "d1-010",
     "domainId": 1,
+    "sectionId": "what-the-domain-asks",
     "stem": "A manager wants a control that will stop unauthorized payroll changes before they post, and a second control that will notice if one gets through. The team keeps proposing cameras and warning banners. Which pair matches the two outcomes?",
     "choices": [
       "Two warning banners. Both are preventive because they mention the policy.",
@@ -192,6 +202,7 @@
   {
     "id": "d1-011",
     "domainId": 1,
+    "sectionId": "people-duty-care",
     "stem": "After a breach, the board asks whether leadership acted with due care, and whether the company practiced due diligence. The general counsel wants those phrases used precisely in the briefing. Which distinction should the security manager use?",
     "choices": [
       "The two phrases mean the same thing, so either one covers both the decision and the follow-through.",
@@ -211,6 +222,7 @@
   {
     "id": "d1-012",
     "domainId": 1,
+    "sectionId": "people-duty-care",
     "stem": "One engineer can create a vendor in the payment system, approve the vendor, and release the payment. The engineer is trusted and overworked. Leadership asks for the management control that addresses this design, not a tool brand. What should be required?",
     "choices": [
       "A longer password for that engineer, because the risk is authentication.",
@@ -230,6 +242,7 @@
   {
     "id": "d1-013",
     "domainId": 1,
+    "sectionId": "people-duty-care",
     "stem": "A payroll clerk has not taken time off in four years and refuses coverage, saying nobody else knows the job. Management considers that loyalty. The security manager is asked what risk the unused leave is hiding and which practice addresses it.",
     "choices": [
       "Mandatory vacation forces the work to be done by someone else for a stretch, which is when unauthorized or idiosyncratic activity tends to surface.",
@@ -249,6 +262,7 @@
   {
     "id": "d1-014",
     "domainId": 1,
+    "sectionId": "people-duty-care",
     "stem": "An administrator is terminated for cause at 4 p.m. The manager plans to collect the laptop tomorrow and remove access during next week's joiner-mover-leaver run. The security manager is pulled in. What should happen to access?",
     "choices": [
       "Wait for the weekly run so the removal is handled by the same workflow as ordinary departures.",
@@ -268,6 +282,7 @@
   {
     "id": "d1-015",
     "domainId": 1,
+    "sectionId": "people-duty-care",
     "stem": "Staff keep clicking lookalike payment emails. Leadership wants a single lunch-and-learn and then considers the problem closed. The security manager is asked what the organization still does not have. Which description is the useful one?",
     "choices": [
       "Awareness, training, and education are the same activity, so one lunch session satisfies all three.",
@@ -287,6 +302,7 @@
   {
     "id": "d1-016",
     "domainId": 1,
+    "sectionId": "continuity-targets",
     "stem": "A business says it can tolerate being down for 72 hours, and it can recreate no more than 4 hours of orders from paper tickets. The proposed recovery site would be ready in 5 days, and backups run nightly. Which targets are missed?",
     "choices": [
       "Both targets are met, because 5 days is a recovery plan and nightly backups are a backup plan.",
@@ -306,6 +322,7 @@
   {
     "id": "d1-017",
     "domainId": 1,
+    "sectionId": "risk-in-numbers",
     "stem": "A team must rank forty vendor risks before Friday. They have no reliable loss amounts, and inventing dollar figures would be theater. They do have a shared scale for impact and likelihood. Which approach is honest, and what should they not pretend?",
     "choices": [
       "Use a qualitative scale now, say so, and do not present the ranks as if they were annualized loss figures.",
@@ -325,6 +342,7 @@
   {
     "id": "d1-018",
     "domainId": 1,
+    "sectionId": "people-duty-care",
     "stem": "A new hire in facilities is given domain admin on the first day because the ticket said 'same access as the rest of IT.' The hire's job is badge printing. Which principle did the provisioning break, and what should replace it?",
     "choices": [
       "Separation of duties. The fix is a second domain admin account for the same person.",
@@ -344,6 +362,7 @@
   {
     "id": "d1-019",
     "domainId": 1,
+    "sectionId": "people-duty-care",
     "stem": "A consultant asks the security manager to hide a known control failure from a client so the contract renews. The failure affects the client's ability to protect customer data. The consultant says the duty is to the firm that pays the invoice. What is the sound professional response?",
     "choices": [
       "Hide the finding. Loyalty to the paying firm outranks the people the failed control was meant to protect.",
@@ -363,6 +382,7 @@
   {
     "id": "d1-020",
     "domainId": 1,
+    "sectionId": "treating-risk",
     "stem": "The risk committee has said it will not accept customer-data incidents that are both likely and severe. A team proposes a temporary exception that is unlikely but would still be severe if it happened, and only for 30 days, with a named executive sponsor. Where does this sit relative to appetite and tolerance?",
     "choices": [
       "It is inside appetite, because the committee has already debated customer data.",
@@ -377,6 +397,406 @@
       "Severe is not an automatic veto. Likelihood, duration, and an explicit acceptance are part of whether tolerance covers it.",
       "The words name different decisions: what you live with every day, and what you will bear briefly under named conditions.",
       "A recorded, expiring exception from the right sponsor is how a risk outside day-to-day appetite can still be tolerated for a defined window."
+    ]
+  },
+  {
+    "id": "d1-021",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "stem": "A security analyst finishes a careful write-up of a customer-data exposure and emails it to the business owner. She then tells the steering group the risk is accepted, because the analysis is complete. The owner has not replied. The residual is still above the level the committee published. What is still missing?",
+    "choices": [
+      "Nothing. A documented analysis from the person closest to the system is the acceptance.",
+      "A monitoring tool. Visibility replaces a decision the committee has not made.",
+      "The owner's decision. The analysis is an input. It does not accept a residual that is still above the published level.",
+      "A copy of the email to the insurer. Forwarding the write-up transfers the decision."
+    ],
+    "correctIndex": 2,
+    "explanation": "The open decision is whether the owner who carries the business consequence will keep a residual that is already above the level the committee published. A careful analysis describes that residual. It does not sign it. Monitoring and an insurance copy answer different questions.",
+    "choiceRationales": [
+      "Proximity to the system does not confer the authority to accept a residual above the published level.",
+      "More visibility does not close a decision the owner has not made. It watches the same open risk.",
+      "The owner who is allowed to take the consequence has not accepted anything. The write-up remains an input.",
+      "Copying an insurer does not transfer ownership of the business outcome, and it is not the owner's signature."
+    ]
+  },
+  {
+    "id": "d1-022",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "stem": "After a customer-data review, one proposal adds a weekly status meeting and another stops an export the policy already forbids. The meeting would produce minutes. The export is still leaving the company. The manager has to pick the action that closes the decision in front of the team. Which action is that?",
+    "choices": [
+      "Stop the export. The open decision is data still leaving. A meeting records a different activity.",
+      "Schedule the meeting first. Minutes are the stronger control because they create a record.",
+      "Keep the export until the minutes are approved, then revisit it next month.",
+      "Ask the vendor who runs the export tool to decide, because that vendor sees the traffic."
+    ],
+    "correctIndex": 0,
+    "explanation": "The stem already says the export violates the policy and is still happening. The decision still open is that flow. A status meeting can record concern and still leave the export running. The vendor does not own the company's rule.",
+    "choiceRationales": [
+      "Stopping the export closes the decision the facts named. The meeting would document a different activity.",
+      "A record of a meeting does not stop the transfer the policy already forbids.",
+      "Waiting for minutes leaves the forbidden export in place. Process is not a substitute for the missing stop.",
+      "Seeing the traffic does not give the vendor authority to decide the company's policy."
+    ]
+  },
+  {
+    "id": "d1-023",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "stem": "An auditor recommends a control. A vendor recommends a product. The business owner wants a date. The harm is already above appetite, and the activity can be paused this week. Several people are in the room. Who is allowed to decide whether the activity continues?",
+    "choices": [
+      "The auditor, because an audit finding is itself the decision.",
+      "The business owner who carries the consequence, using the auditor and the vendor as inputs.",
+      "The vendor, because the product is the control that will be operated day to day.",
+      "The person who opened the most recent ticket, because that person is nearest the system."
+    ],
+    "correctIndex": 1,
+    "explanation": "An auditor and a vendor can inform the choice. Neither one owns the business consequence of continuing an activity that is already above appetite. The owner who carries that consequence is the one allowed to decide, including a decision to pause.",
+    "choiceRationales": [
+      "An audit finding is evidence and advice. It does not replace the owner who lives with the outcome.",
+      "The owner carries the consequence. The auditor and the vendor remain inputs to that decision.",
+      "Operating a product does not give the vendor the company's authority to continue or stop the activity.",
+      "Opening a ticket puts someone near the keyboard. It does not give them the decision."
+    ]
+  },
+  {
+    "id": "d1-024",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "stem": "A form still collects a government identifier the policy says the company must not collect. Four careful actions are offered: encrypt the backups, notify the insurer, rewrite the project charter, or remove the field. Which action closes the decision the facts already named?",
+    "choices": [
+      "Encrypt the backups. Encryption is the strongest control on the list.",
+      "Notify the insurer so the financial slice of a later incident is discussed.",
+      "Rewrite the charter so the project purpose reads more cleanly.",
+      "Remove the field. The open decision is collection the policy already forbids. The other actions answer other questions."
+    ],
+    "correctIndex": 3,
+    "explanation": "The policy has already settled collection. The field is still on the form, so the decision still open is to stop collecting it. Encryption, insurance, and a cleaner charter can all be sensible somewhere else. None of them removes the identifier this stem is about.",
+    "choiceRationales": [
+      "Encrypting backups protects a copy. It does not stop the collection the policy forbids.",
+      "Notifying an insurer discusses money after an incident. It leaves the forbidden field on the form.",
+      "A rewritten charter does not change the form that is still collecting the identifier.",
+      "Removing the field closes the decision the policy and the form already put in front of the team."
+    ]
+  },
+  {
+    "id": "d1-025",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "stem": "A team publishes a wiki page titled Policy. The page lists the click-path for rotating one service password and says staff should follow it unless they are in a hurry. Leadership asks what the page actually is. What should the security manager say?",
+    "choices": [
+      "It is a policy, because the title says policy and the title settles the document type.",
+      "It is a procedure that has been softened into a guideline. The text is steps for one task, and the hurry clause removes the mandate.",
+      "It is a baseline, because password rotation is a configuration snapshot.",
+      "It is a standard, because any technical instruction is mandatory even when the page allows departure."
+    ],
+    "correctIndex": 1,
+    "explanation": "The title does not decide the document. These are ordered steps for one task, which is the shape of a procedure, but the page allows people to skip them when they are in a hurry. A recommendation people may depart from is a guideline. A policy or a standard would bind them.",
+    "choiceRationales": [
+      "A title does not make steps into the company's statement of intent.",
+      "The page is steps for one password, and the hurry clause means departure is allowed. That is a guideline, not a binding procedure.",
+      "A baseline is the minimum configuration you expect at a point in time. A click-path is not that snapshot.",
+      "A standard is mandatory. A page that allows a hurry exception is not a standard under a softer name."
+    ]
+  },
+  {
+    "id": "d1-026",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "stem": "The board wants one document that states the company will protect customer account data and why, without naming products. Engineering wants a second document that requires approved encryption on those stores and forbids a private cipher. How should the two be split?",
+    "choices": [
+      "The board's document is the policy. The engineering rule is the standard. Both are mandatory, and they are not the same document.",
+      "One policy should name the cipher, because a policy that omits settings is only a guideline.",
+      "The engineering rule should be a guideline so teams can pick a cipher when a deadline is close.",
+      "A baseline replaces both, because a current configuration scan is the company's intent."
+    ],
+    "correctIndex": 0,
+    "explanation": "Policy states what the organization requires and why, in language a board can stand behind. A standard is also mandatory and more specific: this control, this approved method. Naming a cipher in the board statement mixes the two. Making the engineering rule optional would leave the method unbound.",
+    "choiceRationales": [
+      "Intent stays in the policy. The required method stays in the standard. Both bind, at different levels of detail.",
+      "A policy does not have to name a product to be mandatory. Specific method belongs in the standard.",
+      "The required cipher is not a suggestion. A guideline would let teams depart from it.",
+      "A baseline records a minimum configuration you can check. It does not replace the intent or the required method."
+    ]
+  },
+  {
+    "id": "d1-027",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "stem": "A local office prints a checklist for issuing a badge. The checklist matches the company standard and is the ordered steps the desk follows every time. A manager wants to call the checklist the policy so people take it seriously. What is the accurate description?",
+    "choices": [
+      "The checklist is the policy, because people touch it every day and daily use outranks the board document.",
+      "The checklist is a guideline, because it was printed locally.",
+      "The checklist is a procedure. The policy is the intent it carries out, and the standard is the required method it is not allowed to invent.",
+      "The checklist is a baseline until someone scans a badge reader and stores the output."
+    ],
+    "correctIndex": 2,
+    "explanation": "Ordered steps for one task are a procedure. They can be mandatory for that task and still not be the company's statement of intent. Local printing does not make the steps optional, and it does not promote them into the policy. The standard remains the required method the checklist is supposed to follow.",
+    "choiceRationales": [
+      "How often people touch a page does not change its place in the stack. Steps are not the board's intent.",
+      "Local does not mean optional. The checklist is the required steps for issuing a badge.",
+      "The checklist is the procedure. Policy holds the intent, and the standard holds the required method.",
+      "A baseline is a minimum configuration captured at a point in time. A badge checklist is not that snapshot."
+    ]
+  },
+  {
+    "id": "d1-028",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "stem": "Auditors ask for the minimum configuration new laptops must meet on the day they are imaged, captured so a later drift can be seen. Staff keep pointing at the policy sentence 'laptops will be secure.' Which artifact answers the auditors?",
+    "choices": [
+      "A baseline: the minimum configuration at a point in time, used to check the standard.",
+      "A guideline titled Baseline, with optional suggestions and no expected values.",
+      "The policy sentence, because intent is the configuration.",
+      "A procedure for how to open the laptop lid."
+    ],
+    "correctIndex": 0,
+    "explanation": "A baseline is the snapshot of the minimum you expect, so a later difference can be seen. The policy says why laptops must be protected. It does not list the settings. A guideline with no expected values cannot show drift, and a lid procedure is a different task.",
+    "choiceRationales": [
+      "The auditors asked for the minimum image at a point in time. That is the baseline used to check the standard.",
+      "Optional suggestions with no expected values are not something you can compare a laptop against.",
+      "The policy states intent. It does not capture the settings an image must have on day one.",
+      "Steps for opening a lid do not describe the minimum configuration of the device."
+    ]
+  },
+  {
+    "id": "d1-029",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "stem": "A stored archive is valued at $200,000. A plausible loss would take 25 percent of it, and the business expects that loss twice a year. A control costs $40,000 a year and would cut the exposure factor in half. Finance wants the annualized loss before the control, and whether these numbers alone support buying it.",
+    "choices": [
+      "The annualized loss is $200,000. The control costs less than the asset, so buy it.",
+      "The annualized loss is $50,000. The control costs $40,000, which is less than that figure, so the bar is met.",
+      "The annualized loss is $100,000. Halving the exposure factor removes about $50,000 a year. A $40,000 control costs less than the loss it removes, so the numbers support it. About $50,000 a year remains.",
+      "The annualized loss is $100,000. The control must cost less than the leftover loss, and $40,000 is less than $50,000, so the comparison is to what remains."
+    ],
+    "correctIndex": 2,
+    "explanation": "Single loss expectancy is $200,000 times 0.25, or $50,000. Twice a year makes the annualized loss $100,000. Halving the exposure factor halves that single loss and removes about $50,000 a year. The control costs $40,000, which is less than the loss it removes, so a purely quantitative comparison supports it. The remaining annualized loss is still about $50,000. Comparing the price to the whole asset, or to the leftover loss, answers a different question.",
+    "choiceRationales": [
+      "The asset value is not the annualized loss. The loss uses the exposure factor and the rate.",
+      "That $50,000 figure is the single loss, not the annualized loss, because the event is expected twice a year.",
+      "Annualized loss is $100,000. The control removes about half of it and costs less than that reduction, with about $50,000 still left.",
+      "The comparison is to the loss the control removes, not to the residual that remains after it."
+    ]
+  },
+  {
+    "id": "d1-030",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "stem": "A register lists a vendor outage as high impact and low likelihood. A later slide prints an annualized loss of $250,000 because the workshop mapped the word high to that dollar. There is no loss history behind the mapping. Finance asks whether the figure is a quantitative annualized loss. What should the security manager say?",
+    "choices": [
+      "Yes. Any dollar figure written in a register is an annualized loss.",
+      "No. The dollars were assigned to a rank. Reprinting the rank as an annualized loss hides that the number was not earned from losses.",
+      "Yes, because likelihood times impact is quantitative whenever the words are multiplied.",
+      "No. Qualitative analysis is only honest when no digit appears anywhere in the deck."
+    ],
+    "correctIndex": 1,
+    "explanation": "Qualitative analysis uses agreed levels when reliable loss figures are missing. Assigning a dollar to the word high does not create those figures. Calling the result an annualized loss pretends a rank was a calculation. A digit can appear in a workshop and the work can still be qualitative.",
+    "choiceRationales": [
+      "A dollar sign does not turn a mapped rank into a loss calculated from value, exposure, and frequency.",
+      "The $250,000 was a label for a rank. Treating it as an annualized loss hides the missing loss history.",
+      "Multiplying two words does not produce a quantitative loss. The inputs were still ranks.",
+      "Qualitative work can mention a digit. The failure here is presenting an assigned rank as a calculated loss."
+    ]
+  },
+  {
+    "id": "d1-031",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "stem": "The business can stand being down for 8 hours. The proposed restore brings the service back in 6 hours. The business can also recreate no more than 30 minutes of orders, and the only backup runs nightly. Which target does this proposal miss?",
+    "choices": [
+      "The data-loss target. A nightly backup can lose close to a day of orders, which is outside a 30-minute limit. The 6-hour restore fits inside 8 hours.",
+      "The time-to-restore target. Six hours is longer than 30 minutes, so the restore is late.",
+      "Both. Six hours is longer than eight hours, and a nightly backup is finer than 30 minutes.",
+      "Neither. A backup schedule is an operations detail and does not have to fit a management target."
+    ],
+    "correctIndex": 0,
+    "explanation": "Maximum tolerable downtime is 8 hours, and a 6-hour restore fits inside it. The recovery point is the data-loss window: 30 minutes of orders. A nightly backup can lose almost a day, so that target is missed. The 30-minute figure is not a restore-time limit.",
+    "choiceRationales": [
+      "The restore fits the downtime limit. The nightly backup does not fit the 30-minute data-loss limit.",
+      "Thirty minutes is how much order data can be lost, not how fast the site must return.",
+      "Six hours is inside eight hours, and a nightly backup is coarser than 30 minutes, not finer.",
+      "Backup frequency is how the data-loss target is met or missed. It is not a detail outside the target."
+    ]
+  },
+  {
+    "id": "d1-032",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "stem": "Leadership sets the longest outage the business can survive at 24 hours, then sets a recovery time objective of 48 hours so the team has room. The security manager is asked what is wrong with the pair. What is the correction?",
+    "choices": [
+      "Nothing is wrong. The recovery time is supposed to be longer than the outage the business can survive.",
+      "The 24-hour number is a data-loss figure, so it should not be compared with a restore time at all.",
+      "The pair is fine if the runbook uses the words hot site, because the site label replaces the numbers.",
+      "The recovery time has to fit inside the longest outage the business can survive. A 48-hour plan misses a 24-hour limit."
+    ],
+    "correctIndex": 3,
+    "explanation": "Maximum tolerable downtime is the outside limit on the outage. The recovery time objective is how quickly you intend to be back, and it has to fit inside that limit. Giving the team room by planning a longer outage than the business can survive records a target the proposal does not meet.",
+    "choiceRationales": [
+      "The intended restore has to land inside the outage the business can survive, not beyond it.",
+      "The 24-hour figure was stated as the longest survivable outage, which is downtime, not data lost.",
+      "A site label does not meet a number. Hot, warm, or cold still has to fit the limit.",
+      "A 48-hour restore misses a 24-hour downtime limit. The recovery time has to fit inside that limit."
+    ]
+  },
+  {
+    "id": "d1-033",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "stem": "A director says the recovery point objective is four hours, so the site must be back in four hours. Orders can be retyped from paper with no stated limit on how many hours of work can be lost. Which correction should the security manager make?",
+    "choices": [
+      "Agree. The recovery point is the time-to-restore number, and the paper copies are out of scope.",
+      "The recovery point is the data-loss window. Four hours would limit how much work can be redone, not how fast the site returns. This stem did not set a time-to-restore.",
+      "The two targets are the same number. Either name can be used in the plan.",
+      "The paper copies set the longest tolerable outage, because paper is a recovery site."
+    ],
+    "correctIndex": 1,
+    "explanation": "Recovery point objective is how much data, measured in time, you can afford to lose. Recovery time objective is how quickly the service returns. The director used the data-loss term for a restore deadline. The stem gives no restore target, and paper tickets are a way to recreate orders, not a site.",
+    "choiceRationales": [
+      "Time-to-restore is the recovery time objective. The recovery point is the data you can afford to lose.",
+      "Four hours, if it is a recovery point, limits data loss. The stem never set how fast the site must return.",
+      "Data lost and time to restore are different failures. Swapping the names hides which one the plan must hit.",
+      "Paper that lets staff retype orders is a recovery method for data. It is not the downtime limit."
+    ]
+  },
+  {
+    "id": "d1-034",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "stem": "Operations wants a cold recovery arrangement because it is cheaper. Management's downtime limit is 4 hours. The contract says equipment will be available in 2 weeks. Who should change position, and about what?",
+    "choices": [
+      "Management should drop the limit. A cheaper arrangement replaces a downtime number.",
+      "Nobody. Once a recovery arrangement is written down, the target is met by the writing.",
+      "The proposal should change, or the limit should. A site ready in 2 weeks does not meet a 4-hour downtime limit. Cost is a reason to ask whether the limit is real, not a reason to record it as met.",
+      "The contract is already sufficient. Cold, warm, and hot are interchangeable labels."
+    ],
+    "correctIndex": 2,
+    "explanation": "The business set a 4-hour outside limit on the outage. A 2-week cold arrangement misses it. Cheap can be a reason to go back to management and ask if the limit is real. It is not a reason to mark a missed number as met, and the site label does not do that work either.",
+    "choiceRationales": [
+      "A lower price does not rewrite the outage the business said it can survive.",
+      "A written arrangement that misses the number is still a miss. The document does not meet the target by existing.",
+      "Two weeks does not fit inside four hours. Cost is a reason to reopen the limit, not to call the proposal a match.",
+      "The labels are different speeds. A 2-week arrangement is not interchangeable with a 4-hour limit."
+    ]
+  },
+  {
+    "id": "d1-035",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "A product meets every item on a regulatory checklist, and the launch owner wants the risk entry closed. The same launch still stores a customer identifier the company has no purpose for. The committee's appetite excludes likely exposure of that identifier. What stays open?",
+    "choices": [
+      "The risk entry. A completed checklist is evidence about the regulation. It does not accept an identifier the company has no purpose for and still holds above appetite.",
+      "Nothing. A completed checklist is acceptance by definition.",
+      "Nothing, if the checklist is filed with the regulator. Filing transfers the identifier risk.",
+      "The checklist. A field that is legal to store is a field the company should keep collecting."
+    ],
+    "correctIndex": 0,
+    "explanation": "Compliance shows that a stated external duty was met. The committee's appetite is a separate line. An identifier collected with no purpose can still sit above that line after every checklist box is ticked. Filing the checklist does not move the business consequence to the regulator.",
+    "choiceRationales": [
+      "The checklist can be complete and the extra identifier can still be above appetite. The risk entry stays open.",
+      "A finished checklist is evidence about the regulation. It is not the owner's acceptance of a different exposure.",
+      "Sending the checklist to a regulator does not transfer ownership of the customer outcome.",
+      "Legal to store is not the same as needed, and it is not the same as inside appetite."
+    ]
+  },
+  {
+    "id": "d1-036",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "Counsel says a privacy statute forbids keeping a call recording past 90 days. A vice president wants a written risk acceptance so the team can keep the recordings for model training. What can that acceptance not do?",
+    "choices": [
+      "It can waive the statute if two executives sign and the training use stays inside the company.",
+      "It can replace the statute if the insurer is copied on the memo.",
+      "It cannot waive a duty the law does not allow the company to accept. Acceptance is for residual risk the organization is permitted to keep.",
+      "It can waive the statute when the recordings are stored in a restricted folder."
+    ],
+    "correctIndex": 2,
+    "explanation": "Risk acceptance is an authorized owner keeping a residual the organization is allowed to keep. A statute that requires deletion is not that kind of residual. A folder label, a second signature, or a copy to an insurer does not create a private exception to the duty.",
+    "choiceRationales": [
+      "Two signatures do not create an exception the statute does not allow. Internal use does not erase the duty.",
+      "Copying an insurer does not replace a legal duty, and it does not accept the recordings on the company's behalf.",
+      "Acceptance covers residual risk the company may keep. It cannot waive a deletion duty the law does not let the company set aside.",
+      "A restricted folder changes handling. It does not extend a retention limit the statute already set."
+    ]
+  },
+  {
+    "id": "d1-037",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "A critical supplier hosts the customer portal. The contract has an audit clause, and the file includes a cyber insurance certificate. The supplier's identity provider fails, and customers cannot log in. A project manager says the outage belongs to the supplier, not the company. Which correction is right?",
+    "choices": [
+      "The project manager is right. A contract moves the customer outcome to the supplier.",
+      "The company still owns the customer outcome. The contract and the certificate are inputs. They do not make the outage someone else's business consequence.",
+      "The insurer owns the outage, because a certificate was on file before the failure.",
+      "The auditor who is allowed to review the supplier owns the outage."
+    ],
+    "correctIndex": 1,
+    "explanation": "Hosting and an audit clause allocate some duties and some evidence. They do not move the customers, who are still the company's. Insurance may pay a defined financial slice later. It does not own the outage while customers cannot log in. The auditor does not own it either.",
+    "choiceRationales": [
+      "The contract does not hand the customer relationship to the supplier. The company still faces those customers.",
+      "The outage is still the company's customer outcome. Contract, audit rights, and insurance inform the response and do not transfer it.",
+      "A certificate is evidence of a policy. It does not make the insurer the owner of the portal outage.",
+      "An auditor reviews. The review does not take the business consequence of the failed login."
+    ]
+  },
+  {
+    "id": "d1-038",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "The supplier's email platform depends on a fourth party the company never named. That fourth party loses a mailbox, and password resets for the supplier's administrators stop. The company's vendor inventory lists only the supplier. What should be added to the risk picture?",
+    "choices": [
+      "The supplier's dependency. An unnamed party can stop a service the company relies on, and an inventory that stops at the contract name is incomplete.",
+      "Nothing. Parties beyond the signed supplier are out of scope once the contract is filed.",
+      "Immediate termination of the supplier. Any unnamed dependency requires the contract to end the same day.",
+      "Acceptance of the fourth party, completed by stapling the supplier's marketing page to the register."
+    ],
+    "correctIndex": 0,
+    "explanation": "The company feels this outage through the supplier it did name. The fourth party is part of the residual whether or not the inventory listed it. That is a reason to see the dependency. It is not, by itself, an order to terminate the same day, and a marketing page is not an acceptance.",
+    "choiceRationales": [
+      "The fourth party stopped a service the company relies on. The risk picture has to include that dependency.",
+      "A contract name is not the edge of the failure. The unnamed party already stopped the resets.",
+      "Seeing a dependency is not the same as an immediate termination. The stem asks what belongs in the picture.",
+      "A marketing page is not a record that an authorized owner accepted this residual."
+    ]
+  },
+  {
+    "id": "d1-039",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "Procurement wants to treat a clean questionnaire as proof the supplier meets the company's handling standard for restricted data. The supplier's sales team completed it last year. No one has watched the control since. What is that questionnaire, and what is it not?",
+    "choices": [
+      "It is a penetration test of the supplier's current handling.",
+      "It is the company owner's acceptance of the supplier's residual risk.",
+      "It is a policy. Once filed, the supplier's answers replace the company's standard.",
+      "It is a claim, and a stale one. It is evidence to weigh, not proof that today's handling matches the label."
+    ],
+    "correctIndex": 3,
+    "explanation": "A questionnaire records what the supplier said at the time, here through a sales team a year ago. That can be one input. It is not a test, not the owner's acceptance, and not a substitute for the company's handling standard. Someone still has to decide what the claim is worth now.",
+    "choiceRationales": [
+      "Nobody tested the handling. A form completed by sales is not a penetration test.",
+      "A supplier's answers do not accept residual risk for the company. Acceptance belongs to the owner.",
+      "Filing a questionnaire does not promote the supplier's claims into the company's policy or standard.",
+      "Last year's answers are a claim to weigh. They do not prove that today's handling matches the restricted label."
+    ]
+  },
+  {
+    "id": "d1-040",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "A business unit wants to skip the company's mandatory access-review standard because no regulator has published a rule that names that standard. The standard is still the company's required method. What is the right relationship between the regulation and the standard?",
+    "choices": [
+      "The regulation is the only mandatory document. An internal standard binds only when a regulator quotes it.",
+      "A regulation is a floor. The company's standard can be stricter, and silence outside the company does not make that standard optional.",
+      "A standard and a guideline are the same document once a regulator has not spoken.",
+      "The business unit may relabel the standard as a guideline for this project without the owner of the standard."
+    ],
+    "correctIndex": 1,
+    "explanation": "External rules set a floor the company must meet. They do not cap the company's own mandatory method. An access-review standard remains binding because the company made it a standard, not because a regulator repeated it. A project team does not get to rename it into a guideline.",
+    "choiceRationales": [
+      "An internal standard does not wait for a regulator to quote it before it binds the company that issued it.",
+      "The regulation is a floor. Silence in the regulation leaves the stricter internal standard in force.",
+      "A standard is mandatory. A guideline is a recommendation. A quiet regulator does not merge them.",
+      "Relabeling a standard for one project is a local rewrite of a mandatory method. The owner of the standard did not do that."
     ]
   }
 ]

@@ -37,6 +37,9 @@ function ingestQuestions(data: unknown, domainId: DomainId): Question[] {
     if (!question || typeof question.id !== "string" || question.domainId !== domainId) {
       throw new Error(`Domain ${domainId} question ${label} has a bad id or domainId`);
     }
+    if (question.sectionId != null && typeof question.sectionId !== "string") {
+      throw new Error(`${question.id} has a bad sectionId`);
+    }
     if (!Array.isArray(question.choices) || question.choices.length !== 4) {
       throw new Error(`${question.id} needs 4 choices`);
     }
@@ -59,6 +62,9 @@ function ingestCards(data: unknown, domainId: DomainId): Flashcard[] {
     const card = item as Flashcard;
     if (!card || typeof card.id !== "string" || card.domainId !== domainId) {
       throw new Error(`Domain ${domainId} card ${index} is invalid`);
+    }
+    if (card.sectionId != null && typeof card.sectionId !== "string") {
+      throw new Error(`${card.id} has a bad sectionId`);
     }
     if (typeof card.front !== "string" || typeof card.back !== "string") {
       throw new Error(`${card.id} is missing a face`);
@@ -132,3 +138,15 @@ export function questionsForDomain(domainId: DomainId): Question[] {
 export function cardsForDomain(domainId: DomainId): Flashcard[] {
   return flashcards.filter((card) => card.domainId === domainId);
 }
+
+function assertSection(domainId: DomainId, sectionId: string | undefined, label: string) {
+  if (sectionId == null) return;
+  if (sectionId.trim() === "") throw new Error(`${label} has an empty sectionId`);
+  const guide = guides.find((item) => item.domainId === domainId);
+  if (!guide?.sections.some((section) => section.id === sectionId)) {
+    throw new Error(`${label} section ${sectionId} is not in domain ${domainId}`);
+  }
+}
+
+for (const question of questions) assertSection(question.domainId, question.sectionId, question.id);
+for (const card of flashcards) assertSection(card.domainId, card.sectionId, card.id);

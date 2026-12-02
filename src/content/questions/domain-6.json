@@ -2,6 +2,7 @@
   {
     "id": "d6-001",
     "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
     "stem": "A vendor runs an automated check against the storefront, matching versions and known weaknesses, and labels the PDF a penetration test because a person scheduled it. No goal was set beyond running the checks, and no rules of engagement were written. The steering group asks the security manager to classify the work before it is filed. What is it?",
     "choices": [
       "A vulnerability scan. Scheduling it does not turn an automated search for known weaknesses into a penetration test.",
@@ -21,6 +22,7 @@
   {
     "id": "d6-002",
     "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
     "stem": "A penetration test was authorized to learn whether an outside party could reach the payroll database from the partner portal, inside two weeks and a written list of forbidden actions. The team did not reach payroll. The sponsor wants the final line to say the company has no material access risk anywhere. What can the report support?",
     "choices": [
       "The broad sentence. Missing one goal shows that goal is impossible on every other path as well.",
@@ -40,6 +42,7 @@
   {
     "id": "d6-003",
     "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
     "stem": "The director of accounts payable offers to audit the payables approval control she operates and to issue the opinion her team will rely on. She knows the process better than anyone else. Internal audit can instead check the same control against the written criterion, or the director can lead a broader advisory review. Which arrangement matches which word?",
     "choices": [
       "The director's own opinion is the audit, because subject-matter expertise outweighs independence.",
@@ -59,6 +62,7 @@
   {
     "id": "d6-004",
     "domainId": 6,
+    "sectionId": "false-results-and-sampling",
     "stem": "The monitoring queue shows an alert for a payroll server. Analysts check, and the reported condition is not there. The next week a real configuration drift on the benefits server produces no alert at all. In the lessons meeting, which pairing should the manager use?",
     "choices": [
       "Both events are false positives, because any surprise during the week counts as a positive result from the tool.",
@@ -78,6 +82,7 @@
   {
     "id": "d6-005",
     "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
     "stem": "A scan reports a serious weakness on the billing host. Engineers reproduce it during a maintenance window. The product owner then asks to drop the ticket because the issue is confirmed and writing it down will alarm the steering group two weeks before go-live. What should happen to the ticket?",
     "choices": [
       "Keep it open and visible. Validation confirms the work. It does not retire the record.",
@@ -97,6 +102,7 @@
   {
     "id": "d6-006",
     "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
     "stem": "A validated exposure on the customer portal will miss the release freeze if it is fixed now. A senior analyst offers to accept the risk in the ticket and close it, with no end date, so the launch review looks clear. The business owner of the portal has not been asked. What should the security manager require instead?",
     "choices": [
       "Allow the analyst to close it. The person closest to the finding is the risk owner, and an open-ended acceptance stays flexible.",
@@ -116,6 +122,7 @@
   {
     "id": "d6-007",
     "domainId": 6,
+    "sectionId": "metrics",
     "stem": "The leaver process disabled every departed account inside one business day this quarter, and that slide is green. In the same quarter, twelve privileged accounts of former administrators remain active because they were mistagged as service accounts. Operations wants to report only the green slide. What should the security manager add?",
     "choices": [
       "Nothing. A perfect process indicator means the related risk indicator is green as well.",
@@ -135,6 +142,7 @@
   {
     "id": "d6-008",
     "domainId": 6,
+    "sectionId": "false-results-and-sampling",
     "stem": "Internal audit will sample access reviews. The new cloud personnel system is documented and calm. The twenty-year-old billing platform is where exceptions pile up, and the plan excludes it so the work finishes before the board meeting. What does that sample support?",
     "choices": [
       "Assurance for both systems, because any sample may stand in for every system the company owns.",
@@ -154,6 +162,7 @@
   {
     "id": "d6-009",
     "domainId": 6,
+    "sectionId": "false-results-and-sampling",
     "stem": "After a disputed funds transfer, responders pull logs from the banking gateway and the identity system. The gateway records the transfer but not which administrator approved the override. The identity clock is eleven minutes ahead of the gateway, and the approval event the procedure required was never enabled. The team still wants to say the log review cleared the staff. What is the honest conclusion?",
     "choices": [
       "The review cannot clear anyone yet. The useful approval event was not logged, and the clocks do not agree.",
@@ -173,6 +182,7 @@
   {
     "id": "d6-010",
     "domainId": 6,
+    "sectionId": "other-peoples-evidence",
     "stem": "Procurement waves a service organization's SOC 2 report and says the finance platform can skip the company's own review of how it will be configured, who will be administrators, and which data will be uploaded. The report is current and the vendor is well known. What is the report's proper place in the decision?",
     "choices": [
       "It waives the company's residual risk. A current report means the way the company deploys the service is already covered.",
@@ -192,6 +202,7 @@
   {
     "id": "d6-011",
     "domainId": 6,
+    "sectionId": "metrics",
     "stem": "The program closed 96 of 100 findings this month, and the remediation rate is the headline. The four still open include a publicly reachable administrative interface that has waited six weeks. The ninety-six were wording, banner, and other low-impact items. How should the manager present progress?",
     "choices": [
       "Lead with 96 percent. Severity is a technical detail that makes an executive report harder to read.",
@@ -211,6 +222,7 @@
   {
     "id": "d6-012",
     "domainId": 6,
+    "sectionId": "other-peoples-evidence",
     "stem": "A contracted test team wants to start Monday and decide midweek whether production payments are in bounds. They also want to keep copies of any data they encounter until their own project ends. Nobody is named who can halt the work if checkout starts to fail. What must management settle before anyone starts?",
     "choices": [
       "Nothing up front. Skilled testers set scope after they see the network, and data rules can follow the first findings.",
@@ -230,6 +242,7 @@
   {
     "id": "d6-013",
     "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
     "stem": "Reviewers read the checkout service source and note a permission check that one older path never calls. A separate team runs the deployed build and finds the live service trusting a debug setting that is not in the source they were given. The release manager asks whether the source review alone was enough. What is the right conclusion?",
     "choices": [
       "No. Source review and runtime testing see different defects, and each result covers only what that method observed.",
@@ -249,6 +262,7 @@
   {
     "id": "d6-014",
     "domainId": 6,
+    "sectionId": "false-results-and-sampling",
     "stem": "The quarterly scan of the address ranges in the inventory returns no findings. Several appliances were never added to that inventory, and the scanner checks are a year out of date. The CIO asks whether the company may tell the board it has no significant weaknesses. What should the manager say?",
     "choices": [
       "Yes. A scan with an empty result is a penetration test that met every reasonable goal the board might care about.",
@@ -268,6 +282,7 @@
   {
     "id": "d6-015",
     "domainId": 6,
+    "sectionId": "false-results-and-sampling",
     "stem": "The detection team is tired of alerts that lead nowhere. They tighten the rules until the queue is almost empty, and leadership praises the calm. A later incident shows a condition the old rules would have raised and the new rules ignore. What trade did the tuning actually make?",
     "choices": [
       "It removed both kinds of error. A quiet queue means false positives and false negatives fell together.",
@@ -287,6 +302,7 @@
   {
     "id": "d6-016",
     "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
     "stem": "On day two of an agreed test of the marketing site, the lead tester reports a path toward the payroll network and intends to follow it that afternoon. Payroll was excluded in the signed scope. The tester says skilled judgment should outrun the paperwork. Who decides whether payroll is in bounds?",
     "choices": [
       "The tester decides. Scope becomes a suggestion once work has started and a new path appears.",

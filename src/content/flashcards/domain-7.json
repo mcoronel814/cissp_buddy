@@ -2,60 +2,70 @@
   {
     "id": "d7-c01",
     "domainId": 7,
+    "sectionId": "d7-s02",
     "front": "What is the incident cycle, and what outranks the system at the start?",
     "back": "Prepare, identify, contain, eradicate, recover, and learn.\nPeople safety comes before systems, evidence, and reputation."
   },
   {
     "id": "d7-c02",
     "domainId": 7,
+    "sectionId": "d7-s02",
     "front": "Why isolate a system before the cause is fully known?",
     "back": "Containment limits damage while the picture is still incomplete.\nA finished diagnosis is not required before you stop the spread."
   },
   {
     "id": "d7-c03",
     "domainId": 7,
+    "sectionId": "d7-s03",
     "front": "When is wiping a suspect system the wrong first move?",
     "back": "When the disk may be needed as evidence.\nIsolate first. Legal or the plan decides whether it is preserved."
   },
   {
     "id": "d7-c04",
     "domainId": 7,
+    "sectionId": "d7-s03",
     "front": "Who owns an investigation when the subject is a person?",
     "back": "HR and legal, under the plan.\nSecurity does not run a covert sting or invent the sanction."
   },
   {
     "id": "d7-c05",
     "domainId": 7,
+    "sectionId": "d7-s03",
     "front": "What does chain of custody record, and what does a hash add?",
     "back": "Who held the item, when, and how it was protected from change.\nA hash shows a copy stayed intact. It does not prove guilt."
   },
   {
     "id": "d7-c06",
     "domainId": 7,
+    "sectionId": "d7-s05",
     "front": "What does a SIEM do, and what does it not replace?",
     "back": "It correlates logs so related events become one case.\nIt does not replace a named owner for the alert queue."
   },
   {
     "id": "d7-c07",
     "domainId": 7,
+    "sectionId": "d7-s04",
     "front": "Which change steps still apply to a Saturday emergency?",
     "back": "Request, assess, approve, implement, verify, and back out.\nAn emergency change still gets a record and a review after the fact."
   },
   {
     "id": "d7-c08",
     "domainId": 7,
+    "sectionId": "d7-s04",
     "front": "A patch will miss its due date. What has to be true first?",
     "back": "The item keeps an owner and a due date.\nThe delay is an explicit risk acceptance, with a compensating control when one is practical."
   },
   {
     "id": "d7-c09",
     "domainId": 7,
+    "sectionId": "d7-s06",
     "front": "What turns a backup practice from a hope into a control?",
     "back": "More than one copy, including a copy that is offline or immutable.\nSomeone has actually restored from it and checked the result."
   },
   {
     "id": "d7-c10",
     "domainId": 7,
+    "sectionId": "d7-s06",
     "front": "How do RPO, RTO, site types, and a tabletop differ?",
     "back": "RPO is the data-loss window. RTO is the time to restore. The business sets both.\nHot is fast and costly, warm is partial, cold is cheap and slow. Pick what meets the RTO at an accepted cost.\nA tabletop practices decisions. A failover test shows the other site actually runs."
   }

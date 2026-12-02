@@ -9,7 +9,7 @@ const guide: StudyGuide = {
       id: "what-the-domain-asks",
       title: "What the domain is asking",
       paragraphs: [
-        "Security and risk management is the set of choices that point the rest of the program. Governance says what the organization will require. Risk work says what it will live with, what it will change, and what it will pay someone else to share. People, duties, and continuity numbers are part of the same conversation because they are how those choices survive contact with a real week.",
+        "Security and risk management is the set of choices that point the rest of the program. Governance says what the organization will require. Risk work says what it will live with, what it will change, and what it will pay someone else to share. People, duties, and continuity numbers are part of the same conversation because they are how those choices survive contact with a real week. A statute you cannot waive, and a supplier who can stop a service you still own, belong in that conversation too.",
         "A stem usually offers several responsible-sounding actions. The best one is the action that matches the decision still in front of you. If the risk is already above what the organization will accept, more monitoring is not a waiver. If the question is who may sign, a careful analysis from the wrong person is still the wrong signature.",
       ],
       bullets: [
@@ -169,6 +169,35 @@ const guide: StudyGuide = {
       },
       examAngle:
         "Do not swap RPO and RTO. Data-loss window and time-to-restore are different failures, and a stem will often break exactly one of them.",
+    },
+    {
+      id: "compliance-and-suppliers",
+      title: "Laws, compliance, and suppliers",
+      paragraphs: [
+        "A regulation or a contract clause can force a floor: keep this, do not keep that, report this, let people see that. Meeting the floor is compliance. It is evidence about a stated duty. It is not a risk acceptance, and it is not proof that the residual sits inside appetite. A checklist can be complete while a collection the company has no purpose for is still above the line the committee drew. Some duties cannot be signed away. If the law says a recording is gone at 90 days, a vice president's acceptance memo does not create a private exception to the statute.",
+        "Suppliers belong in the same picture because their failure becomes your customers' outage or your data incident. The contract, the questionnaire, and the insurance certificate are inputs. They do not move ownership of the outcome. A fourth party your supplier depends on can stop the service even when that name is missing from the inventory. A sales questionnaire from last year is a claim to weigh, not a test you watched. The owner still decides whether the residual, including the supplier's, is one the business may keep.",
+      ],
+      bullets: [
+        "Compliance is evidence that a stated duty was met. It does not close a risk entry.",
+        "A passed checklist can sit next to a collection that is still above appetite.",
+        "Acceptance cannot waive a duty the law does not let you keep.",
+        "A regulation is a floor. An internal standard may be stricter.",
+        "When the supplier is down, you still own the customer outcome.",
+        "A questionnaire is a claim. A fourth party can still be the outage.",
+      ],
+      terminal: {
+        title: "floor and ownership",
+        lines: [
+          "checklist done, appetite exceeded -> risk still open",
+          "statute forbids keeping it       -> acceptance cannot waive",
+          "regulation silent                -> internal standard can bind",
+          "supplier down                    -> your customer outcome",
+          "fourth party unnamed             -> still in the picture",
+          "last year's questionnaire        -> a claim, not proof",
+        ],
+      },
+      examAngle:
+        "If the stem treats a clean audit, a contract, or a supplier certificate as the end of the decision, it has swapped evidence for ownership. Keep the residual with the party who faces the customer.",
     },
   ],
 };

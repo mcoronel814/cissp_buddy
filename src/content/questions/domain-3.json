@@ -2,6 +2,7 @@
   {
     "id": "d3-001",
     "domainId": 3,
+    "sectionId": "principles",
     "stem": "A regional bank lets every loan officer open any applicant file, including files outside that officer's branch. The wider right was added so peak season would not generate extra tickets. Audit found no duty that needs the whole portfolio. What should change first?",
     "choices": [
       "Limit each officer to assigned files, with a short-lived exception only when coverage truly crosses branches.",
@@ -21,6 +22,7 @@
   {
     "id": "d3-002",
     "domainId": 3,
+    "sectionId": "principles",
     "stem": "A benefits portal is one process that serves pages, queries the member database, and writes logs with operating-system administrator rights. A fault in the page handler was enough to read member rows and change logs. Leadership wants a useful barrier to remain even if that handler fails again. Which design matches the request?",
     "choices": [
       "Turn logging off so a bad handler has less material it can alter or erase after the fact.",
@@ -40,6 +42,7 @@
   {
     "id": "d3-003",
     "domainId": 3,
+    "sectionId": "principles",
     "stem": "A hardware lab keeps unreleased boards behind a badge door on the same power circuit as the lock. Facilities wants a power loss or fire alarm to keep the lock engaged so visitors cannot walk in during an evacuation. Security notes that an open door exposes the boards. The safety officer objects. What should the door do?",
     "choices": [
       "Fail secure: hold the lock shut on power loss so board confidentiality outranks evacuation.",
@@ -59,6 +62,7 @@
   {
     "id": "d3-004",
     "domainId": 3,
+    "sectionId": "principles",
     "stem": "An orders API checks the caller's permission on the first call of a session and stores an allowed flag. Later calls trust that flag even when the caller switches the order number. A test changed only the order number after the first check and received another customer's order. Which principle did the design miss?",
     "choices": [
       "Open design, because the permission rule was never printed in a handbook or posted for an outside design review before go-live.",
@@ -78,6 +82,7 @@
   {
     "id": "d3-005",
     "domainId": 3,
+    "sectionId": "principles",
     "stem": "A door-controller vendor says the product is safe because customers are not given the wiring notes. The lock behavior is ordinary, and facilities wants its own engineer to review it. The vendor calls that review a risk. Which principle answers the vendor?",
     "choices": [
       "Open design: a sound mechanism stays sound when the design is known.",
@@ -97,6 +102,7 @@
   {
     "id": "d3-006",
     "domainId": 3,
+    "sectionId": "physical",
     "stem": "Analytics racks sit in a general workroom. A pantry sink is on the floor above, air handling is shared with the loading dock, and visitors walk between the racks to reach a conference table. The same hosts are scheduled to run a long-lived key-handling job beside short-term contractor workloads. Leadership wants a placement decision, not a study of how leakage would be measured.",
     "choices": [
       "Leave the racks in the workroom and post a notice asking visitors not to look at the equipment or set drinks on the machines.",
@@ -116,6 +122,7 @@
   {
     "id": "d3-007",
     "domainId": 3,
+    "sectionId": "principles",
     "stem": "A new file-sharing service was installed over a weekend. It arrived with public links allowed, external invites on for every folder, and a default group that includes every employee. The project plan says the team will tighten settings after a month of use. What is the sounder start?",
     "choices": [
       "Leave the arrival settings. Users will report a bad link if they happen to notice one.",
@@ -135,6 +142,7 @@
   {
     "id": "d3-008",
     "domainId": 3,
+    "sectionId": "models",
     "stem": "A program office labels papers Restricted, Confidential, or Secret. Staff may read at their clearance and below. A Confidential weekly brief is read by a wider group, and reviewers keep finding Secret detail pasted into it. The rule they want is: do not read above your level, and do not copy higher material down into a lower document. Which model is that?",
     "choices": [
       "Biba, which stops a high-integrity subject from reading low-integrity input so the brief stays accurate.",
@@ -154,6 +162,7 @@
   {
     "id": "d3-009",
     "domainId": 3,
+    "sectionId": "models",
     "stem": "A plant controller treats setpoint files as high integrity. A maintenance laptop edits a local scratch sheet that nobody trusts. Engineers want the controller to refuse that sheet, and they want the laptop unable to push values into the setpoint store. Which model states the rule?",
     "choices": [
       "Biba: no read down and no write up.",
@@ -173,6 +182,7 @@
   {
     "id": "d3-010",
     "domainId": 3,
+    "sectionId": "models",
     "stem": "In the accounts system a clerk can draft a journal entry but cannot post it. Posting is a separate program that refuses the entry unless debits equal credits, then records the drafter and the approver. The approver is never the drafter. Which model fits?",
     "choices": [
       "Bell-LaPadula, because journal lines carry labels and must not be copied into a lower classification.",
@@ -192,6 +202,7 @@
   {
     "id": "d3-011",
     "domainId": 3,
+    "sectionId": "models",
     "stem": "A consultancy keeps data rooms for two suppliers chasing the same government award. After a consultant opens supplier A's pricing, the system blocks that person from supplier B for the rest of the pursuit. The firm is not using clearance labels. It wants to keep one pursuit from tainting the other. Which model is this?",
     "choices": [
       "Bell-LaPadula, with supplier A treated as a higher classification than supplier B for the rest of the quarter.",
@@ -211,6 +222,7 @@
   {
     "id": "d3-012",
     "domainId": 3,
+    "sectionId": "crypto-choice",
     "stem": "A payroll vendor places a weekly census file on an internal share. Staff who already use the share are supposed to read it. Finance only needs to know the copy they opened is the copy the vendor produced, not a file someone edited on the share. They do not need to hide the contents. What should they ask for?",
     "choices": [
       "Encrypt the file with a key that is stored in the same folder so finance can decrypt it without a second channel.",
@@ -230,6 +242,7 @@
   {
     "id": "d3-013",
     "domainId": 3,
+    "sectionId": "crypto-choice",
     "stem": "Counsel will rely on a lease amendment only if a named director approved that exact wording. A shared team password is not enough, because any of eight people could have typed it. The director's signing key sits on a token that only the director can unlock. What provides the evidence counsel wants?",
     "choices": [
       "A digital signature over the amendment, checked with the director's public key.",
@@ -249,6 +262,7 @@
   {
     "id": "d3-014",
     "domainId": 3,
+    "sectionId": "crypto-choice",
     "stem": "The new customer portal must let people regain access when they forget a password. A developer wants to store the password so support can read it aloud after a short quiz. Security blocks that design before it ships. What should the account record hold instead?",
     "choices": [
       "The password encrypted under a key the support console can use on every call so staff can read it back after the quiz.",
@@ -268,6 +282,7 @@
   {
     "id": "d3-015",
     "domainId": 3,
+    "sectionId": "crypto-choice",
     "stem": "Two warehouses exchange a multi-gigabyte inventory image each night. A symmetric cipher handles the volume quickly, but staff have been emailing the shared secret whenever a site is rebuilt. Architects suggest a fresh symmetric key for each run, wrapped with the receiving site's public key, while the bulk file uses the symmetric key. Why does that split make sense?",
     "choices": [
       "Asymmetric encryption of the entire image is always faster than a symmetric cipher, so the wrap step is only for show.",
@@ -287,6 +302,7 @@
   {
     "id": "d3-016",
     "domainId": 3,
+    "sectionId": "keys-trust",
     "stem": "A partner certificate binds their billing name to a public key and is still inside its validity dates. On Monday the partner reports that the laptop holding the matching private key was stolen. Systems that trust the certificate have not been told. What should happen now, and what problem remains after this incident?",
     "choices": [
       "Wait for the expiration date. A stolen private key stops being accepted as soon as the laptop leaves the building, even if no one is notified.",
@@ -306,6 +322,7 @@
   {
     "id": "d3-017",
     "domainId": 3,
+    "sectionId": "keys-trust",
     "stem": "Field laptops often return with extra startup items that staff installed. A few later sent traffic the approved build never included. The platform team wants each machine to measure its startup chain and to withhold trust in the environment if a measured component no longer matches. They are not asking for build steps. What is the control idea?",
     "choices": [
       "Measured boot anchored in a hardware root: check the chain before you treat the system as trustworthy.",
@@ -325,6 +342,7 @@
   {
     "id": "d3-018",
     "domainId": 3,
+    "sectionId": "shared-cloud",
     "stem": "A team moved the case archive onto a hosted platform and closed the security review with one line: the provider handles security. A later pass found a storage area open to anyone with the link, an administrative role granted to the whole department, and backups that held readable identity documents. The provider's building and host controls were not the items in the finding. What is the right split?",
     "choices": [
       "The provider failed alone. Once a workload is hosted, identity rules, link exposure, and backup contents are no longer decisions the customer is allowed to get wrong.",

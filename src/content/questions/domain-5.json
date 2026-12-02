@@ -2,6 +2,7 @@
   {
     "id": "d5-001",
     "domainId": 5,
+    "sectionId": "identity-is-not-access",
     "stem": "During a clinic rollout, a nurse taps a badge that shows her name and then enters a password at the medication cabinet. The charge nurse asks security to finish authentication by deciding which patient charts the nurse may open. The security manager is asked what has already happened and what is still undecided. Which response is accurate?",
     "choices": [
       "The badge claimed an identity and the password proved it. Chart access is still a separate authorization decision.",
@@ -21,6 +22,7 @@
   {
     "id": "d5-002",
     "domainId": 5,
+    "sectionId": "factors",
     "stem": "A bank wire desk requires a long password. After a fraud scare, a product owner proposes multifactor protection by adding a second, shorter password that changes every month. Funding is on hold until the security manager says whether the design is actually multifactor. What should the manager conclude?",
     "choices": [
       "It is multifactor because two secrets are harder to guess than one, so the factor count equals the number of passwords.",
@@ -40,6 +42,7 @@
   {
     "id": "d5-003",
     "domainId": 5,
+    "sectionId": "factors",
     "stem": "Facilities is comparing two fingerprint readers for a server-room door. Each vendor sheet plots false accepts against false rejects. Reader A crosses at a higher error rate than reader B. The director asks which single comparison best describes the more balanced matcher. What should the security manager use?",
     "choices": [
       "Pick the reader whose curves cross higher, because a higher meeting point means the device is more forgiving and therefore safer for a busy room.",
@@ -59,6 +62,7 @@
   {
     "id": "d5-004",
     "domainId": 5,
+    "sectionId": "factors",
     "stem": "A laboratory sets a retina reader on the chemical storage door so strict that an impostor is almost never admitted. Genuine scientists are rejected most mornings and have started propping the door. Safety officers worry about both the inventory and the people stuck outside. What is the right reading of this setting?",
     "choices": [
       "The setting is ideal for any dangerous room, because driving the false-accept rate as close to zero as the hardware allows is always worth the rejects.",
@@ -78,6 +82,7 @@
   {
     "id": "d5-005",
     "domainId": 5,
+    "sectionId": "access-models",
     "stem": "The owner of a research share wants to grant a partner read access for one week and remove it herself on Friday. The platform lets resource owners set and revoke permissions on their own objects. A teammate calls this mandatory control because the files are sensitive. Which description should the security manager give?",
     "choices": [
       "This is discretionary access control. The owner decides who receives access and can grant or revoke it.",
@@ -97,6 +102,7 @@
   {
     "id": "d5-006",
     "domainId": 5,
+    "sectionId": "access-models",
     "stem": "An engineer cleared for internal use tries to copy a restricted design file to a partner cleared only for public material. The engineer owns the folder and expects to approve the copy. The system blocks it because the file label is above the partner clearance. The engineer calls the block a bug. What should the manager say?",
     "choices": [
       "The engineer is right. Ownership always includes the right to lower a label and hand the file to anyone the owner chooses.",
@@ -116,6 +122,7 @@
   {
     "id": "d5-007",
     "domainId": 5,
+    "sectionId": "access-models",
     "stem": "A hospital retypes individual permissions whenever a nurse changes wards. The identity lead proposes a ward-nurse role, attaching the needed permissions to that role, and moving people into or out of it. The operations director asks what model that proposal is. What is the accurate answer?",
     "choices": [
       "Discretionary access control, because each nurse would still own her charts and grant them personally to the next shift.",
@@ -135,6 +142,7 @@
   {
     "id": "d5-008",
     "domainId": 5,
+    "sectionId": "access-models",
     "stem": "The trading platform denies every order-entry login from 20:00 to 06:00 local time, including people who hold the trader role. A project manager calls the control role-based because only traders use that screen. The access architect disagrees. Which explanation should the security manager back?",
     "choices": [
       "It is role-based access control, because any restriction that mentions a job is a permission stored on a role.",
@@ -154,6 +162,7 @@
   {
     "id": "d5-009",
     "domainId": 5,
+    "sectionId": "access-models",
     "stem": "A claims system must allow a processor to open a file only when the processor handles that line of business, the file is in the same region, and the request comes from the corporate network during a shift. The team debates hard-coding a role for every combination. Which model fits the requirement?",
     "choices": [
       "Attribute-based access control, using attributes of the person, the file, and the context of the request.",
@@ -173,6 +182,7 @@
   {
     "id": "d5-010",
     "domainId": 5,
+    "sectionId": "join-move-leave",
     "stem": "An auditor finds a finance manager who moved from payroll to tax to accounts payable and still holds all three sets of rights. Nothing malicious has been observed. Her director says the extra rights are harmless because she is trusted. What is the condition, and what should be done?",
     "choices": [
       "This is an orphan account. Delete the person and keep the old rights attached to a shared mailbox.",
@@ -192,6 +202,7 @@
   {
     "id": "d5-011",
     "domainId": 5,
+    "sectionId": "join-move-leave",
     "stem": "Ninety days after a contractor's last day, her named VPN account still accepts the old password. The exit checklist was closed with no identity task. Nobody in the business claims the account. What failure is this, and what is the fix?",
     "choices": [
       "This is single sign-on working as designed. Leave the account so the next contractor can reuse the same login.",
@@ -211,6 +222,7 @@
   {
     "id": "d5-012",
     "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
     "stem": "Leadership wants one login for email, payroll, and the code host, and likes the fewer prompts. The security manager must state the risk that arrives with that convenience before the program is approved. Which point should shape the design?",
     "choices": [
       "Single sign-on removes local authorization, because one login means every application must trust every user equally.",
@@ -230,6 +242,7 @@
   {
     "id": "d5-013",
     "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
     "stem": "A retailer will let supplier staff sign in through the supplier identity system. The draft treats the supplier assertion as enough to approve purchase-order changes inside the retailer. The agreement covers only authentication of named supplier employees. What should the security manager insist on?",
     "choices": [
       "Let the supplier assert identity within the agreement, and make the authorization decision locally.",
@@ -249,6 +262,7 @@
   {
     "id": "d5-014",
     "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
     "stem": "Production support shares one root password on a sealed card. Whoever is on call uses it, and the log shows only root. After a bad change, nobody can say who typed it. Leadership asks for a privileged-access approach that restores accountability. What should the manager require?",
     "choices": [
       "Keep the shared root password, and ask each person to mention their name in a chat channel after they use the card.",
@@ -268,6 +282,7 @@
   {
     "id": "d5-015",
     "domainId": 5,
+    "sectionId": "join-move-leave",
     "stem": "A nightly batch runs as svc-invoices. The person who created it left two years ago. The password is unknown, the account is a local administrator, and no ticket names a responsible team. What is the first managerial control to put on this account?",
     "choices": [
       "Post the password in the team channel so night operators can use svc-invoices interactively.",
@@ -287,6 +302,7 @@
   {
     "id": "d5-016",
     "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
     "stem": "Repeated failed logins hit the customer portal. The response team wants a lockout after one failure. Support points out that a stranger could then lock every customer by trying once. The product owner asks for an honest description of the tradeoff. Which description is right?",
     "choices": [
       "Lockout has no availability cost. A threshold of one only stops guessing and cannot be aimed at a known account.",
@@ -306,6 +322,7 @@
   {
     "id": "d5-017",
     "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
     "stem": "One idle timeout of eight hours is proposed for every session, from the cafeteria kiosk to the wire-transfer console. The kiosk team wants the long window so guests are not annoyed. Treasury wants something much shorter. What principle should set the timers?",
     "choices": [
       "Match the idle timeout to the sensitivity of the data and the action, not one convenience target for every session.",
@@ -325,6 +342,7 @@
   {
     "id": "d5-018",
     "domainId": 5,
+    "sectionId": "join-move-leave",
     "stem": "A hiring manager asks identity staff to copy Jordan's access for a new analyst. Jordan has nine years of exceptions from three prior teams. The analyst job description matches only the current junior-analyst work. What should identity staff do?",
     "choices": [
       "Copy every permission Jordan holds so the analyst is productive on day one, and schedule a review for next year.",

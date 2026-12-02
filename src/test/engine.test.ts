@@ -11,6 +11,7 @@ import {
   createActive,
   drawByCounts,
   drawMock,
+  drawPractice,
   finishPractice,
   scoreAttempt,
 } from "../lib/session";
@@ -272,6 +273,32 @@ describe("storage", () => {
     });
     expect(parsed?.active).toBeNull();
     expect(parsed?.questions["d1-001"]?.flagged).toBe(true);
+  });
+});
+
+describe("section practice", () => {
+  it("keeps a domain draw inside one section", () => {
+    const items = [
+      { ...question("a", 1), sectionId: "one" },
+      { ...question("b", 1), sectionId: "two" },
+      { ...question("c", 2), sectionId: "one" },
+    ];
+    expect(drawPractice("domain", items, emptyProgress(), () => 0, 1, "one")).toEqual(["a"]);
+  });
+
+  it("keeps the domain on a finished practice record", () => {
+    const active = createActive({
+      kind: "practice",
+      label: "Domain 1",
+      questionIds: ["d1-001"],
+      endsAt: null,
+      domainId: 1,
+    });
+    const finished = finishPractice({ ...emptyProgress(), active }, new Date("2026-08-03T12:00:00.000Z"));
+    expect(finished.sessions[0]?.domainId).toBe(1);
+    const stored = parseProgress(JSON.parse(JSON.stringify(finished)));
+    expect(stored?.sessions[0]?.domainId).toBe(1);
+    expect(stored?.active).toBeNull();
   });
 });
 

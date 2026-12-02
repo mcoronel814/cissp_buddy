@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { DOMAINS, domainBySlug } from "../content/domains";
-import { questions } from "../content/load";
+import { getGuide, questions } from "../content/load";
 import { Button, ButtonLink } from "../components/Button";
 import { Panel } from "../components/Panel";
 import { useProgress } from "../context/ProgressContext";
@@ -17,19 +17,37 @@ export default function QuizSetup() {
   const [params] = useSearchParams();
   const preset = domainBySlug(params.get("domain") ?? "");
   const [domainId, setDomainId] = useState<DomainId>(preset?.id ?? 1);
-  const [pending, setPending] = useState<PracticeMode | null>(null);
+  const [pending, setPending] = useState<{ mode: PracticeMode; sectionId?: string } | null>(null);
   const missed = missedQuestions(progress, questions).length;
   const flagged = flaggedQuestions(progress, questions).length;
   const active = progress.active;
 
+  useEffect(() => {
+    if (preset) setDomainId(preset.id);
+  }, [preset]);
+
+  const sectionParam = params.get("section");
+  const section =
+    preset && preset.id === domainId
+      ? (getGuide(preset.id)?.sections.find((item) => item.id === sectionParam) ?? null)
+      : null;
+  const sectionCount = section
+    ? questions.filter((question) => question.domainId === domainId && question.sectionId === section.id).length
+    : 0;
+
   const launch = useMemo(() => {
-    return (mode: PracticeMode) => {
-      const ids = drawPractice(mode, questions, progress, Math.random, domainId);
+    return (mode: PracticeMode, sectionId?: string) => {
+      const ids = drawPractice(mode, questions, progress, Math.random, domainId, sectionId);
       if (ids.length === 0) return;
       const domain = DOMAINS.find((item) => item.id === domainId);
+      const sectionTitle = sectionId
+        ? getGuide(domainId)?.sections.find((item) => item.id === sectionId)?.title
+        : null;
       const label =
         mode === "domain"
-          ? `Domain ${domainId} · ${domain?.shortName ?? ""}`
+          ? sectionTitle
+            ? `Domain ${domainId} · ${domain?.shortName ?? ""} · ${sectionTitle}`
+            : `Domain ${domainId} · ${domain?.shortName ?? ""}`
           : mode === "mixed"
             ? "Mixed · 20"
             : mode === "missed"
@@ -42,22 +60,29 @@ export default function QuizSetup() {
           questionIds: ids,
           endsAt: null,
           flagged: ids.map((id) => progress.questions[id]?.flagged ?? false),
+          ...(mode === "domain" ? { domainId } : {}),
         }),
       );
       navigate("/quiz/run");
     };
   }, [domainId, navigate, progress, startSession]);
 
-  function request(mode: PracticeMode) {
+  function request(mode: PracticeMode, sectionId?: string) {
     if (mode !== "domain" && mode !== "mixed") {
       const count = mode === "missed" ? missed : flagged;
       if (count === 0) return;
     }
+    if (mode === "domain" && sectionId) {
+      const count = questions.filter(
+        (question) => question.domainId === domainId && question.sectionId === sectionId,
+      ).length;
+      if (count === 0) return;
+    }
     if (active) {
-      setPending(mode);
+      setPending({ mode, sectionId });
       return;
     }
-    launch(mode);
+    launch(mode, sectionId);
   }
 
   return (
@@ -96,9 +121,9 @@ export default function QuizSetup() {
               kind="primary"
               onClick={() => {
                 abandon();
-                const mode = pending;
+                const next = pending;
                 setPending(null);
-                launch(mode);
+                if (next) launch(next.mode, next.sectionId);
               }}
             >
               Replace it
@@ -132,7 +157,22 @@ export default function QuizSetup() {
               </option>
             ))}
           </select>
-          <Button className="mt-3" kind="primary" onClick={() => request("domain")}>
+          {section ? (
+            <p className="mt-3 text-sm">
+              Section: {section.title}. {sectionCount} questions.
+            </p>
+          ) : null}
+          {section ? (
+            <Button
+              className="mt-3"
+              kind="primary"
+              disabled={sectionCount === 0}
+              onClick={() => request("domain", section.id)}
+            >
+              Start section quiz
+            </Button>
+          ) : null}
+          <Button className="mt-3" kind={section ? "ghost" : "primary"} onClick={() => request("domain")}>
             Start domain quiz
           </Button>
         </Panel>

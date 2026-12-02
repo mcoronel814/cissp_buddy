@@ -2,60 +2,70 @@
   {
     "id": "d4-c01",
     "domainId": 4,
+    "sectionId": "placement",
     "front": "What does default deny mean for a firewall rule?",
     "back": "Traffic is refused unless a rule allows it.\nAn allow is an exception with an owner and a reason.\nA final allow-any makes the tighter rules optional.\nApply the same idea outbound. Data leaving is a path too."
   },
   {
     "id": "d4-c02",
     "domainId": 4,
+    "sectionId": "placement",
     "front": "Packet filter, stateful firewall, application proxy: what does each see?",
     "back": "Packet filter: one packet, no memory of the flow. Cheap and shallow.\nStateful firewall: which side started, and whether the reply belongs. Not the application meaning.\nProxy: terminates the session and can enforce the protocol.\nYou pay latency and complexity for that deeper view."
   },
   {
     "id": "d4-c03",
     "domainId": 4,
+    "sectionId": "detect",
     "front": "IDS versus IPS when a wrong decision halts a line?",
     "back": "IDS detects and alerts. A person or a later control decides.\nIPS can block. A false block is an availability incident.\nOn a path that must stay up, alerting can be the safer placement.\nDecide in advance whether a dead sensor passes traffic or stops it."
   },
   {
     "id": "d4-c04",
     "domainId": 4,
+    "sectionId": "boundaries",
     "front": "What is zero trust as an idea, not a product name?",
     "back": "Do not trust a packet only because of its source network.\nAuthenticate and authorize the request itself.\nRenaming a subnet does not implement the idea.\nA flat internal network still fails open in practice."
   },
   {
     "id": "d4-c05",
     "domainId": 4,
+    "sectionId": "channels",
     "front": "What does TLS protect, and what does it leave alone?",
     "back": "The session in transit: confidentiality and integrity on that path.\nNot an authorization bug inside an already signed-in page.\nNot data at rest in a backup or on a stolen laptop.\nFinishing a review at the certificate stops too early."
   },
   {
     "id": "d4-c06",
     "domainId": 4,
+    "sectionId": "channels",
     "front": "Remote-access VPN, site-to-site, and split tunnel?",
     "back": "Remote access connects a person or device to a network.\nSite-to-site connects two networks.\nSplit tunnel sends only some destinations through corporate controls.\nThe rest skips filtering and logging. That is a risk decision, not a free default."
   },
   {
     "id": "d4-c07",
     "domainId": 4,
+    "sectionId": "wireless-remote",
     "front": "Why is a shared wireless key an identity problem?",
     "back": "A pre-shared key proves the device knows a group secret.\nEveryone who saw the card, including leavers, is the same identity.\nWPA2 or WPA3 protects the radio link.\nNeither generation is a guest-isolation design by itself."
   },
   {
     "id": "d4-c08",
     "domainId": 4,
+    "sectionId": "wireless-remote",
     "front": "What does NAC check, and what does it not replace?",
     "back": "Posture before a device joins: health facts such as disk encryption or patch level.\nA healthy image is not a user.\nKeep user authentication.\nA passed check does not authorize every destination behind the port."
   },
   {
     "id": "d4-c09",
     "domainId": 4,
+    "sectionId": "availability",
     "front": "SPF, DKIM, and DMARC: who does what?",
     "back": "SPF publishes which systems may send for the domain.\nDKIM lets a receiver check a signature the domain mail system applied.\nDMARC is the receiver policy for failures, plus reporting.\nThey help detect spoofing of a real domain. They do not stop a lookalike name."
   },
   {
     "id": "d4-c10",
     "domainId": 4,
+    "sectionId": "channels",
     "front": "SSH, TLS, or IPsec: which path?",
     "back": "SSH for an administrative shell, often via a jump host.\nTLS for an application session, such as a browser to a service.\nIPsec for IP-layer protection between gateways or hosts.\nA jump host reduces exposed admin doors and still needs strong authentication."
   }

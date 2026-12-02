@@ -31,13 +31,15 @@ export default function About() {
       <Panel title="add a question">
         <p className="max-w-[68ch] text-sm leading-7">
           Drop an object into <span className="text-cyan">src/content/questions/domain-N.json</span>. Keep the id
-          unique. Use four choices and four rationales. correctIndex is 0 through 3. Flashcards use the same pattern in{" "}
+          unique. Use four choices and four rationales. correctIndex is 0 through 3. sectionId names a section in that
+          domain's guide. Flashcards use the same pattern in{" "}
           <span className="text-cyan">src/content/flashcards/</span>. Guides are TypeScript modules in{" "}
           <span className="text-cyan">src/content/guides/</span>.
         </p>
         <pre className="term mt-4 whitespace-pre-wrap text-xs">{`{
-  "id": "d1-021",
+  "id": "d1-000",
   "domainId": 1,
+  "sectionId": "governance-documents",
   "stem": "Workplace scenario.",
   "choices": ["A", "B", "C", "D"],
   "correctIndex": 0,

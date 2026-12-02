@@ -59,14 +59,29 @@ export default function ProgressPage() {
       <Panel title="weak areas" right={<span>{formatPercent(score)} readiness</span>}>
         <ul className="space-y-3">
           {stats.map((stat) => (
-            <li key={stat.domain.id} className="flex items-baseline justify-between gap-3 text-sm">
-              <Link to={`/domains/${stat.domain.slug}`} className="hover:text-cyan">
-                d{stat.domain.id} {stat.domain.shortName}
-              </Link>
-              <span className="text-xs text-muted">
+            <li key={stat.domain.id} className="text-sm">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <span>
+                  d{stat.domain.id} {stat.domain.shortName}
+                </span>
+                <span className="text-xs">
+                  <Link className="text-cyan hover:underline" to={`/domains/${stat.domain.slug}`}>
+                    guide
+                  </Link>
+                  <span className="text-muted"> · </span>
+                  <Link className="text-cyan hover:underline" to={`/quiz?domain=${stat.domain.slug}`}>
+                    quiz
+                  </Link>
+                  <span className="text-muted"> · </span>
+                  <Link className="text-cyan hover:underline" to={`/flashcards?domain=${stat.domain.slug}`}>
+                    cards
+                  </Link>
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-muted">
                 {stat.attempted}/{stat.bank} · {stat.accuracy == null ? "not started" : formatPercent(stat.accuracy * 100)} · score{" "}
                 {formatPercent(stat.score * 100)}
-              </span>
+              </p>
             </li>
           ))}
         </ul>

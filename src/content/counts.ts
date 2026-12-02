@@ -1,7 +1,7 @@
 import type { DomainId } from "../types";
 
 export const MIN_QUESTIONS: Record<DomainId, number> = {
-  1: 20,
+  1: 40,
   2: 15,
   3: 18,
   4: 18,
@@ -12,6 +12,11 @@ export const MIN_QUESTIONS: Record<DomainId, number> = {
 };
 
 export const MIN_CARDS = 10;
+
+/** Per-section card floor for domains that have been deepened. Others stay at MIN_CARDS. */
+export const SECTION_CARD_FLOOR: Partial<Record<DomainId, number>> = {
+  1: 4,
+};
 
 /** Weighted 125-question draw. Sum is 125. */
 export const FULL_DRAW: Record<DomainId, number> = {

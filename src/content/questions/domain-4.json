@@ -2,6 +2,7 @@
   {
     "id": "d4-001",
     "domainId": 4,
+    "sectionId": "boundaries",
     "stem": "A retailer put the card database, the public website, and the store register network on one internal subnet because a single route was easier. A compromised register could open a session straight to the database host. Leadership wants the layout fault named before anyone debates a product. What was wrong?",
     "choices": [
       "There was no trust boundary, so one foothold was already a path to the data.",
@@ -21,6 +22,7 @@
   {
     "id": "d4-002",
     "domainId": 4,
+    "sectionId": "placement",
     "stem": "A firewall in front of a new billing service was installed with a final rule that allows any inbound and any outbound traffic, so a pilot would not get stuck. Months later that rule is still there. Change tickets keep adding narrower allows above it. How should the rule base work?",
     "choices": [
       "Keep the final allow-any and add specific allows above it so the documentation looks tight during an audit.",
@@ -40,6 +42,7 @@
   {
     "id": "d4-003",
     "domainId": 4,
+    "sectionId": "placement",
     "stem": "A team is choosing a control for a custom application protocol. They need to know which side started a conversation and whether return packets belong to it. They do not need the device to interpret the payload. They also refuse a device that terminates and rebuilds every session, because the latency budget is already tight. Which control matches?",
     "choices": [
       "A packet filter that judges each packet alone and keeps no memory of the conversation it might belong to.",
@@ -59,6 +62,7 @@
   {
     "id": "d4-004",
     "domainId": 4,
+    "sectionId": "detect",
     "stem": "Overnight a sensor on the plant network dropped traffic it scored as bad. The drops included telemetry the line controllers send every few seconds, and a line halted. The sensor had been deployed so it could block. Operations still wants the scoring, and they will not accept another halt from a wrong score. What change fits?",
     "choices": [
       "Turn the sensor off and delete the alert history so the halt cannot be reviewed on Monday.",
@@ -78,6 +82,7 @@
   {
     "id": "d4-005",
     "domainId": 4,
+    "sectionId": "boundaries",
     "stem": "After a mailbox was misused, the same session could reach file servers, the badge database, and a lab of test machines. The office is one flat network, which staff describe as simpler to operate. The review says the network failed open in practice. What does that mean, and what is the direction of the fix?",
     "choices": [
       "A compromised host was already inside every zone. Segment so one foothold is not a path to all of them.",
@@ -97,6 +102,7 @@
   {
     "id": "d4-006",
     "domainId": 4,
+    "sectionId": "boundaries",
     "stem": "An architecture slide says the corporate network is trusted, so any packet from that address range may call payroll with no further check. A stolen laptop on the office VPN was enough to query payroll. Which idea corrects the slide?",
     "choices": [
       "Trust the packet when the source address belongs to an office printer, because printers sit indoors and are therefore safe callers.",
@@ -116,6 +122,7 @@
   {
     "id": "d4-007",
     "domainId": 4,
+    "sectionId": "channels",
     "stem": "A clinic enabled TLS on the patient portal and marked the application security review complete. The same week a report page let any signed-in clerk download every patient row. A stolen laptop backup held those exports in the clear. Why was the TLS change not the end of the review?",
     "choices": [
       "TLS only applies to mail routing, so the portal session was never protected and the review should have picked a different protocol.",
@@ -135,6 +142,7 @@
   {
     "id": "d4-008",
     "domainId": 4,
+    "sectionId": "channels",
     "stem": "Remote clinicians use a VPN into the clinic. The client sends only clinic-bound traffic through the tunnel. Everything else goes straight out the local network, including from a coffee shop. A clinician's browser reached a personal file site with no clinic filtering, while the chart application still used the tunnel. What decision is this?",
     "choices": [
       "It is a site-to-site tunnel, because the laptop software looks similar to what two clinics would use between buildings.",
@@ -154,6 +162,7 @@
   {
     "id": "d4-009",
     "domainId": 4,
+    "sectionId": "wireless-remote",
     "stem": "A clinic guest network uses one pre-shared key printed on a wall card and rotated yearly. The suite is a current WPA generation. Guests can still see one another's shared folders, and a former contractor still knows the key. Leadership believes the WPA version settled both identity and isolation. What is still wrong?",
     "choices": [
       "A shared key is not a per-person identity, and the WPA generation is not itself a guest-isolation design.",
@@ -173,6 +182,7 @@
   {
     "id": "d4-010",
     "domainId": 4,
+    "sectionId": "wireless-remote",
     "stem": "Before a laptop may join the office network, a check confirms the disk is encrypted and a current patch level is present. The project write-up calls this user authentication. A tester joined with a machine that passed the check while signed in as a local account the company does not issue. What did the control actually do?",
     "choices": [
       "It proved the person's company identity, because an encrypted disk can only belong to an employee in good standing.",
@@ -192,6 +202,7 @@
   {
     "id": "d4-011",
     "domainId": 4,
+    "sectionId": "availability",
     "stem": "Finance keeps paying invoices that arrive from a lookalike domain one character off the real supplier. Separately, other messages claim to be from the real supplier domain and are not. Staff want one control that, by itself, both stops the lookalike and lets receivers reject forged mail that pretends to be the real domain. What is the accurate expectation?",
     "choices": [
       "SPF rewrites a lookalike domain back to the real supplier name before the message is shown to finance.",
@@ -211,6 +222,7 @@
   {
     "id": "d4-012",
     "domainId": 4,
+    "sectionId": "availability",
     "stem": "A public status page receives more traffic than the origin can answer, and customers cannot read it. Nothing was stolen. The team wants an availability plan and does not need a description of how the flood is produced. Which response matches the risk?",
     "choices": [
       "Shrink the origin link so fewer customers can attempt to connect during the rest of the day.",
@@ -230,6 +242,7 @@
   {
     "id": "d4-013",
     "domainId": 4,
+    "sectionId": "channels",
     "stem": "Three paths need protection. Administrators need an interactive shell to a jump host. Customer browsers need a session to a web application. Two data centers need every IP conversation between a pair of gateways protected, no matter which application is inside. Which mapping fits all three?",
     "choices": [
       "SSH for the admin shell, TLS for the browser session, and IPsec for the gateway-to-gateway IP path.",
@@ -249,6 +262,7 @@
   {
     "id": "d4-014",
     "domainId": 4,
+    "sectionId": "boundaries",
     "stem": "Every server in a fleet accepts administrative logins from the internet so on-call staff can reach them from home. The proposal puts administrative entry on one jump host. Engineers may reach the fleet only after they sign in there. What does that improve, and what does it not replace?",
     "choices": [
       "It removes the need to authenticate anyone, because being able to route to the jump host is proof of identity.",
@@ -268,6 +282,7 @@
   {
     "id": "d4-015",
     "domainId": 4,
+    "sectionId": "placement",
     "stem": "Workstations may open any outbound connection. Inbound rules are tight. After a mailbox compromise, a copy of the customer list was sent to an outside host and nothing on the network path objected. What outbound posture matches the discipline the inbound side was supposed to have?",
     "choices": [
       "Default deny outbound as well. Allow the destinations the business actually needs, and own those exceptions.",
@@ -287,6 +302,7 @@
   {
     "id": "d4-016",
     "domainId": 4,
+    "sectionId": "placement",
     "stem": "Partners upload lab results to a web application over a protected channel. Files are then stored for a report job. A proposal says the only inspection should live on the partner laptop. Last month a bad file was stored because that laptop check was skipped. Where should the enforcing control sit?",
     "choices": [
       "Only on the partner laptop, because that is where the file is first created and the partner is closest to the content.",
@@ -306,6 +322,7 @@
   {
     "id": "d4-017",
     "domainId": 4,
+    "sectionId": "boundaries",
     "stem": "Server administration and ordinary user traffic share the same switches and the same address plan. When a workstation incident saturated the office network, on-call staff lost their path to the consoles as well. The review says administration should not depend on the user network staying healthy. What design direction is that?",
     "choices": [
       "Publish console addresses on the public website so staff can reach them without using the office network at all.",
@@ -325,6 +342,7 @@
   {
     "id": "d4-018",
     "domainId": 4,
+    "sectionId": "placement",
     "stem": "An allowed flow to a vendor API stays open all day. Inside that flow, a misused integration account requested far more records than the job needs. The stateful firewall permitted the packets because they belonged to an allowed conversation. What limit is showing, and what kind of control would see the request itself?",
     "choices": [
       "The firewall failed open because stateful devices are incapable of tracking conversations at all.",

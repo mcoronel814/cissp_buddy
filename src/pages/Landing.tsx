@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { DOMAINS } from "../content/domains";
 import { questions } from "../content/load";
 import { ButtonLink } from "../components/Button";
@@ -62,7 +63,11 @@ export default function Landing() {
               {DOMAINS.map((domain) => (
                 <tr key={domain.id} className="border-t border-line">
                   <td className="py-2 pr-3 text-cyan">d{domain.id}</td>
-                  <td className="py-2 pr-3">{domain.name}</td>
+                  <td className="py-2 pr-3">
+                    <Link className="hover:text-cyan" to={`/domains/${domain.slug}`}>
+                      {domain.name}
+                    </Link>
+                  </td>
                   <td className="py-2 pr-3 tabular-nums text-amber">{domain.weight}%</td>
                   <td className="py-2 text-muted">{domain.summary}</td>
                 </tr>

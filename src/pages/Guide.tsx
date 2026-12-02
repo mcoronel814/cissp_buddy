@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { domainBySlug } from "../content/domains";
+import { DOMAINS, domainBySlug } from "../content/domains";
 import { getGuide } from "../content/load";
 import { ButtonLink } from "../components/Button";
 import { Panel } from "../components/Panel";
@@ -21,6 +21,10 @@ export default function Guide() {
       </Panel>
     );
   }
+
+  const index = DOMAINS.findIndex((item) => item.id === domain.id);
+  const previous = index > 0 ? DOMAINS[index - 1] : null;
+  const following = index >= 0 && index < DOMAINS.length - 1 ? DOMAINS[index + 1] : null;
 
   return (
     <div className="space-y-4">
@@ -80,9 +84,35 @@ export default function Guide() {
               <span className="text-amber">exam · </span>
               {section.examAngle}
             </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <ButtonLink to={`/quiz?domain=${domain.slug}&section=${section.id}`} kind="primary">
+                Quiz this section
+              </ButtonLink>
+              <ButtonLink to={`/flashcards?domain=${domain.slug}&section=${section.id}`}>
+                Cards for this section
+              </ButtonLink>
+            </div>
           </Panel>
         </article>
       ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        {previous ? (
+          <ButtonLink to={`/domains/${previous.slug}`}>Previous · d{previous.id} {previous.shortName}</ButtonLink>
+        ) : (
+          <span />
+        )}
+        <div className="flex flex-wrap gap-2">
+          <ButtonLink to={`/quiz?domain=${domain.slug}`} kind="primary">
+            Quiz this domain
+          </ButtonLink>
+          <ButtonLink to={`/flashcards?domain=${domain.slug}`}>Cards</ButtonLink>
+        </div>
+        {following ? (
+          <ButtonLink to={`/domains/${following.slug}`}>Next · d{following.id} {following.shortName}</ButtonLink>
+        ) : (
+          <span />
+        )}
+      </div>
       <p className="text-xs text-muted">
         <Link to="/domains" className="text-cyan hover:underline">
           All domains

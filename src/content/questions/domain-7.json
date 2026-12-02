@@ -2,6 +2,7 @@
   {
     "id": "d7-001",
     "domainId": 7,
+    "sectionId": "d7-s01",
     "stem": "A facilities alarm reports smoke in the records room of a regional clinic. The night supervisor sees that a failed badge reader is holding the fire door shut, and two staff members are still inside. The incident plan ranks life safety ahead of asset protection. What should the supervisor do first?",
     "choices": [
       "Get the people out, then call emergency services.",
@@ -21,6 +22,7 @@
   {
     "id": "d7-002",
     "domainId": 7,
+    "sectionId": "d7-s02",
     "stem": "A help-desk analyst reports that a payroll workstation is altering shared folders and showing a demand for payment. The on-call lead has not confirmed which process started it. Legal has said the machine may matter if the company brings a claim. The analyst wants to reimage the laptop immediately so payroll can work in the morning. What should the lead do?",
     "choices": [
       "Approve the reimage so the activity stops and payroll still meets tomorrow's cutoff without a longer outage.",
@@ -40,6 +42,7 @@
   {
     "id": "d7-003",
     "domainId": 7,
+    "sectionId": "d7-s03",
     "stem": "A SOC analyst believes a finance contractor copied a customer mailing list to a personal cloud account. The analyst wants to pose as the contractor's manager in chat to confirm intent before writing anything down. The incident plan says suspected insider cases go to the duty manager, who brings in HR and legal before any interview or covert step. The export is a single non-regulated list. What is the right next step?",
     "choices": [
       "Run the covert chat, then hand HR a transcript if the contractor admits the copy.",
@@ -59,6 +62,7 @@
   {
     "id": "d7-004",
     "domainId": 7,
+    "sectionId": "d7-s03",
     "stem": "Counsel asks security to hand a seized laptop to an outside reviewer. The laptop has stayed in a locked cabinet, and two people have signed that log. The reviewer will work from a copy and will not keep the original. What must the handoff capture so the copy's history stays defensible?",
     "choices": [
       "Only the reviewer's final opinion, because the cabinet log already explains the entire life of the laptop.",
@@ -78,6 +82,7 @@
   {
     "id": "d7-005",
     "domainId": 7,
+    "sectionId": "d7-s05",
     "stem": "After a log platform upgrade, the operations manager shows a dashboard that groups failed logins, malware alerts, and firewall denies into single cases. The queue has grown for three weeks. Nobody is assigned to close or escalate items, because the team treated the correlation rules as the process. What is still missing?",
     "choices": [
       "A named owner for the alert queue, with a path to escalate cases the rules cannot close.",
@@ -97,6 +102,7 @@
   {
     "id": "d7-006",
     "domainId": 7,
+    "sectionId": "d7-s04",
     "stem": "A payment gateway certificate expires on a Saturday and card authorizations fail. The on-call engineer replaces the certificate, traffic recovers, and the engineer files nothing because the window was unplanned. On Monday the change board asks how to treat the work. What does a sound change practice require?",
     "choices": [
       "Treat the work as invisible, because production is healthy and a ticket would only create noise for the board.",
@@ -116,6 +122,7 @@
   {
     "id": "d7-007",
     "domainId": 7,
+    "sectionId": "d7-s04",
     "stem": "A scan flags a library flaw on a warehouse scheduling server. The vendor patch is six weeks away. The system owner wants to mark the item accepted in the tool and move on, with no named acceptor and no other reduction in exposure. Policy says every finding has an owner and a due date. What should happen instead?",
     "choices": [
       "Close the finding, because a patch that does not exist yet cannot remain an open risk on the queue.",
@@ -135,6 +142,7 @@
   {
     "id": "d7-008",
     "domainId": 7,
+    "sectionId": "d7-s06",
     "stem": "A finance director says the nightly backup is enough because the job has reported success for a year. Every copy sits on the same online, domain-joined file server the job writes to. Nobody has restored a payroll file since the job was created. Encryption of online systems is on the risk register. What is the operational gap?",
     "choices": [
       "There is no gap, because a year of successful job logs is itself proof that a restore would work.",
@@ -154,6 +162,7 @@
   {
     "id": "d7-009",
     "domainId": 7,
+    "sectionId": "d7-s06",
     "stem": "A membership co-op can lose at most one hour of registration data and must take new members again within eight hours of a site loss. Leadership wants the cheapest alternate site. A cold site would take days to equip. A warm site can be ready inside a day if data is already replicating, and a hot site would be ready in minutes at a cost the co-op will not accept. Which choice fits?",
     "choices": [
       "Select the warm site, because it can meet the eight-hour target at an accepted cost while replication is aimed at the one-hour data loss.",
@@ -173,6 +182,7 @@
   {
     "id": "d7-010",
     "domainId": 7,
+    "sectionId": "d7-s06",
     "stem": "The continuity lead spends three hours with managers discussing who would declare a move to the alternate office. Decisions are written down. The lead tells the board the company has proved it can meet a four-hour RTO. No systems were started at the other site. What did the exercise actually show?",
     "choices": [
       "The four-hour RTO was met, because the discussion itself finished in three hours and the minutes were complete.",
@@ -192,6 +202,7 @@
   {
     "id": "d7-011",
     "domainId": 7,
+    "sectionId": "d7-s02",
     "stem": "A reporter calls the service desk during a customer-data incident and asks whether names were taken. An agent who has seen the incident channel gives a partial account that later proves wrong. Executives learn about the quote from the evening news. The plan names a short list of people who may speak outside the company. What failed?",
     "choices": [
       "The reporter placed the call to the service desk instead of asking the switchboard for an executive.",
@@ -211,6 +222,7 @@
   {
     "id": "d7-012",
     "domainId": 7,
+    "sectionId": "d7-s01",
     "stem": "An online booking service slows every Friday afternoon. CPU and connection counts climb until checkout times out, then recover after the rush. There is no attack indicator and no failed change from that morning. Leadership calls it a security incident only after customers complain. What control is actually missing?",
     "choices": [
       "A new firewall rule, on the theory that a timeout is always evidence of an intrusion that filtering will stop.",
@@ -230,6 +242,7 @@
   {
     "id": "d7-013",
     "domainId": 7,
+    "sectionId": "d7-s02",
     "stem": "Six weeks after a contained mail-gateway outage, the same bad change happens again. The first event was identified, contained, cleaned up, and restored the same day. Nobody wrote after-action notes, and the change checklist was not updated. Which part of the cycle was skipped, and why does that matter?",
     "choices": [
       "The learn step. Without it, the organization repeats a failure it already paid to understand.",
@@ -249,6 +262,7 @@
   {
     "id": "d7-014",
     "domainId": 7,
+    "sectionId": "d7-s03",
     "stem": "A branch manager finds a shared PC showing another customer's record and wants it wiped and reissued before Monday. The customer has already complained to a regulator. The security duty officer is on the phone. The plan says preservation, when an outside review is likely, sits with legal advised by the duty officer. What should the duty officer tell the manager?",
     "choices": [
       "Wipe the PC. Once the screen has been seen, customer confidence matters more than anything left on the disk.",
@@ -268,6 +282,7 @@
   {
     "id": "d7-015",
     "domainId": 7,
+    "sectionId": "d7-s04",
     "stem": "A firewall change was requested, assessed, and approved for Tuesday night. After implementation, remote clinics cannot reach imaging. The engineer says the window is closed, so the rule must stay until the next board meeting. The request already contains a ten-minute back-out. What should operations do?",
     "choices": [
       "Leave the rule in place so an approved change is not undone without a fresh board slot next month.",
@@ -287,6 +302,7 @@
   {
     "id": "d7-016",
     "domainId": 7,
+    "sectionId": "d7-s02",
     "stem": "A new plant opens with a copied incident plan from headquarters. It still lists a retired on-call vendor, a phone bridge that was shut down, and a war room in another state. During a power event the local lead loses forty minutes finding a living contact. Which phase was weak?",
     "choices": [
       "Eradication, because the power event was never deleted from the plant's timeline after service returned.",
@@ -306,6 +322,7 @@
   {
     "id": "d7-017",
     "domainId": 7,
+    "sectionId": "d7-s03",
     "stem": "Log review shows a nurse opened a neighbor's chart with no care relationship. Privacy and HR are already assigned under the plan. A security analyst wants to disable the nurse's access and send a written reprimand tonight so the message is immediate. The analyst does not supervise the nurse. What is the analyst's proper role?",
     "choices": [
       "Preserve the access record for HR and privacy, and leave employment action and further account decisions to those owners.",
@@ -325,6 +342,7 @@
   {
     "id": "d7-018",
     "domainId": 7,
+    "sectionId": "d7-s06",
     "stem": "A peer hospital lost both its file server and the cloud folder that stayed in sync with it. This hospital's IT lead wants the same sync product as the resilience plan. The client runs with a powerful domain token and keeps every version online. The lead calls the other city an offline copy. What is the gap?",
     "choices": [
       "There is no gap, because storing the copy in another city makes it immutable by definition.",

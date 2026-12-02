@@ -2,61 +2,197 @@
   {
     "id": "d1-c01",
     "domainId": 1,
+    "sectionId": "governance-documents",
     "front": "What is the order and the force of policy, standard, procedure, guideline, and baseline?",
     "back": "Policy: mandatory intent.\nStandard: mandatory method.\nProcedure: steps for one task.\nGuideline: recommended, not mandatory.\nBaseline: a minimum configuration at a point in time."
   },
   {
     "id": "d1-c02",
     "domainId": 1,
+    "sectionId": "risk-in-numbers",
     "front": "How do you get SLE and ALE?",
     "back": "SLE = asset value x exposure factor.\nALE = SLE x annualized rate of occurrence.\nCompare a control's yearly cost to the ALE it actually removes, not to the full asset value."
   },
   {
     "id": "d1-c03",
     "domainId": 1,
+    "sectionId": "treating-risk",
     "front": "Name the four treatments and what each leaves you holding.",
     "back": "Avoid: stop the activity.\nMitigate: reduce likelihood or impact.\nTransfer: move a defined slice, usually by contract.\nAccept: keep the residual on purpose.\nResidual risk remains after all of them."
   },
   {
     "id": "d1-c04",
     "domainId": 1,
+    "sectionId": "treating-risk",
     "front": "Who may accept a risk that sits above appetite?",
     "back": "The owner who is authorized to take the business consequence.\nNot a technician in chat, and not the vendor.\nRecord it. Give it an end. Insurance does not replace the signature."
   },
   {
     "id": "d1-c05",
     "domainId": 1,
+    "sectionId": "people-duty-care",
     "front": "Due care versus due diligence?",
     "back": "Due care is doing what a reasonable organization would do.\nDue diligence is checking, over time, that those actions still happen and still work.\nA policy with no review is care without diligence."
   },
   {
     "id": "d1-c06",
     "domainId": 1,
+    "sectionId": "people-duty-care",
     "front": "What do separation of duties, job rotation, and mandatory vacation each catch?",
     "back": "Separation of duties stops one person finishing a sensitive process alone.\nRotation moves people through the job so habits become visible.\nMandatory vacation forces a real absence and a second person to run the work."
   },
   {
     "id": "d1-c07",
     "domainId": 1,
+    "sectionId": "people-duty-care",
     "front": "Awareness, training, and a single lunch session.",
     "back": "Awareness is broad and has to be repeated.\nTraining is role-specific practice of the task.\nOne lunch can start awareness. It does not train the people who execute the risky process."
   },
   {
     "id": "d1-c08",
     "domainId": 1,
+    "sectionId": "continuity-targets",
     "front": "RPO, RTO, and MTD. Which number constrains which?",
     "back": "RPO is how much data you can afford to lose, measured in time.\nRTO is how long you can take to restore.\nMTD is the most downtime the business can survive.\nRTO has to fit inside MTD."
   },
   {
     "id": "d1-c09",
     "domainId": 1,
+    "sectionId": "risk-in-numbers",
     "front": "When is qualitative analysis the honest method?",
     "back": "When you do not have reliable loss amounts.\nUse a shared scale for impact and likelihood.\nDo not print the ranks later as if they were annualized dollars."
   },
   {
     "id": "d1-c10",
     "domainId": 1,
+    "sectionId": "treating-risk",
     "front": "Appetite versus tolerance?",
     "back": "Appetite is the risk you are willing to live with as a steady state.\nTolerance is what you will bear for a defined exception.\nAn exception needs an authorized owner and an expiry."
+  },
+  {
+    "id": "d1-c11",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "front": "What is the first read of a stem in this domain?",
+    "back": "Name the decision that is still open.\nThen name who is allowed to close it.\nA careful action that answers a different question is the distractor."
+  },
+  {
+    "id": "d1-c12",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "front": "Who owns the business consequence when an auditor, a vendor, and an owner are all in the room?",
+    "back": "The owner who is allowed to live with the outcome.\nThe auditor and the vendor are inputs.\nThe person nearest the keyboard is not automatically the owner."
+  },
+  {
+    "id": "d1-c13",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "front": "A control can stop, notice, fix, or substitute. How do you pick?",
+    "back": "Match the verb to the outcome the stem still needs.\nStopping is not noticing.\nA substitute is for the control you cannot use yet, not for a decision nobody made."
+  },
+  {
+    "id": "d1-c14",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "front": "Why is extra process a common wrong answer?",
+    "back": "A meeting, a memo, or a ticket can be real and still leave the open decision untouched.\nPick the action that closes the decision the stem asked about."
+  },
+  {
+    "id": "d1-c15",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "front": "What does a title fail to settle?",
+    "back": "Calling a page a policy does not make it one.\nRead whether the text binds, and how specific it is.\nSteps with an escape hatch are not a mandatory standard."
+  },
+  {
+    "id": "d1-c16",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "front": "Where do intent and the required method live?",
+    "back": "Intent and why: the policy.\nThe required control or method: the standard.\nBoth can be mandatory without being the same document."
+  },
+  {
+    "id": "d1-c17",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "front": "What is a procedure allowed to do, and not do?",
+    "back": "It states the ordered steps for one task.\nIt carries out the policy and the standard.\nIt does not invent the company's intent, and a local copy is not automatically optional."
+  },
+  {
+    "id": "d1-c18",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "front": "What do you compare a control's yearly cost against?",
+    "back": "Compare it to the annualized loss the control removes.\nNot to the sticker price of the asset.\nNot to the residual that remains after the control."
+  },
+  {
+    "id": "d1-c19",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "front": "When is a dollar figure still qualitative?",
+    "back": "When the dollars were assigned to a rank and were not calculated from value, exposure, and frequency.\nPrinting the rank later as an annualized loss hides the uncertainty."
+  },
+  {
+    "id": "d1-c20",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "front": "What is residual risk after a control or a premium?",
+    "back": "What remains after the treatment.\nA deployed control is not zero.\nA paid premium is not zero, and it does not sign the exception."
+  },
+  {
+    "id": "d1-c21",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "front": "What does least privilege refuse on day one?",
+    "back": "A copy of someone else's access, including an admin bundle the job does not perform.\nThe grant starts from the job.\nA stronger password does not fix an over-broad grant."
+  },
+  {
+    "id": "d1-c22",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "front": "Which number is downtime, and which is data lost?",
+    "back": "Recovery time and maximum tolerable downtime are about the outage.\nRecovery point is the data-loss window, measured in time.\nDo not use a data-loss number as a restore deadline."
+  },
+  {
+    "id": "d1-c23",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "front": "How does backup frequency meet or miss a recovery point?",
+    "back": "The backup has to be finer than the data-loss window.\nA nightly backup can lose close to a day.\nThat miss is real even when the restore time fits."
+  },
+  {
+    "id": "d1-c24",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "front": "Can a cheaper site replace a downtime limit?",
+    "back": "No. A site that is ready after the limit has already missed it.\nCost is a reason to ask whether the limit is real.\nIt is not a reason to record the target as met."
+  },
+  {
+    "id": "d1-c25",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "front": "What does a completed compliance checklist not close?",
+    "back": "It does not close a risk that is still above appetite.\nIt is evidence about a stated duty.\nIt is not the owner's acceptance of a different exposure."
+  },
+  {
+    "id": "d1-c26",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "front": "When can a written acceptance not waive a duty?",
+    "back": "When the law does not let the company keep that residual.\nA memo, a second signature, or a copy to an insurer does not create a private exception to the statute."
+  },
+  {
+    "id": "d1-c27",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "front": "Who owns the customer outcome when a supplier is down?",
+    "back": "The company that faces the customer.\nThe contract, the audit clause, and the insurance certificate are inputs.\nThey do not move the outage."
+  },
+  {
+    "id": "d1-c28",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "front": "What is a supplier questionnaire, and what is a fourth party?",
+    "back": "A questionnaire is a claim to weigh, not proof of today's handling.\nA fourth party the supplier depends on can stop the service even when your inventory never named them."
   }
 ]

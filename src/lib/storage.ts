@@ -1,6 +1,7 @@
 import type {
   ActiveSession,
   CardStat,
+  DomainId,
   Progress,
   QuestionStat,
   SessionKind,
@@ -112,6 +113,13 @@ function answerList(value: unknown, length: number): (number | null)[] | null {
   return answers;
 }
 
+function optionalDomainId(value: unknown): DomainId | undefined {
+  if (value === 1 || value === 2 || value === 3 || value === 4 || value === 5 || value === 6 || value === 7 || value === 8) {
+    return value;
+  }
+  return undefined;
+}
+
 function flagList(value: unknown, length: number): boolean[] | null {
   if (!Array.isArray(value) || value.length !== length) return null;
   if (!value.every((item) => typeof item === "boolean")) return null;
@@ -129,6 +137,7 @@ function parseSession(value: unknown): SessionRecord | null {
   const startedAt = isoOrNull(value.startedAt);
   const finishedAt = isoOrNull(value.finishedAt);
   if (!answers || !flagged || !startedAt || !finishedAt) return null;
+  const domainId = optionalDomainId(value.domainId);
   return {
     id: value.id,
     kind,
@@ -140,6 +149,7 @@ function parseSession(value: unknown): SessionRecord | null {
     finishedAt,
     durationSec: nonNegative(value.durationSec),
     timed: value.timed === true,
+    ...(domainId ? { domainId } : {}),
   };
 }
 
@@ -163,6 +173,7 @@ function parseActive(value: unknown): ActiveSession | null {
   if (!answers || !flagged || !revealed || !startedAt) return null;
   if (value.endsAt != null && endsAt == null) return null;
   const index = nonNegative(value.index);
+  const domainId = optionalDomainId(value.domainId);
   return {
     id: value.id,
     kind,
@@ -174,6 +185,7 @@ function parseActive(value: unknown): ActiveSession | null {
     revealed,
     startedAt,
     endsAt,
+    ...(domainId ? { domainId } : {}),
   };
 }
 

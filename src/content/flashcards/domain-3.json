@@ -2,60 +2,70 @@
   {
     "id": "d3-c01",
     "domainId": 3,
+    "sectionId": "principles",
     "front": "When does an occupied door fail open, and what loses?",
     "back": "On power loss or alarm, the lock releases so people can leave.\nFail secure would keep the asset hidden and can trap occupants.\nLife safety outranks confidentiality.\nDo not prop the door open for ordinary hours as a substitute."
   },
   {
     "id": "d3-c02",
     "domainId": 3,
+    "sectionId": "principles",
     "front": "What is economy of mechanism complaining about?",
     "back": "A control set so tangled that operators cannot reason about it.\nPrefer a small number of rules with a clear effect.\nNightly exception scripts that cause the outages are not depth.\nDepth is a different barrier, not a pile of overrides."
   },
   {
     "id": "d3-c03",
     "domainId": 3,
+    "sectionId": "principles",
     "front": "What does psychological acceptability predict?",
     "back": "People bypass a control they cannot live with.\nA harsh rotation that ends up on a monitor bezel has already failed.\nStricter on paper is not stronger in the room.\nDesign the control for a real workday, then keep the security property."
   },
   {
     "id": "d3-c04",
     "domainId": 3,
+    "sectionId": "principles",
     "front": "What is a secure default?",
     "back": "Start closed. Add exposure only when a named owner accepts it.\nVendor-open sharing is not a temporary gift you tidy up next month.\nTurning logs off does not make a loose start safer.\nThe first configuration is the one that will escape into production."
   },
   {
     "id": "d3-c05",
     "domainId": 3,
+    "sectionId": "models",
     "front": "Bell-LaPadula versus Biba: goal and arrows?",
     "back": "Bell-LaPadula is confidentiality: no read up, no write down.\nBiba is integrity: no read down, no write up.\nThe arrows are opposites. Do not swap them.\nLeakage to a lower label is not the same harm as corruption from below."
   },
   {
     "id": "d3-c06",
     "domainId": 3,
+    "sectionId": "models",
     "front": "What does Clark-Wilson require for a change?",
     "back": "Constrained data changes only through a well-formed transaction.\nThe program enforces the rule, such as a balanced entry.\nSeparation of duties: the drafter is not the approver.\nIt is an integrity model, not a clearance lattice."
   },
   {
     "id": "d3-c07",
     "domainId": 3,
+    "sectionId": "models",
     "front": "What does Brewer-Nash, the Chinese Wall, refuse?",
     "back": "Access to the other side of a conflict-of-interest class.\nOnce a person has seen client A, client B in that conflict is refused.\nThe classes are rivals, not clearance levels and not integrity ranks.\nIt is dynamic: the wall depends on what that subject already opened."
   },
   {
     "id": "d3-c08",
     "domainId": 3,
+    "sectionId": "crypto-choice",
     "front": "Hash, encryption, or signature: which property?",
     "back": "Hash: integrity, if you trust the digest's own path.\nEncryption: confidentiality. It does not by itself prove who approved the bytes.\nSignature: authenticity and non-repudiation, if the private key stays with the signer.\nA hash stored beside the file can be swapped with the file."
   },
   {
     "id": "d3-c09",
     "domainId": 3,
+    "sectionId": "crypto-choice",
     "front": "What belongs in a password store, and what is a hybrid design?",
     "back": "A salted hash from a slow function. Reset access. Do not encrypt passwords so support can read them back.\nSymmetric encryption is fast and awkward to distribute.\nAsymmetric is slower: key wrap and signatures.\nHybrid is normal: symmetric bulk, public key to deliver the short secret."
   },
   {
     "id": "d3-c10",
     "domainId": 3,
+    "sectionId": "keys-trust",
     "front": "What does a CA actually bind, and what does measured boot check?",
     "back": "A CA binds a name to a public key for a validity window.\nRevoke when the private key leaves custody. Do not wait for expiry.\nCustody of the next private key is still the hard problem.\nMeasured boot checks the startup chain before you trust the system. Disk encryption does not do that."
   }

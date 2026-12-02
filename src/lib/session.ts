@@ -58,10 +58,16 @@ export function drawPractice(
   progress: Progress,
   rng: () => number = Math.random,
   domainId?: DomainId,
+  sectionId?: string,
 ): string[] {
   if (mode === "domain" && domainId) {
     return shuffle(
-      questions.filter((question) => question.domainId === domainId).map((question) => question.id),
+      questions
+        .filter(
+          (question) =>
+            question.domainId === domainId && (sectionId == null || question.sectionId === sectionId),
+        )
+        .map((question) => question.id),
       rng,
     );
   }
@@ -90,6 +96,7 @@ export function createActive(input: {
   endsAt: string | null;
   flagged?: boolean[];
   now?: Date;
+  domainId?: DomainId;
 }): ActiveSession {
   const count = input.questionIds.length;
   return {
@@ -103,6 +110,7 @@ export function createActive(input: {
     revealed: Array.from({ length: count }, () => false),
     startedAt: (input.now ?? new Date()).toISOString(),
     endsAt: input.endsAt,
+    ...(input.domainId ? { domainId: input.domainId } : {}),
   };
 }
 
@@ -120,6 +128,7 @@ export function toRecord(active: ActiveSession, now: Date): SessionRecord {
     finishedAt: now.toISOString(),
     durationSec,
     timed: active.endsAt != null,
+    ...(active.domainId ? { domainId: active.domainId } : {}),
   };
 }
 

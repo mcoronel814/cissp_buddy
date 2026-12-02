@@ -2,6 +2,7 @@
   {
     "id": "d8-001",
     "domainId": 8,
+    "sectionId": "d8-s01",
     "stem": "A product team finishes a claims portal and schedules production for Friday. Security, invited for the first time, finds that any signed-in user can open any claim by changing a number in the address, and that rule was never in the backlog. Fixing it means a server-side authorization check and a delay. The sponsor asks why this is not just a scan finding. What is the real miss?",
     "choices": [
       "Authorization was a missing requirement, so the design shipped without it. Finding that at the production door is the expensive path.",
@@ -21,6 +22,7 @@
   {
     "id": "d8-002",
     "domainId": 8,
+    "sectionId": "d8-s01",
     "stem": "Before any vendor is chosen, an architect runs a workshop for a new benefits site. She asks what the site must protect, which outsiders and careless neighbors to assume, and where the boundary sits relative to the payroll system it will call. A developer asks for a step-by-step break-in writeup so the notes look thorough. What should the workshop produce instead?",
     "choices": [
       "A catalog of sample inputs aimed at confusing the payroll call, stored beside the requirements.",
@@ -40,6 +42,7 @@
   {
     "id": "d8-003",
     "domainId": 8,
+    "sectionId": "d8-s02",
     "stem": "A search box on an inventory app builds a database statement by joining the typed text into the statement. The application account can read and write every table, including payroll, because the installer left it that way. A reviewer flags the pattern. Which response matches the defect?",
     "choices": [
       "Encrypt the search text where it is stored, and give the application account a second password.",
@@ -59,6 +62,7 @@
   {
     "id": "d8-004",
     "domainId": 8,
+    "sectionId": "d8-s02",
     "stem": "A community forum stores comments and later shows them on a profile page. A comment contains markup. Other members' browsers treat that markup as page code and run it in their own sessions. Which response addresses the defect?",
     "choices": [
       "Disable transport protection so the markup cannot travel in encrypted form.",
@@ -78,6 +82,7 @@
   {
     "id": "d8-005",
     "domainId": 8,
+    "sectionId": "d8-s02",
     "stem": "A billing screen hides the refund action from clerks. A clerk who resubmits a refund request seen in a supervisor's history still succeeds, as long as the clerk is logged in. The request names the customer's account. Quality says the screen is correct because the action is hidden. What is the defect?",
     "choices": [
       "Broken access control. The server must authorize the refund and that account on every request. Hiding the action is not a control.",
@@ -97,6 +102,7 @@
   {
     "id": "d8-006",
     "domainId": 8,
+    "sectionId": "d8-s05",
     "stem": "A registration service stores customer passwords so support can read them back when a caller is stuck. The column is encrypted with a key the application holds, and the design note calls that hashing. A reviewer disagrees. What should replace this design?",
     "choices": [
       "Keep reversible encryption, but paste the key into a source comment so more people can recover a password during an outage.",
@@ -116,6 +122,7 @@
   {
     "id": "d8-007",
     "domainId": 8,
+    "sectionId": "d8-s02",
     "stem": "A new analytics store is created from a template. The template leaves a default admin login in place, lets any internet address list objects, returns full error detail to browsers, and turns on a sample dashboard nobody requested. The team says application code review passed, so the store is fine. What class of problem remains?",
     "choices": [
       "Broken cryptography, because a detailed error page is a form of encryption.",
@@ -135,6 +142,7 @@
   {
     "id": "d8-008",
     "domainId": 8,
+    "sectionId": "d8-s04",
     "stem": "A dependency scan lists forty libraries in a shipping service. Several are marked review only because a newer version exists. The list does not say whether the service calls the affected code, and the build file floats to whatever is newest. The release manager wants either to stop every such release or to ignore the list. What is the sound use of it?",
     "choices": [
       "Ignore the list. If the service compiled, the components are acceptable.",
@@ -154,6 +162,7 @@
   {
     "id": "d8-009",
     "domainId": 8,
+    "sectionId": "d8-s04",
     "stem": "The release pipeline builds the clinic portal and publishes the artifact production runs. Several engineers can edit the pipeline with no review, and production does not check a signature. Last month an unreviewed edit changed the build steps. What does a pipeline other people cannot silently change require?",
     "choices": [
       "Reviewed pipeline changes, plus signed artifacts that production actually checks.",
@@ -173,6 +182,7 @@
   {
     "id": "d8-010",
     "domainId": 8,
+    "sectionId": "d8-s03",
     "stem": "A team wants to keep only one kind of review. Static review has been flagging risky patterns in code, while a scan of the running test site has been finding settings that exist only in the deployed configuration. A library list shows an outdated component the scanners do not execute, and a design argument remains about whether the refund decision belongs in the client. Which statement is accurate?",
     "choices": [
       "Static review sees runtime configuration, so the dynamic scan is redundant and can be retired.",
@@ -192,6 +202,7 @@
   {
     "id": "d8-011",
     "domainId": 8,
+    "sectionId": "d8-s06",
     "stem": "A developer commits a cloud token so a test script runs on a new laptop. The commit reaches the main branch and is cloned by the team. A later commit deletes the line, and the developer says the problem is gone because the latest file no longer shows the token. What still has to happen?",
     "choices": [
       "Nothing further. Deleting the line removes the token from history and from every clone.",
@@ -211,6 +222,7 @@
   {
     "id": "d8-012",
     "domainId": 8,
+    "sectionId": "d8-s06",
     "stem": "To reproduce a bug, an engineer copies a full production customer database into the shared development environment. Every contractor on the project can reach that environment, logging is verbose, and people take snapshots onto laptops. The engineer calls it efficient and urgent. What rule does the copy break?",
     "choices": [
       "The rule that development must use the same host name as production.",
@@ -230,6 +242,7 @@
   {
     "id": "d8-013",
     "domainId": 8,
+    "sectionId": "d8-s05",
     "stem": "A partner API checks a client credential and then returns whatever account identifier the caller supplies. Logging shows the partner's real identity. The team says the API is authorized because it is authenticated. A tester from that partner reads another customer's orders. What is missing?",
     "choices": [
       "Authorization of the specific object. A valid caller is not allowed to read every account.",
@@ -249,6 +262,7 @@
   {
     "id": "d8-014",
     "domainId": 8,
+    "sectionId": "d8-s05",
     "stem": "A payments service logs each checkout so fraud review can reconstruct the session. The line includes the customer's password, the full card number, and whether authorization succeeded. The standard says security events belong in the log. A developer says the line complies because the action is security-relevant. What change fits the standard?",
     "choices": [
       "Drop logging entirely so no sensitive value can ever appear in a file.",
@@ -268,6 +282,7 @@
   {
     "id": "d8-015",
     "domainId": 8,
+    "sectionId": "d8-s01",
     "stem": "A clinic will buy a scheduling product instead of building one. The demo looks finished. Procurement asks what security still needs answered before signature, since the clinic will not write the code. Which questions are the point of that review?",
     "choices": [
       "Only the color of the screens, because purchased software leaves the clinic's security scope once a contract is signed.",

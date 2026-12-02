@@ -50,6 +50,7 @@ export default function Dashboard() {
               Open guide
             </ButtonLink>
             <ButtonLink to={`/quiz?domain=${next.domain.slug}`}>Quiz</ButtonLink>
+            <ButtonLink to={`/flashcards?domain=${next.domain.slug}`}>Cards</ButtonLink>
           </div>
         </Panel>
       </div>
@@ -67,14 +68,27 @@ export default function Dashboard() {
         <ul className="space-y-4">
           {stats.map((stat) => (
             <li key={stat.domain.id}>
-              <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
-                <Link to={`/domains/${stat.domain.slug}`} className="hover:text-cyan">
+              <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+                <span>
                   <span className="text-cyan">d{stat.domain.id}</span> {stat.domain.name}
-                </Link>
-                <span className="shrink-0 text-xs text-muted">
-                  {stat.attempted}/{stat.bank} · {stat.accuracy == null ? "not started" : `${formatPercent(stat.accuracy * 100)} acc`}
+                </span>
+                <span className="text-xs">
+                  <Link className="text-cyan hover:underline" to={`/domains/${stat.domain.slug}`}>
+                    guide
+                  </Link>
+                  <span className="text-muted"> · </span>
+                  <Link className="text-cyan hover:underline" to={`/quiz?domain=${stat.domain.slug}`}>
+                    quiz
+                  </Link>
+                  <span className="text-muted"> · </span>
+                  <Link className="text-cyan hover:underline" to={`/flashcards?domain=${stat.domain.slug}`}>
+                    cards
+                  </Link>
                 </span>
               </div>
+              <p className="mb-1 text-xs text-muted">
+                {stat.attempted}/{stat.bank} · {stat.accuracy == null ? "not started" : `${formatPercent(stat.accuracy * 100)} acc`}
+              </p>
               <ProgressBar value={stat.accuracy} />
             </li>
           ))}

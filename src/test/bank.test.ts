@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DOMAINS } from "../content/domains";
-import { MIN_CARDS, MIN_QUESTIONS } from "../content/counts";
+import { MIN_CARDS, MIN_QUESTIONS, SECTION_CARD_FLOOR } from "../content/counts";
 import { flashcards, getGuide, questions } from "../content/load";
 
 describe("question bank", () => {
@@ -29,6 +29,37 @@ describe("question bank", () => {
       const lowered = question.choices.map((choice) => choice.toLowerCase());
       expect(lowered.some((choice) => choice.includes("all of the above"))).toBe(false);
       expect(lowered.some((choice) => choice.includes("none of the above"))).toBe(false);
+    }
+  });
+
+  it("tags every item to a section of its domain", () => {
+    for (const question of questions) {
+      const guide = getGuide(question.domainId);
+      expect(question.sectionId, question.id).toBeTruthy();
+      expect(
+        guide?.sections.some((section) => section.id === question.sectionId),
+        question.id,
+      ).toBe(true);
+    }
+    for (const card of flashcards) {
+      const guide = getGuide(card.domainId);
+      expect(card.sectionId, card.id).toBeTruthy();
+      expect(guide?.sections.some((section) => section.id === card.sectionId), card.id).toBe(true);
+    }
+  });
+
+  it("gives domain 1 enough questions and cards in every section", () => {
+    const guide = getGuide(1);
+    const floor = SECTION_CARD_FLOOR[1];
+    expect(guide).toBeTruthy();
+    expect(floor).toBe(4);
+    const domainQuestions = questions.filter((question) => question.domainId === 1);
+    expect(domainQuestions.length).toBeGreaterThanOrEqual(MIN_QUESTIONS[1]);
+    for (const section of guide!.sections) {
+      const cards = flashcards.filter((card) => card.domainId === 1 && card.sectionId === section.id);
+      const items = domainQuestions.filter((question) => question.sectionId === section.id);
+      expect(cards.length, section.id).toBeGreaterThanOrEqual(floor!);
+      expect(items.length, `${section.id} questions`).toBeGreaterThanOrEqual(4);
     }
   });
 

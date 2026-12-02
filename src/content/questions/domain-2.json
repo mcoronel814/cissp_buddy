@@ -2,6 +2,7 @@
   {
     "id": "d2-001",
     "domainId": 2,
+    "sectionId": "why-it-is-management",
     "stem": "A marketing lead wants every customer export labeled Internal so the team can move faster. The records include account numbers and home addresses. Security is asked who is allowed to set the classification, and whether Internal is a fair label. What is the right call?",
     "choices": [
       "The data owner classifies. Account numbers and home addresses are not Internal just because a faster label is convenient. The owner has to pick a level the handling rules can actually protect.",
@@ -21,6 +22,7 @@
   {
     "id": "d2-002",
     "domainId": 2,
+    "sectionId": "roles-around-data",
     "stem": "The data owner has marked a pricing workbook Confidential. An analyst asks the security team to decide, file by file, who may print it and whether it may leave the building. The team already has a custodian for that store. Who should apply the handling rules?",
     "choices": [
       "The analyst, because they understand the workbook better than any control owner.",
@@ -40,6 +42,7 @@
   {
     "id": "d2-003",
     "domainId": 2,
+    "sectionId": "classification-and-handling",
     "stem": "A confidential extract is copied onto a laptop for a client visit. The file name is notes-final.xlsx, and nothing on the file or the device says how it must be handled. The owner insists the classification still exists in a register. What is missing at the point of use?",
     "choices": [
       "A second classification. The register entry is enough on the road.",
@@ -59,6 +62,7 @@
   {
     "id": "d2-004",
     "domainId": 2,
+    "sectionId": "where-data-sits",
     "stem": "A team encrypts database backups and then treats the live database, the admin laptops, and the support chat logs as covered by that same control. Customer records are queried all day by the application. Which statement should the security manager put in the review?",
     "choices": [
       "Encryption of the backup covers data in use, because the records came from the same database.",
@@ -78,6 +82,7 @@
   {
     "id": "d2-005",
     "domainId": 2,
+    "sectionId": "retention-and-sanitization",
     "stem": "Legal has a retention schedule that says support recordings are kept 18 months and then destroyed. Operations has been keeping them indefinitely because storage is cheap and someone might ask someday. What is the risk decision?",
     "choices": [
       "Destroy them on the schedule. Holding data you no longer have a reason to keep enlarges the breach, the discovery scope, and the handling burden.",
@@ -97,6 +102,7 @@
   {
     "id": "d2-006",
     "domainId": 2,
+    "sectionId": "retention-and-sanitization",
     "stem": "A clinic is retiring laptops that stored patient schedules. Someone suggests running a degausser over the solid-state drives and then donating the machines. The drives are encrypted, but the keys have been escrowed in a ticket the whole team can read. What should happen instead?",
     "choices": [
       "Degauss the SSDs. Degaussing is the universal wipe for every modern drive.",
@@ -116,6 +122,7 @@
   {
     "id": "d2-007",
     "domainId": 2,
+    "sectionId": "retention-and-sanitization",
     "stem": "Facilities wants one disposal instruction for every drive in a closet: some are old spinning disks from a lab that held public test data, and some are drives from the finance server. They ask if 'delete the files' can be the standard for all of them. What should the instruction depend on?",
     "choices": [
       "The brand of the drive. Newer brands can use deletion. Older brands need shredding.",
@@ -135,6 +142,7 @@
   {
     "id": "d2-008",
     "domainId": 2,
+    "sectionId": "privacy-and-vendors",
     "stem": "A product manager wants the signup form to require a government ID, a date of birth, and a mailing address for a service that only needs an email address to function. They say extra fields will be useful later. Which privacy principle is the objection based on?",
     "choices": [
       "The company should collect as much as possible while the form is open, then decide the purpose afterward.",
@@ -154,6 +162,7 @@
   {
     "id": "d2-009",
     "domainId": 2,
+    "sectionId": "privacy-and-vendors",
     "stem": "A baseline says every server gets a host firewall, full-disk encryption, and a smart-card login. The system under review is a public status page with no stored customer data, running on a platform that has no local login. An engineer wants to mark the smart-card control as not applicable, and to keep encryption because the disk still exists. Which words describe those two moves?",
     "choices": [
       "Scoping removes the smart-card control because there is no local login to protect. Keeping encryption, or adjusting how it is met, is tailoring the baseline to this system.",
@@ -173,6 +182,7 @@
   {
     "id": "d2-010",
     "domainId": 2,
+    "sectionId": "privacy-and-vendors",
     "stem": "Customer records move to a vendor that will host the application. The contract says the vendor operates the platform. A project manager concludes the vendor is now the data owner because the servers are theirs. What should the security manager correct?",
     "choices": [
       "The project manager is right. Whoever pays for the disks owns the data.",
@@ -192,6 +202,7 @@
   {
     "id": "d2-011",
     "domainId": 2,
+    "sectionId": "classification-and-handling",
     "stem": "A press-release archive is classified Public. An engineer argues that public data needs no controls at all, and proposes turning off integrity checks and allowing anyone to edit the archive in place. Communications is worried the company could publish a release it did not write. What still applies?",
     "choices": [
       "Nothing. Public means anonymous write access is acceptable.",
@@ -211,6 +222,7 @@
   {
     "id": "d2-012",
     "domainId": 2,
+    "sectionId": "classification-and-handling",
     "stem": "Production records are classified Confidential. Nightly backups of those records are stored with a label of Internal because the backup team considers backups an IT artifact rather than the data. An auditor asks whether that label is consistent. What is the defect?",
     "choices": [
       "Backups are always Public because they are copies, and copies cannot be confidential.",
@@ -230,6 +242,7 @@
   {
     "id": "d2-013",
     "domainId": 2,
+    "sectionId": "where-data-sits",
     "stem": "An application keeps card data encrypted on disk and uses TLS on the wire. Support staff can open a console that shows the full card number in the clear while they troubleshoot. The project calls the environment fully protected. Which state did they skip?",
     "choices": [
       "Data in use. The console exposes the value while it is being handled, which neither the disk encryption nor the channel encryption covers.",
@@ -249,6 +262,7 @@
   {
     "id": "d2-014",
     "domainId": 2,
+    "sectionId": "retention-and-sanitization",
     "stem": "A lease is ending and the landlord will keep the office shredder bins for a week before a unknown recycling firm collects them. The bins hold documents up to Confidential. Facilities asks if that handoff is an acceptable end of life. What should be required?",
     "choices": [
       "Yes. Once paper is in a bin, classification no longer applies.",
@@ -268,6 +282,7 @@
   {
     "id": "d2-015",
     "domainId": 2,
+    "sectionId": "roles-around-data",
     "stem": "A custodian refuses a researcher's request to copy a Restricted dataset onto a personal laptop. The researcher says ownership should let any employee override a custodian, and they are an employee. The data owner is on leave and has not approved the copy. Who is right about the roles?",
     "choices": [
       "The researcher is right. Any employee can act as owner when the owner is away.",

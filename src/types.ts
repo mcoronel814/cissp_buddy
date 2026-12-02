@@ -12,6 +12,7 @@ export interface Domain {
 export interface Question {
   id: string;
   domainId: DomainId;
+  sectionId?: string;
   stem: string;
   choices: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
@@ -22,6 +23,7 @@ export interface Question {
 export interface Flashcard {
   id: string;
   domainId: DomainId;
+  sectionId?: string;
   front: string;
   back: string;
 }
@@ -77,6 +79,8 @@ export interface ActiveSession {
   revealed: boolean[];
   startedAt: string;
   endsAt: string | null;
+  /** Set when the quiz was scoped to one domain, including a section drill. */
+  domainId?: DomainId;
 }
 
 export interface SessionRecord {
@@ -90,6 +94,8 @@ export interface SessionRecord {
   finishedAt: string;
   durationSec: number;
   timed: boolean;
+  /** Set when the quiz was scoped to one domain, including a section drill. */
+  domainId?: DomainId;
 }
 
 export interface Progress {
