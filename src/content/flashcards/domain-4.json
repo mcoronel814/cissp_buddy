@@ -166,5 +166,173 @@
     "sectionId": "availability",
     "front": "What should be true before receivers reject mail failures, and after a flood filter?",
     "back": "Authorize real senders and sign the mail before you ask receivers to reject failures.\nA reject policy with no SPF or DKIM alignment punishes legitimate mail.\nConfirm real mail passes, then tighten. A lookalike name is still another domain.\nA flood filter that blocks the people you serve needs an owner and an end."
+  },
+  {
+    "id": "d4-c25",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "front": "When is a VLAN actually a boundary?",
+    "back": "When traffic between VLANs is denied unless an owned allow says otherwise.\nA router that forwards every VLAN to every other is still one blast radius.\nThe tag separates broadcasts. It does not make the policy.\nAnother VLAN name, with the same open routing, does not segment anything."
+  },
+  {
+    "id": "d4-c26",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "front": "What does one host with a leg in two zones do?",
+    "back": "It becomes the path between them.\nSessions hairpin through that host, and the firewall never sees them.\nA dual-homed laptop left plugged in for convenience is the boundary failure.\nMove the file through a transfer that still has a decision on it."
+  },
+  {
+    "id": "d4-c27",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "front": "Where do unpatched building systems belong relative to identity?",
+    "back": "In their own zone, not on the domain-controller subnet.\nA door panel or a thermostat with a default password is a different trust decision.\nAllow only the flows that job needs.\nRenaming the subnet does not create the zone the installer skipped."
+  },
+  {
+    "id": "d4-c28",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "front": "How can a merger or a backup network flatten zones you already drew?",
+    "back": "By reaching all of them when ordinary users cannot.\nBuying another organization is not a reason to route every subnet to every subnet.\nA backup server that can mount every volume is a path into every zone.\nName those flows. Calling a network infrastructure does not exempt it from blast radius."
+  },
+  {
+    "id": "d4-c29",
+    "domainId": 4,
+    "sectionId": "placement",
+    "front": "Where does a more specific firewall rule have to sit?",
+    "back": "Where evaluation will actually reach it.\nFirst match wins. A deny under a broader allow never fires.\nA tighter line that lives only below the allow is documentation.\nPut the specific decision above the general one, or it is not the decision."
+  },
+  {
+    "id": "d4-c30",
+    "domainId": 4,
+    "sectionId": "placement",
+    "front": "Why is an allow for a port not an allow for one vendor?",
+    "back": "A port is a door many destinations share.\nTCP 443 is not a vendor, a bank, or a single application.\nName the destination the business needs, and refuse the rest.\nA ticket that says vendor only does not change what the rule matches."
+  },
+  {
+    "id": "d4-c31",
+    "domainId": 4,
+    "sectionId": "placement",
+    "front": "What can a mirror or a tap refuse?",
+    "back": "Nothing on the original path. It receives a copy.\nDropping the copy leaves the real delivery untouched.\nA log that says dropped can sit next to a file that still arrived.\nEnforcement is inline, on the path the receiver actually uses."
+  },
+  {
+    "id": "d4-c32",
+    "domainId": 4,
+    "sectionId": "placement",
+    "front": "What does an allow need besides an owner, and what does a second circuit inherit?",
+    "back": "An end. When the project closes, remove the rule. Silence is not a renewal.\nA backup circuit does not inherit the primary firewall's denies.\nTraffic that leaves through an allow-any side path never hits the strict rules.\nEvery path you route needs the same default deny."
+  },
+  {
+    "id": "d4-c33",
+    "domainId": 4,
+    "sectionId": "channels",
+    "front": "What fails if TLS does not check the server?",
+    "back": "You cannot tell whether you reached the service you named.\nEncryption can still finish, and it finishes to whoever answered.\nA disabled check or a clicked-through warning accepts that peer.\nConfidentiality to an unverified endpoint is not the channel you meant."
+  },
+  {
+    "id": "d4-c34",
+    "domainId": 4,
+    "sectionId": "channels",
+    "front": "What puts a packet inside a tunnel?",
+    "back": "A route or a selector, not a status light.\nA more specific route around the tunnel leaves that traffic in the clear.\nRemote-access routes are the same kind of choice. They decide which internal hosts the client can reach.\nA login plus a full internal table is not permission for every host."
+  },
+  {
+    "id": "d4-c35",
+    "domainId": 4,
+    "sectionId": "channels",
+    "front": "Does the server certificate identify the person calling?",
+    "back": "No. It lets the client check that it reached the service.\nThe caller is identified by a client credential or by the application, not by the padlock.\nA shared computer with the password skipped is not the previous person.\nKeep the sign-in on the person."
+  },
+  {
+    "id": "d4-c36",
+    "domainId": 4,
+    "sectionId": "channels",
+    "front": "When does a preferred channel still send in the clear, and what is an SSH forward?",
+    "back": "Opportunistic TLS falls back to clear text when the other side will not encrypt.\nIf the data must stay protected, fail the session instead of downgrading.\nA completed connection is not proof the protection was negotiated.\nAn SSH local forward publishes an internal port on the client. That exposure is separate from the admin shell."
+  },
+  {
+    "id": "d4-c37",
+    "domainId": 4,
+    "sectionId": "detect",
+    "front": "Signature or anomaly: which matches a pattern you already named?",
+    "back": "A signature. You listed the pattern, such as a known fraud domain.\nAnomaly scores a departure from the baseline, including approved work you have not taught it.\nDo not wait for a baseline to learn an indicator you already have.\nA quiet signature means no listed pattern fired. It does not prove the content was altered."
+  },
+  {
+    "id": "d4-c38",
+    "domainId": 4,
+    "sectionId": "detect",
+    "front": "What is tuning, and what is a queue forced quiet?",
+    "back": "Tuning is a narrow exception, such as the scanner you authorized, for that source and that window.\nEveryone else stays visible.\nRaising the score until a drill cannot fire is silence, not health.\nAn indicator feed is not a kill switch. A person scopes a drop and can reverse it."
+  },
+  {
+    "id": "d4-c39",
+    "domainId": 4,
+    "sectionId": "detect",
+    "front": "Why doesn't a staffed alert replace a segment?",
+    "back": "The page can arrive after the data has already been read.\nDetection reports a path. It does not remove one.\nIf ordering should not reach payroll, the path has to be refused, not only watched.\nA flat network with a good queue is still flat."
+  },
+  {
+    "id": "d4-c40",
+    "domainId": 4,
+    "sectionId": "detect",
+    "front": "Can one fail-open profile serve every path?",
+    "back": "No. Each path chooses the outcome it refuses.\nFail open keeps traffic moving and skips the check.\nFail closed stops the traffic and spends the delay.\nDo not copy a line that must stay up onto a path that must not accept an uninspected file."
+  },
+  {
+    "id": "d4-c41",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "front": "Does a second wireless name create a second segment?",
+    "back": "No. The VLAN and the routes decide who can reach whom.\nA guest name bridged onto the staff VLAN is still the staff network.\nClient isolation is its own setting, not a side effect of a second name.\nThe label on the menu is not the boundary."
+  },
+  {
+    "id": "d4-c42",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "front": "When is 802.1X actually per person?",
+    "back": "When one leaver can be revoked without rotating a secret the whole staff knows.\nOne shared account inside 802.1X is still a group secret.\nA certificate the join does not check for revocation keeps working after the directory account is disabled.\nThe credential the association checks is the one you must be able to end."
+  },
+  {
+    "id": "d4-c43",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "front": "Where do devices that cannot do 802.1X belong?",
+    "back": "On their own segment, with only the flows they need.\nA hardware-address bypass on the staff network skips authentication for anyone who states that address.\nA laptop can state a plotter's address.\nDo not exempt the staff network. Move the device that cannot authenticate."
+  },
+  {
+    "id": "d4-c44",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "front": "Which exposures are not a staff join?",
+    "back": "An access-point admin page reachable from the guest seats, especially on a default password.\nA directory password typed into a page on an open radio. Association itself has to authenticate and encrypt.\nA home router peered as a site. That routes the household in, not one employee.\nRemote access is that user's client, not a second office in an apartment."
+  },
+  {
+    "id": "d4-c45",
+    "domainId": 4,
+    "sectionId": "availability",
+    "front": "When does a scrubbing service fail to see the flood?",
+    "back": "When a public name still points straight at the origin.\nAttack traffic uses the path you published, not the path you hoped.\nHealth checks do not need a second public door around the filter.\nAn idle scrubber during an outage is a bypass, not a quiet day."
+  },
+  {
+    "id": "d4-c46",
+    "domainId": 4,
+    "sectionId": "availability",
+    "front": "Which capacity can run out while the circuit graph looks idle?",
+    "back": "The session table on a device that tracks flows.\nNew legitimate sessions fail when every slot is taken by incomplete ones.\nA bulk copy that fills the same link is an outage you scheduled.\nPrefer the service that must stay reachable. Extra servers behind a full table do not add slots."
+  },
+  {
+    "id": "d4-c47",
+    "domainId": 4,
+    "sectionId": "availability",
+    "front": "Who must pass SPF and DKIM once receivers are told to reject?",
+    "back": "Every system that sends as your domain, including a vendor added later.\nYour own servers passing does not cover a sender you never authorized or aligned.\nAdd the vendor, sign, confirm a real message passes, then let the reject stand.\nA lookalike name is still a different domain. Alignment does not seize it."
+  },
+  {
+    "id": "d4-c48",
+    "domainId": 4,
+    "sectionId": "availability",
+    "front": "What shared fate is not a cut cable?",
+    "back": "Both sites signing in through one identity service. The portals stay up and nobody can enter.\nOne change window that reboots every redundant router. The pair fails together.\nA public record lifetime that keeps residents on the dead address after the floor has moved on.\nMaintain one path at a time, and test the cache the user still holds."
   }
 ]

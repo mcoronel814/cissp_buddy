@@ -798,5 +798,805 @@
       "A standard is mandatory. A guideline is a recommendation. A quiet regulator does not merge them.",
       "Relabeling a standard for one project is a local rewrite of a mandatory method. The owner of the standard did not do that."
     ]
+  },
+  {
+    "id": "d1-041",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "stem": "The service-desk procedure tells agents to reset a customer account by pasting a shared mailbox password into chat. The access standard requires a unique named account and forbids shared passwords. A supervisor says the procedure is what the desk actually does, so it should win until the next policy review. What should the security manager require?",
+    "choices": [
+      "Follow the procedure until the review. Daily practice outranks a standard the desk finds slow.",
+      "Rewrite the standard so shared passwords are the required method, because the procedure is older.",
+      "Stop the shared-password step. The standard is the mandatory method, and the procedure has to be rewritten so its steps carry that method out.",
+      "Reclassify the standard as a guideline so both pages can stay in force without a conflict."
+    ],
+    "correctIndex": 2,
+    "explanation": "A standard states the required method and it binds. A procedure is the ordered steps for one task, and those steps are how the standard is carried out. When the steps contradict the standard, the steps are wrong. Habit, age, and a pending review do not promote a procedure over the standard. Renaming the standard as a guideline would drop the requirement instead of fixing the desk.",
+    "choiceRationales": [
+      "How often a desk repeats a step does not decide which document sets the method. The standard still forbids the shared password.",
+      "An older procedure does not get to rewrite the standard. Changing the required method is the standard owner's act.",
+      "The standard binds. The shared-password step is drift from that method and has to be replaced with steps that issue a unique named account.",
+      "Calling the standard a guideline would remove the mandate. The conflict is resolved by correcting the procedure."
+    ]
+  },
+  {
+    "id": "d1-042",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "stem": "An office manager edits the company acceptable-use policy on the local wiki so staff may store customer lists in personal cloud drives. The same manager is allowed to publish the office badge checklist. The security manager is asked whether the cloud edit is in force. What is the right answer?",
+    "choices": [
+      "The edit is not in force. Changing what the company requires is the policy owner's act. Authority to keep a local procedure accurate does not include authority to loosen the policy.",
+      "The edit is in force because it was saved on the same wiki the rest of the company reads.",
+      "The edit is in force inside that office. A local page overrides a company policy for the building it was printed in.",
+      "The edit is a baseline, so it becomes the minimum configuration as soon as the page is saved."
+    ],
+    "correctIndex": 0,
+    "explanation": "A policy states what the company requires, and only the policy owner can change that intent. Being able to publish a procedure, such as the badge checklist, is a different authority. A wiki save does not confer it. A local page cannot authorize a practice the company policy forbids, and an acceptable-use edit is not a configuration baseline.",
+    "choiceRationales": [
+      "The policy owner is the one who can change what the company requires. Publishing a local procedure does not extend to that rule.",
+      "A wiki is a place a document can live. Saving a page there does not make the saver the policy owner.",
+      "An office can keep local steps. It cannot authorize customer lists in personal cloud drives when the policy forbids that.",
+      "A baseline is a minimum configuration captured so later drift can be seen. An acceptable-use edit is not that snapshot."
+    ]
+  },
+  {
+    "id": "d1-043",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "stem": "One legacy feed cannot meet the encryption standard before a 90-day replacement. Every other feed already complies. The product owner wants the standard rewritten so every legacy feed is exempt, with no end date. What should happen to the standard?",
+    "choices": [
+      "Rewrite it. A standard that any one system misses is no longer a standard, so the exemption belongs in the text.",
+      "Delete it until every feed complies, then publish the same words again.",
+      "Relabel it as a procedure for 90 days, then change the label back.",
+      "Leave the standard as the rule for every feed. Record a time-boxed exception for this one feed, with an owner and an end date. Do not write the gap into the rule everyone else already meets."
+    ],
+    "correctIndex": 3,
+    "explanation": "A standard stays the required method. One feed that cannot meet it yet is an exception, and an exception needs an owner and an end. Writing 'legacy feeds are exempt' into the standard would change the rule for systems that already comply. Deleting the standard, or relabeling it, removes the requirement from those systems by another route.",
+    "choiceRationales": [
+      "One gap does not redefine the method for the feeds that already comply. The standard is still the rule.",
+      "Taking the standard down would unbind the feeds that meet it. The gap is one feed, for a known window.",
+      "A procedure is the steps for a task. Relabeling the standard does not create a 90-day exception.",
+      "The standard remains mandatory. This feed gets a recorded exception that ends when the replacement lands, and other feeds do not inherit the gap."
+    ]
+  },
+  {
+    "id": "d1-044",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "stem": "A guideline recommends that staff report suspicious payment emails. After a loss, a director wants the people who did not report charged with a policy violation. No policy and no standard require the report. What should the security manager say?",
+    "choices": [
+      "Charge them. A loss converts every recommendation in the library into a mandatory rule.",
+      "Do not call it a violation of a rule that was never mandatory. If reporting must happen, put that duty in a policy or a standard. A guideline only recommends.",
+      "Charge them under the baseline. Any security recommendation is a configuration the company already measures.",
+      "Charge them, because the password-reset procedure is mandatory and it is the closest document on file."
+    ],
+    "correctIndex": 1,
+    "explanation": "A guideline recommends, and people may depart from it. It does not by itself create a violation. Consequences for not reporting would require a mandatory document: a policy that states the duty or a standard that requires the report. The useful next act is to decide whether reporting should become mandatory, not to treat the recommendation as if it already bound them.",
+    "choiceRationales": [
+      "An incident does not change the force of a document. A guideline was optional before the loss and remains optional.",
+      "Skipping a recommendation is not a breach of a mandatory rule. Make reporting a policy or a standard if the company now requires it.",
+      "A baseline is a minimum configuration at a point in time. A reporting recommendation is not a snapshot and not a chargeable rule.",
+      "A password-reset procedure governs that task. It does not create a duty to report payment emails."
+    ]
+  },
+  {
+    "id": "d1-045",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "stem": "New laptops no longer match the approved baseline. Several are missing disk encryption that the standard still requires. A team lead wants to recapture the baseline from one of those laptops so the next comparison matches whatever is installed. What should the security manager refuse?",
+    "choices": [
+      "Nothing. A baseline is a picture of the newest laptop, retaken whenever the image drifts.",
+      "Nothing, provided the page is retitled as a policy so the missing encryption becomes the company's intent.",
+      "Refuse the recapture. The baseline is the minimum the standard expects. Fix the laptops, or change the standard first if the company truly means to drop encryption. Do not photograph the drift and call it the minimum.",
+      "Delete the baseline and the standard together. Drift means both documents have expired."
+    ],
+    "correctIndex": 2,
+    "explanation": "A baseline records the minimum configuration so a later difference can be seen. Pointing it at a laptop that already drifted hides the gap. If encryption is still required, the laptops get fixed. If the company has decided encryption is no longer required, the owner of the standard changes the standard first, and the baseline follows that decision. The comparison is useless once the snapshot is copied from the failure.",
+    "choiceRationales": [
+      "The newest laptop is evidence of drift. It is not the definition of the minimum the standard requires.",
+      "A new title does not turn a drifted image into the company's intent, and it would record the missing control as the requirement.",
+      "Keep the baseline aligned to the required minimum. Correct the laptops, or change the standard deliberately before moving the snapshot.",
+      "Drift does not expire the standard. The baseline exists so someone can see the difference and correct it."
+    ]
+  },
+  {
+    "id": "d1-046",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "stem": "A parts room holds $120,000 of stock. A burst pipe would ruin half of it, and facilities expects that burst once in five years. A mitigation service costs $20,000 every year. An analyst multiplies a one-year loss by five and tells finance the service looks cheap next to that five-year total. What should the security manager compare?",
+    "choices": [
+      "Buy the service. The five-year total is $60,000, and a $20,000 yearly price sits under that total.",
+      "Do not buy it on these numbers. The annualized loss is $12,000 a year. Compare the yearly price with that yearly loss. A five-year total and the $120,000 asset are the wrong comparisons.",
+      "Buy the service. The single loss is $60,000, and $20,000 is less than one burst, so frequency does not belong in the comparison.",
+      "Decline, because the annualized loss is $300,000. Multiplying the single loss by five shows the inputs are too soft to spend against."
+    ],
+    "correctIndex": 1,
+    "explanation": "Single loss expectancy is $120,000 times 0.5, or $60,000. Once in five years is a rate of 0.2, so the annualized loss is $12,000. The service costs $20,000 each year, which is more than the yearly loss it would offset. Multiplying that annualized loss by five lands back on $60,000. That stretch makes a yearly price look smaller than the yearly loss it has to beat. The asset value is the wrong comparison too.",
+    "choiceRationales": [
+      "That $60,000 figure is five years of annualized loss added together. A yearly price is not cheap just because it sits under a multi-year sum.",
+      "Annualized loss is $12,000. The service costs more than that per year, so the numbers do not support it. Stretching the loss across five years changes the time base.",
+      "The single loss is what one burst costs. The burst is expected once in five years, so the comparison uses the annualized figure, not one event.",
+      "$300,000 is the single loss times five. That is not the annualized loss, and softness is not the reason the comparison fails. The yearly figures are enough to decline."
+    ]
+  },
+  {
+    "id": "d1-047",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "stem": "A billing job loses $15,000 of recoverable work each time it fails, and it fails about four times in a typical year. A scheduler costs $50,000 a year and would stop those failures. Finance asks whether the annualized loss supports the purchase. What is the right reading?",
+    "choices": [
+      "The annualized loss is $15,000. A rate cannot be higher than one event a year, and $50,000 is more than that, so decline.",
+      "The annualized loss is $3,750. Four failures mean the single loss is divided by four, and the scheduler is far above that.",
+      "The annualized loss is $60,000. Four events in one year is a rate of 4. The scheduler costs less than the annualized loss it removes, so these numbers support the purchase. Do not compare the price to the $15,000 from a single failure.",
+      "The annualized loss is $240,000, because four failures are multiplied again by four quarters. Buy two schedulers with the surplus."
+    ],
+    "correctIndex": 2,
+    "explanation": "Each failure is a $15,000 single loss. Four failures in a year is a rate of 4, not a cap at 1 and not a divisor. Annualized loss is $15,000 times 4, or $60,000. The scheduler costs $50,000 a year and would remove that annualized loss, so a purely quantitative comparison supports one purchase. Comparing the price to a single failure, or multiplying the rate a second time for the quarters, answers a different question.",
+    "choiceRationales": [
+      "A rate above one is ordinary when the event repeats inside the year. Using $15,000 as the annualized loss drops three of the four failures.",
+      "Dividing by four turns the rate upside down. Four events a year multiplies the single loss. It does not shrink it.",
+      "Annualized loss is $60,000, and the scheduler costs less than the loss it removes. The $15,000 figure is one event, not the year.",
+      "Multiplying by four and then by four quarters counts the same failures twice. The surplus that would fund a second scheduler is not real."
+    ]
+  },
+  {
+    "id": "d1-048",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "stem": "One exposure has an annualized loss of $100,000, and the company can buy only one control. Control A costs $10,000 a year and would remove $12,000 of that loss. Control B costs $50,000 a year and would remove $90,000. Neither result is zero. Which purchase do the numbers support?",
+    "choices": [
+      "Control B. The loss it removes exceeds its cost by about $40,000. Control A exceeds its cost by about $2,000. The cheaper sticker is not the larger reduction, and a remainder is not a reason to buy neither.",
+      "Control A. The lower price is the better buy whenever both controls reduce the loss at all.",
+      "Neither. A control that leaves any annualized loss has failed, so the two prices cannot be compared.",
+      "Control B, because the higher price is proof of a stronger control. The amount of loss removed does not change the rank."
+    ],
+    "correctIndex": 0,
+    "explanation": "Where only one control can be bought, compare the annualized loss removed with the yearly cost of each option. Control A nets about $2,000. Control B nets about $40,000. B is the better use of the single purchase even though it costs more. A lower sticker is not the criterion, and a higher price is not evidence by itself. Leaving a residual is normal. Zero was not on offer.",
+    "choiceRationales": [
+      "B removes about $40,000 more than it costs, against about $2,000 for A. That net is the comparison, and a leftover loss does not erase it.",
+      "A lower price can remove very little. Cheap is not the same as the larger reduction in annualized loss.",
+      "A residual after treatment is expected. Refusing both controls because neither hits zero abandons a reduction the numbers support.",
+      "Price is not a measure of strength. B wins because of how much loss it removes relative to its cost, not because the invoice is larger."
+    ]
+  },
+  {
+    "id": "d1-049",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "stem": "A warehouse has ten years of loss history, a known exposure factor, and a stable yearly rate, so an annualized loss can be calculated. A new product line has no loss history, only a shared scale of high, medium, and low. A slide adds them by mapping the word high to $400,000. What may go in the pack?",
+    "choices": [
+      "The merged dollar total. Leaders can compare risks only when every row shares a currency.",
+      "Neither figure. If one risk is qualitative, every risk in the pack has to be qualitative too.",
+      "Only the mapped $400,000. A scale is more current than ten years of history, so the calculated loss should be dropped.",
+      "The warehouse's calculated annualized loss and the product line's scale result, kept separate. Do not add a dollar mapped from the word high onto a calculated loss and call the sum quantitative."
+    ],
+    "correctIndex": 3,
+    "explanation": "Quantitative analysis is available where value, exposure, and frequency are real. A scale is the honest method where they are not. Those outputs do not add. Mapping the word high to $400,000 does not create a loss history, and adding it to a calculated annualized loss produces a number that is neither result. Keep the two side by side and say which is which.",
+    "choiceRationales": [
+      "A shared currency that was invented for the scale hides the missing history. Leaders can read a calculated loss next to a rank if the columns stay honest.",
+      "A real loss history should not be thrown out because a second risk lacks one. The methods can sit in one pack without being added.",
+      "Ten years of value, exposure, and frequency is a calculation. A mapped rank is not more current than that history, and it does not replace it.",
+      "Keep the calculated annualized loss and the scale apart. A dollar assigned to the word high is not something you can add to a real annualized loss."
+    ]
+  },
+  {
+    "id": "d1-050",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "stem": "A scanner flags an unpatched library on a lobby kiosk. The kiosk has no route to the business network, holds no customer data, and shows a static floor map. A manager wants the row entered as a high risk because the library is a published weakness, and wants a dollar figure assigned so it outranks a warehouse flood that has a calculated loss. What should the register call the kiosk row?",
+    "choices": [
+      "A high risk. Any published weakness is a high risk until a patch exists, and the flood should wait behind it.",
+      "A vulnerability, not a ranked risk. Risk needs a threat that can use the weakness and an impact that matters. This kiosk has neither a meaningful path nor a loss. It can stay on a patch list. An invented dollar figure would not make it outrank the flood.",
+      "A threat. The scanner created the row, so the scanner is the actor and the row belongs at the top of the register.",
+      "An accepted risk. Low impact means an owner has already accepted it, so the row can be deleted."
+    ],
+    "correctIndex": 1,
+    "explanation": "A vulnerability is a weakness. A threat is something that can use a weakness to cause harm. Risk is the combination that matters: how likely, given a real path, and how bad. The kiosk library is a weakness without a path into the business and without a loss that belongs above a calculated flood. It can be patched in ordinary maintenance. Assigning a dollar to the scanner row would be a rank in a currency costume, not a reason to jump the flood.",
+    "choiceRationales": [
+      "A weakness is not yet a risk ranking. Publishing a library flaw does not create a path off this kiosk or a loss larger than the flood.",
+      "Call it a vulnerability and keep it on the patch list. Do not invent dollars to place it above a flood that already has a calculated loss.",
+      "The scanner reported a weakness. It is not the threat actor, and its output does not set the rank.",
+      "Low impact is a reason to rank the row modestly. It is not a record that an owner accepted anything, and deleting it skips the patch list."
+    ]
+  },
+  {
+    "id": "d1-051",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "stem": "A clinic must keep its patient portal, because appointments are booked only there. The current login can be abused, and the residual sits above appetite. The portal owner proposes to shut the portal permanently. Engineering can add a second check and lockouts this month, which the risk committee agrees would bring the residual inside appetite. Which treatment fits?",
+    "choices": [
+      "Accept the current login. A service the clinic is required to offer is inside appetite by definition.",
+      "Avoid the portal by replacing it with a paper sign-in sheet that collects the same medical details, with no decision about how that sheet is stored.",
+      "Mitigate. Keep the portal, and apply the second check and lockouts so the residual comes back inside appetite. Shutting the portal would stop a service the clinic still has to offer.",
+      "Avoid the portal. Anything above appetite has to be stopped, including when a control would bring it inside appetite this month."
+    ],
+    "correctIndex": 2,
+    "explanation": "Avoidance stops the activity. The clinic cannot stop appointment booking, and a control is available that the committee agrees will bring the residual inside appetite. Keeping the portal and reducing the login risk is mitigation. A required service is not automatically inside appetite. A paper sheet that collects the same details, with no handling decision, moves the exposure rather than treating the booking channel the clinic still needs.",
+    "choiceRationales": [
+      "Being required does not place an untreated login inside appetite. The committee's line is still the line.",
+      "A paper sheet that keeps the same medical details does not end the exposure. It relocates it and drops the channel patients use.",
+      "The portal stays, and the added check brings the residual inside appetite. That is mitigation of a service the clinic cannot drop.",
+      "Avoidance is available only if the activity can stop. Here a control meets the appetite line this month, so stopping the portal is the wrong treatment."
+    ]
+  },
+  {
+    "id": "d1-052",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "stem": "After encryption and access reviews, the residual on a file share sits inside the appetite the committee published. A director wants another product that promises to drive that residual to zero, at a cost the loss figures do not support. The director says anything short of zero is still untreated. What should the security manager recommend?",
+    "choices": [
+      "Accept the residual. It is inside appetite, and acceptance is how an authorized owner keeps a remainder the organization has decided to live with. The appetite statement does not require another product aimed at zero.",
+      "Keep buying controls until a vendor will certify that the residual is zero.",
+      "Avoid the file share. A residual that is not zero means the activity itself must stop.",
+      "Transfer the residual by filing the appetite statement with the insurer. The filing sets the remainder to zero."
+    ],
+    "correctIndex": 0,
+    "explanation": "Appetite is the level the organization is willing to live with. A residual inside that level can be accepted on purpose by the owner who is allowed to keep it. Acceptance is a treatment. Another product is justified by the loss it removes, not by a promise of zero. No stack of controls certifies that nothing remains, and sending the appetite statement to an insurer does not move the residual.",
+    "choiceRationales": [
+      "The remainder is inside the published appetite. Record the acceptance. Spending toward a promised zero is not what that appetite requires.",
+      "A vendor certificate does not define residual risk as zero. More spend still has to be compared with the loss it removes.",
+      "Avoidance would stop using the share. A residual inside appetite does not force the activity to end.",
+      "Filing a statement with an insurer does not transfer the operational residual and does not reduce it to zero."
+    ]
+  },
+  {
+    "id": "d1-053",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "stem": "A plant network cannot yet enforce the segmentation standard. The proposed stand-in is a longer password on the corporate VPN, which does not reach the plant network. Auditors will ask whether the gap is covered until segmentation is possible. What should the security manager say?",
+    "choices": [
+      "Accept the password change as compensation. Any added control covers any unmet standard.",
+      "Call it compensation, because the longer password is inconvenient, and inconvenience shows the company is diligent.",
+      "Waive segmentation for the plant permanently. A control that cannot be deployed this quarter is a control the company no longer requires.",
+      "Reject it as compensation. A stand-in has to reduce the same risk the missing control addressed. The VPN password does not constrain the plant network. Require a substitute that does, with an owner and an end."
+    ],
+    "correctIndex": 3,
+    "explanation": "A compensating control stands in for a preferred control that cannot be used yet, and it has to reduce the same risk. Segmentation was meant to limit movement on the plant network. A longer password on a different network does not limit that movement. Inconvenience is not evidence that the right risk was reduced. The standard stays in force until a real substitute is in place or its owner changes it.",
+    "choiceRationales": [
+      "A new control on an unrelated network does not compensate for a gap it never touches. The risks are different.",
+      "Inconvenience is not a test of whether plant movement was reduced. Diligence is not a longer password somewhere else.",
+      "A delay is not a repeal. The owner of the standard would have to change it. This proposal does not.",
+      "Compensation has to address the plant-network risk and it needs an owner and an end. The VPN password does neither of the risk-reduction parts."
+    ]
+  },
+  {
+    "id": "d1-054",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "stem": "Two years ago a director accepted the risk of a lab server that held no customer data and had no route from the office network. That server now sits on the office network and stores customer exports. The old acceptance is still in the register, with no end date. The team says the risk is already accepted. What has to happen?",
+    "choices": [
+      "Nothing new. An acceptance follows the hostname, whatever the server is used for later.",
+      "Decide again. The record covered a lab box with no customer data and no office route. The exposure changed, so that record does not cover this use. The owner accepts today's residual or the use changes back.",
+      "Convert the old acceptance into a policy, so the new exposure becomes the company's required method.",
+      "Leave the register as it is and treat the two-year-old signature as a personal transfer of the new exposure onto that director."
+    ],
+    "correctIndex": 1,
+    "explanation": "Acceptance is a decision about a described residual. Change the data or the network path and the description no longer matches the system. An open-ended note does not expand on its own to cover customer exports on the office network. The owner who can take today's consequence accepts today's residual, or the server returns to a use the old decision actually covered. A hostname is not a blanket waiver.",
+    "choiceRationales": [
+      "The acceptance named a lab box without customer data. The hostname surviving does not carry that decision onto a new exposure.",
+      "The exposure changed. The old record does not cover customer exports on the office network, so the owner decides again or the use changes.",
+      "Turning an old acceptance into a policy would make a gap mandatory. That is not what the signature did.",
+      "Acceptance is not a personal assumption of the company's new exposure, and it does not update itself when the server moves."
+    ]
+  },
+  {
+    "id": "d1-055",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "stem": "Ransomware would encrypt a design share the company still needs. Offline backups could be used to rebuild, and nobody has restored from them. A director wants the register to say the risk is accepted, because backups do not stop the encryption, and wants no further action on the backup path. What is the accurate description?",
+    "choices": [
+      "The backups are an attempt to mitigate impact. They are not an acceptance. An untested copy is not yet a treatment you can rely on. Acceptance would be a separate recorded decision about the residual that remains after a backup that actually restores.",
+      "The director is right. A control that does not reduce likelihood is acceptance by definition.",
+      "The backups transfer the risk to the vendor that sold the disks, so the register entry moves to that vendor.",
+      "The backups avoid the risk. A second copy means the company has stopped depending on the design share."
+    ],
+    "correctIndex": 0,
+    "explanation": "Mitigation can reduce impact while the activity continues. Backups are that kind of treatment: the share stays, and a working copy limits how bad encryption becomes. They do not become acceptance merely because they leave the likelihood untouched. Acceptance is an explicit decision to keep a residual. An untested backup is not yet evidence that the impact was reduced, so the register cannot skip the restore work by relabeling the row.",
+    "choiceRationales": [
+      "Reducing impact is mitigation. The untested copy still has to be shown to restore, and any residual that remains after that is a separate acceptance.",
+      "Likelihood is not the only thing mitigation can change. Leaving likelihood alone does not convert a backup into acceptance.",
+      "Buying disks does not move the design-share risk to the seller. The company still holds the share and the copies.",
+      "A second copy keeps the activity going. Avoidance would mean stopping the use of the share."
+    ]
+  },
+  {
+    "id": "d1-056",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "stem": "A lobby kiosk holds only public brochure files. The residual if it is defaced sits inside appetite. Nobody has written an acceptance. The kiosk owner says the register entry can be deleted because the impact is small and everyone already understands that. What is missing?",
+    "choices": [
+      "A control that drives the residual to zero. Small impact is untreated until nothing remains.",
+      "Nothing. Shared understanding among people who know the kiosk is the acceptance.",
+      "A transfer to the print shop, because the shop produced the brochures.",
+      "A recorded acceptance by the owner who is allowed to live with that residual. Sitting inside appetite does not delete the entry. Silence is not the decision."
+    ],
+    "correctIndex": 3,
+    "explanation": "A residual inside appetite is a candidate for acceptance. Acceptance still has to be made by the owner who may keep that residual, and it has to be recorded. Deleting the row because people generally understand the kiosk treats silence as a signature. Chasing zero is not required by an appetite the residual already meets. The print shop does not own the defacement of the company's kiosk.",
+    "choiceRationales": [
+      "The residual is already inside appetite. Another control aimed at zero is not the missing step. The missing step is the decision.",
+      "General understanding is not a record that a named owner accepted this residual.",
+      "The shop that printed the brochures did not take the kiosk's residual. There is no transfer in the facts.",
+      "Record the acceptance from the owner who may keep a small, in-appetite residual. Deleting the row on silence skips that decision."
+    ]
+  },
+  {
+    "id": "d1-057",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "stem": "Expense fraud sits above appetite. A monthly review would cut how often bad claims get through. A bond would pay a defined share of the money that still slips through. The finance lead wants one label and asks which treatment replaces the other. What should the register record?",
+    "choices": [
+      "Only the bond. A payment after the loss makes the review unnecessary.",
+      "Only the review. A control and a financial transfer cannot be used on the same risk.",
+      "Both. The review mitigates likelihood. The bond transfers a defined financial slice of what still gets through. Neither one does the other's job.",
+      "Acceptance. Choosing two methods means the company declined to choose, and that decline is acceptance."
+    ],
+    "correctIndex": 2,
+    "explanation": "The review reduces how often fraudulent claims succeed. That is mitigation, and it leaves the activity of paying expenses in place. The bond moves a defined slice of the remaining money impact to the carrier. That is transfer. Dropping the review because a bond exists leaves the likelihood untreated. Dropping the bond because a review exists leaves the financial slice where it was. Using both is one register story with two treatments, not a refusal to decide.",
+    "choiceRationales": [
+      "The bond pays after a loss. It does not reduce how often bad claims get through, so it does not replace the review.",
+      "The two treatments address different parts of the same risk. Using both is consistent. They are not mutually exclusive.",
+      "Record the review as mitigation of likelihood and the bond as transfer of a defined money slice. Each leaves work the other does not do.",
+      "Two treatments are two decisions made. That is not acceptance, which would be an owner keeping a described residual on purpose."
+    ]
+  },
+  {
+    "id": "d1-058",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "stem": "A fraudulent vendor payment has already posted. Reconciliation spotted it this morning, and the money is still gone. The steering group is offered a new quarterly forum, a second reconciliation next quarter, a hallway briefing, or a reversal plus a fix to the approval gap that let the payment out. Which action closes the decision that is open now?",
+    "choices": [
+      "Open the quarterly forum. Discussing the loss is the corrective action, because correction means leadership has talked about it.",
+      "Reverse the payment and close the approval gap. Detection has already done its job. The open decision is to recover this payment and to repair the break that allowed it.",
+      "Run the second reconciliation next quarter. Finding the same class of error later is the correction.",
+      "Give the hallway briefing. Once leadership has heard the figure, the corrective work is finished."
+    ],
+    "correctIndex": 1,
+    "explanation": "The reconciliation already noticed the bad payment. That was detection. Corrective action undoes the damage and repairs the control that failed. A forum, a briefing, and a future reconciliation can be useful later. None of them returns this payment or closes the approval gap that is open today. The stem's open decision is the one those later steps leave untouched.",
+    "choiceRationales": [
+      "Talking about a loss does not reverse it and does not repair the approval gap. A forum is not the corrective act.",
+      "Get the payment back and fix the approval break. Those are the actions that address a loss detection has already found.",
+      "Another reconciliation next quarter might notice a later payment. It does not correct the one that posted today.",
+      "A briefing informs people. Information alone does not recover the money or change the control that failed."
+    ]
+  },
+  {
+    "id": "d1-059",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "stem": "Unique admin accounts can be turned on this month for the billing platform, and the risk committee agrees that change would bring the residual inside appetite. The platform owner does not want to fund it. The team proposes a shared password stored on a card in a drawer and asks security to close the item as compensated. What decision is still open?",
+    "choices": [
+      "Whether the owner funds the control that is available now, or an authorized owner records an exception. A stand-in is for a control that cannot be used yet. It is not a bypass when the preferred control is available.",
+      "Nothing. A card in a drawer compensates whenever the preferred control has a price.",
+      "The vendor's decision. The platform vendor accepts the residual by continuing to sell support.",
+      "A monitoring project. Watching the shared account closes the item without funding and without an exception."
+    ],
+    "correctIndex": 0,
+    "explanation": "A compensating control substitutes when the preferred control cannot be used yet. Here the preferred control can be turned on this month and would meet the appetite line. The open decision is the owner's: fund that control, or have an authorized owner accept a residual that is still above appetite. A drawer card does not close either choice. Monitoring the shared account watches the gap the committee already said how to close.",
+    "choiceRationales": [
+      "The real control is available. The owner still has to fund it or an authorized person has to record an exception. A drawer card does not take that decision.",
+      "A price is not the same thing as an inability to use the control. Compensation is not a discount on an available fix.",
+      "Selling support does not make the vendor the owner of this residual, and it does not accept it.",
+      "Watching a shared account does not turn on unique accounts and does not record an exception. The item stays open."
+    ]
+  },
+  {
+    "id": "d1-060",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "stem": "A residual sits above the published appetite. The business owner tells the security manager in the hallway that the launch is fine to ship this afternoon. The committee's rule for this situation is a written exception with a named sponsor and an end date. No such record exists. What is still missing?",
+    "choices": [
+      "Nothing. Spoken agreement from the correct owner is the exception, and a hallway conversation is the record.",
+      "A slide that quotes the owner's sentence. Putting the words on a slide supplies the end date the rule requires.",
+      "The written exception. Assent from the right person is not the record the committee required. Shipping waits on that record, or on treatment that brings the residual back inside appetite.",
+      "A note forwarded to a vendor. The vendor's receipt converts the hallway comment into an acceptance."
+    ],
+    "correctIndex": 2,
+    "explanation": "The owner is the right person to speak, and a spoken go-ahead is still not the decision record the committee defined. That record names the sponsor and the end date. A slide that quotes the sentence does not add the end date. A vendor's inbox does not become the register. Until the record exists, the other path is to treat the risk back inside appetite before the launch ships.",
+    "choiceRationales": [
+      "The right speaker is not the whole rule. The committee required a written exception, and the hallway did not produce one.",
+      "Quoting the sentence on a slide copies the words. It does not create an end date or the record.",
+      "The missing piece is the written exception with a sponsor and an end date. Without it, the launch waits or the residual is brought back inside appetite.",
+      "Forwarding a note to a vendor does not create the company's exception and does not move the decision."
+    ]
+  },
+  {
+    "id": "d1-061",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "stem": "The chair asked one question: who will sign the exception for a residual that is still above appetite. In the same meeting an engineer reports that backups have never been restored, and a vendor asks for a roadmap meeting. All three topics are real. Which action answers the question the chair asked?",
+    "choices": [
+      "Schedule the restore test first. A technical gap outranks a signature whenever both are known.",
+      "Take the vendor meeting first. The vendor may later remove the need for an exception.",
+      "Finish the restore test and the vendor meeting before anyone is allowed to sign. The signature waits on every other topic from the hour.",
+      "Name the owner who is allowed to sign, and get that record or refuse the exception. The restore test and the vendor meeting do not decide who may accept this residual."
+    ],
+    "correctIndex": 3,
+    "explanation": "The open decision the chair named is who may accept a residual that is already above appetite. A restore test and a vendor roadmap can both be worth doing. Neither one identifies the owner or creates the exception. Holding the signature until every other topic is finished replaces the question that was asked with a different queue. The action that closes this question is the signature from the right owner, or a refusal to grant the exception.",
+    "choiceRationales": [
+      "An untested backup is a real gap. It is not the question the chair asked, which was who signs this exception.",
+      "A vendor conversation might change a later design. It does not name the owner who may accept today's residual.",
+      "Other real work does not have to finish before the asked decision can be made. The signature is the decision, not a prize for clearing the agenda.",
+      "Answer who may sign, and get that record or do not grant the exception. The other two topics leave that question untouched."
+    ]
+  },
+  {
+    "id": "d1-062",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "stem": "The identity team can turn on the control that would bring a customer-data risk back inside appetite. They do not carry the customer outcome. The business owner does, and has not decided whether to fund the control or to accept a residual that is still above appetite. The identity lead offers to accept it so the ticket can close. Who decides?",
+    "choices": [
+      "The identity lead. The team that operates a control may accept the residual the control was meant to address.",
+      "The business owner. The identity team can implement the control. It cannot accept a business residual that is still above appetite. Closing the ticket is not the decision.",
+      "Whoever holds the pager tonight. Temporary custody of the pager is temporary ownership of the risk.",
+      "The vendor that built the identity tool. The builder of the control decides whether the residual is acceptable."
+    ],
+    "correctIndex": 1,
+    "explanation": "Operating a control and accepting the business consequence are different jobs. The identity team can say what the control costs and what it changes. The owner who lives with the customer outcome decides whether to fund that control or to accept a residual that is still above appetite, if that owner is even allowed to accept it. A ticket, a pager, and a vendor do not hold the decision.",
+    "choiceRationales": [
+      "Being able to turn the control on does not include authority to accept a customer residual above appetite.",
+      "The business owner carries the consequence. The identity team's offer can close a ticket and still leave the decision open.",
+      "Holding a pager puts someone on call. It does not give them the business decision.",
+      "Building the tool does not give the vendor the company's authority to accept the residual."
+    ]
+  },
+  {
+    "id": "d1-063",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "stem": "Creating a vendor and releasing the payment already require two different people. The same two clerks have been that pair for nine years, each covers only the other, and nobody else has performed either step. Leadership asks what still has to change. Mandatory vacation between only these two people is already being discussed. What practice addresses the closed pair?",
+    "choices": [
+      "Rotate other trained people through both steps so the process is not permanently in one pair's hands. A vacation that sends one clerk home leaves the other as the only person who can finish both steps.",
+      "Give both clerks a longer password. Two accounts already exist, so the remaining risk is authentication.",
+      "Remove the split. Nine years without a finding show that two people are more process than this payment needs.",
+      "Add a poster that asks the pair not to collude. The reminder is a second split of the same process."
+    ],
+    "correctIndex": 0,
+    "explanation": "Separation of duties is already forcing two people into the payment. It does not, by itself, deal with a pair who only ever cover each other. Vacation inside that closed pair makes it worse: one person is away, and the only other trained person can complete both steps. Rotation puts other people in both roles so coverage exists without collapsing the split. Passwords and a poster do not change who can perform the work.",
+    "choiceRationales": [
+      "Train other people through both roles. Vacation between the same two clerks leaves one person able to create the vendor and release the money.",
+      "Authentication strength does not add a third person who can perform either step. The pair remains closed.",
+      "Removing the split returns the original problem, which is one person finishing the payment alone.",
+      "A poster does not train anyone else and does not stop the two clerks from being the only operators."
+    ]
+  },
+  {
+    "id": "d1-064",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "stem": "A payroll clerk starts in two weeks. The payroll-change role is already enabled on an account, and the password was emailed to the hiring manager to hold until the first morning. The manager calls this preparation so the first day is not lost to a ticket. What should change?",
+    "choices": [
+      "Nothing. Enabling the role early is least privilege, because the role matches the job the person will have.",
+      "Enable domain admin as well, so the first morning has spare access if payroll is short-staffed.",
+      "Turn the payroll role off until the clerk starts and is the person accountable for it. A password in the hiring manager's inbox is a shared secret two weeks before there is a clerk. Preparation can wait on that role.",
+      "Leave the role enabled and delete the manager's mailbox so the email cannot be forwarded. The live role is not the issue."
+    ],
+    "correctIndex": 2,
+    "explanation": "Least privilege includes when the access exists, not only which role name was chosen. The clerk is not employed yet and cannot be accountable for payroll changes. A password held by the hiring manager is a second person with the authenticator and no payroll duty. The account can be staged. The sensitive role should be off until the clerk starts and holds it. Deleting a mailbox does not fix a role that is already live.",
+    "choiceRationales": [
+      "Matching a future job is not a reason to turn the role on before that person is accountable for it.",
+      "Domain admin would widen the grant. The problem is access that is live too soon, not access that is too narrow.",
+      "Keep the payroll role disabled until the clerk starts and controls the authenticator. A manager holding the password is not preparation the risk can tolerate.",
+      "Removing a mailbox leaves the enabled role in place. The role is the issue, and the shared password is part of it."
+    ]
+  },
+  {
+    "id": "d1-065",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "stem": "A payroll analyst moves to the reception desk on Monday. Provisioning adds reception access and leaves the payroll role in place, including the right to change direct deposit. The manager says removal can wait for the annual review because the person is still an employee. What should change now?",
+    "choices": [
+      "Nothing until the annual review. A transfer keeps the old role until a termination, and a move inside the company is not a termination.",
+      "Add domain admin. Someone who has held two jobs understands more of the company and needs a broader grant.",
+      "Keep payroll and remove reception. The older access has been reviewed before, so it is the safer of the two.",
+      "Remove the payroll rights now. The job that justified them ended with the transfer. The grant should match reception, and a yearly cycle is too late for a right to change direct deposit."
+    ],
+    "correctIndex": 3,
+    "explanation": "A transfer changes the job. Least privilege follows the new job, so reception access stays and the payroll role goes. Still being an employee is not a reason to keep a right the new work does not perform. The annual review is a backstop, not a reason to leave direct-deposit changes in place for a receptionist. Adding admin, or preferring the old grant because it is familiar, widens the wrong role.",
+    "choiceRationales": [
+      "A move is the moment the old job ends. Waiting for termination, or for the annual review, leaves the payroll right with someone who no longer does payroll.",
+      "A second job on the resume is not a need for domain admin. The new job is reception.",
+      "Familiar access is not safer access. The payroll role is the one the new job does not justify.",
+      "Remove payroll now and keep the reception grant. Least privilege follows the job the person actually has on Monday."
+    ]
+  },
+  {
+    "id": "d1-066",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "stem": "A regional manager asks for an export of every customer record, including account numbers, so the team can stay informed. The decision the manager actually makes each week uses only totals by store. The records are restricted. What grant fits the job?",
+    "choices": [
+      "The full export. A manager's title is a standing need for every field the team might someday ask about.",
+      "The store totals. The weekly decision uses those totals. Account-level records disclose more than the job performs, and renaming the file does not change that.",
+      "The full export, if the file is named summary. The name reduces the rows to aggregates.",
+      "No figures at all. Store totals are as sensitive as account numbers, so the manager gets neither."
+    ],
+    "correctIndex": 1,
+    "explanation": "Least privilege gives the access the job uses, including information. This job uses store totals. Account numbers would disclose customer records the weekly decision does not need. A title is not a standing grant for every field. Renaming the export does not aggregate it. Refusing the totals would block a decision the manager is supposed to make. Give the totals.",
+    "choiceRationales": [
+      "A title does not establish that every customer field is required for a decision that uses store totals.",
+      "Give the totals the weekly decision uses. Account numbers are a wider disclosure than that job performs.",
+      "A file name does not summarize anything. The rows would still be the full customer records.",
+      "The totals are what the decision needs. Withholding them is not least privilege. It removes the information the job uses."
+    ]
+  },
+  {
+    "id": "d1-067",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "stem": "Last year the company exercised its incident plan and found that half the call-tree numbers were dead. The findings were filed. No number was changed. This week's incident reached the same dead numbers. Leadership says due diligence was satisfied because the exercise happened. What was missed?",
+    "choices": [
+      "The follow-through. Diligence is checking that the program still works, which includes fixing what the check found. A filed exercise that changes nothing leaves the same false plan in place.",
+      "Due care. An exercise that finds defects proves the company never took the reasonable action of writing a plan.",
+      "Nothing. Running an exercise is the whole of diligence, whether or not the findings are applied.",
+      "A brand-new policy document. The call tree failed because no document existed, not because last year's findings sat unused."
+    ],
+    "correctIndex": 0,
+    "explanation": "Due care was the reasonable program: a plan, owners, and a call tree. Due diligence is verifying that the program still works. The exercise did the checking part and then stopped. Findings that are filed and never applied do not make the tree true. Leadership's claim treats the event as the duty. The missed duty is changing the dead numbers the event already named. Writing another unused document would repeat the paper, not the fix.",
+    "choiceRationales": [
+      "The exercise found the dead numbers and nobody fixed them. Diligence includes acting on the check, not only holding the exercise.",
+      "The plan existed. Defects found in an exercise are not proof that reasonable action was never taken. They are proof the follow-up stopped.",
+      "An exercise whose findings are ignored does not show that the plan still works. The checking was left unfinished.",
+      "A document already existed. The failure this week came from findings that were filed and not applied."
+    ]
+  },
+  {
+    "id": "d1-068",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "stem": "The security lead is asked to rank a bid from a monitoring vendor. The lead's spouse owns that vendor. The lead knows the product well and offers to write the ranking without mentioning the relationship, to keep the process short. What is the sound response?",
+    "choices": [
+      "Write the ranking. Familiarity with a spouse's product is an advantage, and mentioning it would bias the committee against a useful tool.",
+      "Write the ranking and place the relationship in an appendix the committee is not expected to open.",
+      "Reject the vendor silently, with no disclosure, so the relationship never has to be discussed.",
+      "Disclose the conflict and step out of the ranking. Product knowledge can be handed to a reviewer who does not have the conflict. A ranking that hides the relationship asks the committee to trust a reviewer who is not independent."
+    ],
+    "correctIndex": 3,
+    "explanation": "The lead can describe facts to someone else. The lead should not be the person who ranks this bid. Hiding the relationship, or parking it where the committee will not see it, makes the decision rely on a conflicted reviewer. A silent rejection is another ranking made from inside the conflict. Disclosure and stepping aside leave the judgment with someone who does not stand to gain from the vendor winning.",
+    "choiceRationales": [
+      "Knowing the product does not remove the interest in the outcome. The committee cannot judge a ranking that hides who benefits.",
+      "An appendix nobody is expected to open is a hidden conflict. The ranking would still come from the conflicted lead.",
+      "Silently rejecting the bid is still a judgment. The conflict stays in the decision, and the committee never hears why.",
+      "Disclose the relationship and leave the ranking to someone outside it. Facts can be shared. The judgment should not stay with the lead."
+    ]
+  },
+  {
+    "id": "d1-069",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "stem": "Releasing a wire above $100,000 is supposed to require two people before the money moves. The tool lets one clerk release the wire at noon and a second clerk tick a box the next morning. The morning tick has never stopped a wire, because the payment has already gone. What is missing?",
+    "choices": [
+      "Nothing. Two people touched the transaction, so the process is split in the way that matters.",
+      "A third clerk who reviews the morning tick. The gap is headcount, not the moment the money leaves.",
+      "A second approval that is required before the release. The morning tick can notice a wire that already went. It does not stop one person from completing the payment.",
+      "Mandatory vacation for the noon clerk. An absence next month stands in for a second person on today's wire."
+    ],
+    "correctIndex": 2,
+    "explanation": "Separation of duties has to split the sensitive act itself. Both people have to take part before the wire goes, or one clerk can complete it alone. A next-morning tick is a review of a finished payment. It may detect a bad wire. It does not prevent the release. A third after-the-fact reviewer copies the same timing gap. Vacation can surface other problems later. It does not put a second person on this wire before it moves.",
+    "choiceRationales": [
+      "Two people touched the file at different times. The person at noon still completed the release alone, which is the failure the split was meant to prevent.",
+      "Another reviewer after the money has moved adds detection. It does not put a second decision before the release.",
+      "Require the second approval before the wire goes. The morning tick notices a completed act. It does not split that act.",
+      "Vacation next month does not change today's release path. The noon clerk can still send the wire alone."
+    ]
+  },
+  {
+    "id": "d1-070",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "stem": "The business can survive 10 hours down. Servers can be restored in 5 hours. Staff then need 8 more hours to re-enter the orders the outage interrupted before the function actually works. The plan marks the target met because the servers fit inside 10 hours. What did the plan leave out?",
+    "choices": [
+      "Nothing. Time to restore is the server clock. Staff effort after the machines return is an operations preference outside the target.",
+      "The work required before the function is usable. Five hours plus eight hours is 13, which is past the 10 hours the business can survive. The plan has to fit the return of the function, not only the machines.",
+      "A data-loss target. Eight hours of re-entry means the recovery point is eight hours, and the server figure can be ignored.",
+      "The site label. A 5-hour restore is a cold site, and a cold site is disallowed no matter what the 10-hour limit says."
+    ],
+    "correctIndex": 1,
+    "explanation": "Being back means the business function works, not only that the servers are powered. The machine restore fits inside 10 hours. The catch-up work does not. Together they run past the longest outage the business can survive, so the proposal misses the limit. Re-entering orders is backlog after the outage. It is not a statement of how much data a backup lost. The site label does not change the addition.",
+    "choiceRationales": [
+      "The limit is on the outage the business can survive. A function that still cannot take orders is still down, even if the servers are up.",
+      "Add the catch-up to the server restore. Thirteen hours misses a 10-hour limit. The target covers the function coming back.",
+      "Eight hours of typing backlog is not the recovery point. The stem did not set a data-loss window, and the server time still matters.",
+      "Five hours is not a cold-site definition, and the label is not the requirement. The miss is 13 hours against a 10-hour limit."
+    ]
+  },
+  {
+    "id": "d1-071",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "stem": "Order-desk management says the business can lose no committed order. A proposal copies the database every 15 minutes and calls the recovery point zero because the interval is short. No restore-time target is stated. Does the data-loss target hold?",
+    "choices": [
+      "No. A copy every 15 minutes can drop the orders committed since the last copy. Losing nothing means a method that keeps committed orders, not a short interval under a softer name.",
+      "Yes. Any interval under one hour is treated as zero data loss.",
+      "Yes. The recovery point is how fast the site returns, and 15 minutes is a fast return.",
+      "No, because zero data loss also requires the site to be back in zero minutes. The proposal fails a restore target the stem never set."
+    ],
+    "correctIndex": 0,
+    "explanation": "The recovery point is how much data, measured in time, the business can afford to lose. None means a committed order is not dropped. A copy every 15 minutes leaves a gap of up to 15 minutes, which is a loss. Calling the gap short does not close it. How fast the site returns is a different target, and this stem did not set one. Rejecting the proposal for a restore-time reason it did not claim would be the wrong correction.",
+    "choiceRationales": [
+      "Fifteen minutes of orders can still be lost. A short copy interval is not a recovery point of zero.",
+      "An hour is not a threshold that turns data loss into zero. The business asked for no committed order to be dropped.",
+      "Time to restore is the recovery time. The recovery point is the data that can be lost, and 15 minutes of copies still lose data.",
+      "The stem set no restore-time target. The proposal fails the data-loss target it did claim, which is the accurate objection."
+    ]
+  },
+  {
+    "id": "d1-072",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "stem": "Backups run every hour, and the business can afford to lose two hours of orders. Nobody has restored from those backups in the two years they have run. The plan lists the data-loss target as met because the schedule is finer than two hours. What should be added before that claim stands?",
+    "choices": [
+      "Nothing. A schedule finer than the data-loss window meets the target whether or not a restore has worked.",
+      "A second backup product. An untested copy is a problem only when the company owns a single product.",
+      "A slower schedule. A test is required only when copies are more frequent than the target, so hourly copies should be relaxed.",
+      "A restore that has succeeded and been timed. Hourly copies are the right shape for a two-hour loss limit, and an untested copy does not show that recovery fits the limits."
+    ],
+    "correctIndex": 3,
+    "explanation": "Backup frequency can match the shape of a recovery point. Hourly copies are finer than a two-hour loss limit. Frequency does not show that a copy restores, or how long that restore takes. Until a restore has succeeded and been timed against the objectives, the plan has a schedule rather than evidence that the targets can be met. A second untested product copies the gap. Slowing the schedule would make the data-loss fit worse.",
+    "choiceRationales": [
+      "The schedule is only half of the claim. Without a successful restore, the company has not shown it can meet the target.",
+      "A second product that has also never been restored does not supply the missing evidence.",
+      "Making the copies less frequent would widen the data-loss gap. Testing is not a reason to miss the window.",
+      "Keep the hourly schedule and add a timed, successful restore. The frequency fits the two-hour limit. The missing piece is proof that recovery works."
+    ]
+  },
+  {
+    "id": "d1-073",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "stem": "The business can be down for 48 hours. A warm arrangement has brought the service back in 24 hours in a demonstrated test. A director wants to reject it and pay for a hot site, because only the hot label meets a recovery target. What is the right call?",
+    "choices": [
+      "Reject the warm arrangement. The label is the target, and a demonstrated 24 hours does not count unless the contract says hot.",
+      "Accept it only after the contract is retitled hot, with the 24-hour figure left as it is. The limit checks the title.",
+      "Accept it on the demonstrated time. Twenty-four hours fits inside forty-eight. The label is not the requirement. Paying for a faster label is a different decision from meeting this limit.",
+      "Reject it. A warm arrangement is defined as two weeks, so a measured 24 hours cannot be used."
+    ],
+    "correctIndex": 2,
+    "explanation": "The limit is 48 hours down. A demonstrated return in 24 hours fits inside it. Hot, warm, and cold are shorthand for speed and cost. They do not replace the number, in either direction. Retitling the contract would not make a slow site fast, and it is not required to make a fast-enough site count. A rule of thumb that warm means two weeks does not override a measured 24 hours.",
+    "choiceRationales": [
+      "The target is the outage length, not the word in the contract. Twenty-four hours of demonstrated restore meets forty-eight.",
+      "Changing the title without changing the time does not do any work the limit cares about. The time already fits.",
+      "The demonstrated 24 hours meets the 48-hour limit. Choose a hotter label only if some other requirement needs it.",
+      "A measured 24 hours is the evidence. A fixed definition that warm means two weeks does not erase the test."
+    ]
+  },
+  {
+    "id": "d1-074",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "stem": "Payroll can be down for 24 hours, and payroll cannot run without the identity service. Identity's restore is planned at 72 hours. The identity team says its other users can wait three days, so payroll's limit does not apply to them. Which position has to move?",
+    "choices": [
+      "The identity restore has to fit payroll's 24 hours, or payroll's limit has to be changed on purpose. A dependency that returns in 72 hours misses a function that can survive only 24. Other users of identity do not loosen the tighter caller.",
+      "Nobody. Each team is measured only against the limit it wrote for its own servers. Payroll's 24 hours stops at the payroll machines.",
+      "Payroll should adopt 72 hours. The slowest dependency automatically rewrites every caller's limit.",
+      "The identity plan is already the conservative one, because 72 is a larger number than 24."
+    ],
+    "correctIndex": 0,
+    "explanation": "Payroll is not back when its own application is back if identity is still down. The tighter limit is 24 hours, so the identity restore payroll depends on has to fit that window, or leadership has to change payroll's limit with the dependency visible. Other users who can wait three days do not grant payroll the same wait. A larger hour figure is a slower recovery, not a more conservative one.",
+    "choiceRationales": [
+      "Identity has to return inside payroll's 24-hour limit, or that limit has to change openly. A 72-hour dependency misses the function that calls it.",
+      "Payroll's limit includes the services payroll cannot run without. It does not stop at payroll's own servers.",
+      "The slowest plan does not silently rewrite the business limit. Changing 24 hours to 72 is a management decision, not an automatic side effect.",
+      "Seventy-two hours is slower than twenty-four. A bigger restore number is not the more conservative target."
+    ]
+  },
+  {
+    "id": "d1-075",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "A critical supplier's contract includes a right to audit how customer data is handled. In four years the company has never used the right, never sent a reviewer, and never asked for evidence beyond a sales questionnaire. Procurement says the clause shows the supplier meets the handling standard. What does the company actually have?",
+    "choices": [
+      "Evidence of today's handling. A supplier would not sign an audit right if the control were weak.",
+      "The owner's acceptance of the supplier's residual. An audit clause accepts whatever the supplier is doing.",
+      "A right it has not used. The clause is permission to look. It is not a look, and the questionnaire remains a claim. Diligence still means reviewing the handling.",
+      "A completed audit for each of the four years, because the clause stayed in the file."
+    ],
+    "correctIndex": 2,
+    "explanation": "An audit clause lets the company check the supplier. It does not perform the check. Four years of not looking is a gap in diligence, not evidence that handling matches the standard. The questionnaire is still what the supplier said. Signing the clause does not accept the residual, and a clause does not become a yearly audit by remaining in the folder.",
+    "choiceRationales": [
+      "A signature on an audit right is not a test of the control. Suppliers sign rights they may never see used.",
+      "The clause does not accept residual risk for the company. Acceptance would be the owner's decision about a described residual.",
+      "The company has unused permission to review. Until someone reviews, the clause and the questionnaire are not evidence that today's handling meets the standard.",
+      "Leaving a clause in a file does not conduct an audit. Each unused year is another year without a look."
+    ]
+  },
+  {
+    "id": "d1-076",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "A supplier will store customer records starting next month. The draft contract has a price and an uptime credit, and it says nothing about returning or deleting those records when the contract ends. Procurement wants to sign now and add the exit language at renewal. What has to be settled before the records move?",
+    "choices": [
+      "An insurance certificate. The certificate returns the records if the supplier later refuses.",
+      "Terms for return or deletion when the contract ends, agreed before the records move. An uptime credit does not bring data home, and renewal is a late moment to discover there is no path out.",
+      "A slide that says the supplier takes privacy seriously. The slide supplies the missing exit terms.",
+      "Nothing else. Price and uptime are the whole of a data-handling contract. Exit is an operations detail outside this decision."
+    ],
+    "correctIndex": 1,
+    "explanation": "The company still owns the customer outcome after the supplier holds the records, including the outcome when the deal ends. Without agreed return or deletion, leaving is a hope. An insurance certificate and a privacy slide do not move data. Waiting for renewal means the gap is signed into the relationship that is about to receive the records. Settle the exit before the records go.",
+    "choiceRationales": [
+      "A certificate is evidence of a policy. It does not obligate the supplier to give the records back or delete them.",
+      "Agree the return or deletion terms before go-live. Price and uptime credits do not create a way out once the supplier has the records.",
+      "A privacy slide is a claim. It is not a contractual duty to return or delete anything.",
+      "Exit is part of owning the customer outcome. Leaving it out of the signing decision leaves the records with no agreed path home."
+    ]
+  },
+  {
+    "id": "d1-077",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "The contract requires the supplier to encrypt customer data and to limit who can see it. The supplier's hosting is done by a subcontractor the contract never mentions. Nothing requires the supplier to place those same duties on the subcontractor. What should be added before the company relies on the clause?",
+    "choices": [
+      "A note that subcontractors are out of scope. The company's duties stop at the legal name it signed.",
+      "A larger uptime credit. A bigger credit binds the subcontractor's encryption and access.",
+      "The subcontractor's marketing sheet. A public description is the same duty as a contract term.",
+      "A flow-down duty. The supplier has to impose the same handling requirements on the parties it depends on. Without that, the company's rule binds the supplier and stops before the party that holds the servers."
+    ],
+    "correctIndex": 3,
+    "explanation": "The company has no contract with the subcontractor. The path that extends encryption and access limits to that party is the supplier's obligation to push those duties downstream. Uptime credits pay for missed hours. They do not bind a subcontractor's handling. A marketing sheet is not a duty. A scope that stops at the signed name leaves the party who runs the servers outside the requirement the company thought it bought.",
+    "choiceRationales": [
+      "The servers are not out of scope just because a different legal name runs them. The company is about to rely on those servers.",
+      "A credit compensates some lost time. It does not impose encryption or access limits on a subcontractor.",
+      "Marketing text is a claim about the subcontractor. It is not a duty the supplier must enforce.",
+      "Require the supplier to bind its subcontractors to the same handling. Otherwise the clause stops at a company that does not hold the servers."
+    ]
+  },
+  {
+    "id": "d1-078",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "A current compliance report covers the corporate email tenant. The product that stores customer medical images is a different system, run by a different team, and it is not named in the report. The launch owner wants to attach the email report and close an open control gap on the image system. What is wrong with that attachment?",
+    "choices": [
+      "The report is evidence about email. It says nothing about the image system. A gap on a system outside the report stays open, and filing the report under the product's name does not widen what was examined.",
+      "Nothing. A current report on any company system covers the other systems, because compliance is a property of the whole company.",
+      "The report is too narrow only if it is older than a week. Scope follows the date on the cover, not the systems named inside.",
+      "The report closes the image gap once it is stored in the product folder. The folder sets the scope."
+    ],
+    "correctIndex": 0,
+    "explanation": "A report covers the systems and the duties it actually examined. Email controls are not image-system controls. The image gap stays open until there is evidence about that system, or until the owner treats that system's risk on its own terms. Renaming the file, trusting the date, or relying on the idea that compliance spreads sideways across products does not change who was assessed.",
+    "choiceRationales": [
+      "The email report cannot close an image-system gap. Scope is the systems examined, and the image product was not one of them.",
+      "Compliance does not spread from email to a medical-image product. Each system needs evidence about itself.",
+      "A recent date does not expand scope. A new report about email is still a report about email.",
+      "The folder where a file is stored does not change the systems the assessor looked at."
+    ]
+  },
+  {
+    "id": "d1-079",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "Identity and the customer portal are separate contracts. Each has a clean questionnaire from this year. Both services are operated by the same supplier. A reviewer wants to close supplier risk because each questionnaire passed. What did those passes leave out?",
+    "choices": [
+      "Nothing. Two clean questionnaires mean two independent suppliers, even when the legal name is the same.",
+      "A fourth party. A supplier that appears on two contracts is, by that fact, a party some other supplier depends on.",
+      "Concentration. One failure, one dispute, or one change of control at that supplier hits identity and the portal together. Separate questionnaires do not measure that shared fate.",
+      "A waiver of the handling standard. Matching questionnaires cancel the company's own standard for both services."
+    ],
+    "correctIndex": 2,
+    "explanation": "Each questionnaire speaks to what one service claimed about its handling. Neither one asks what happens when both services depend on the same company. That shared fate is a concentration risk, and it stays open after both forms look clean. The supplier is not a fourth party of itself. Two contracts do not create two suppliers. The questionnaires do not waive the handling standard.",
+    "choiceRationales": [
+      "The same legal name is one supplier. Two questionnaires do not split it into two independent firms.",
+      "A fourth party is someone your supplier depends on. The supplier named on both contracts is still the supplier, not its own subcontractor.",
+      "The missed risk is concentration: one company can take both identity and the portal down. Clean questionnaires do not measure that.",
+      "Passed questionnaires are claims about handling. They do not cancel the company's standard for either service."
+    ]
+  },
+  {
+    "id": "d1-080",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "stem": "A regulator publishes a rule today that will require a new consent record. The rule takes effect in 14 months. The company does not keep that record today, and today's law does not require it. A product owner wants either to call the company already noncompliant or to ignore the rule until the month it takes effect. What is the sound position?",
+    "choices": [
+      "The company is already noncompliant. Publication is the effective date, whatever the text says about timing.",
+      "The company is not failing a duty today. It does have a deadline. Use the 14 months to build the consent record. Starting in the month the rule takes effect leaves no time to build it, and a memo cannot waive a duty that will apply.",
+      "Ignore the rule. A requirement that is not in effect yet can be treated as if it will not arrive.",
+      "Sign an acceptance that waives the future rule. A duty that has not started can be accepted away in advance."
+    ],
+    "correctIndex": 1,
+    "explanation": "The effective date is part of the rule. Before that date the company is not failing a duty the law does not yet impose. After that date a missing consent record is a compliance gap, and a record that takes months to build cannot start in the final week. The management act is to schedule the work against the real date. An acceptance memo does not waive a legal duty that is on the way, and publication alone does not move the date forward.",
+    "choiceRationales": [
+      "The text gives an effective date 14 months out. Treating publication as that date invents a breach the rule has not created.",
+      "There is no breach today, and there is a real deadline. Build the consent record during the 14 months. A memo will not waive the duty when it arrives.",
+      "A future effective date is still a date. Ignoring it until the month it hits leaves the company late.",
+      "Acceptance cannot waive a legal duty the company will not be allowed to set aside. Signing early does not create that permission."
+    ]
   }
 ]

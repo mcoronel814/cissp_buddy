@@ -194,5 +194,201 @@
     "sectionId": "compliance-and-suppliers",
     "front": "What is a supplier questionnaire, and what is a fourth party?",
     "back": "A questionnaire is a claim to weigh, not proof of today's handling.\nA fourth party the supplier depends on can stop the service even when your inventory never named them."
+  },
+  {
+    "id": "d1-c29",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "front": "Which document wins when a procedure contradicts a standard?",
+    "back": "The standard. It is the mandatory method.\nThe procedure is the steps that carry that method out.\nHabit, age, and a pending review do not promote the steps over the standard."
+  },
+  {
+    "id": "d1-c30",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "front": "Who may change a policy, and who may change a local procedure?",
+    "back": "The policy owner changes what the company requires.\nSomeone who keeps a local procedure accurate does not gain that authority.\nA wiki save does not make the saver the owner."
+  },
+  {
+    "id": "d1-c31",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "front": "What is an exception allowed to change in a standard?",
+    "back": "One named gap, with an owner and an end date.\nIt does not rewrite the rule for the systems that already comply.\nDeleting the standard is not an exception."
+  },
+  {
+    "id": "d1-c32",
+    "domainId": 1,
+    "sectionId": "governance-documents",
+    "front": "What can a guideline not support, and what must a baseline not copy?",
+    "back": "A guideline cannot support a violation. It only recommends. Put the duty in a policy or a standard if it must bind.\nA baseline is the minimum you expect. Do not recapture it from a laptop that already drifted."
+  },
+  {
+    "id": "d1-c33",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "front": "What time base do you use when a yearly price is compared with a loss?",
+    "back": "Compare the yearly price to the yearly ALE.\nDo not stretch the loss across the years in the cycle to make the price look small.\nOnce in five years is an ARO of 0.2, not a multiplier of 5."
+  },
+  {
+    "id": "d1-c34",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "front": "Can the annualized rate be greater than one?",
+    "back": "Yes. ARO is events per year.\nFour failures in a year is a rate of 4, not 0.25 and not a cap of 1.\nALE = SLE x that rate. Compare a control's price to the ALE it removes, not to one event."
+  },
+  {
+    "id": "d1-c35",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "front": "How do you choose when only one control can be bought?",
+    "back": "Compare loss removed minus yearly cost.\nThe larger net wins. The cheaper sticker does not.\nA higher price is not proof of a stronger control, and a leftover loss is normal."
+  },
+  {
+    "id": "d1-c36",
+    "domainId": 1,
+    "sectionId": "risk-in-numbers",
+    "front": "When is a scanner row not a risk, and when do two methods refuse to add?",
+    "back": "A weakness with no meaningful path and no real loss is a vulnerability, not a high risk.\nDo not invent dollars so it outranks a calculated loss.\nKeep a real ALE and a qualitative rank in separate columns. A dollar mapped from the word high does not add to the ALE."
+  },
+  {
+    "id": "d1-c37",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "front": "Which treatment fits when the activity must continue and a control can meet appetite?",
+    "back": "Mitigate. Keep the activity and reduce likelihood or impact.\nAvoidance would stop a service the organization still has to offer.\nA required service is not automatically inside appetite."
+  },
+  {
+    "id": "d1-c38",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "front": "When is acceptance the treatment, and when does an old acceptance fail?",
+    "back": "Accept a residual that sits inside appetite. Record it. Do not chase zero, and do not treat silence as the signature.\nAn old acceptance covers the exposure it described.\nNew data or a new network path needs a new decision."
+  },
+  {
+    "id": "d1-c39",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "front": "What does a compensating control have to touch?",
+    "back": "The same risk the missing control was meant to reduce, and only while the preferred control cannot be used.\nA longer password on a different network does not constrain the plant network.\nInconvenience is not evidence that the right risk moved."
+  },
+  {
+    "id": "d1-c40",
+    "domainId": 1,
+    "sectionId": "treating-risk",
+    "front": "What is a backup, and can two treatments share one risk?",
+    "back": "A backup that limits the damage is mitigation of impact, not acceptance, and an untested copy is not yet that treatment.\nA review can mitigate likelihood while a bond transfers a defined money slice.\nNeither treatment does the other's job."
+  },
+  {
+    "id": "d1-c41",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "front": "What does corrective mean after detection has already worked?",
+    "back": "Undo the damage and repair the control that failed.\nA later forum, a briefing, or another reconciliation leaves today's loss in place."
+  },
+  {
+    "id": "d1-c42",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "front": "When is a stand-in the wrong close?",
+    "back": "When the preferred control can be used now.\nA compensating control is for the control you cannot use yet.\nIt does not replace the owner's decision to fund the fix or to record an exception."
+  },
+  {
+    "id": "d1-c43",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "front": "What is missing when the right owner only agreed in the hallway?",
+    "back": "The record the committee required.\nSpoken assent from the right person is still not a written exception with a sponsor and an end date.\nA slide that quotes the sentence does not supply the date."
+  },
+  {
+    "id": "d1-c44",
+    "domainId": 1,
+    "sectionId": "what-the-domain-asks",
+    "front": "Who accepts the residual, and which topic do you answer?",
+    "back": "The owner who carries the business consequence. The team that can turn the control on cannot accept it for them.\nAnswer the decision that was asked.\nA restore test or a vendor meeting does not name who may sign."
+  },
+  {
+    "id": "d1-c45",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "front": "What does rotation add when two people already split a process?",
+    "back": "Other people who can perform both steps.\nA closed pair who only cover each other can still collude.\nVacation inside that pair leaves one person able to finish the whole act."
+  },
+  {
+    "id": "d1-c46",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "front": "When does a sensitive role turn on, and what does a mover lose?",
+    "back": "Turn it on when the person starts and is accountable for it. A password held by a manager beforehand is a shared secret.\nA mover loses the access the old job justified.\nStill being employed is not a reason to keep it until the annual review."
+  },
+  {
+    "id": "d1-c47",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "front": "What information does the job get, and what does an exercise still owe?",
+    "back": "The information the decision uses. Store totals are not every customer row.\nAn exercise that finds dead call-tree numbers still has to change those numbers.\nFiling the findings is not the diligence."
+  },
+  {
+    "id": "d1-c48",
+    "domainId": 1,
+    "sectionId": "people-duty-care",
+    "front": "When is a second person too late, and what does a conflicted reviewer do?",
+    "back": "After the wire has already gone. The second approval has to be required before the release. A next-morning tick can detect. It cannot split the act.\nA reviewer with a stake in the vendor discloses it and steps out of the ranking."
+  },
+  {
+    "id": "d1-c49",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "front": "When is the business back?",
+    "back": "When the function works, not only when the servers are up.\nServer restore plus the catch-up work has to fit inside the longest outage the business can survive.\nMachines inside the limit can still leave the function past it."
+  },
+  {
+    "id": "d1-c50",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "front": "What does a recovery point of zero rule out?",
+    "back": "Any copy interval that can drop a committed order.\nFifteen minutes is fifteen minutes of loss.\nA short interval is not zero, and it is not a restore-time target."
+  },
+  {
+    "id": "d1-c51",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "front": "What does a fine backup schedule fail to prove?",
+    "back": "That a restore works, or how long it takes.\nHourly copies can fit a two-hour loss window and still be untested.\nA successful timed restore is the evidence. A second untested product is not."
+  },
+  {
+    "id": "d1-c52",
+    "domainId": 1,
+    "sectionId": "continuity-targets",
+    "front": "When does the site label lose, and whose clock binds a dependency?",
+    "back": "The label loses when a demonstrated time already fits the downtime limit.\nA dependency has to return inside the tightest caller it supports.\nA larger restore number is slower, not more conservative."
+  },
+  {
+    "id": "d1-c53",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "front": "What is an audit clause nobody has used?",
+    "back": "Permission to look.\nIt is not a look, and it is not evidence that handling meets the standard.\nA questionnaire beside it is still a claim."
+  },
+  {
+    "id": "d1-c54",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "front": "What has to be in the contract before customer records move?",
+    "back": "How the records come back or are deleted when the deal ends.\nPrice and uptime credits do not do that.\nRenewal is late, and an insurance certificate does not carry the data home."
+  },
+  {
+    "id": "d1-c55",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "front": "What is a flow-down, and what is concentration?",
+    "back": "Flow-down makes the supplier bind the parties it depends on to the same handling duties.\nConcentration is one supplier carrying two services you cannot lose together.\nTwo clean questionnaires do not measure that shared fate."
+  },
+  {
+    "id": "d1-c56",
+    "domainId": 1,
+    "sectionId": "compliance-and-suppliers",
+    "front": "What does a report's scope refuse, and what does a future effective date refuse?",
+    "back": "A report covers the systems it examined. An email report does not close a gap on a system it never named.\nA rule with a later effective date is not a breach today.\nIt is a deadline to build against. An acceptance memo does not waive it."
   }
 ]

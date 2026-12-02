@@ -798,5 +798,805 @@
       "The firm lists what it can still mis-set after the move. The forward and the broad help-desk role are on that list and have to be changed by the firm.",
       "Deleting the domain stops mail. It does not correct the rule or the role, and it is not required for those two settings to be fixed."
     ]
+  },
+  {
+    "id": "d3-041",
+    "domainId": 3,
+    "sectionId": "principles",
+    "stem": "A grain elevator's badge system has forty-three exception scripts: one per harvest contractor, several that reverse each other, and a nightly job that opens every door for twenty minutes in case a script is wrong. Last month two scripts both fired and left the scale house unlocked. The integrator wants a forty-fourth script for a new hauler. Operators cannot say, on a Tuesday, which doors a given person can open. What should they do instead?",
+    "choices": [
+      "Add the forty-fourth script and a spreadsheet that lists the other forty-three, so the pile is at least written down.",
+      "Replace the pile with a small set of rules operators can reason about, and delete the nightly job that opens every door.",
+      "Turn the badge system off and post a clerk at the scale house with a paper list that is rewritten every hour.",
+      "Copy the same forty-three scripts to a second controller so a failure of the first controller still opens the doors."
+    ],
+    "correctIndex": 1,
+    "explanation": "Economy of mechanism prefers a small set of rules people can reason about. The unlocked scale house came from exceptions fighting each other, and another script adds to that tangle. A spreadsheet records the pile without making it operable. A paper list abandons the doors. A second controller running the same exceptions is a copy of the problem, not a simpler machine.",
+    "choiceRationales": [
+      "Writing the tangle down does not make it operable. The next hauler still becomes another script nobody can hold in their head.",
+      "A few rules with a clear effect let an operator say who can open the scale house. The nightly job that opens every door is one of the rules that has to go.",
+      "Removing the badge system removes the control along with the tangle. A list rewritten every hour is a new pile, moved onto paper.",
+      "Two controllers running the same exceptions can disagree the same way, or both can open the door. A copy is not a simpler design."
+    ]
+  },
+  {
+    "id": "d3-042",
+    "domainId": 3,
+    "sectionId": "principles",
+    "stem": "A seed warehouse keeps backup tapes in a cage that is empty of people except during a once-a-day pickup. Last week the cage controller lost power and the strike released, so the cage stood open overnight. Facilities wants this strike to match the lobby, which unlocks on power loss so staff can leave during a fire. The cage is not on an exit path. What should the cage door do when power fails?",
+    "choices": [
+      "Fail secure: stay locked. Nobody is inside to free, and an open cage leaves the tapes to anyone in the warehouse.",
+      "Fail open, because every lock on the site should behave like the lobby so the settings stay consistent.",
+      "Prop the cage open during pickup week and unplug the controller so a power loss cannot surprise anyone.",
+      "Move the tapes to an open shelf in the lobby, where the doors already match the fire plan."
+    ],
+    "correctIndex": 0,
+    "explanation": "An occupied exit unlocks on power loss so people can leave. This cage is not an exit and it is not occupied. When its controller dies, the strike should hold so the tapes stay inside. Copying the lobby rule onto every door treats a fire exit and a media cage as the same problem. Propping the cage, or moving the tapes to the lobby, drops the boundary on purpose.",
+    "choiceRationales": [
+      "The cage should stay locked on power loss. There is no occupant to trap, and the tapes are exposed if the strike releases.",
+      "One setting for every door ignores the difference between a fire exit and an unoccupied cage. Matching the lobby is not the goal.",
+      "An unplugged, propped cage is open during the week the tapes are handled, and it is open for anyone who walks past.",
+      "The lobby is a public exit. Putting the tapes there answers the power-loss question by giving up the cage."
+    ]
+  },
+  {
+    "id": "d3-043",
+    "domainId": 3,
+    "sectionId": "principles",
+    "stem": "At a community dental clinic the public appointment kiosk and the dentist's prescription console share one login service. That service runs with the console's right to write prescriptions. A flaw in the kiosk's forgot-appointment flow was enough to open a console session. The vendor says one login service is easier to operate. What change matches the exposure?",
+    "choices": [
+      "Keep the shared service and add a banner on the kiosk that asks patients not to use the forgot-appointment flow.",
+      "Move the kiosk and the console onto a faster front-desk PC so the shared service restarts sooner after a fault.",
+      "Publish the login service's source on the clinic website and leave the shared right in place so reviewers can see it.",
+      "Give the kiosk its own login path that cannot write prescriptions, and keep the console's path off the public desk."
+    ],
+    "correctIndex": 3,
+    "explanation": "Least common mechanism says people of different trust should not depend on one shared mechanism, especially one that holds a high right. A fault in the public flow became a prescription write because both desks used that service. A banner, a faster restart, and a public source drop do not split the shared mechanism.",
+    "choiceRationales": [
+      "A banner leaves the kiosk on the service that can write prescriptions. The next fault in the public flow still reaches the console's right.",
+      "Restart speed does not change who shares the mechanism. The kiosk and the console would still use one privileged login path.",
+      "Reviewers seeing the source does not separate the patients' flow from the prescription right. Visibility is not a split.",
+      "The public path no longer holds the console's right. A fault in the kiosk then stays on the kiosk."
+    ]
+  },
+  {
+    "id": "d3-044",
+    "domainId": 3,
+    "sectionId": "principles",
+    "stem": "A ferry operator's schedule service starts with administrator rights so it can bind a privileged port, then parses every inbound timetable message with those same rights. A malformed message from a terminal rewrote a system directory. The service does need the high right for the bind. What should change?",
+    "choices": [
+      "Keep binding and parsing as administrator, and add a second copy of the service on another host so one rewrite is not the only copy.",
+      "Stop binding the port and email the timetable as a spreadsheet any terminal can edit.",
+      "Bind the port, then drop to an account that cannot write the system directory before any timetable message is parsed.",
+      "Encrypt the timetable on the wire and keep parsing each message as administrator."
+    ],
+    "correctIndex": 2,
+    "explanation": "The high right is needed for the bind and not for parsing untrusted messages. Holding it for the whole job is why a bad message could write the system directory. A second host that also parses as administrator can be rewritten the same way. Dropping the port abandons the service. Encryption on the wire does not narrow the account that does the parse.",
+    "choiceRationales": [
+      "Another host that parses as administrator is a second place the same fault can write a system directory. The right is still held for the whole job.",
+      "Emailing an editable spreadsheet removes the service along with the privileged port. The bind was not the defect.",
+      "The process keeps the high right only for the bind, then parses messages as an account that cannot write the system directory.",
+      "Ciphertext on the wire does not change the account that parses the message. That account can still write the system directory."
+    ]
+  },
+  {
+    "id": "d3-045",
+    "domainId": 3,
+    "sectionId": "principles",
+    "stem": "A water plant's API gateway allows listed partner calls, and its last rule allows every call that matched nothing, so a new partner cannot cause an outage on day one. A test from an address that is not a partner received the same treatment-inventory data as a listed partner. What should the last rule be?",
+    "choices": [
+      "Keep the final allow, and email the inventory each morning so an unlisted caller is noticed after the fact.",
+      "Deny what no rule grants. A partner that is not listed yet should fail closed until someone adds that partner on purpose.",
+      "Allow every call, and move the partner list onto a poster in the control room so operators can memorize it.",
+      "Encode the inventory so the body is not plain text, and leave the final allow in place."
+    ],
+    "correctIndex": 1,
+    "explanation": "If no rule grants the call, the answer is no. A final allow makes the partner list decorative, which is why an unlisted address received the inventory. Noticing the call the next morning is after the disclosure. A poster is not a gateway rule. Encoding the body does not decide who may call.",
+    "choiceRationales": [
+      "A morning email does not stop tonight's unlisted call. The final allow is still the decision the gateway will make.",
+      "Unmatched calls are denied. A new partner gets access when someone adds a rule, not because the gateway ran out of rules.",
+      "Allowing every call makes the poster irrelevant. Anyone who can reach the gateway still receives the inventory.",
+      "Encoding a response that is still delivered to any caller does not turn the final allow into a deny. The unlisted address still gets the data."
+    ]
+  },
+  {
+    "id": "d3-046",
+    "domainId": 3,
+    "sectionId": "principles",
+    "stem": "A dairy's tax filing leaves the building when one operator types one password into the release screen. That password was phished last spring and a batch went out before anyone noticed. The controller wants a single stolen password to be unable to release a batch. Two people sitting together and typing the same shared password does not meet the ask. What does?",
+    "choices": [
+      "Require two independent approvals, each under that person's own credential, before the batch can leave.",
+      "Lengthen the one password and keep a single operator as the only person who can release the batch.",
+      "Hide the release screen's address and keep the single password, so a stranger has to guess the page before the password matters.",
+      "Give both operators the same password and accept a release when either of them types it."
+    ],
+    "correctIndex": 0,
+    "explanation": "Separation of privilege means a dangerous release depends on two independent conditions. Either operator's own credential alone must not be enough. A shared password is still one secret either person can use. A longer single password is still one secret. Hiding the page only helps until the page is known, and the phished password would still release the batch.",
+    "choiceRationales": [
+      "The batch leaves only when two different people approve with their own credentials. Stealing one password is not enough to send it.",
+      "A longer password is still the only condition on the release. The phish last spring would still have sent the batch.",
+      "A hidden address stops working as a control once someone knows it. Whoever has the one password can release the batch from the real page.",
+      "A password both people know can be used by either person alone. That is one condition with two holders, which is what the controller rejected."
+    ]
+  },
+  {
+    "id": "d3-047",
+    "domainId": 3,
+    "sectionId": "principles",
+    "stem": "Chemists at a coatings lab must be able to read the formulas assigned to them. Blocking that read would stop the work. After a formula showed up in a competitor's catalog, the lab found that the reader of the file is also allowed to delete the read log, and the investigator cannot say who opened it. What should change?",
+    "choices": [
+      "Remove the chemists' read right so a missing log can no longer matter to an investigation.",
+      "Encrypt the formulas with a key stored in the same folder, and keep the log the chemist is allowed to delete.",
+      "Shorten the chemists' passwords so they will stop writing them down, and leave the log where it is.",
+      "Keep the read the job needs, and write the record of that read to a store the chemist cannot change or delete."
+    ],
+    "correctIndex": 3,
+    "explanation": "When the job requires the read, the remaining control is a record of it. That record has to survive the person who did the read, or it cannot answer who opened the file. Taking the read away stops the work the lab exists to do. A key in the same folder does not create a durable record. A shorter password does not fix a log the reader can delete.",
+    "choiceRationales": [
+      "The chemists cannot do the work without the formulas. Removing the read avoids a logging problem by stopping the job.",
+      "A key beside the file does not record who opened it, and the chemist can still delete the log after the read.",
+      "Password length is not why the investigator is stuck. The reader can still erase the only record of the open.",
+      "The chemist keeps the read the job requires. The record is stored where that chemist cannot alter it, so a later review can still name the open."
+    ]
+  },
+  {
+    "id": "d3-048",
+    "domainId": 3,
+    "sectionId": "models",
+    "stem": "A survey office labels plat packets Public or Restricted. The mail gateway will only send a packet labeled Public. An analyst who is allowed to read a Restricted packet changes that label to Public, and the gateway sends the packet to the client. The analyst says the rule was honored because the packet was Public at the moment of sending. What should the office enforce?",
+    "choices": [
+      "Allow the relabel. The confidentiality rule is satisfied whenever the label at send time is one the gateway is willing to transmit.",
+      "Treat the packet as low integrity and refuse to let the analyst read it at all, so the label can no longer be edited.",
+      "Refuse that downgrade. The analyst does not get to lower the label in order to move Restricted content onto a channel more people can read.",
+      "Put the client and the survey office on opposite sides of a conflict wall so the gateway has no label left to check."
+    ],
+    "correctIndex": 2,
+    "explanation": "No write down is not honored by editing the label first. The analyst moved Restricted content onto a Public send. The person who wants to send the packet is not the person who may downgrade it. Blocking the analyst from reading the packet would stop work the clearance already allows. A conflict wall between the office and its own client does not describe a classification label.",
+    "choiceRationales": [
+      "If the sender can relabel Restricted to Public, the gateway never sees the content's real label. The downgrade is how the write down was done.",
+      "The analyst is allowed to read the Restricted packet. The failure is the downward relabel, not a ban on reading the file.",
+      "The analyst cannot lower the label to make a send legal. Downgrade stays with someone whose job is classification, not with the sender.",
+      "The client is the intended recipient, not a rival data room. The packet has a classification, and the failed rule is the one that keeps Restricted content off a Public send."
+    ]
+  },
+  {
+    "id": "d3-049",
+    "domainId": 3,
+    "sectionId": "models",
+    "stem": "A bike maker's public quote-request process can write straight into the price book the stores treat as the price. A malformed request replaced a wholesale price with a one-dollar figure, and the stores honored it. The process is not cleared for any secret. What rule did that write break?",
+    "choices": [
+      "Biba's no write up. Take away the public process's ability to change the price book the stores trust.",
+      "Bell-LaPadula's no read up, because the stores should not have been allowed to read a price that arrived from the internet.",
+      "Brewer-Nash, because two customers who requested quotes the same day are rivals and cannot share one price book.",
+      "A longer password on the quote form, so a malformed request cannot be submitted until the field holds sixteen characters."
+    ],
+    "correctIndex": 0,
+    "explanation": "The harm is corruption of a trusted store by an untrusted writer. Biba's no write up says a low-integrity process does not overwrite high-integrity data. The stores are supposed to read the price book, so a ban on reading it would fight the business. Two shoppers are not a conflict class. Password length on a public form does not remove the process's write.",
+    "choiceRationales": [
+      "The quote process is the low-integrity subject. It must not be able to overwrite the price book. Removing that write stops the upward corruption.",
+      "No read up is a confidentiality rule about a higher label. The price book was damaged by a write from below, and the stores are meant to read it.",
+      "Two shoppers are not a conflict class that explains a one-dollar price. A wall between them would not decide which program may update the book.",
+      "Password length on the form does not change the process's right to write the price book. A carefully typed request could still replace the price."
+    ]
+  },
+  {
+    "id": "d3-050",
+    "domainId": 3,
+    "sectionId": "models",
+    "stem": "At a veterinary hospital two pharmacists must approve before a compounded dose is released. Both approve faithfully. The program will still release a dose above the limit for that animal's weight when both have clicked. The audit lead asks what Clark-Wilson is still missing. What is it?",
+    "choices": [
+      "A clearance label on the dose, so a junior pharmacist cannot read a large number on the form.",
+      "A conflict wall between the two pharmacists, so they cannot both see the same animal on the same day.",
+      "A ban that stops each pharmacist from reading the dose they are about to approve.",
+      "The program has to refuse a dose over the weight limit. Two approval clicks do not supply that check."
+    ],
+    "correctIndex": 3,
+    "explanation": "Clark-Wilson needs the program to enforce the rule, and it needs the duties split. The split is already there. The program does not enforce the weight limit, so two careful approvals can still release a bad dose. A clearance label, a wall between the pharmacists, and a ban on reading the dose are not the missing piece.",
+    "choiceRationales": [
+      "The dose is not a classification problem. A label would not make the program compare the amount with the animal's weight.",
+      "The two pharmacists are the two duties, not rival clients. Walling them off each other would remove the second approver the rule already uses.",
+      "An approver has to see the dose in order to approve it. The gap is the unchecked limit, not a ban on reading downward.",
+      "The well-formed check is the program refusing a dose the weight does not allow. The two clicks do not replace that rule inside the program."
+    ]
+  },
+  {
+    "id": "d3-051",
+    "domainId": 3,
+    "sectionId": "models",
+    "stem": "A farm-supply co-op's teller-style application will not post a drawer correction unless a second clerk approves and the drawer still balances. Support has a console that updates the posted balance with a direct database statement. Last Thursday a correction went out through that console. The screen rules never ran. What should change?",
+    "choices": [
+      "Lower the balance's label so the console write counts as a write down that a confidentiality model would allow.",
+      "Close the console path for this change. The balance has to go through the posting program that enforces the rule and records the second clerk.",
+      "Leave the console, and count the database password as the second clerk so the duties remain split.",
+      "Treat the console operator and the clerks as rival firms and put a conflict wall on the drawer."
+    ],
+    "correctIndex": 1,
+    "explanation": "Clark-Wilson allows the constrained change only through the program that enforces the rules. A direct statement is a different path, and the second clerk never saw it. Relabeling the row does not put the statement back inside the program. A database password is not a second person approving a post. A conflict wall does not describe a drawer that has to balance.",
+    "choiceRationales": [
+      "The balance is constrained data, not a confidentiality label. Lowering a label would not turn a direct statement into a well-formed post.",
+      "The console has to go for this change. The posting program is where the balance check and the second clerk actually happen.",
+      "A shared database password is not a second clerk approving a post. The statement still bypasses the program that knows the rule.",
+      "Support and the clerks are not two sides of a client conflict. A wall between them would not restore the balanced-post check."
+    ]
+  },
+  {
+    "id": "d3-052",
+    "domainId": 3,
+    "sectionId": "models",
+    "stem": "At a radio-ad brokerage, analyst Lee opened station Alden's rate card. The system now refuses Lee any access to station Brant, which is bidding the same campaign. It also refuses analyst Priya, who has never opened Alden's materials, any access to Brant. The managing partner says the model requires the whole firm to stand on Lee's side of the wall. What does the model actually require?",
+    "choices": [
+      "Priya and Lee both stay walled off Brant, because the wall is a clearance stamped on Brant for every employee the moment anyone opens Alden.",
+      "Lee may open Brant, because the wall binds the firm and Lee was not the engagement lead on Alden.",
+      "Lee stays refused for Brant. Priya is not behind Lee's wall, because Priya has not seen Alden. A stricter firm-wide ban would be an extra rule.",
+      "Both analysts may open both stations if a program checks that their commission invoices balance."
+    ],
+    "correctIndex": 2,
+    "explanation": "The Chinese Wall follows the person who has seen the other side of the conflict. Lee opened Alden, so Lee is refused Brant. Priya has not seen Alden, so the model does not already place Priya behind Lee's wall. The firm may adopt a stricter rule of its own, and that extra rule is not what the model requires. It is also not a clearance on Brant, and Lee's lead status does not lift Lee's wall. A balanced invoice is a different model.",
+    "choiceRationales": [
+      "Brant did not become a higher clearance for the whole firm. The refusal follows Lee's history, not a label applied to every employee.",
+      "The wall does not follow the lead title, and it does not skip the person who actually opened the file. Lee saw Alden, so Lee does not get Brant.",
+      "Lee saw Alden and is refused Brant. Priya has not seen Alden, so the model does not put Priya behind Lee's wall. The firm can add a stricter rule, and that rule is the firm's, not the model's.",
+      "An invoice that balances would be a well-formed check on a payment. It does not decide which analyst has seen which station."
+    ]
+  },
+  {
+    "id": "d3-053",
+    "domainId": 3,
+    "sectionId": "models",
+    "stem": "A seed broker's advisor has already opened client Pell's pricing room for a sale. The system now blocks that same advisor from Pell's shipping folder on the same sale. Pell's rival, client Voss, is a different room the advisor has not been granted. The advisor cannot finish Pell's file. What did the block get wrong?",
+    "choices": [
+      "The conflict is Voss, the rival, not a second folder of Pell. The advisor who is already on Pell should still be able to open Pell's shipping folder.",
+      "The block is right, because a confidentiality lattice forbids reading a second document at the same level as the first.",
+      "The block is right, because an integrity model forbids reading any folder the advisor did not personally type.",
+      "The shipping folder should be deleted so the advisor has only one Pell document left to open."
+    ],
+    "correctIndex": 0,
+    "explanation": "Brewer-Nash refuses the other side of a conflict class. Pell's shipping folder is more of the client the advisor is already serving, not the rival. Blocking it stops the sale without enforcing the wall. Reading a second document at the same level is not what a confidentiality lattice forbids. An integrity model is not a ban on folders the person did not type. Deleting the folder is not a conflict rule.",
+    "choiceRationales": [
+      "Voss is the other side of the conflict. Another folder of Pell is the same side, and the advisor who is already serving Pell may open it.",
+      "A ban on reading up blocks a higher label, not a second folder at the same level. The stem is about a rival client, not a clearance ladder.",
+      "An integrity model stops trusted work from ingesting lower-integrity input. It does not forbid a second folder of the client the advisor is already allowed to serve.",
+      "Deleting the shipping records does not name a rival, and it throws away the file the sale still needs."
+    ]
+  },
+  {
+    "id": "d3-054",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "stem": "A brewery sends lab results to a partner by running them through a reversible encoding so the file does not look like text. There is no key. A partner employee who knows the encoding recovers the results with a short script. The brewer believed the file was encrypted. What should replace the encoding?",
+    "choices": [
+      "A second reversible encoding applied on top of the first, so the recovery script has to be longer.",
+      "Encryption under a key the partner holds and a stranger on the path does not. An encoding with no key is not that control.",
+      "A hash of the file stored in the same folder, and no key, because the results only needed to look different from ordinary text.",
+      "The partner's mailbox password written on the first line, so the encoding is tied to an account name."
+    ],
+    "correctIndex": 1,
+    "explanation": "A reversible encoding without a key hides nothing from anyone who knows the steps, and those steps are not a secret you can rely on. Confidentiality needs a key the receiver holds and the path does not. Stacking a second encoding is the same kind of puzzle. A hash does not hide the results. A password written on the file discloses a credential and does not encrypt the lab results.",
+    "choiceRationales": [
+      "A second encoding still has no key. Anyone who learns both steps can recover the results the same way the short script already did.",
+      "Encryption under a key the partner holds, and a stranger does not, is the confidentiality control the encoding was standing in for.",
+      "A hash can help someone notice a later change. It does not make the results unreadable, and a digest stored with the file is not a hiding control.",
+      "Writing a mailbox password on the file exposes that password to every reader. It does not encrypt the results."
+    ]
+  },
+  {
+    "id": "d3-055",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "stem": "A textile mill encrypts each night's dye formulas onto a backup drive. The key sits on a slip in the same locked case as the drive, so a restore at the other plant is quick. The case was lost on a truck. Whoever has the case has the drive and the key. What should change on the next run?",
+    "choices": [
+      "Keep the slip in the case and put a second copy of the key in the truck's glove box, so a lost slip is not the only copy.",
+      "Stop encrypting. A key that can travel with the drive shows that a hash stored in the case would have been the right control.",
+      "Print the key on the outside of the case so the receiving plant can start the restore without opening the lock.",
+      "Keep the encryption, and keep the key somewhere the loss of the drive does not also hand over the key."
+    ],
+    "correctIndex": 3,
+    "explanation": "Encryption hides the formulas from someone who does not have the key. A key in the same case is taken in the same loss as the ciphertext. A glove-box copy is another key riding on the same truck. Dropping encryption because the key was stored badly abandons the property the mill still needs. Printing the key on the case gives it to anyone holding the case.",
+    "choiceRationales": [
+      "A glove-box copy is another place the key leaves with the truck. It does not separate the key from a drive that is stolen with the vehicle.",
+      "The mill still needs the formulas hidden from anyone who finds the drive. The defect is where the key rides, not the decision to encrypt.",
+      "A key printed on the case is available to whoever takes the case. The lock then sits beside a key anyone can read.",
+      "The drive can stay encrypted. The key has to live where losing the drive does not include losing the key."
+    ]
+  },
+  {
+    "id": "d3-056",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "stem": "A water-testing lab signs each assay so every receiving plant can check that the lab produced that exact file. A technician wants the verification instructions to include the lab's private key, so each plant can check the signature without visiting the lab's site. The public key is already published there. What should the instructions tell the plants to use?",
+    "choices": [
+      "The public key. Plants use that to check the signature. The private key stays at the lab. Sending it lets every plant sign as the lab.",
+      "The private key, because a check is stronger when the verifier holds the same secret the signer used.",
+      "A hash of the assay stored in the same folder as the assay, instead of either key, so each plant can recompute it locally.",
+      "The lab's email password, shared with every plant, so the message that carries the assay is one they can log into and trust."
+    ],
+    "correctIndex": 0,
+    "explanation": "A signature is checked with the public key. The private key is what makes the signature attributable to the lab, so it cannot be shipped to the verifiers. If every plant holds it, any plant can produce a signature the others will accept. A hash kept beside the file can be replaced along with the file and names no signer. A shared mailbox password is a shared login, not a verification key.",
+    "choiceRationales": [
+      "Plants verify with the public key, which is meant to be shared. The private key remains at the lab so only the lab can create a signature the plants will accept.",
+      "Giving every plant the private key erases the difference between the lab and the plants. Any plant could then sign an assay the others would trust.",
+      "A hash stored with the file can be swapped when the file is swapped. It does not show that the lab's private key was used on these bytes.",
+      "A mailbox password shared with every plant lets those plants act as the lab's mailbox. It does not check a signature over the assay."
+    ]
+  },
+  {
+    "id": "d3-057",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "stem": "An orchard cooperative still encrypts its cold-storage logs with a cipher the cooperative retired three years ago, after practical breaks were published. Staff say the logs are safe because the files are encrypted rather than plain. An outsider with a laptop and the published method can recover a log in an afternoon, without an account on the cold-storage console. What should the cooperative do?",
+    "choices": [
+      "Leave the cipher in place. A published break matters only if the outsider also has a console account.",
+      "Hash the logs with that same retired cipher and store the hash beside each file, so the published break no longer applies.",
+      "Encrypt the logs again under a cipher the cooperative still trusts, and stop using the retired one where confidentiality matters.",
+      "Rename the log files so an outsider cannot tell which day is which, and keep the retired cipher."
+    ],
+    "correctIndex": 2,
+    "explanation": "Confidentiality depends on a cipher that still stands up to the attacker in front of you. A cipher the cooperative retired because it can be broken does not become sound just because a file does not look like text. The afternoon recovery already worked without a console account. A hash does not hide the logs. A new file name does not change the ciphertext or the published method.",
+    "choiceRationales": [
+      "The published method recovered the log from the file itself. The test already succeeded without a console account, so an account is not the missing ingredient.",
+      "A hash does not hide the logs. Building it from the retired cipher, and storing it beside the file, does not replace confidentiality.",
+      "The logs need a cipher the cooperative still trusts. Calling the retired result encrypted overstates what that cipher still provides.",
+      "A new file name does not change the ciphertext. The outsider does not need the old name in order to run the published method."
+    ]
+  },
+  {
+    "id": "d3-058",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "stem": "A bus depot must email a driver-schedule workbook to a contractor across a network the depot does not trust. Dispatch signs the workbook with the depot's private key and sends the file otherwise unchanged. The contractor can verify the signature. Anyone on the path can also read the workbook, because nothing hides it. Dispatch skipped encryption on the theory that a signature is the stronger control. What is missing?",
+    "choices": [
+      "A second signature by the contractor over the same readable workbook, so both sides have signed a schedule the path can still read.",
+      "Encryption the contractor can undo and the path cannot. The signature may stay. It does not hide the workbook.",
+      "A hash of the workbook in the same message, with the signature removed, because a hash is what hides a file from the path.",
+      "The depot's private key pasted into the message, so the contractor can verify without fetching the public key."
+    ],
+    "correctIndex": 1,
+    "explanation": "The depot needs the schedule hidden from the path. A signature lets the contractor check who approved the bytes, and it leaves those bytes readable, which is why the path can read the workbook. Encryption the contractor can undo is the missing property. A hash does not hide the file. Pasting the private key into the message lets the path sign as the depot and still does not conceal the workbook.",
+    "choiceRationales": [
+      "The contractor is the intended reader. Another signature over a still-readable file does not stop the path from reading the schedule.",
+      "Encrypt so the contractor can read the schedule and the path cannot. A signature can remain for authenticity, and it is not the control that hides the file.",
+      "A hash does not make the workbook unreadable. Removing the signature drops the authenticity check and still leaves the schedule in the clear.",
+      "The private key in the message lets anyone on the path sign as the depot. The workbook is still readable if it was not encrypted."
+    ]
+  },
+  {
+    "id": "d3-059",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "stem": "A pottery studio uses one key both to decrypt the glaze formulas and to sign the customer approval on a custom order. Every technician who can read a formula can also produce an approval the shop will accept. Finance wants the people who read formulas and the people who approve orders to be different. What change matches that split?",
+    "choices": [
+      "Make the one key longer, and keep using it as both the decryption key and the signing key.",
+      "Publish the key so customers can check approvals, and keep using it to decrypt the formulas for the technicians.",
+      "Hash each formula with that key and store the hash beside the formula, so the approval is implied by the file's presence.",
+      "Use one key to decrypt formulas and a different private key, held only by approvers, to sign orders."
+    ],
+    "correctIndex": 3,
+    "explanation": "A key that both decrypts and signs makes every reader a signer. Length does not split the two jobs. Publishing the key exposes the formulas and hands customers the ability to sign approvals. A hash stored beside the file is not an approval and does not create a second key. The decryption key and the signing key have to be different, and held by the people who do each job.",
+    "choiceRationales": [
+      "A longer key is still one key. Anyone who holds it in order to read a formula can still sign an approval the shop will accept.",
+      "Publishing the key exposes the formulas and lets a customer produce an approval. That widens both problems the studio already has.",
+      "A hash next to the file can be replaced along with the file, and it names no approver. The technicians would still hold the only key.",
+      "Readers hold the decryption key. Approvers hold a different private key. Having one of those keys no longer means you can do the other job."
+    ]
+  },
+  {
+    "id": "d3-060",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "A customs broker's signing token broke. The private key was created on that token, and the broker asks the certificate authority to email the private key again so the current certificate can stay in use. The authority says it never held the key. The broken token spent a week at a repair shop. What should the broker do?",
+    "choices": [
+      "Wait for the certificate's end date, then keep using the same public key, and do not tell verifiers the token went to the shop.",
+      "Ask the authority to rebuild the private key from the public key printed on the certificate and mail that rebuilt key to the broker.",
+      "Create a new key pair where the broker will keep it, certify the new public key, and revoke the old certificate because the token's custody is in doubt.",
+      "Publish the old public key in the next certificate as if it were a private key, so verifiers can sign for the broker until the token returns."
+    ],
+    "correctIndex": 2,
+    "explanation": "The authority binds a name to a public key. It does not keep the matching private key, and it cannot recreate that key from the public key. A token that sat in a repair shop is a custody doubt, so the old certificate should be revoked rather than waited out. The broker creates the replacement key where the broker will keep it, and gets a new certificate for that public key.",
+    "choiceRationales": [
+      "Waiting leaves verifiers trusting a certificate whose token left the broker's control. Keeping the old public key does not put the private key back in the broker's hands.",
+      "The public key is not something the authority can turn back into the private key. A key the authority emailed would also be a key the authority had held.",
+      "The new key is created where the broker keeps it, the new certificate names that public key, and the old certificate is revoked because the token's custody is unclear.",
+      "A certificate is published so verifiers can use a public key. Treating a public key as a signing key, or placing a private key where verifiers can read it, lets other people sign as the broker."
+    ]
+  },
+  {
+    "id": "d3-061",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "A regional clinic trusts an intermediate authority that issues certificates for its imaging partners. The intermediate's private key was copied. The clinic revoked one partner certificate it noticed was issued after the copy. New partner certificates signed with that intermediate are still accepted. What should the clinic stop trusting?",
+    "choices": [
+      "The intermediate itself, and the certificates it issued that the clinic cannot account for. Revoking one leaf leaves the copied issuer key able to sign the next leaf.",
+      "Only the one partner certificate already revoked. An intermediate cannot sign anything further once a single leaf has been pulled.",
+      "The clinic's own name, so no certificate can match the imaging systems until the intermediate reaches its printed end date.",
+      "Nothing further, as long as each new partner certificate is inside its printed dates and the intermediate's dates are still open."
+    ],
+    "correctIndex": 0,
+    "explanation": "Whoever holds the intermediate's private key can mint new leaves the clinic will trust. Revoking one partner certificate does not take that ability away. Dates on a certificate the attacker just signed are whatever the attacker chose to put there. Changing the clinic's name does not remove a trusted issuer. The intermediate has to be distrusted, along with issuances the clinic cannot vouch for.",
+    "choiceRationales": [
+      "The copied key belongs to the intermediate. The clinic stops trusting that issuer and the certificates it signed that the clinic cannot account for. One revoked partner does not cover the next one.",
+      "A leaf revocation names one certificate. The intermediate key can sign a replacement the clinic has not revoked.",
+      "The clinic's name was not the key that was copied. Verifiers would still trust new certificates the intermediate signs, whatever the clinic calls itself.",
+      "An open date on a certificate the attacker just signed is not evidence the issuer key is still only in the clinic's control. The dates do not replace distrusting the intermediate."
+    ]
+  },
+  {
+    "id": "d3-062",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "A toll authority's prepaid site uses a certificate whose private key is still only on the site's module. Nothing has been stolen. The end date is nine days away. One operator wants to revoke the certificate tonight so the date cannot sneak up on them, which would make browsers warn in the morning. Another wants to leave it until the morning it expires and replace it then. What should they do?",
+    "choices": [
+      "Revoke tonight. A close end date is the same kind of event as a stolen key and should be handled with the same revocation.",
+      "Issue a replacement that overlaps these nine days, switch to it, and leave the healthy certificate unrevoked until the switch is done. Do not keep serving it past the end date.",
+      "Turn off date checking on the prepaid site so the current certificate can be used for the rest of the season.",
+      "Wait until the morning of expiry and serve the certificate that day anyway, because repeat customers' browsers will remember the previous date."
+    ],
+    "correctIndex": 1,
+    "explanation": "Expiry of a key the site still controls is a planned change, not an incident. Revoking tonight causes the warning the date has not yet required. Serving past the end date, or ignoring dates, accepts a certificate outside its window. A replacement that overlaps lets them switch while the current certificate is still good, and the healthy key stays unrevoked until that switch.",
+    "choiceRationales": [
+      "Revocation is for a binding you no longer trust, such as a private key that left your control. This key is still only on the module. Revoking it early is what would cause the morning warning.",
+      "The new certificate covers the handover. The current one stays valid until the switch, and the site stops using it at the end date rather than after it.",
+      "Turning date checks off accepts expired certificates in general. That is a wider gap than a nine-day renewal.",
+      "On the morning the certificate expires, it is already outside its window. Repeat customers do not get a private exception to the date check."
+    ]
+  },
+  {
+    "id": "d3-063",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "A contractor installing a content filter added the contractor's certificate authority to the trusted-root store on every workstation in a hospital billing office. The filter can then present a certificate for any site the browser opens. The project lead says the extra root only affects the filter and cannot touch the hospital's bank. What is wrong with leaving the root in place?",
+    "choices": [
+      "Nothing is wrong. A root added by a visitor drops out of the store by itself when the visit ends.",
+      "The root is harmless because the bank's real certificates come from a different authority, and the browser will prefer the older one.",
+      "The root can only sign the filter vendor's own website name, so the bank's name is out of scope by the way roots work.",
+      "Remove it. While it remains a trusted root, the contractor's key can sign a certificate for the bank, and the browser will treat that certificate as real."
+    ],
+    "correctIndex": 3,
+    "explanation": "A root in the trust store is an authority the browser will accept, not a switch that only works for one filter. The contractor's key can mint a certificate for the bank's name. The browser does not ignore that certificate just because the hospital usually sees a different issuer. The root does not remove itself at the end of the visit, and nothing in the setup limits it to the filter vendor's hostname.",
+    "choiceRationales": [
+      "A root stays until someone removes it. The end of the contractor's visit does not edit the trust store.",
+      "The browser does not pick the older authority and ignore another trusted root. A certificate that chains to the added root can be presented for the bank.",
+      "A trusted root is not confined to one website name. It is used to validate certificates for the names it signs, which can include the bank.",
+      "The extra root has to come out. Until it does, the contractor's key can speak for the bank, and the browser will accept that certificate."
+    ]
+  },
+  {
+    "id": "d3-064",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "A packaging-line company keeps a recovery copy of the key that encrypts its design archives, in a safe two officers must open together, so a lost laptop does not mean lost designs. An engineer copies the firmware-signing key into that same safe so the backups match. Anyone who opens the safe for a restore can then also sign firmware. What belongs in the safe?",
+    "choices": [
+      "The archive decryption key may stay. The signing key does not belong there, because a copy of it means the people who can restore a design can also sign firmware.",
+      "Both keys. A recovery safe is the right place for every private key the company has, including the one that signs firmware.",
+      "Neither key. A decryption key must never be recoverable, even if a lost laptop then destroys the only copy of the designs.",
+      "The signing key only. Take the archive key out of the safe so a restore has to come from a copy in the engineer's mailbox."
+    ],
+    "correctIndex": 0,
+    "explanation": "A decryption key for archives has to be recoverable or the designs die with the laptop. A safe that two officers open is a controlled place for that confidentiality key. A signing key is a different problem: every extra copy is another party who can produce a signature. Putting it in the safe so the backups match gives those officers the ability to sign firmware. The archive key can stay. The signing key should not be added.",
+    "choiceRationales": [
+      "The safe is a reasonable place for the decryption key the company must be able to use again. The signing key should not be copied into it, because a restore should not include the ability to sign a firmware release.",
+      "Matching the two backups is not a reason to duplicate a signing key. The officers who can recover a design would then be able to sign firmware as well.",
+      "Refusing any copy of the decryption key makes the archive unreadable when the laptop key is lost. That is the loss the safe was built to prevent.",
+      "Removing the decryption key and keeping the signing key reverses the split. Signatures become recoverable by design, and the design archive does not."
+    ]
+  },
+  {
+    "id": "d3-065",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "A parts broker's portal checks revocation for supplier certificates, except when the status service does not answer. On a timeout it treats the certificate as not revoked and continues. During a network fault, a supplier certificate the issuer had already revoked was accepted for a high-value order. The supplier had reported the key stolen the day before. What should the portal do when status cannot be reached for that kind of order?",
+    "choices": [
+      "Keep treating a timeout as not revoked. A revocation the portal could not fetch is the same as a revocation that does not exist.",
+      "Ask the supplier to sign the high-value order with the stolen key so the signature matches what the portal already accepted during the fault.",
+      "Fail closed on that order. If the portal cannot learn whether the certificate was revoked, it should not treat the check as passed.",
+      "Turn revocation checking off for good, so a timeout can no longer change the result of an order."
+    ],
+    "correctIndex": 2,
+    "explanation": "Revocation is how the portal learns that a key was stolen before the certificate's end date. Treating an unreachable status service as not revoked accepts the stolen key whenever the check is blocked, which is what happened during the fault. Asking the supplier to keep using the stolen key spreads the compromise. Turning the check off makes every day behave like the timeout.",
+    "choiceRationales": [
+      "An unanswered check is not a clean bill of health. The issuer had already revoked the certificate, and the timeout rule is what hid that.",
+      "Signing the next order with the stolen key keeps that key in use. The portal's job is to stop accepting it, not to line up with it.",
+      "For this order, no status means no acceptance. The portal should not finish the check by assuming the certificate is still good.",
+      "Disabling the check removes the timeout and also removes revocation. The stolen key would then be accepted on ordinary days as well."
+    ]
+  },
+  {
+    "id": "d3-066",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "A municipal electric utility's real certificate for its outage-map name is valid, unrevoked, and issued by the authority the utility uses. A monitor found a second certificate for that same name, issued yesterday by a different authority that browsers already trust. The utility never asked that authority for a certificate. The second certificate is inside its dates. An engineer says the utility's own good certificate cancels any other. What should they treat the second certificate as?",
+    "choices": [
+      "A harmless duplicate. Browsers always present the utility's older certificate and ignore a newer one from a different authority.",
+      "A live binding of the utility's name to a key the utility did not ask for. The utility's own certificate does not stop a verifier from being offered the new one.",
+      "Proof the utility's private key was copied, because two certificates for one name cannot exist unless that key was stolen.",
+      "A certificate that can wait until the utility's real certificate expires, at which point the new one becomes the only binding that matters."
+    ],
+    "correctIndex": 1,
+    "explanation": "The other side of a connection chooses which certificate to present. The utility's good certificate does not stop someone else from presenting a different certificate for the same name, issued by an authority a verifier also trusts. That second binding is live now. It is not, by itself, proof the utility's own key was copied. Waiting for the real certificate to expire leaves the new binding in place the whole time.",
+    "choiceRationales": [
+      "Browsers do not prefer the utility's older certificate. Whoever answers the connection chooses which certificate to send.",
+      "The new certificate binds the outage-map name to a key the utility did not request. A verifier that trusts the issuing authority can be shown that certificate, and the utility's own certificate does not cancel it.",
+      "The new certificate can use a new key the outsider controls. A second certificate is not, by itself, evidence that the utility's module was copied.",
+      "Waiting for the real certificate to expire does not unbind the name on the new one. The unexpected certificate is already inside its dates and can be presented now."
+    ]
+  },
+  {
+    "id": "d3-067",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "A boat-repair yard's server room already has a badge door and a closed rack aisle. The room's air handler is shared with the paint booth, and paint fumes have tripped the room's sensors twice. Facilities proposes a second badge reader on the same door and no change to the air. What should they change?",
+    "choices": [
+      "Add the second reader and leave the shared handler. Two badges are a stronger zone than one, and the air is a separate trade.",
+      "Separate the server room's air from the paint booth. The badge already decides who walks in, and it does not stop the booth's air from arriving.",
+      "Prop the server-room door open into the hallway during booth hours so the room can draw hallway air.",
+      "Coat the racks with a sealant so fumes are no longer a concern, and keep the handler shared with the booth."
+    ],
+    "correctIndex": 1,
+    "explanation": "The room's remaining problem is the air it shares with the paint booth. A second reader on a door that already checks badges does not change what the handler pulls in. Propping the door open gives up the zone in exchange for hallway air. A coating on the racks is not an air path. The server room needs air that does not come from the booth.",
+    "choiceRationales": [
+      "Another reader checks the same door again. The fumes come through the handler, which a badge does not filter.",
+      "Give the room its own air, separate from the paint booth. Access control is already there and is not the control that failed.",
+      "A propped door lets the hallway in, people included. That trades a fumes problem for an open zone.",
+      "Sealant on a rack does not give the machines clean air. The handler would still be shared with the booth."
+    ]
+  },
+  {
+    "id": "d3-068",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "In a dry office building, a chilled-water line runs directly above the disk shelves that hold a newspaper's photo archive. A sensor under the line opens a ticket when it gets wet. Last month the ticket sat unread overnight and the shelf under a drip was lost. Facilities wants a second sensor that opens a second ticket. What reduces the chance the next drip destroys the archive?",
+    "choices": [
+      "Move the line or move the shelves, so a leak is not above the archive. A ticket, even a second one, does not keep water off the disks.",
+      "Add the second sensor and keep the line where it is. Two tickets are a barrier the water has to cross.",
+      "Encrypt the photo files and leave the line above the shelves, so a wet disk is unreadable and therefore unharmed.",
+      "Shut the sensor off so a drip no longer creates a ticket for the night desk."
+    ],
+    "correctIndex": 0,
+    "explanation": "The water path is the line over the shelves. A sensor that opens a ticket already failed once, because the ticket waited for a person who was not there. Another ticket is the same kind of control. Encryption does not keep a disk dry, and it does not make a soaked archive readable later. Turning the sensor off removes the warning and leaves the line in place.",
+    "choiceRationales": [
+      "The archive should not sit under the line. Moving one of them removes the drip path. A ticket only reports water that has already arrived.",
+      "A second ticket can sit unread the same way the first one did. Water does not stop because two queues were notified.",
+      "Encryption does not waterproof a disk. A wet archive is a damaged archive whether or not the files were ciphertext before the drip.",
+      "Silencing the sensor removes the only warning. The line still runs above the shelves that hold the photos."
+    ]
+  },
+  {
+    "id": "d3-069",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "A sculpture garden gives visiting installers a badge that opens the same doors as a curator, including the works store, and the badge has no end date. Two installers from a show that closed last year badged into the store on Tuesday. The guard desk prefers badges that never expire because they are easier to hand out again. What should those badges do?",
+    "choices": [
+      "Stay endless, with a sign on the store asking former installers not to enter.",
+      "Expire once a year, and keep the works store on the list of doors, so a returning installer does not need a new grant next season.",
+      "Be collected at the end of the job and stored, still active, on a hook in the unlocked dock closet.",
+      "End when the visit ends, and not open the works store. Curators keep that door. A visitor badge is not a standing curator badge."
+    ],
+    "correctIndex": 3,
+    "explanation": "A visitor credential should die with the visit, and it should not carry the inner store. An endless badge is why last year's installers still opened the door. A sign does not turn a badge off. A yearly expiry leaves the store available for the whole year. An active badge on a hook by the dock is a key anyone at the dock can take.",
+    "choiceRationales": [
+      "The sign asks people whose badges already open the store to choose not to use them. Tuesday is the evidence that the badge, not the sign, is the control that matters.",
+      "A badge that lasts the year and includes the works store is still the wrong door and the wrong lifetime for a short install.",
+      "An active badge in an unlocked closet is available to anyone who reaches the dock, and it still opens the store after the job is over.",
+      "The installer badge stops when the visit stops, and the works store is not one of its doors. That matches a temporary visitor rather than a curator."
+    ]
+  },
+  {
+    "id": "d3-070",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "At a sporting-goods warehouse, the loading dock opens straight into the aisle where the servers and the shipping switches sit. Delivery crews stage pallets in that aisle because there is no other floor space. A manager wants a camera pointed at the pallets and no other change. What placement fits the equipment?",
+    "choices": [
+      "Keep the direct path and add the camera. A recording of the pallet is a wall between the dock and the switches.",
+      "Move the servers out onto the dock so deliveries and equipment share one area a supervisor can see.",
+      "Put a receiving room between the dock and the aisle, and stop staging pallets on the equipment. A camera can watch that room. It does not replace the wall.",
+      "Leave the dock door open during delivery hours so crews do not have to badge, and review the camera at the end of the week."
+    ],
+    "correctIndex": 2,
+    "explanation": "The dock is a stream of people who are not there for the servers. They should stop in a room that is not the rack aisle. A camera records a path the aisle already allowed. Moving the servers onto the dock puts them in the delivery path on purpose. An open door plus a weekly review is a later look at an open path.",
+    "choiceRationales": [
+      "A camera does not stop a crew from working around the switches. It stores a picture of the path the pallet already took.",
+      "The dock is the less controlled side. Moving the servers there makes the delivery floor the machine room.",
+      "Crews unload in a room that is not the aisle. The equipment stays off the delivery path, and a camera on that room is a record rather than the boundary.",
+      "An open dock door removes the boundary. A review at the end of the week does not move Tuesday's pallet off the switches."
+    ]
+  },
+  {
+    "id": "d3-071",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "A physical-therapy practice's intake desk faces the waiting room. The screen shows full visit notes, and people in the first row of chairs can read patient names. The office manager wants a camera aimed at the chairs so anyone who reads the screen is recorded. What should change?",
+    "choices": [
+      "Keep the screen facing the chairs and add the camera. A recording covers a display the room can already read.",
+      "Turn the work so the waiting room cannot read the notes. A camera does not make that screen private.",
+      "Print the notes in a larger size so staff can read them from farther away, and dim the waiting-room lights.",
+      "Extend the same screen toward the chairs so patients can check their notes as they walk in."
+    ],
+    "correctIndex": 1,
+    "explanation": "If the chairs can read visit notes, those notes are in the waiting room. The display is part of where the information sits. A camera records the person reading them and does not stop the read. Larger type makes the disclosure easier. Extending the screen toward the patients publishes the notes on purpose. The work has to face a direction the waiting room cannot read.",
+    "choiceRationales": [
+      "Recording the chairs does not hide the notes. The first row can still read the names while the camera runs.",
+      "Face the screen away from the chairs, or move that intake work off the public desk. The camera is not the control that keeps the notes out of the waiting room.",
+      "Larger type helps the waiting room read the names. Dimmer lights do not change what the screen is showing the chairs.",
+      "Extending the display toward the patients puts the notes in front of them on purpose. That is a wider exposure, not a desk turned away."
+    ]
+  },
+  {
+    "id": "d3-072",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "A tape library at a payroll bureau is unoccupied except for a weekly tape change. The only suppression is a wet-pipe system aimed at the racks. A discharge would soak the tapes even when nobody is in the room. Facilities wants to keep the pipes because they are already installed and the room is empty most of the week. What should the design use?",
+    "choices": [
+      "A suppression method that does not destroy the tapes, plus a way for the person doing the weekly change to get out before a discharge.",
+      "More wet-pipe heads, so a fire is out faster and the tapes spend less time wet.",
+      "No suppression at all, because the room is empty on most days and the fire can be handled after the tapes are already lost.",
+      "A lock that holds the weekly visitor inside when the alarm sounds, so that person can report which racks got wet."
+    ],
+    "correctIndex": 0,
+    "explanation": "Water aimed at the tapes destroys the archive the room exists to keep, whether or not someone is standing there. The pipes being already installed does not change that. The person who comes in for the weekly change still has to be able to leave before a discharge. More water is more damage to the media. No suppression leaves the fire unanswered. A lock that holds the visitor in is the wrong failure for the hour the room is occupied.",
+    "choiceRationales": [
+      "Choose an agent that will not soak the tapes, and keep an exit for the person who enters on change day. The existing pipes are not a reason to destroy the media.",
+      "Additional heads put more water on the tapes. Putting the fire out faster does not leave a dry archive.",
+      "Removing suppression because the room is often empty leaves the fire with nothing to answer it, and the tapes can still burn.",
+      "Holding the visitor in when the alarm sounds traps the person the weekly change sends into the room. A report on wet racks is not a reason to do that."
+    ]
+  },
+  {
+    "id": "d3-073",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "A county deed room shares a wall with a parking stall. A car already hit that wall last winter and stopped against the shelving. The county added a camera that records the stall. The facilities lead calls the camera the barrier against a repeat. What addresses the next car?",
+    "choices": [
+      "Keep the camera and add a brighter lamp, so the recording shows a plate after the next impact.",
+      "Move the stall indoors, onto the deed-room floor, so the car is inside the badge boundary if it hits the shelves again.",
+      "Put a real barrier between the stall and the wall, or move the deeds. A camera records the next car. It does not stop it.",
+      "Encrypt the paper folders so a car that reaches the shelves cannot read the deeds."
+    ],
+    "correctIndex": 2,
+    "explanation": "The last car reached the shelves. A camera will record the next one and will not keep it off the wall. A brighter picture is still a picture of the impact. Moving the stall indoors puts a vehicle in the deed room. Encryption is not something a paper folder can do, and it is not a wall. The stall needs a barrier that can take a car, or the deeds need to leave that wall.",
+    "choiceRationales": [
+      "A brighter recording of the impact is still a recording. The shelves take the same hit they took last winter.",
+      "A stall inside the deed room makes the archive a place to park. A badge on the door does not stop a car that is already at the shelves.",
+      "A barrier that can take a car, or a room that is not on that wall, changes whether the next impact reaches the deeds. The camera can remain as a record of the stall.",
+      "Paper deeds are not protected from a bumper by calling them encrypted. The folders are crushed either way."
+    ]
+  },
+  {
+    "id": "d3-074",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "A wildlife-research cooperative stores field images on a hosted object service. The provider operates the storage. The cooperative turned on a key the provider also holds, so the provider's support desk can decrypt a bucket during a restore. The cooperative promised donors that the provider cannot read the images. What has to change?",
+    "choices": [
+      "Nothing. The provider's building badge is what keeps support from using a key support already holds.",
+      "Ask support to promise they will not use the key, and leave the key in the provider's systems.",
+      "Encrypt only the filenames with the provider-held key, and treat the image bytes as outside the promise.",
+      "The cooperative has to hold a key the provider cannot use. A key the provider holds means the provider can read the images."
+    ],
+    "correctIndex": 3,
+    "explanation": "The provider secures the storage they operate. They cannot keep a promise that requires them not to have the key, if the cooperative gave them the key. Support that can decrypt can read, and a badge at the provider's building does not change who holds the key. A verbal promise leaves the key where it is. Encrypting filenames leaves the images readable. To keep the promise, the cooperative uses a key the provider does not hold.",
+    "choiceRationales": [
+      "A badge controls a door at the provider's site. It does not remove a key from the provider's support tools.",
+      "A promise from support leaves the key in the provider's hold. The cooperative cannot show that the provider is unable to read the images.",
+      "Filenames are not the field images. The bytes would still be readable by whoever can use the provider's key.",
+      "The cooperative keeps a key the provider does not have, so a restore by support cannot decrypt the images. The provider can still operate the storage."
+    ]
+  },
+  {
+    "id": "d3-075",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "A harbor pilot association rents infrastructure for its dispatch machines. The provider patches the hosts and the hypervisor. The association's security group allows the dispatch admin port from any address on the internet, and a scan reached it. The association points at the provider's latest hypervisor report and wants to close the finding on that report. Who closes the port?",
+    "choices": [
+      "The provider, by patching the hypervisor again. An admin port is open because the hypervisor is behind on patches.",
+      "The association. The security group is its rule. A hypervisor patch does not edit that allow, and the provider does not own it.",
+      "Nobody. Once the host is patched, a virtual machine's admin port is a diagram rather than a service that can answer a scan.",
+      "The firm that ran the scan, which should edit the security group as part of printing the report."
+    ],
+    "correctIndex": 1,
+    "explanation": "On infrastructure the association rents, the provider operates the hosts and the hypervisor. The rule that allows the admin port from anywhere is the association's configuration. Another hypervisor patch does not rewrite it. The scan reached the port, so the port is not a diagram. The firm that printed the report does not become the owner of the association's security group.",
+    "choiceRationales": [
+      "The hypervisor report covers the provider's layer. The open admin port is an allow the association put on its security group, and a host patch does not remove that allow.",
+      "The association changes the security group. That is the setting the scan hit, and it remains the association's after the provider has patched the hypervisor.",
+      "The scan reached the port. Calling the machine virtual does not make the rule decorative, and a patched host does not delete the association's allow.",
+      "A scan report describes the group. Printing it does not make the scanner the association's administrator, and the provider did not assign the rule to the scanner."
+    ]
+  },
+  {
+    "id": "d3-076",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "A parks department buys a hosted permit product. The vendor patches the application. The department set the product's audit retention to one day to save the storage fee. On Thursday they need Wednesday's record of who exported the permit file, and the trail is already gone. The department says the vendor handles security and should still have the trail. Where is the miss?",
+    "choices": [
+      "The department set the retention. The vendor's patch does not keep a trail the department told the product to drop after a day.",
+      "The department should have patched the vendor's application servers instead of paying the storage fee.",
+      "The vendor failed by offering a retention setting a customer is allowed to change.",
+      "There is no miss. A hosted product keeps every audit event forever, and the one-day setting only affects the on-screen label."
+    ],
+    "correctIndex": 0,
+    "explanation": "The vendor operates the application and patches it. The department chose how long the audit trail lives, and one day is why Wednesday is gone. That setting is the department's. Patching the vendor's servers is not the department's work and would not restore a trail the product already dropped. A setting the customer can change is the customer's control surface. Hosting does not keep a silent forever-copy the setting cannot touch.",
+    "choiceRationales": [
+      "Retention is the department's setting. The vendor patching the application does not override the one-day choice or bring Wednesday's export record back.",
+      "The department does not patch the vendor's servers. That work would not recreate an audit record the department's own setting already expired.",
+      "A retention control the customer can set is part of what the customer administers. The miss is the one-day value, not the fact that the control exists.",
+      "The product dropped the trail because the setting said to. A hosted address does not keep a private copy after the department told it not to."
+    ]
+  },
+  {
+    "id": "d3-077",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "A meal-kit company keeps the warehouse database password in the repository its build reads, instead of in the secret store the platform already offers. A contractor who left last month still has a clone of that repository, and the password in the clone still opens the database. Leadership deletes the contractor's platform login and says the password left with the login. What is still open?",
+    "choices": [
+      "Nothing further. Deleting the platform login retires every copy of the password, because a platform account is what makes a repository secret valid.",
+      "The provider's language runtime, which has to be rolled back, because a password in the company's source means the provider shipped that password inside the language build.",
+      "The password. It is still in the repository and in the clone, and it still opens the database. Remove it from the source and change it on the database. The deleted login did neither.",
+      "The provider's visitor log. Filing it each week stands in for changing the database password, because the contractor can no longer enter the provider's building."
+    ],
+    "correctIndex": 2,
+    "explanation": "The password is a value the company put in its own source. The contractor's clone is a copy of that value, and the database keeps accepting it until the company changes the password. Deleting a platform login removes that person's access to the platform. It does not rewrite a clone and it does not rotate a database credential. The provider did not ship the password inside a language build. A visitor log does not change what the database will accept.",
+    "choiceRationales": [
+      "A platform login is not the password. Removing the login leaves the value in the repository, and in the clone, able to open the warehouse database.",
+      "The company put the password in its repository. That does not mean the provider's language build contains it, and rolling the runtime back would not take the clone away.",
+      "Take the password out of the source and change it on the database. Otherwise the clone still works. Deleting the contractor's login did not touch the secret or the database.",
+      "A visitor log records the provider's building. It does not edit the repository or invalidate the password the contractor already copied."
+    ]
+  },
+  {
+    "id": "d3-078",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "An archaeology consultancy rents a cage in a colocation hall. The facility owns the cameras, the generator, and the hall badge. The consultancy's own badge list still includes a former intern, and the switch in the cage still has the wide management login the consultancy set. After a generator test, the consultancy closes its review because the facility ran the test and the cameras were recording. What did that test not cover?",
+    "choices": [
+      "The generator firmware. The consultancy should patch the facility's generator, and the test is incomplete until that patch is theirs.",
+      "The consultancy's badge list and the switch login. The facility's power and cameras do not decide who may open the cage or what that login can reach.",
+      "Nothing. A cage in someone else's hall means the facility operates the switch and writes the consultancy's badge list.",
+      "The cameras. The consultancy should shut them off so the facility cannot see the cage it rented out."
+    ],
+    "correctIndex": 1,
+    "explanation": "The facility operates the hall, the power, and its own cameras. The consultancy still decides which badges open the cage and how the switch in that cage is administered. A generator test shows the facility doing the facility's power work. It does not remove a former intern or narrow a management login. The consultancy does not patch the facility's generator, and renting the cage did not transfer the switch. Shutting the cameras off removes the facility's control without fixing the consultancy's list.",
+    "choiceRationales": [
+      "The generator belongs to the facility. The open items are not the facility's firmware, and the test was the facility carrying out its own job.",
+      "The intern's badge and the wide login are the consultancy's settings. The facility's generator test and hall cameras do not change either one.",
+      "Renting the cage does not transfer the switch the consultancy racked, and it does not transfer the badge list the consultancy wrote. Both stay with the consultancy.",
+      "The cameras are the facility's control for the hall. Turning them off does not narrow the badge list or the login on the switch."
+    ]
+  },
+  {
+    "id": "d3-079",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "A regional grocer runs inventory on hosted virtual machines. The provider stores the nightly backups the grocer configured. The same grocer administrator who can change production can also delete those backups, and a drill showed a deleted backup stays deleted. The grocer says the provider must be holding a second copy that administrator cannot touch. The provider has no such copy. What should the grocer change?",
+    "choices": [
+      "Nothing. Storage at the provider's site means a customer delete is reversed by the provider's hall badge.",
+      "Stop taking backups, so there is nothing left for that administrator to delete.",
+      "Give every store account the right to delete backups, so the loss of one administrator is not the only path that can do it.",
+      "Separate the right to delete backups from the day-to-day production administrator. The provider storing the copies did not create a second set the grocer cannot delete."
+    ],
+    "correctIndex": 3,
+    "explanation": "The provider operates the backup storage the grocer asked for. The grocer chose which of its administrators can delete that storage. There is no hidden provider copy behind it. A hall badge does not undo a delete the product permitted. Stopping backups avoids a delete by giving up recovery. Giving every store account the delete right widens the same right. The person who runs production should not be the person who can destroy the only backups.",
+    "choiceRationales": [
+      "The hall badge does not restore an object the grocer's administrator deleted. The provider stored the backups the grocer configured, including who may delete them.",
+      "Taking no backups removes the copies that were deleted and also removes the recovery those copies were for.",
+      "A wider delete right means more people can destroy the only copies. That repeats the miss with more holders.",
+      "The grocer splits the role so the production administrator is not the one who can delete the only backups. Storage at the provider does not add a copy the grocer's own role cannot remove."
+    ]
+  },
+  {
+    "id": "d3-080",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "An architecture partnership federates into its hosted file service. The provider's federation check works, and the provider patches the service. The partnership's identity provider maps the group that contains both guests and staff to the file service's admin role. A guest used that role to read every project folder. The partnership says the provider granted admin by accepting the login. What granted it?",
+    "choices": [
+      "The partnership's group mapping. The provider honored a role the identity provider asserted. The partnership has to narrow that group.",
+      "The provider, because accepting a federated login means the provider selected the admin role for every guest.",
+      "Nobody. A guest cannot hold an admin role on a hosted service, so the project folders must already have been public.",
+      "The partnership's mail filter, which should be patched instead of the group, because federation is a mail feature."
+    ],
+    "correctIndex": 0,
+    "explanation": "A working federation means the provider trusted the partnership's assertion about who the user is and what role that user holds. The assertion that guests are admins came from the partnership's group mapping. The provider did not invent that membership, and hosting does not strip a role the partnership asserted. The guest did read the project folders, so they were not merely public by some other accident in this finding. Patching a mail filter would not change the group the identity provider sends.",
+    "choiceRationales": [
+      "The partnership mapped guests and staff to the admin role. The provider accepted that assertion. Narrowing the group is the partnership's change, and the provider's patch does not rewrite the partnership's directory.",
+      "Accepting the login means the provider trusted the identity provider. The admin role in that assertion was mapped by the partnership, not chosen by the provider for guests.",
+      "The guest read the project folders with the admin role. Hosting does not drop a role the partnership asserted, and the finding is that role, not a folder that was already world-readable.",
+      "The grant is the identity provider's group claim. A mail-filter patch does not change which group is asserted as admin when the guest signs in."
+    ]
   }
 ]

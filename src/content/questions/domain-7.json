@@ -798,5 +798,805 @@
       "The gap is ownership of detection between audits. Update the rules when the network changes, and review them often enough that a new path is not invisible for a year.",
       "An annual engagement does not move the queue to the auditor. The company still needs a person who maintains detection as operations work."
     ]
+  },
+  {
+    "id": "d7-041",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A gallery fire alarm is sounding and staff are already at the assembly point across the street. The registrar wants to go back in for a loaned painting on a desk, and a contractor is missing from the headcount. The card says people stay out until the fire crew allows entry. What should the floor lead do?",
+    "choices": [
+      "Send the registrar back for the painting while everyone else stays outside, so the loan is not left behind.",
+      "Keep people at the assembly point, tell the fire crew who is missing and where the painting is, and wait for their word before anyone goes in.",
+      "Cancel the evacuation for the registrar's office only, because that room is far from the alarm panel.",
+      "Wait ten minutes and send two staff in if they smell no smoke, without mentioning the missing contractor."
+    ],
+    "correctIndex": 1,
+    "explanation": "Once people are out, they stay out until the fire crew says the building can be entered. The lead's job at the assembly point is the headcount and a clear report of who is missing and what was left inside. Sending staff back for a painting, even one on loan, puts people into a building the alarm has not released. A partial cancel of the evacuation is the same re-entry with a narrower excuse.",
+    "choiceRationales": [
+      "The painting is property. The card already chose the people at the curb over objects still inside, including a loan the museum is worried about.",
+      "The crew needs the missing name and the location. Staff wait where they are until that crew, not the registrar, opens the building.",
+      "Distance from the panel does not clear a room while the alarm is still the order to stay out. One office is not a private exception.",
+      "A smell test and a buddy pair are not a substitute for the fire crew, and leaving the contractor off the report hides the person they would be looking for."
+    ]
+  },
+  {
+    "id": "d7-042",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A data-center clean-agent system has started its countdown. A vendor technician is still in row C and says he can finish a drive swap in two minutes. The abort control is at the door. The escort wants the dump to proceed so the row is protected. What should the escort do?",
+    "choices": [
+      "Let the countdown finish so the agent protects the row, and walk the technician out after the release.",
+      "Take the suppression system out of service for the quarter so vendors can work without another countdown.",
+      "Have him finish the swap and call out as he leaves, so the release happens while he is still in the aisle.",
+      "Abort the countdown, get the technician out, and let the named person decide on a release only after the row is clear."
+    ],
+    "correctIndex": 3,
+    "explanation": "The abort exists because a person is still in the row. The escort stops the countdown and gets the technician out before any release. If a discharge is still warranted, the person the procedure names makes that call on an empty aisle. Finishing a drive swap under a live countdown trades a person for a disk. Taking suppression out of service for the quarter removes the protection from every later alarm instead of handling this one.",
+    "choiceRationales": [
+      "A release with someone still in the row is the outcome the abort is there to prevent. The disk does not outrank the technician who has not left.",
+      "Disabling suppression for the quarter solves one crowded aisle by leaving the room unprotected for every alarm that follows.",
+      "Calling out while the agent releases still has him in the aisle for the event the countdown was about to start. Out means out before the release.",
+      "Abort, evacuate, then decide. The release can still happen, by the person named to make that call, once nobody is left in the row."
+    ]
+  },
+  {
+    "id": "d7-043",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A credit union says teller balances can be down for five hours at most. The proposed design brings servers up in four hours, then needs three more hours to reconcile before a teller can post. The vendor calls the four-hour power-on the recovery target. What should the operations lead say?",
+    "choices": [
+      "The design misses the five-hour limit. Time until a teller can post is what counts, and four hours plus three is already past it.",
+      "Accept the design. The recovery target ends when a server answers, and reconciliation is ordinary teller work outside that clock.",
+      "Ask the board to adopt nine hours as the longest outage it will tolerate so the design matches a number.",
+      "Skip reconciliation on the failover day and let tellers post against the last file anyone remembers."
+    ],
+    "correctIndex": 0,
+    "explanation": "The clock the credit union set is about tellers posting again, not about a server answering a ping. Power-on plus the reconciliation the design itself requires is seven hours, and the longest outage the business will tolerate is five. The lead does not move that limit to fit a vendor's power-on figure, and does not drop the reconciliation that makes the balances usable. The design has to shrink, or the business has to change the limit on purpose.",
+    "choiceRationales": [
+      "Usable balances are the target. A four-hour power-on that still needs three hours of reconciliation does not fit inside five.",
+      "A server that answers while tellers still cannot post has not restored the work the five-hour limit was written for.",
+      "The five-hour limit belongs to the credit union. Stretching it to nine hours so a proposal passes is not the lead's edit to make.",
+      "Dropping reconciliation makes the arithmetic work by letting tellers post on a file the design itself says is not ready."
+    ]
+  },
+  {
+    "id": "d7-044",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A clinic generator's nameplate says ten hours. The last load test ran eleven minutes in March, the fuel was delivered eight months ago, and imaging must continue for six hours after a utility loss. Facilities wants the winter plan signed as covered. What should operations require before anyone signs?",
+    "choices": [
+      "Sign it. The nameplate is the runtime, and the March test showed that the generator starts.",
+      "Take the generator off the plan and accept that imaging stops whenever utility power stops.",
+      "Do not sign the six-hour claim until a meaningful load test is done and the fuel is checked. The nameplate is not hours you have demonstrated.",
+      "Change the imaging target to eleven minutes so the last test satisfies the plan as written."
+    ],
+    "correctIndex": 2,
+    "explanation": "A nameplate is a rating, and an eleven-minute start is not a six-hour run. Fuel that has sat for eight months is part of whether those hours exist on the night you need them. Operations can sign the winter plan when a load test and a fuel check support the six hours imaging actually needs. Shortening the imaging target to match a brief test edits the clinical requirement to fit a weak test, and dropping the generator entirely throws away the asset instead of proving it.",
+    "choiceRationales": [
+      "Starting in March does not show that the set carries the imaging load for six hours, and the nameplate does not replace that test.",
+      "Removing the generator leaves the six-hour imaging need with no supply at all. The gap is an unproven runtime, not a reason to abandon the set.",
+      "The six-hour claim waits on a real load test and fuel that is fit to burn. Until then the nameplate is a label, not coverage.",
+      "Cutting the imaging target to the length of the last test makes the paperwork agree by abandoning the hours the clinic already required."
+    ]
+  },
+  {
+    "id": "d7-045",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A brokerage buys fiber from a second carrier and tells the board the trading floor now has diverse paths and can fail over in fifteen minutes. Both cables leave through the same conduit and the same street vault. A cut at that vault would drop both. What is the gap?",
+    "choices": [
+      "There is no gap. Two carrier names are diversity, and a street vault is outside the building so it is out of scope.",
+      "Both paths fail together if that conduit or vault is cut. The fifteen-minute claim should not be signed until a second route avoids the shared exit.",
+      "Cancel the original carrier and keep only the new one, so a single path can no longer be described as shared.",
+      "Print fifteen minutes on the failover diagram now and schedule the route survey after the board accepts the figure."
+    ],
+    "correctIndex": 1,
+    "explanation": "Diversity is a second physical route, not a second logo on the same conduit. A vault or a conduit that both cables share is one failure for both carriers, and a fifteen-minute failover between them does not survive that cut. The board should hear that the pair is not diverse yet. Dropping the first carrier leaves one path. Putting the number on a diagram before the route exists makes the drawing the design.",
+    "choiceRationales": [
+      "Two contracts in one conduit fail together. Being outside the broker's wall does not make a shared vault someone else's design success.",
+      "The shared exit is the gap. Failover time between two cables in that vault does not meet the claim the board was given.",
+      "Keeping only the new carrier removes the share by removing the second path. The trading floor is then back to one route.",
+      "A number on the diagram does not split the conduit. The survey is what would show whether a real second exit exists."
+    ]
+  },
+  {
+    "id": "d7-046",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A ticket site dies at every onsale. Monitoring and a named owner already exist. The autoscaler adds capacity twenty-five minutes after CPU rises, and checkout is already dead at minute eight. A lead wants a new intrusion rule because the surge is too regular to be ordinary load. What should operations do before the next onsale?",
+    "choices": [
+      "Have the extra capacity in place before the onsale, or shed nonessential traffic by a written rule, so checkout does not wait on a scaler that arrives after the cliff.",
+      "Open it as an intrusion and block the morning surge until a hunter clears it, because a pattern that regular looks scripted.",
+      "Disable the autoscaler and stay at quiet-week capacity, since the delay on the chart is the scaler's fault.",
+      "Raise the customer timeout past twenty-five minutes so the scaler can arrive before the buyer sees a failure."
+    ],
+    "correctIndex": 0,
+    "explanation": "The peak is known, the owner exists, and the scaler is simply later than the failure. The next onsale needs capacity before the cliff, or a written way to shed traffic that is not checkout. An intrusion rule aims at a schedule the business itself publishes. Turning the scaler off leaves the quiet-week floor in place for a known rush. A longer timeout keeps the buyer waiting on the same late capacity and calls that a fix.",
+    "choiceRationales": [
+      "Pre-position the capacity, or shed what is not the sale, before minute eight. The scaler's twenty-five minutes is already known to be too late.",
+      "The surge is the onsale. Blocking it as an intrusion takes down the event the site exists to run.",
+      "Quiet-week capacity is what dies at minute eight. Removing the scaler does not put a larger floor in place before the peak.",
+      "A longer timeout changes when the buyer gets the error. It does not add the capacity the checkout is waiting on."
+    ]
+  },
+  {
+    "id": "d7-047",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A carrier's yearly report shows availability inside the contract. The same year had three outages of about two hours each. Dispatch says crews cannot be rerouted if the console is down more than thirty minutes, and that is the limit operations was given. The account manager says the yearly figure closes the issue. What should the operations manager say?",
+    "choices": [
+      "The yearly figure is the contract, and a contract that was met ends the dispatch complaint.",
+      "Leave the carrier. Any year short of perfect is unfit for a thirty-minute dispatch limit.",
+      "Average the three outages across the quiet months and show that a typical outage is under thirty minutes.",
+      "The year can look fine while each outage still breaks the thirty-minute dispatch limit. That limit is the number this design has to meet, and the yearly report does not close it."
+    ],
+    "correctIndex": 3,
+    "explanation": "A yearly percentage can be satisfied by a long stretch of healthy days while every real outage is already longer than dispatch can stand. The limit operations was given is thirty minutes for an incident, and three two-hour outages missed it. Averaging those outages into the quiet months hides the incidents instead of facing them. The carrier is not automatically unfit for any imperfection. The point is the per-incident clock, which the yearly report never measured.",
+    "choiceRationales": [
+      "The contract percentage and the dispatch limit are different clocks. Meeting the year does not mean a two-hour outage was acceptable to the crews.",
+      "The carrier missed a thirty-minute operational limit. That does not require walking away from every carrier that is not perfect. It requires the outages to be faced against the limit that was set.",
+      "Averaging a two-hour outage with months of uptime produces a comforting number and erases the three times dispatch was already stuck.",
+      "Each outage is judged against thirty minutes. The yearly report did not meet that test, and it should not be used to close it."
+    ]
+  },
+  {
+    "id": "d7-048",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "The utility tells a packing plant to drop thirty percent of its load in twenty minutes or the feeder will be opened. An engineer wants to cut the ammonia-alarm panel and the emergency lights because those kilowatts are easy, and to keep the office heaters and a decorative cooler. A written shed list already exists. What should the shift lead do?",
+    "choices": [
+      "Cut the alarm panel and the emergency lights first. Safety gear is a small, steady load and easier to drop than the lines.",
+      "Ignore the utility until the feeder opens. A curtailment call is advice, and the plant should keep every load running.",
+      "Follow the shed list: drop what it names as deferrable, and do not take life-safety or process-safety systems off to make the percentage.",
+      "Open the main breaker and drop the whole plant so the thirty percent is obviously met."
+    ],
+    "correctIndex": 2,
+    "explanation": "The shed list exists so a twenty-minute call does not become a hunt for the easiest kilowatts. Life-safety and process-safety loads stay on. Office heat and a decorative cooler are the kind of load the list is for, if it names them. Ignoring the utility until the feeder opens risks a full drop of the plant, including the systems the list was written to protect. Opening the main breaker meets the percentage by creating the outage the curtailment was meant to avoid.",
+    "choiceRationales": [
+      "Easy kilowatts on an alarm panel are the loads the list is there to protect. Hitting the percentage by blinding the ammonia alarm is the failure mode.",
+      "Waiting for the feeder to open can take the whole plant, alarms included. The call is the chance to drop the loads the list already chose.",
+      "The list names what can go. Safety systems are not a shortcut to thirty percent, and the lead uses the list that was written for this call.",
+      "Dropping the whole plant exceeds the request and takes the safety systems with it. The curtailment was a chance to avoid that."
+    ]
+  },
+  {
+    "id": "d7-049",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A clinic portal's failover note says traffic will move to the standby site in ten minutes. The public DNS record is cached for twenty-four hours, and nobody lowers that time before a test. The standby comes up healthy, and most patients still reach the failed site. What should the operations lead change?",
+    "choices": [
+      "The ten-minute claim has to include DNS. Lower the cache time before a planned move, or stop telling clinicians that traffic moves in ten minutes.",
+      "Delete the public DNS record during the outage so browsers have nothing left to cache.",
+      "Give both sites the same address so a cached answer cannot point at the wrong one.",
+      "Make the help desk talk each patient through flushing the resolver on that patient's phone, and call that the failover."
+    ],
+    "correctIndex": 0,
+    "explanation": "Clients keep the old address for as long as the record tells them to. A standby that is healthy at minute ten does not help the patient whose resolver still holds yesterday's answer. The lead either shortens that cache time ahead of a planned move, far enough in advance for the old value to age out, or stops quoting ten minutes. Deleting the record during the outage makes the failure worse for anyone who asks again. One shared address does not create a second site. A phone-by-phone flush is not a failover procedure.",
+    "choiceRationales": [
+      "The cache time is part of the ten minutes. Until it is lowered ahead of the move, the note promises a cutover the patients will not see.",
+      "Deleting the record at the moment of failure leaves patients with a name that does not resolve, which is a new outage rather than a move.",
+      "One address for both sites does not let traffic leave a failed site. There is still nothing for a failover to point at.",
+      "Coaching individual patients to flush a phone is not how a portal moves. The record has to be set so resolvers age out on their own."
+    ]
+  },
+  {
+    "id": "d7-050",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A data center is described as having one spare cooling unit beyond the load. That spare has been failed for nine weeks, parts are still on order, and a heat wave is forecast. Facilities says the claim still holds because the drawing shows four units for a load that needs three. What should operations say?",
+    "choices": [
+      "Keep the claim. The drawing shows four units, and a unit waiting on parts is still part of the design.",
+      "Shut the remaining units off so the room is not running in a mode the drawing no longer matches.",
+      "Leave the computing claim as written. A weather forecast is a facilities topic and does not change redundancy.",
+      "The failed unit is not a spare. Drop the claim until it runs again, and do not enter the heat wave counting a unit that is dead."
+    ],
+    "correctIndex": 3,
+    "explanation": "Redundancy is the unit that can start, not the unit drawn on last year's sheet. Nine weeks down means the room is running at the minimum, and a heat wave is exactly when the missing spare matters. Operations says so, and gets the unit repaired or gets the business to accept the degraded room on purpose. Shutting the healthy units off creates the overheating the spare was meant to prevent. A forecast is an input to that room, not a separate department's weather hobby.",
+    "choiceRationales": [
+      "A drawing that includes a dead unit overstates the room. Parts on order are not cooling.",
+      "Stopping the units that still work turns a missing spare into an immediate heat problem. The failed unit is the one that has to return.",
+      "The forecast is the test of whether the spare exists. Leaving the claim unchanged pretends the heat wave will only read the drawing.",
+      "Until the extra unit runs, the room does not have it. The heat wave should be faced with that stated plainly."
+    ]
+  },
+  {
+    "id": "d7-051",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "The night engineer tells the morning engineer that nothing happened, then leaves. A chiller alarm was silenced, a badge door is on bypass, and a backup job has failed since midnight. None of it is written down. What should the operations manager require?",
+    "choices": [
+      "Accept the verbal handoff. The night engineer would have stayed if any of those items mattered.",
+      "Require a written handover of open alarms, bypasses, and failed jobs before the night engineer is released, so the next shift inherits the real state.",
+      "Clear every alarm at the shift boundary so the morning engineer starts unbiased by the night's noise.",
+      "End overnight staffing and run the systems unattended, so there is no handover to get wrong."
+    ],
+    "correctIndex": 1,
+    "explanation": "A handover is the open state, not a mood. The silenced chiller, the bypassed door, and the failed backup are the night's actual product, and they have to be written down before the only person who silenced them leaves. Clearing the alarms at the boundary erases the signal the next shift needs. Ending overnight coverage removes the person who would see the next failure. A verbal 'nothing happened' is how a bypassed door becomes invisible for a day.",
+    "choiceRationales": [
+      "Leaving on time is not a judgment that the chiller, the door, and the backup are fine. Those three items are still open.",
+      "The written list is the shift change. The morning engineer should inherit the silenced alarm, the bypass, and the failed job, not a shrug.",
+      "Clearing alarms at the boundary hides the chiller and teaches the room that noise is handled by deletion. The state has to transfer, not disappear.",
+      "Unattended nights remove the handover by removing the watch. The backup would still fail, with nobody there to write it down."
+    ]
+  },
+  {
+    "id": "d7-052",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A water plant's night alarm delivers to a shared mailbox. The only operator who reads that mailbox is hunting with no signal, the backup list is blank, and a main-break alarm sits for three hours. What should be true before the plant calls the rotation covered again?",
+    "choices": [
+      "Nothing further. One hunting weekend does not change a mailbox rotation, and three hours is still a response.",
+      "The operator's personal number should be posted on the town website so residents can call when the mailbox is unread.",
+      "A test has to reach a person who can act, and a second reachable person has to be on the list. A mailbox nobody is reading is not coverage.",
+      "Silence main-break alarms outside business hours so an unread page cannot pile up over a weekend."
+    ],
+    "correctIndex": 2,
+    "explanation": "On-call coverage means a person who can act is reached, including on the weekend the first person is in the woods. A mailbox with one reader and no backup failed that test for three hours on a main break. The plant does not call the rotation covered until a test reaches someone and a second person is actually on the list. Publishing a personal number to the town is not a rotation. Silencing the break alarm removes the page by removing the warning.",
+    "choiceRationales": [
+      "The hunting weekend is the case the backup list is for. Three hours of an unread mailbox is the evidence the rotation did not cover the plant.",
+      "Residents are not the on-call. Posting a personal number does not create a second operator who is trained and reached by the alarm.",
+      "Coverage is a person reached, plus someone else when that person is out of signal. The mailbox failed both, and the label should wait until a test passes.",
+      "Silencing the main-break alarm keeps the mailbox quiet by hiding the break. The page has to reach an operator, not stop existing."
+    ]
+  },
+  {
+    "id": "d7-053",
+    "domainId": 7,
+    "sectionId": "d7-s02",
+    "stem": "Checkout has failed for forty minutes, and three monitors are showing the same payment path. The incident plan says that combination is an incident. The analyst wants to wait until the malware has a name before opening a case, so the first page looks complete. What should the duty lead do?",
+    "choices": [
+      "Wait for the malware's name. An incident without a cause is only an alert with a longer title.",
+      "Publish a suspected cause immediately so the new case has a complete first page.",
+      "Open the incident now. The plan's criteria are already met, and the cause can be named after containment starts.",
+      "Park the three alerts until the name is known, so the criteria are judged against a finished story."
+    ],
+    "correctIndex": 2,
+    "explanation": "Identification uses the criteria the plan already wrote down. Customer-facing failure plus the correlated payment alerts meets them, and the duty lead opens the case. The malware's name is a later line in that case, not the key that starts it. Publishing a guessed cause to make the first page look finished puts a hypothesis in the slot the criteria did not ask for. Parking the alerts keeps a met definition from being applied.",
+    "choiceRationales": [
+      "The plan already defined this pattern as an incident. Waiting for a name substitutes the analyst's sense of completeness for that definition.",
+      "A suspected cause on page one is a guess dressed as a finding. The case can open with the failed checkout and the three alerts, which are the facts in hand.",
+      "Open it. Containment and the rest of the cycle start from the criteria, and the name is filled in when it is actually known.",
+      "Parking the alerts delays the case the plan already called for. The criteria are met by the pattern, not by a completed narrative."
+    ]
+  },
+  {
+    "id": "d7-054",
+    "domainId": 7,
+    "sectionId": "d7-s02",
+    "stem": "A webshell is still on the booking server, and the password it could have read has not been rotated. Marketing wants the server back on the load balancer before a noon sale. The incident lead is asked to put it in service now and clean it up that evening. What should the lead require?",
+    "choices": [
+      "Remove the shell and rotate the credentials it could have reached before the server takes traffic again.",
+      "Return it to the balancer for the sale and remove the shell that evening. The sale is four hours and the shell has been there for days.",
+      "Rebuild every host in the farm before noon so no neighbor of the booking server can be doubted.",
+      "Leave the shell and block the one address it has called, so the sale does not wait on a cleanup."
+    ],
+    "correctIndex": 0,
+    "explanation": "Recovery puts a clean service back, not the compromised one with a clock on it. The shell has to come off, and the credentials it could have read have to change, before that server takes the noon sale. A four-hour delay in cleanup is four hours of selling through a host that is still compromised. Rebuilding the entire farm before noon is wider than the host in front of the lead. Blocking one callback address leaves the shell in place for any other path.",
+    "choiceRationales": [
+      "The sale waits on a server that no longer has the shell and no longer trusts the credentials the shell could have used. That is the order.",
+      "Evening cleanup means the noon traffic runs on the compromised host. The age of the shell does not make another four hours of it acceptable.",
+      "The farm is not the finding. Rebuilding every neighbor before noon delays the sale for hosts that are not the one with the shell.",
+      "One blocked address leaves the shell on the server. A second path, or a credential already read, is untouched by that block."
+    ]
+  },
+  {
+    "id": "d7-055",
+    "domainId": 7,
+    "sectionId": "d7-s02",
+    "stem": "A contractor laptop on the guest wireless is beaconing. It is still on the guest side of the firewall, and nothing shows it crossed onto the clinical network. An analyst wants the hospital core powered off, including the intensive-care network, until forensics proves the laptop never touched it. What should the lead do?",
+    "choices": [
+      "Power off the core, including intensive care, until forensics can prove the laptop never crossed.",
+      "Move the laptop onto the clinical network so the investigation runs on a segment the hospital already monitors.",
+      "Close the case as out of scope. Guest wireless is a vendor network, and the plan covers only hospital-owned hosts.",
+      "Isolate the laptop and the guest segment it is on. Do not take clinical systems down without evidence the beacon crossed."
+    ],
+    "correctIndex": 3,
+    "explanation": "Containment matches the spread you can show. The laptop and its guest segment are the part that is beaconing, and they can be cut off without darkening intensive care. Proof that something never happened is not a reason to stop clinical systems while you wait for it. Moving the laptop onto the clinical network would create the crossing that has not been seen. Guest wireless is still the hospital's problem to contain. It is not a reason to ignore the beacon, and it is not a reason to halt care.",
+    "choiceRationales": [
+      "Intensive care is not where the beacon is. Taking it down waits for proof of a negative and harms patients who are not the exposed segment.",
+      "Putting the laptop on the clinical network removes the separation that is currently holding. That is the opposite of containment.",
+      "The guest segment is in the hospital's wireless and it is beaconing. Scope includes it. Out of scope would be a reason to skip the isolation, which is the move that fits.",
+      "Isolate what is actually beaconing. Clinical systems stay up while there is no evidence the activity crossed the firewall."
+    ]
+  },
+  {
+    "id": "d7-056",
+    "domainId": 7,
+    "sectionId": "d7-s02",
+    "stem": "The plan says counsel is told within one hour of a confirmed exposure of member records. At minute fifty the analyst has confirmed the export and wants to finish a twelve-page timeline before anyone is called, so counsel hears the story once. What should the lead do?",
+    "choices": [
+      "Wait for the twelve pages. Counsel should receive the story once, in final form, even if that passes the hour.",
+      "Call counsel now with the confirmed export, and keep writing the timeline after the call. The hour is a notification clock.",
+      "Send the export to the member list first so counsel's later note matches what members already received.",
+      "Start the hour when the board meets, because confirmation means an executive has accepted the wording."
+    ],
+    "correctIndex": 1,
+    "explanation": "The hour starts when the exposure is confirmed, and minute fifty is already most of that hour. Counsel is told with the facts in hand, which are the confirmed export, and the longer timeline follows the call rather than gating it. A single polished packet is a writing preference. It is not the trigger the plan wrote down. Members are not the channel that satisfies a counsel notification. The board's calendar does not redefine confirmed.",
+    "choiceRationales": [
+      "The plan set an hour, not a page count. Holding the call for a finished narrative misses the notification the hour was written to force.",
+      "The call goes now, with the confirmation that already exists. The twelve pages continue afterward and do not spend the rest of the hour in draft.",
+      "A member mailing is a different decision, with its own owner. It does not replace the call to counsel and it spreads the export further.",
+      "The analyst already confirmed the export. Moving the start of the hour to a board meeting rewrites the trigger after it has been met."
+    ]
+  },
+  {
+    "id": "d7-057",
+    "domainId": 7,
+    "sectionId": "d7-s03",
+    "stem": "A seized laptop was logged into a cabinet at 6 p.m. The next line is 8 a.m. A guard thinks he may have opened the cabinet around 11 p.m., but nobody wrote it down. Three days later a manager wants the guard to add an 11 p.m. line so the page looks continuous for counsel. What should the evidence lead say?",
+    "choices": [
+      "Do not add the 11 p.m. line. Record that the hour is unexplained. A memory written days later is not a contemporaneous custody entry.",
+      "Have the guard add the 11 p.m. line today and initial it, so counsel does not see a blank hour.",
+      "Discard the laptop and the log. A gap makes both unusable, and the case should proceed from interviews alone.",
+      "Replace the timed lines with one sentence that the cabinet was secured overnight, so there is no gap to see."
+    ],
+    "correctIndex": 0,
+    "explanation": "Custody is what was written when the item changed hands, not a smooth page assembled later. The missing hour stays missing, and the lead says so. A guard's maybe, added three days on, does not become the 11 p.m. transfer. Throwing out the laptop because the log has a hole destroys the item over a gap the reader can be told about. Replacing the times with 'secured overnight' hides the hole instead of recording it.",
+    "choiceRationales": [
+      "The gap is recorded as a gap. Counsel can weigh an unexplained hour. Counsel cannot weigh a line that was invented to look continuous.",
+      "Initials added today do not make the line contemporaneous. They make a reconstruction look like the night's record.",
+      "The laptop is still the item, and the log still shows the hours that were written. A gap is disclosed. It is not a reason to destroy both.",
+      "A sentence with no times erases the 6 p.m. and 8 a.m. entries along with the hole. The record gets vaguer so the gap is harder to see."
+    ]
+  },
+  {
+    "id": "d7-058",
+    "domainId": 7,
+    "sectionId": "d7-s03",
+    "stem": "Counsel has placed a hold on a dispatcher's mailbox. The nightly job deletes mail older than thirty days, and tonight's run will delete the weeks the hold names. An administrator wants the job to run because the retention schedule was approved last year. What should operations do?",
+    "choices": [
+      "Let the job run. An approved retention schedule is not revised by a later hold.",
+      "Copy the mailbox to the administrator's laptop, then let the job delete the server copy so the schedule is met.",
+      "Suspend deletion of the mailbox under hold before the job runs. The hold is an instruction to keep those weeks.",
+      "Delete the mailbox now and tell counsel the schedule had already removed it."
+    ],
+    "correctIndex": 2,
+    "explanation": "A hold means the named mail is kept, including past the usual thirty days, until counsel lifts it. Tonight's job has to skip that mailbox. The age of the retention schedule does not outrank the hold. A copy on the administrator's laptop is an unmanaged second copy, and it does not justify deleting the mailbox the hold named. Deleting first and describing it as the schedule is destruction of the material counsel asked to preserve.",
+    "choiceRationales": [
+      "The schedule is the ordinary rule. The hold is the exception that stops the ordinary rule for this mailbox. Letting the job run defeats the hold.",
+      "A laptop copy is not the preservation counsel asked for, and the deletion that follows still removes the mailbox under hold.",
+      "Stop the deletion for the mailbox on hold before tonight's run. The weeks counsel named have to still be there in the morning.",
+      "Deleting ahead of the job, then blaming the schedule, destroys the mail the hold was written to save."
+    ]
+  },
+  {
+    "id": "d7-059",
+    "domainId": 7,
+    "sectionId": "d7-s03",
+    "stem": "A seized desktop may hold altered invoices. An analyst wants to boot it and click through the folders because that layout is familiar. The procedure says examination is done from a copy taken without changing the original. What should the lead require?",
+    "choices": [
+      "Allow the boot. Opening files only reads them, so the disk is unchanged if nothing is saved.",
+      "Boot it under a different local account so the subject's own profile is not touched.",
+      "Drag the invoice folder to a shared drive, then boot the desktop to confirm the drag worked.",
+      "Do not boot it to browse. Take the copy by a method that does not alter the original, and do the looking on that copy."
+    ],
+    "correctIndex": 3,
+    "explanation": "Booting the desktop to look around changes the original: access times, logs, and whatever else the operating system writes on the way up. The lead requires a copy taken so the source is not altered, and the analyst browses that copy. A second local account still boots the same disk. Dragging the folder to a shared drive is an uncontrolled copy of part of the story, followed by the same boot. Familiarity with the folders is not a reason to use the original as the viewer.",
+    "choiceRationales": [
+      "A boot writes even when the analyst intends only to look. 'Nothing was saved' does not describe what the operating system did on startup.",
+      "A different account still starts the machine. The subject's profile is not the only thing a boot changes.",
+      "A hand-dragged folder is not the controlled copy, and the boot that follows still alters the desktop the procedure said to leave alone.",
+      "The original stays unbooted. The copy is taken without altering it, and the invoices are read there."
+    ]
+  },
+  {
+    "id": "d7-060",
+    "domainId": 7,
+    "sectionId": "d7-s03",
+    "stem": "A beaconing host has been isolated at the switch, so it can no longer reach outside. It is still powered. Counsel wants the live process list, which is in memory, and has allowed a live capture. An administrator wants to hold the power button until the machine is dark and quiet. What should the lead do?",
+    "choices": [
+      "Hold the power button now. Isolation is enough, and the disk will keep whatever mattered.",
+      "Capture memory while the host is still up and already isolated, then power it down. A shutdown first discards the process list counsel asked for.",
+      "Reconnect the host so the process can be watched with a packet capture instead of a memory capture.",
+      "Sign in on the console and end the process so the machine is quiet before anything is collected."
+    ],
+    "correctIndex": 1,
+    "explanation": "The spread is already stopped at the switch. What remains of the live process is in memory, and counsel asked for that list while allowing a live capture. Powering the host off first throws the list away and leaves the disk, which is not where that process list lives. Reconnecting the host undoes the isolation. Ending the process from the console changes the machine before anyone has captured the state counsel wanted, and it does so by the lead's own login.",
+    "choiceRationales": [
+      "The disk does not hold the live process list. A shutdown after isolation is safe only once that list has been captured, not before.",
+      "Isolation has done the containment. The capture comes next, while the memory is still there, and the power button follows the capture.",
+      "Putting the host back on the network reopens the path the switch was used to close. A packet capture is not a reason to undo isolation.",
+      "Ending the process, and logging in to do it, alters the host before the capture. Quiet is not the evidence counsel asked to keep."
+    ]
+  },
+  {
+    "id": "d7-061",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "stem": "The pre-approved catalog covers password resets and adding a user to a named group. An engineer wants a database schema change to use that same path tonight, because the developer calls the script small and the catalog does not need a board slot. What should the change manager require?",
+    "choices": [
+      "Allow the catalog path. The developer is accountable for calling the script small, and the catalog exists to keep small work moving.",
+      "Treat the schema change as a normal change, with assessment, approval, and a back-out. The catalog is a list, and a schema is not on it.",
+      "Add schema changes to the catalog this morning so tonight's script qualifies as pre-approved.",
+      "Run it tonight and file the ticket tomorrow under whichever path the board would rather see."
+    ],
+    "correctIndex": 1,
+    "explanation": "A standard change is one the catalog already lists, assessed and approved in advance. A schema change is not a password reset and it is not on that list, however small the script looks to the person who wrote it. It takes the normal path: impact, a back-out, and someone else's approval before it runs. Adding the category the morning of the change is a way to skip that path by editing the catalog. Filing the ticket the next day means the change has already happened with no approval at all.",
+    "choiceRationales": [
+      "The developer does not get to enlarge the catalog by calling a schema small. The list is what was pre-approved, not what feels minor tonight.",
+      "The schema goes through assessment, approval, and a back-out. Those steps are how a small script is kept from being a surprise to the database.",
+      "Editing the catalog this morning to cover tonight's script is retroactive pre-approval. The catalog changes on its own review, not to launder one change.",
+      "A ticket filed tomorrow does not approve a schema that already ran. The record would describe a change nobody agreed to beforehand."
+    ]
+  },
+  {
+    "id": "d7-062",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "stem": "Tuesday's window contains two tickets. One replaces the clinic VPN certificate. The other disables the VPN concentrator so it can be moved. Each assessment was written without the other ticket open. What should the change manager do before either runs?",
+    "choices": [
+      "Run both. Each assessment passed on its own, and the window should not be unpacked because two teams booked it.",
+      "Run the move and drop the certificate ticket, since a concentrator that is leaving does not need a new certificate.",
+      "Cancel every window for the quarter. Two tickets on one night means the calendar cannot be trusted.",
+      "Hold both until they are assessed together. Each ticket looked fine alone and one removes the box the other is updating."
+    ],
+    "correctIndex": 3,
+    "explanation": "A change window is one environment, and two tickets that assume different states of the same concentrator are in conflict. Approving each in isolation missed that the certificate work has nothing to land on if the box is disabled and moved. The manager holds both until one assessment covers the pair and says which one runs, in which order, with a back-out that still makes sense. Dropping the certificate by habit may be the outcome of that look. It should not be a guess made because the move was read second. A quarter-long freeze does not resolve Tuesday.",
+    "choiceRationales": [
+      "Two passing assessments that never saw each other can still describe impossible states of one concentrator. Separate approvals are not a combined one.",
+      "The move may be the right survivor, but that choice belongs in a joint assessment. Assuming it from the sidelines skips the conflict check the pair never had.",
+      "One collided night does not justify stopping every later window. Tuesday's pair needs a combined look, not a ban on the calendar.",
+      "Hold them and read them as one change to one box. The order and the back-out have to survive both tickets, which they currently do not."
+    ]
+  },
+  {
+    "id": "d7-063",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "stem": "A missing patch on a lab portal was accepted for thirty days by a named director, with a workaround that kept it on the lab network. That date passed two weeks ago. The portal is still unpatched, and the queue still shows the old acceptance. The owner wants it left alone because nobody reopened the row. What should happen?",
+    "choices": [
+      "The acceptance has expired. Patch the portal, or write a new acceptance with an owner and a new date. The old one does not roll forward.",
+      "Close the row. A date that has passed means the organization is finished with the item.",
+      "Assign the row to the scanner vendor, because the tool is still displaying an acceptance that lapsed.",
+      "Add a year to every open acceptance so dated items stop returning to the queue."
+    ],
+    "correctIndex": 0,
+    "explanation": "An acceptance is a decision with an end date. Two weeks past that date, the lab portal is an open finding again. The owner patches it or gets a new written acceptance. Quiet time in the queue is not a renewal. Closing the row treats expiration as success. The scanner vendor did not accept the risk and does not own the portal. Extending every acceptance by a year erases the dates that made the acceptances real.",
+    "choiceRationales": [
+      "The thirty days ended. The finding needs a patch or a fresh acceptance that names an owner and a date. Silence is not a third option.",
+      "Expiration means the acceptance is over, not that the missing patch went away. Closing the row hides a portal that is still unpatched.",
+      "The tool is showing the truth that the date passed. The vendor who sold the scanner does not own the lab portal or the acceptance.",
+      "A blanket extra year removes the end date from every acceptance at once. Each one was a specific decision, and this portal's decision has ended."
+    ]
+  },
+  {
+    "id": "d7-064",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "stem": "An internet-facing management port on a pump controller cannot be patched this month. The owner marks the finding accepted and names the compensating control as a screensaver lock on the office PCs. The port is still reachable from the internet. What should the vulnerability manager require?",
+    "choices": [
+      "Accept the screensaver. The form asks for a compensating control, and a control was named.",
+      "Close the finding as mitigated because the control field is no longer empty.",
+      "Reject that control. A screensaver on an office PC does not reduce an internet-facing management port. Any acceptance has to name something that cuts this exposure, or state plainly that nothing does.",
+      "Patch an easier host on the same subnet and close this row as covered by related work."
+    ],
+    "correctIndex": 2,
+    "explanation": "A compensating control has to bear on the exposure in the finding. The exposure is a management port facing the internet. A screensaver on a different PC does not close that port, limit who can reach it, or watch it. The manager rejects the control. The owner can still accept the risk in writing, with a date, if the business truly will, and the acceptance should say that no control is in place rather than pointing at a lock screen. Patching some other host does not patch the controller. An empty-to-filled form field is not mitigation.",
+    "choiceRationales": [
+      "Naming a control is not the same as reducing the port. The screensaver does not sit on the path from the internet to the controller.",
+      "A completed field can still describe a control that does not touch the finding. Closing the row adopts the screensaver as if it had closed the port.",
+      "The control is rejected because it does not reduce this exposure. What remains is a real fix, a control that actually limits the port, or an honest acceptance that says neither is in place.",
+      "A patched neighbor leaves the controller's port where it was. Related work on the subnet is not a patch of this finding."
+    ]
+  },
+  {
+    "id": "d7-065",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "A point-of-sale register has sent no logs for six hours. It is up and taking cards. The queue is otherwise calm, and the analyst wants to mark the night green because that register raised no malware alert. What should the monitoring lead treat the silence as?",
+    "choices": [
+      "A green night. The register is taking cards, and the absence of a malware alert is the result the shift wanted.",
+      "Proof the log was destroyed by malware, so the register should be wiped before the store opens.",
+      "An alert of its own. A live register that stops reporting has dropped the only view of it, and someone finds out why before the shift is called clean.",
+      "A reason to stop forwarding logs from the other registers, so one quiet register does not look like an outlier."
+    ],
+    "correctIndex": 2,
+    "explanation": "The register is doing the thing you most want to see in the logs, and the logs have stopped. That silence is the event. It may be a stopped agent, a full disk, or something worse, and the lead does not pick one of those without looking. Marking the night green confuses 'no malware alert' with 'we could have seen one.' Wiping the register treats an unknown cause as a finished infection. Silencing the other registers makes the gap look normal by expanding it.",
+    "choiceRationales": [
+      "Card sales without logs mean the view is gone, not that the night was clean. A malware alert cannot fire from a register that is no longer reporting.",
+      "Six quiet hours are a reason to look. They are not, by themselves, a completed malware case, and a wipe would also be the end of whatever the register still holds.",
+      "Open it and find out why the logs stopped. The shift is not clean while a live register is invisible.",
+      "Stopping the other registers removes the comparison that makes this one visible. The fix is to restore this register's logs, not to darken the rest."
+    ]
+  },
+  {
+    "id": "d7-066",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "The log collector's disk filled at 1 a.m. and collection stopped. From then until 7 a.m. the alert queue received nothing. The night analyst reported the quietest shift of the quarter. What should the operations manager conclude, and what should change?",
+    "choices": [
+      "The quiet shift was a collector that had stopped. Something has to page when collection stops, because an empty queue can mean the team is blind.",
+      "The quiet shift shows the correlation rules are finally doing the job they were bought for.",
+      "Copy the previous day's alerts into the gap so the archive does not show a six-hour hole.",
+      "Retire central collection. A disk that can fill is a reason to keep logs on each host only."
+    ],
+    "correctIndex": 0,
+    "explanation": "An empty queue from 1 a.m. to 7 a.m. is what a stopped collector looks like. The manager does not record it as a healthy quarter. The change is a page when collection itself fails, so the next full disk is an incident for the person on call rather than a flattering chart. Backfilling yesterday's alerts fabricates a history. Putting logs back only on the hosts returns to a design in which the next local loss is the end of the record. The disk still needs capacity. The first lesson is that silence of the collector is an alarm.",
+    "choiceRationales": [
+      "The queue was empty because nothing was collected. A watchdog on the collector is what makes the next outage loud at 1 a.m. instead of invisible at sunrise.",
+      "Correlation did not clean the night. The collector was down, so there was nothing for a rule to group. The chart is a blind spot.",
+      "Copying the prior day into the hole creates alerts that did not happen and hides the hours that were never collected.",
+      "Host-only logs are how a full disk on one machine, or a rebuild, becomes a missing record. The collector failed and should be watched, not abandoned."
+    ]
+  },
+  {
+    "id": "d7-067",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "A sensor on a span port reports that a known exploit was aimed at the membership server. The sensor receives a copy of the traffic and cannot insert a block. The duty manager tells the call center the attack was stopped because an alert fired. What should the monitoring lead correct?",
+    "choices": [
+      "Nothing. Customers should hear that an alert means the traffic was stopped.",
+      "The alert means the traffic was seen. This sensor does not stop packets, and the lead should say whether the membership server was actually reached.",
+      "Remove the sensor. A device that cannot block should not report to the duty manager at all.",
+      "Shut the membership server off so the manager's sentence is safe no matter what the sensor can do."
+    ],
+    "correctIndex": 1,
+    "explanation": "A span port is a copy. The alert is evidence the exploit was observed, not evidence it was dropped. The lead corrects the call-center line and finds out whether the membership server saw the traffic. Taking the sensor out would discard the observation that started the question. Shutting the server off to protect a sentence already spoken creates an outage to cover a wording error. Detection that cannot block is still detection. It has to be described as detection.",
+    "choiceRationales": [
+      "The alert fired because a copy of the packets matched a signature. That is not a block, and the call center should not be told that it is.",
+      "Say what the sensor can know: the traffic was seen. Then check the server. The correction is the difference between a copy and a control that drops packets.",
+      "An out-of-band sensor is useful when its limits are stated. Removing it takes away the report that the exploit was aimed at the server.",
+      "Stopping the membership server to make a premature sentence true punishes the members for a wrong status line. The line is what changes."
+    ]
+  },
+  {
+    "id": "d7-068",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "The inspection proxy that decrypted web traffic was turned off in June. The detection dashboard still shows zero encrypted threats, and the quarterly memo says web attacks are covered. The sensors cannot see inside HTTPS. What should the monitoring lead tell the director?",
+    "choices": [
+      "Leave the memo. A tile at zero is the result, whatever the proxy is doing.",
+      "Generate harmless test attacks so the tile is no longer zero and the dashboard looks funded.",
+      "Block all HTTPS, including the patient portal, until the proxy is rebuilt and the tile means something again.",
+      "Zero here means the sensor is not looking, not that the attacks are absent. Say that, and either restore inspection where policy allows or name the view you actually still have."
+    ],
+    "correctIndex": 3,
+    "explanation": "A sensor that cannot see inside HTTPS will count zero threats there whether or not they are present. The memo that calls web attacks covered is describing an inspection path the company turned off in June. The lead says so. The choice that follows is to restore inspection where policy allows it, or to name whatever compensating view still exists, such as the endpoints or the logs of the application itself. Fake attacks would make the tile move without restoring the view. Blocking every HTTPS service, including care delivery, is a larger outage than the blind spot.",
+    "choiceRationales": [
+      "The zero is what a blind sensor produces. Leaving the memo in place tells the director the opposite of the June change.",
+      "Test attacks change the tile and leave the traffic uninspected. The dashboard would look busier and the blind spot would remain.",
+      "Blocking the patient portal removes a clinical service to make a monitoring gap disappear. The gap can be stated without that outage.",
+      "Tell the director the tile is not a clean bill of health. Then restore a real view, or name the one that is still honest."
+    ]
+  },
+  {
+    "id": "d7-069",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "Flow records are sampled at one packet in five thousand. Counsel asks the analyst to state that a large upload to a personal cloud did not occur last Tuesday, because no sampled record shows it. What should the analyst say?",
+    "choices": [
+      "The sample cannot support that statement. A view that keeps one packet in five thousand can miss a transfer, so a missing record is not proof the upload never happened.",
+      "Sign it. The collector is the record of the network, and a transfer it did not store did not occur.",
+      "Describe Tuesday in the report as fully recorded, and note the sample rate only in the tool's own settings page.",
+      "Turn flow collection off so a later question has no records to overread."
+    ],
+    "correctIndex": 0,
+    "explanation": "Sampling is a deliberate decision to keep a fraction of the traffic. It can suggest that a large transfer happened when a sampled packet shows it. It cannot prove a transfer did not happen, because the packets that would have shown it may be among the ones discarded. The analyst tells counsel that limit. Signing the statement converts a blind spot into a fact. Describing the day as fully recorded is the same conversion in the report. Ending collection removes the partial view that is still useful when a record is present.",
+    "choiceRationales": [
+      "Say what the sample can and cannot do. Absence in a one-in-five-thousand record is not evidence that Tuesday was clean of that upload.",
+      "The collector stored a sample, not the day. Treating a miss in the sample as proof of no transfer overstates the tool.",
+      "Burying the sample rate while calling the day complete is how counsel repeats a stronger claim than the records support.",
+      "Flow records still help when they show a destination. Turning them off does not answer Tuesday, and it blinds the next question too."
+    ]
+  },
+  {
+    "id": "d7-070",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "Failed sign-ins by a domain administrator at 3 a.m. are tagged informational. A printer jam is tagged critical and pages the on-call. The on-call spent the week on printers and never saw the administrator failures. A director wants another analyst hired to watch the same stream. What should operations change first?",
+    "choices": [
+      "Hire the analyst onto the current stream. The severity tags shipped with the product and should not be edited locally.",
+      "Tag every event critical and page the on-call for each, so a ranking cannot hide an administrator sign-in.",
+      "Remap severity so an administrator authentication failure can reach a person, and a printer jam does not consume the week, before adding someone to the same map.",
+      "Stop collecting authentication events. They are too frequent to rank, and the printer queue is the operational work."
+    ],
+    "correctIndex": 2,
+    "explanation": "Severity is what decides whether a person wakes up. This map wakes them for a printer and hides a domain-administrator failure at 3 a.m. Another analyst watching the same tags inherits the same blindness and the same printer pages. The first change is the map: the authentication failure has to be able to reach a person, and the jam has to stop outranking it. Paging on every event recreates the noise in a new form. Authentication logs are the source that showed the problem. They stay, and they get a rank that matches the account.",
+    "choiceRationales": [
+      "A second person on an inverted map still gets the printer pages and still does not get the administrator failures. The tags are local to fix.",
+      "Everything-is-critical means the on-call is paged for the jam and the sign-in and the rest. The ranking problem is not solved by abandoning rank.",
+      "Fix the map first. The administrator failure has to be visible, and the printer has to stop crowding it out, before headcount is the proposal.",
+      "The authentication events are the ones the week failed to see. Dropping them removes the signal. The printer jam is what should lose the page."
+    ]
+  },
+  {
+    "id": "d7-071",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "File-integrity monitoring reports that the payment service binary changed at 4 a.m. No change ticket covers that host in that window. The administrator says he was helping and wants the alert closed as maintenance. What should the monitoring lead do?",
+    "choices": [
+      "Close it as maintenance. The administrator runs the server, and a change he can explain is an authorized change.",
+      "Turn the integrity monitor off outside booked windows so after-hours help does not open alerts.",
+      "Replace the binary with the copy from his laptop and close the alert as returned to a known file.",
+      "Leave the alert open until the change matches a ticket, or until it is handled as unauthorized. A verbal explanation is not the change record."
+    ],
+    "correctIndex": 3,
+    "explanation": "The monitor exists to catch a binary change that the change record does not contain. A 4 a.m. change with no ticket is exactly that alert, and 'I was helping' does not create the missing ticket. The lead leaves it open until a real record matches it or the organization treats the change as unauthorized, which may mean restoring a known binary by a path that is itself recorded. Switching the monitor off outside windows creates a standing hole. Copying a file from the administrator's laptop makes an untracked laptop the new source of the payment binary.",
+    "choiceRationales": [
+      "Running the server is not approval for a 4 a.m. binary change. The ticket is the record the monitor is compared to, and there is not one.",
+      "A monitor that sleeps outside windows will not see the next unannounced binary. The alert is the point of leaving it on.",
+      "A laptop copy is not a known-good release. Closing the alert on that copy adopts an untracked file as the payment service.",
+      "The alert stays until a change record accounts for the binary, or the change is treated as unauthorized and handled that way. The verbal account does neither."
+    ]
+  },
+  {
+    "id": "d7-072",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "Directory logs are forwarded to the collector. Nobody has written a detection for a newly created privileged account. An audit finds two domain-administrator accounts created last month that no one reviewed. The owner says collection itself is the monitoring control. What is missing?",
+    "choices": [
+      "Nothing. The creations are in the collected log, so the accounts were monitored when they were made.",
+      "A detection and a reviewer for privileged-account creation. The two accounts get reviewed now, and the next creation has to reach a person.",
+      "A second collector. The first one stored the events and did not prevent them, so storage is the wrong product.",
+      "Those two accounts should be deleted from the log so the audit has no event left to cite."
+    ],
+    "correctIndex": 1,
+    "explanation": "A log that arrives and is never asked about a new privileged account will store the creation and change nothing. Collection is the feedstock. The missing piece is a detection that surfaces the account and a person who reviews it. The two accounts from last month are reviewed now, because they sat in that gap. A second collector would store the same unreviewed events twice. Deleting them from the log removes the audit trail instead of acting on it.",
+    "choiceRationales": [
+      "Arriving at the collector is not a review. The accounts were stored, and nobody was asked to look at a new domain administrator.",
+      "Write the detection, name the reviewer, and look at the two accounts that already slipped through. That is the control collection was standing in for.",
+      "Prevention was not what the collector owed. A second copy of the same log still does not put a new privileged account in front of a person.",
+      "Deleting the events leaves the accounts in place and destroys the record of who created them. The review needs the log."
+    ]
+  },
+  {
+    "id": "d7-073",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "Policy says security logs are kept for a year in an archive, and the online queue keeps fourteen days. Nobody has ever restored a day from the archive, and the archive format changed in the spring. Counsel asks whether a September log can actually be produced. What should the lead say?",
+    "choices": [
+      "Not from the policy alone. Someone has to read a day back from the archive and open it with the current tools before the company claims September can be produced.",
+      "Yes. The policy says a year, and the policy is the method of production.",
+      "Retention should be cut to fourteen days so the question of an archive cannot come up.",
+      "Send the policy itself as the September log. It is the document that promises the year."
+    ],
+    "correctIndex": 0,
+    "explanation": "A retention promise is a claim that a named day can be brought back and read. This archive has never been read back, and the format changed after some of the year was written. The lead does not tell counsel that September is producible until someone restores a day and opens it. The policy PDF is the intention, not the log. Cutting retention to fourteen days abandons the year counsel may need. It does not answer whether September is already in the archive and readable.",
+    "choiceRationales": [
+      "Prove a restore before promising one. A day has to come back from the archive and open in the tools counsel would actually be handed.",
+      "The policy states the goal. It does not show that the spring format change left September readable, because nobody has tried.",
+      "Shortening retention does not retrieve September. It only makes the next year smaller, including any day counsel has not asked for yet.",
+      "The policy is not the log of September. Producing it gives counsel the promise in place of the events."
+    ]
+  },
+  {
+    "id": "d7-074",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "A new rule detects a rare file-share access and is set to page the on-call at any hour. The runbook link is empty. The engineer says the analyst who is woken can decide what the alert means. What should the monitoring lead require before this rule is allowed to page?",
+    "choices": [
+      "Leave the page as it is. The person who is woken is the right author of the response, and a runbook would only slow that down.",
+      "Page the whole department so an empty runbook is not one analyst's problem at 2 a.m.",
+      "Delete the detection so an unfinished rule cannot appear on a dashboard either.",
+      "Do not page anyone until the first response is written: who looks, what they check, and when it becomes an incident. Until then a named owner can see it on the shift queue."
+    ],
+    "correctIndex": 3,
+    "explanation": "A page is a demand that someone act half-asleep on what the rule means. If the first response is not written, that person invents it, and two analysts will invent two different versions. The lead keeps the detection available to the shift queue, where a named owner can work it in waking hours, and withholds the page until the runbook says who looks, what is checked, and what promotes it to an incident. Paging the whole department multiplies the improvisation. Deleting the detection throws away a rule that may be worth having once the response exists.",
+    "choiceRationales": [
+      "The woken analyst is who the runbook is for, not who should have to author it at that hour. An empty link means the page has no agreed action.",
+      "A department-wide page shares the noise and still shares no instructions. More people inventing a response is not a runbook.",
+      "The detection can stay on the queue while the response is written. Deleting it removes the chance to see the rare access at all.",
+      "Write the first response, then allow the page. Until that exists, the shift owner sees the alert without being dragged out of bed to improvise."
+    ]
+  },
+  {
+    "id": "d7-075",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "The data-center dashboard shows the membership app idle and every local probe green. Members outside the building have been unable to sign in for half an hour because a carrier route was withdrawn. The on-call saw green and went back to sleep. What should be added?",
+    "choices": [
+      "More CPU and disk probes inside the data center. A member outage means a local probe is still missing.",
+      "A rule that turns the board red whenever the call center is busy, so the display matches the phones.",
+      "A check that signs in the way a member does, from outside the data center. Local CPU does not show a path the members can no longer cross.",
+      "Remove the local probes so a green board cannot put the on-call back to sleep."
+    ],
+    "correctIndex": 2,
+    "explanation": "The failure is on the path members use, and every probe that stayed green lives inside the building. The on-call did what the board invited. The addition is a sign-in from outside, on the route members actually take, so a withdrawn carrier turns something red. More internal CPU probes measure the same healthy servers. Tying the board to call volume makes a busy phone day look like an outage and a quiet outage look fine. Removing the local probes discards a view that is still true about the servers. It does not create the outside view.",
+    "choiceRationales": [
+      "The servers were idle because members could not arrive. Another probe of those servers repeats the green result. The missing check is outside.",
+      "Call volume is a noisy proxy. It will redden the board on a busy healthy day and say nothing until someone happens to phone.",
+      "Sign in from outside, the way a member does. That is the check that would have stayed red when the carrier route was withdrawn.",
+      "The local probes correctly said the app was up. Taking them away does not reveal the carrier. An outside sign-in does."
+    ]
+  },
+  {
+    "id": "d7-076",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "A payroll administrator runs the payroll server and is also the only person who can edit or delete its logs, which stay on that server. Audit asks how the company would show what the administrator did if the administrator did not want it shown. What should operations change?",
+    "choices": [
+      "Have the administrator sign a statement that the logs will not be edited. The statement separates the duty from the person.",
+      "Send the logs as they are written to a store the payroll administrator cannot change or delete. The person who can alter pay should not be the only one who can erase the record of it.",
+      "Move the logs to a directory with an obscure name on the same server so they are harder to stumble on.",
+      "Stop logging payroll actions so there is nothing for that administrator to remove."
+    ],
+    "correctIndex": 1,
+    "explanation": "A record the subject can delete is not a record you can promise to an auditor. Payroll actions have to land, as they happen, in a store the payroll administrator cannot alter. A signed promise leaves the same person holding both the pay file and the only log. An obscure folder on the same server is the same permission problem with a different name. Stopping the logging removes the evidence by policy, which is the outcome audit was worried the administrator could reach alone.",
+    "choiceRationales": [
+      "A promise does not take away the ability to delete the log. The duties are still combined in one account on one server.",
+      "Forward the log to a store that account cannot change. Then a later question about payroll does not depend on the goodwill of the person who ran it.",
+      "Hiding the folder on the same server keeps it inside the administrator's control. Obscurity is not a second custodian.",
+      "Ending the log makes every future action unreviewable. The change is who can delete the record, not whether payroll is recorded."
+    ]
+  },
+  {
+    "id": "d7-077",
+    "domainId": 7,
+    "sectionId": "d7-s06",
+    "stem": "A storage administrator shows hourly snapshots of the member database on the same array as the live volume and calls them the offline backup. The array is administered by the same powerful account that, at a sister company, was used to encrypt every volume it could reach. What should the recovery lead say?",
+    "choices": [
+      "Accept the snapshots as the offline copy. Hourly history is what a restore would use, so the history is the backup.",
+      "The snapshots are not an offline or immutable copy. They live on the array that same account can encrypt or delete along with the live volume. Recovery still needs a copy that account cannot take.",
+      "Turn snapshots off and keep only the live volume, because local history only helps someone who already has the admin account.",
+      "Label the array offline in the recovery diagram because it sits in a different rack from the application servers."
+    ],
+    "correctIndex": 1,
+    "explanation": "A snapshot on the volume's own array is history in the same failure domain. The account that can encrypt the live member database can take the hourly snapshots with it, which is the lesson the sister company already paid for. The lead does not sign those snapshots as the offline copy. Recovery still needs a copy that account cannot alter or delete. Turning snapshots off discards useful local history and still leaves no offline copy. A different rack is not a different administrative domain, and a label on the diagram does not move the data.",
+    "choiceRationales": [
+      "Hourly history on the same array is convenient and local. It is not offline, and it is not beyond the account that administers the array.",
+      "Name the snapshots as same-array history. The copy that counts for this failure is one the powerful account cannot encrypt or delete.",
+      "Local snapshots can still help with an ordinary mistake. Removing them does not create the offline copy the sister company's incident showed was missing.",
+      "Another rack on the same array, reached by the same account, fails together with the live volume. The diagram's adjective does not change that."
+    ]
+  },
+  {
+    "id": "d7-078",
+    "domainId": 7,
+    "sectionId": "d7-s06",
+    "stem": "Monday's full backup of the claims system succeeded. Wednesday's incremental failed and was not rerun. Thursday and Friday's incrementals reported success. The owner says Friday's job is enough to restore the week because Friday succeeded. What should the recovery lead say?",
+    "choices": [
+      "Use Friday. An incremental that completed contains what the failed Wednesday job did not.",
+      "Delete Monday's full backup so the catalog no longer shows a chain with a hole in it.",
+      "Mark Wednesday successful in the catalog. Thursday and Friday are present, and the catalog should agree with that.",
+      "Do not promise a restore of the week from Friday's job. With Wednesday missing, the chain back to Monday's full is broken until the gap is repaired and a restore is tried."
+    ],
+    "correctIndex": 3,
+    "explanation": "An incremental records a change against the backups before it. Friday's success does not rebuild Monday plus Tuesday plus the missing Wednesday. The chain is broken at the day that failed, and a restore of the week should not be promised until that gap is repaired and someone actually restores. Deleting Monday's full removes the base the later days depend on. Marking Wednesday successful in the catalog makes the record lie about a job that failed. The owner's reading treats a green Friday as a full copy of the week, which is not what an incremental is.",
+    "choiceRationales": [
+      "Friday holds Friday's changes, not the week. Without Wednesday, the path from Monday's full to Friday does not hold together.",
+      "Monday's full is the base. Deleting it to tidy the catalog leaves the later incrementals with nothing underneath them.",
+      "A catalog mark does not create the Wednesday backup that failed. It only makes the hole harder for the next person to see.",
+      "The gap stays visible, the chain is not promised, and a restore is tried only once the missing day is actually repaired."
+    ]
+  },
+  {
+    "id": "d7-079",
+    "domainId": 7,
+    "sectionId": "d7-s06",
+    "stem": "The nightly backups of a file server are encrypted. The only copy of the key sits on that file server. A flood takes the server out, and the job log has been green for months. The owner says the tapes are the recovery. What is the gap?",
+    "choices": [
+      "The tapes cannot be read without a key that was on the lost server. The key has to be kept where that flood does not reach, or the green jobs are archives nobody can open.",
+      "There is no gap. A lost key means the backups cannot be misused, which is what the encryption was for.",
+      "Restore the server from the tapes using the key that will be on the server once the restore finishes.",
+      "Put the next key in the same backup set as the files so the key and the data are always on one tape."
+    ],
+    "correctIndex": 0,
+    "explanation": "Encryption of the backups protects them from someone who steals a tape. It also means a restore is impossible without the key. The only key was on the server the flood took, so months of green jobs are not a recovery. The key has to live somewhere the loss of that server does not include, under a control that still keeps it from being casual. Calling the lost key a security success abandons the files. A restore cannot use a key that the restore itself is supposed to produce. Putting the next key inside the encrypted set leaves the next flood with the same loop.",
+    "choiceRationales": [
+      "The gap is the key's location. Move it somewhere the flood does not take, or accept that the tapes cannot be opened when the server is gone.",
+      "Unreadable tapes protect confidentiality and destroy availability together. The backup was supposed to survive the loss of the server, and without the key it does not.",
+      "The key is not on the tapes in a form you can use first. Waiting for the restored server to supply the key assumes the restore you cannot start.",
+      "A key stored only inside the encrypted backup depends on itself. The next flood leaves the same unopenable tapes."
+    ]
+  },
+  {
+    "id": "d7-080",
+    "domainId": 7,
+    "sectionId": "d7-s06",
+    "stem": "The alternate office can power on the clinical application. The only current runbook is on the file server in the building that is closed. The application is being started before the directory it authenticates to, so nobody can sign in. Staff were told to read that runbook when they arrive. What should the continuity lead fix?",
+    "choices": [
+      "Have staff improvise the start order from memory. The people who built the clinic are the procedure.",
+      "Always start the clinical application first, because that is the screen patients wait on, and start the directory when sign-in fails.",
+      "Keep a current runbook at the alternate office, and bring the directory up before the application that depends on it. A booted application with no directory and no procedure on hand has not restored the clinic.",
+      "Set the recovery target to the drive time back to the closed building, where the binder and the directory still are."
+    ],
+    "correctIndex": 2,
+    "explanation": "A recovery that depends on a runbook in the building you just lost is not a procedure you can run. The current steps have to be at the alternate office before the day you need them. The order matters for the same reason: the clinical application that cannot authenticate is not the clinic, so the directory it needs comes up first. Memory is not a copy of the runbook. Starting the visible application first repeats the failure the test just produced. Moving the target to a drive back into the closed building abandons the alternate office the plan said would be used.",
+    "choiceRationales": [
+      "Memory diverges, and the people who built the system may not be the people who arrived. The runbook has to be in the room.",
+      "The application-first order is what left staff unable to sign in. Patients do not benefit from a screen that rejects every login.",
+      "Put the current procedure at the alternate office, and start the directory before the application that cannot work without it. That is the restoration the power button did not accomplish.",
+      "The closed building is the site that failed. Stretching the target to a drive back there gives up the alternate office instead of making it operable."
+    ]
   }
 ]

@@ -166,5 +166,173 @@
     "sectionId": "d7-s06",
     "front": "A tabletop ends inside the RTO window. What did that prove, and can the RTO change to match the meeting?",
     "back": "It proved the discussion finished. It did not prove the other site can run.\nThe business sets the RTO. The length of a meeting does not rewrite it."
+  },
+  {
+    "id": "d7-c25",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "front": "Servers answer inside the stated recovery time, and staff still need hours before anyone can work. Does the target hold?",
+    "back": "No. The clock runs until the work can be done, not until a machine answers.\nThat whole stretch has to fit inside the longest outage the business can stand."
+  },
+  {
+    "id": "d7-c26",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "front": "A generator nameplate says ten hours. What runtime can you actually plan on?",
+    "back": "The last real load test, and fuel that is fit to burn.\nA nameplate and a start of a few minutes are not the hours printed on the plate."
+  },
+  {
+    "id": "d7-c27",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "front": "People are at the assembly point and someone wants to go back for a painting or a laptop. What is the rule?",
+    "back": "They stay out until responders say the building can be entered.\nReport who is missing and what was left inside. Do not send staff back in."
+  },
+  {
+    "id": "d7-c28",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "front": "The night alarm lands in a mailbox, and the only reader is unreachable. Is on-call coverage in place?",
+    "back": "No. Coverage means a test that reaches a person who can act, and a second person on the list.\nA mailbox is not a rotation."
+  },
+  {
+    "id": "d7-c29",
+    "domainId": 7,
+    "sectionId": "d7-s02",
+    "front": "The plan's incident criteria are already met, and the malware still has no name. Do you wait to open the case?",
+    "back": "No. Open it when the written criteria are met.\nThe cause can be named after containment starts. A finished label is not the trigger."
+  },
+  {
+    "id": "d7-c30",
+    "domainId": 7,
+    "sectionId": "d7-s02",
+    "front": "A shell is still on the server and the sale wants that server back on the balancer. What comes first?",
+    "back": "Remove the shell and rotate credentials it could have reached.\nPutting the server back first runs the sale on a host that is still compromised."
+  },
+  {
+    "id": "d7-c31",
+    "domainId": 7,
+    "sectionId": "d7-s02",
+    "front": "One guest laptop is beaconing, and nothing shows it crossed onto the clinical network. How wide is containment?",
+    "back": "The laptop and the guest segment it is on.\nDo not power off clinical systems to prove something never crossed."
+  },
+  {
+    "id": "d7-c32",
+    "domainId": 7,
+    "sectionId": "d7-s02",
+    "front": "Counsel must be told within an hour of a confirmed exposure. The long timeline is unfinished. What happens to the hour?",
+    "back": "The call goes with the facts already confirmed.\nThe write-up continues after counsel is told. It does not spend the hour."
+  },
+  {
+    "id": "d7-c33",
+    "domainId": 7,
+    "sectionId": "d7-s03",
+    "front": "A custody log is missing an hour. Can someone fill that hour in from memory days later?",
+    "back": "No. The hour stays unexplained.\nA line written days later is not a record of who had the item at the time."
+  },
+  {
+    "id": "d7-c34",
+    "domainId": 7,
+    "sectionId": "d7-s03",
+    "front": "A legal hold covers a mailbox, and tonight's retention job would delete it. Which instruction wins?",
+    "back": "The hold. Suspend deletion of what counsel told you to keep.\nAn older retention schedule does not run over a hold."
+  },
+  {
+    "id": "d7-c35",
+    "domainId": 7,
+    "sectionId": "d7-s03",
+    "front": "Why not boot a seized desktop just to look through the folders?",
+    "back": "Booting it changes the original.\nTake a copy by a method that leaves the source unaltered, and look at the copy."
+  },
+  {
+    "id": "d7-c36",
+    "domainId": 7,
+    "sectionId": "d7-s03",
+    "front": "The host is already isolated, and counsel wants the live process list. Why not power it off first?",
+    "back": "That list is in memory, and a shutdown drops it.\nCapture the volatile state while the host is up, then power it down."
+  },
+  {
+    "id": "d7-c37",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "front": "What qualifies as a standard change?",
+    "back": "Only what the pre-approved catalog already lists.\nA schema script is not standard because the person who wrote it calls the script small."
+  },
+  {
+    "id": "d7-c38",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "front": "Two tickets in one window each passed alone, and one disables the box the other updates. What was skipped?",
+    "back": "A look at them together.\nHold both until one assessment covers the pair. Separate approvals can still describe an impossible night."
+  },
+  {
+    "id": "d7-c39",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "front": "A risk acceptance had an end date, and that date passed. What is the finding now?",
+    "back": "Open again. An acceptance does not roll forward because the row stayed quiet.\nPatch it, or write a new acceptance with an owner and a new date."
+  },
+  {
+    "id": "d7-c40",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "front": "When is a named compensating control not one?",
+    "back": "When it does not reduce the exposure in the finding.\nA screensaver on an office PC does not close a management port that is still open to the internet."
+  },
+  {
+    "id": "d7-c41",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "front": "A live register has sent no logs for hours, or the collector itself has stopped. What is the quiet?",
+    "back": "An alert. Silence from a live host means the view is gone, not that the host is clean.\nAn empty queue can mean the collector is down. Page when collection stops."
+  },
+  {
+    "id": "d7-c42",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "front": "A sensor on a span port alerts on an exploit. Did that sensor stop the traffic?",
+    "back": "No. It saw a copy of the packets.\nSay whether the target was reached. An alert from an out-of-band sensor is not a block."
+  },
+  {
+    "id": "d7-c43",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "front": "Sampled flow records show no large upload. Can you state the upload did not happen?",
+    "back": "No. A one-in-many sample can miss the transfer.\nA missing record is not proof the event never occurred."
+  },
+  {
+    "id": "d7-c44",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "front": "A payment binary changes with no ticket, and the payroll admin can delete the only payroll log. What has to change?",
+    "back": "The integrity alert stays open until a change record matches it, or it is handled as unauthorized.\nPayroll logs go to a store that administrator cannot edit or delete."
+  },
+  {
+    "id": "d7-c45",
+    "domainId": 7,
+    "sectionId": "d7-s06",
+    "front": "Hourly snapshots sit on the same array as the live volume. What kind of copy is that?",
+    "back": "Local history in the same failure domain, not an offline backup.\nAn admin account that can encrypt the volume can take the snapshots with it."
+  },
+  {
+    "id": "d7-c46",
+    "domainId": 7,
+    "sectionId": "d7-s06",
+    "front": "Wednesday's incremental failed and Friday's succeeded. Can Friday restore the week?",
+    "back": "No. An incremental needs the chain back to the full backup.\nA missing day breaks that chain until the gap is repaired and a restore is tried."
+  },
+  {
+    "id": "d7-c47",
+    "domainId": 7,
+    "sectionId": "d7-s06",
+    "front": "The backup tapes are encrypted, and the only key was on the server that flooded. What can you restore?",
+    "back": "Nothing you can read. The key has to live somewhere that flood does not take.\nA green backup job does not open a tape whose key went with the server."
+  },
+  {
+    "id": "d7-c48",
+    "domainId": 7,
+    "sectionId": "d7-s06",
+    "front": "The alternate site can boot the application, and the only runbook is in the closed building. What is still missing?",
+    "back": "A current procedure in the room where people will stand, and a start order that brings up what the application depends on.\nA booted screen with no directory behind it is not the service restored."
   }
 ]

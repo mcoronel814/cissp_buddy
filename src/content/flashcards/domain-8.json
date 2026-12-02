@@ -166,5 +166,173 @@
     "sectionId": "d8-s06",
     "front": "Dev and production share a database password, or a masked export still has account numbers. What rule broke?",
     "back": "Environments stay separate, including credentials. Development must not hold the secret that opens production.\nClearing a name does not make rows synthetic.\nData that still identifies a customer does not belong in shared development."
+  },
+  {
+    "id": "d8-c25",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "front": "When is the end of a session a requirement?",
+    "back": "When someone can walk away from a signed-in session, idle time and sign-out have to end it.\nThat behavior needs a test.\nA notice asking people to sign out does not end the session."
+  },
+  {
+    "id": "d8-c26",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "front": "What has to be true of a bulk export before the button exists?",
+    "back": "The requirement names who may export which population.\nThe server refuses a wider file, and a test asks for that file.\nA button that works for every signed-in clerk has no scope yet."
+  },
+  {
+    "id": "d8-c27",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "front": "What do you write about a neighboring system before it may call you?",
+    "back": "Which fields may leave, which questions it may ask, and what you refuse.\nCalling it a partner is not a grant of every record.\nThose refusals are requirements with tests."
+  },
+  {
+    "id": "d8-c28",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "front": "Who decides which fields an API response may carry?",
+    "back": "The requirement does, before partners build on the contract.\nSend only what that lookup may reveal, and test that the extra identifiers are absent.\nA caller hiding fields on its own screen is not the control."
+  },
+  {
+    "id": "d8-c29",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "front": "What is command injection, and what matches it?",
+    "back": "Untrusted input is joined into a shell command.\nPass it as data, separate from the command, and use an account that cannot do the rest of the server's work.\nA menu of safe values does not constrain a command the request can still shape."
+  },
+  {
+    "id": "d8-c30",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "front": "When is a return address after sign-in safe to follow?",
+    "back": "When it is on a list the site owns. Every other value is ignored.\nA deep link still works if it is on that list.\nEncoding the address as page text does not choose the destination."
+  },
+  {
+    "id": "d8-c31",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "front": "The server fetches a link the user pasted. What is the defect?",
+    "back": "The caller is aiming the server at an address the user could not open alone.\nFetch only an allow-list, and refuse metadata, link-local, and internal admin addresses.\nA signed-in session is not permission to fetch those."
+  },
+  {
+    "id": "d8-c32",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "front": "A framed approval page collected a real per-request token. What is still missing?",
+    "back": "A refusal to let other sites frame the page.\nThe staff member clicked the real control, so the token was supposed to be there.\nThe token does not see the disguise. Output encoding is a different control."
+  },
+  {
+    "id": "d8-c33",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "front": "What does a test prove if the authorizer is replaced with one that always allows?",
+    "back": "That the surrounding code runs when the check says yes.\nIt does not prove a clerk is refused.\nRun the real check, and expect the refusal."
+  },
+  {
+    "id": "d8-c34",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "front": "A static rule fired on one real joined query and one fixed constant. What do you turn off?",
+    "back": "Only the confirmed constant, with a recorded reason.\nThe rule stays on, and the query that joins input gets fixed.\nDisabling the rule for the service drops the real finding with the noise."
+  },
+  {
+    "id": "d8-c35",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "front": "A dynamic scan signed in as one role and came back clean. What was reviewed?",
+    "back": "The routes that role actually requested.\nOther roles, and APIs the scan never called, are still unreviewed.\nAuthenticating once is not a tour of every caller."
+  },
+  {
+    "id": "d8-c36",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "front": "A secret check of the latest commit is empty. What did it not search?",
+    "back": "Older history, clones, and secrets the running configuration still holds.\nAn empty tip is not a rotation.\nIt is not an inventory of the values the service uses at runtime."
+  },
+  {
+    "id": "d8-c37",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "front": "The lockfile was reviewed, and the pipeline resolves versions on its own. What shipped?",
+    "back": "Whatever the job resolved that minute, which can differ from the file.\nInstall the reviewed lockfile and fail if the tree does not match.\nA lockfile the build ignores is not an inventory."
+  },
+  {
+    "id": "d8-c38",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "front": "Why is a base-image tag not an identity?",
+    "back": "A tag such as stable can move, so two builds gain different layers with no application change.\nPin the digest, and cite that digest on the ticket.\nThe tag is a pointer."
+  },
+  {
+    "id": "d8-c39",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "front": "The version pin matched, and a different account published it. What failed?",
+    "back": "The publisher is part of the pin.\nThe build refuses a publisher it was not told to trust.\nThe same version number from a new account is a different publication."
+  },
+  {
+    "id": "d8-c40",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "front": "Production's signature check passes after the releaser swaps the public key. What was checked?",
+    "back": "That the image matches a key the releaser controls.\nThe key production trusts must be one that change cannot replace, and a personal key does not count.\nA passing check against a swapped key is not the pipeline's identity."
+  },
+  {
+    "id": "d8-c41",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "front": "Support cannot read the password back. When is the hash still the wrong store?",
+    "back": "When every password shares one salt, or the function is a fast checksum.\nEach password needs its own salt and a slow hash.\nBeing unable to reverse the value is necessary and not sufficient."
+  },
+  {
+    "id": "d8-c42",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "front": "The single-record call checks the clinic. Does search inherit that check?",
+    "back": "No. A list is its own read.\nSearch has to be constrained to the caller's clinic.\nFixing the item call does not filter the collection."
+  },
+  {
+    "id": "d8-c43",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "front": "Signature, issuer, and audience all checked out. When do you still reject the token?",
+    "back": "When it is past its lifetime, or when it has been retired.\nA token that lives for years keeps working after the person leaves unless the service can reject it.\nA valid signature is not a permanent grant."
+  },
+  {
+    "id": "d8-c44",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "front": "Where does a reversible column's key live, and which database account should the application use?",
+    "back": "The key lives where that application account cannot read it. A neighboring table is the same store.\nThe application connects as a role that can run its statements, not as the owner who can drop tables.\nVolume encryption does neither job."
+  },
+  {
+    "id": "d8-c45",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "front": "A leaked token was rotated, and the new value was pasted into the same ticket. What spread?",
+    "back": "The replacement, along the same path as the original.\nPut the new value in the secret store.\nEditing the ticket does not collect mail that already went out."
+  },
+  {
+    "id": "d8-c46",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "front": "The build log prints the environment, and a rotation did not stop the leak. Why?",
+    "back": "The next run writes the new secret into the log.\nTurn the dump off, then rotate again.\nTreat every value that already reached the log store as exposed."
+  },
+  {
+    "id": "d8-c47",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "front": "A production backup is restored into a shared sandbox, or production logs are forwarded to the development tool. What arrived?",
+    "back": "Production data, in an audience that is not production.\nA backup is not synthetic, and a log line with a member identifier is still that member.\nA demo or easier search does not re-label it."
+  },
+  {
+    "id": "d8-c48",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "front": "A storage key is shipped inside the page the browser downloads. Is it still a secret?",
+    "back": "No. Every client that can load the page has it.\nRotating the key into the next page repeats the exposure.\nThe page should call a service that holds the key and does not return it."
   }
 ]

@@ -54,7 +54,7 @@ describe("question bank", () => {
       if (floor === undefined) continue;
       const guide = getGuide(domain.id);
       expect(guide, domain.name).toBeTruthy();
-      expect(floor, domain.name).toBeGreaterThanOrEqual(4);
+      expect(floor, domain.name).toBeGreaterThanOrEqual(8);
       const domainQuestions = questions.filter((question) => question.domainId === domain.id);
       expect(domainQuestions.length, domain.name).toBeGreaterThanOrEqual(MIN_QUESTIONS[domain.id]);
       for (const section of guide!.sections) {
@@ -63,7 +63,7 @@ describe("question bank", () => {
         );
         const items = domainQuestions.filter((question) => question.sectionId === section.id);
         expect(cards.length, `${domain.name} ${section.id}`).toBeGreaterThanOrEqual(floor);
-        expect(items.length, `${domain.name} ${section.id} questions`).toBeGreaterThanOrEqual(4);
+        expect(items.length, `${domain.name} ${section.id} questions`).toBeGreaterThanOrEqual(8);
       }
     }
   });

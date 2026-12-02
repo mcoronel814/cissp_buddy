@@ -798,5 +798,805 @@
       "The label on the file does not reclassify the columns. Scope follows the data, and this data is still production patient data with one field blanked.",
       "Synthetic data can be shaped like the failing bill without being anyone's real account. That is the set that belongs in shared development. The cleared-name export does not qualify."
     ]
+  },
+  {
+    "id": "d8-041",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "stem": "A clinic kiosk signs a nurse into the scheduling service and leaves that session open until someone else uses the browser. The requirement list names the appointment fields and says nothing about idle time or sign-out. The sponsor points to a wall notice that tells staff to sign out, and says a timeout can be tuned after go-live if a complaint arrives. What should have been decided in the design?",
+    "choices": [
+      "The wall notice is the control, so the session may stay open until the next person happens to notice the kiosk.",
+      "Session end is a requirement. Idle time and an explicit sign-out both end the session, and a test fails if the kiosk is still signed in after that idle time.",
+      "Sessions should be removed from the product so the team never has to write down a timeout.",
+      "The kiosk should share one login among every nurse, which makes an individual session end unnecessary."
+    ],
+    "correctIndex": 1,
+    "explanation": "How a session ends is a behavior the product must enforce, so it needs an owner and a test before the kiosk is built. A wall notice asks people to remember. It does not end the session when the nurse walks away. Removing sessions, or sharing one login among the staff, drops the record of who acted. The timeout is part of the design, not a knob to turn after the first complaint.",
+    "choiceRationales": [
+      "A notice asks for behavior the product was supposed to enforce. The kiosk stays signed in when the nurse walks away, which is the gap the requirement has to close.",
+      "Idle time and sign-out are the requirement, and the test fails if the session survives them. That is the decision the design owed the kiosk before go-live.",
+      "Removing sessions avoids naming a timeout by abandoning the ability to know which nurse acted. The design still has to say how a signed-in kiosk ends.",
+      "One shared login makes every action look like the same person. It does not replace a session end, and it hides who stood at the kiosk."
+    ]
+  },
+  {
+    "id": "d8-042",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "stem": "The benefits portal adds a download so a clerk can take member records home. Any signed-in clerk can request every member in the company, including clinics that clerk does not work. Nobody wrote who may export which population, and the demo used an account that can see everyone. Quality says the button works. What is the miss?",
+    "choices": [
+      "The file should travel as an archive with a password mailed in the same message, which replaces a rule about who may receive which population.",
+      "Exports are an operations task, so the first real download is the right moment to learn the file was wider than the clerk's job.",
+      "The button label should say to export only one's own clinic, and that sentence is the requirement.",
+      "The scope of the export is a requirement. The server refuses a population the clerk may not have, and a test requests the company-wide file and expects a refusal."
+    ],
+    "correctIndex": 3,
+    "explanation": "A download that works is not a scope. Who may export which population has to be written, owned, and tested before the button exists. A password mailed with the file protects the transit of a file the clerk should not have received. A label asks the clerk to be careful and does not refuse the wide request. Waiting for the first real download is how the missing requirement becomes a disclosure.",
+    "choiceRationales": [
+      "A password on the archive can protect a file in transit. It does not decide that this clerk may not have every clinic's members in the first place.",
+      "The first production download is the expensive time to learn the file was too wide. The refusal belongs in the requirement and in a test that requests the wide file.",
+      "A label is a request that the clerk behave. The server still builds the company-wide file for any signed-in caller, which is the missing requirement.",
+      "Name the population this clerk may export, refuse the rest on the server, and keep a test that fails if the company-wide file is returned. A working button does not supply that scope."
+    ]
+  },
+  {
+    "id": "d8-043",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "stem": "The scheduling service will start answering refill questions from the pharmacy system. The design lists the new screen and says the pharmacy is a partner, so it may look up any patient the scheduling service holds. Nobody has written which fields may leave, or that a pharmacy may ask only about patients it is currently filling for. What belongs in the requirements?",
+    "choices": [
+      "The fields that may be sent, the questions the pharmacy may ask, and the refusal when the patient is not in that pharmacy's current work. Calling the caller a partner is not a grant of every record.",
+      "Nothing further. A partner that has an integration is trusted with the full patient table.",
+      "A production test of the pharmacy booked before either side has named a message, so the notes can cite a tool run.",
+      "A banner on the pharmacy screen asking staff to look up only their own patients."
+    ],
+    "correctIndex": 0,
+    "explanation": "What crosses to a neighbor is a requirement: the fields this service may send, the questions the neighbor may ask, and the refusal when the patient is outside that neighbor's work. The word partner does not decide any of those. A test of a message that has not been named yet cannot substitute for the list, and a banner on the other system's screen is not this service refusing the lookup.",
+    "choiceRationales": [
+      "Those three statements are the boundary. They become requirements with tests. The partner label does not expand them into the full patient table.",
+      "An integration is a reason to name the boundary, not a reason to skip it. Trust of the whole table is the assumption the requirement has to replace.",
+      "A tool run needs a defined message and a built system. It does not answer which fields may leave or which patients the pharmacy may ask about.",
+      "A banner on the pharmacy screen asks someone else to be careful. This service still has to refuse a lookup it was not supposed to answer."
+    ]
+  },
+  {
+    "id": "d8-044",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "stem": "Partners will call a new eligibility API. The draft response includes the member's full national identifier and date of birth on every lookup, because a later screen might want them and each partner can hide what it does not display. The contract that freezes that response is about to be published. What is the requirement?",
+    "choices": [
+      "Publish the wide response now and remove fields in a later version if a partner complains about holding them.",
+      "Encrypt the identifier with a key placed in the same response, so the partner can read it and the field still counts as hidden.",
+      "The response shape is a requirement. Send only what this lookup is allowed to reveal, and test that the identifier and the date of birth are absent. A partner hiding fields on its own screen is not the control.",
+      "Move the identifier into the address of the request so it is no longer inside the response body."
+    ],
+    "correctIndex": 2,
+    "explanation": "The fields a response carries are a product decision, and they get expensive to take back once partners have built on them. The requirement is the narrow shape, with a test that fails if the identifier or the date of birth appears. Hiding a field in a partner's screen leaves the value in the response. Putting it in the address or wrapping it with a key that travels beside it still discloses it.",
+    "choiceRationales": [
+      "A later version does not unwind copies partners already stored from the wide response. The contract is the moment the shape has to be right.",
+      "A key delivered in the same response is not a reduction of what the partner receives. The identifier is still in the lookup result, and the partner can read it.",
+      "Decide the fields this lookup may reveal, omit the rest, and test the omission. The partner's screen is not the place the requirement is enforced.",
+      "Moving the identifier into the address still sends it, and often into logs and history as well. The requirement is to stop sending it, not to change which part of the call holds it."
+    ]
+  },
+  {
+    "id": "d8-045",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "stem": "The release board accepts the clinic-boundary check as next quarter so Friday's enrollment feature can ship. The note names no owner, no test, and no refusal. Enrollment is the feature that opens a chart across clinics. The sponsor says the note means the requirement is tracked. What is true of that note?",
+    "choices": [
+      "An unowned deferral is the missing requirement. Enrollment does not ship until a named service refuses the wrong clinic and a test proves that refusal. A quarter written on a note is not an owner.",
+      "A note with a quarter on it is an owner, so the feature can ship while the check is absent.",
+      "The check belongs in a runbook the support desk writes after the first cross-clinic enrollment.",
+      "The note is enough if it is copied into the Friday release announcement."
+    ],
+    "correctIndex": 0,
+    "explanation": "A feature that opens a chart across clinics includes the refusal, or it does not include a boundary. Tracking a sentence with no owner and no test is the same gap as never writing the requirement. The support desk cannot add the refusal after members are already enrolled, and pasting the note into an announcement does not make a service enforce it.",
+    "choiceRationales": [
+      "The feature and the refusal ship together, with a name and a test. A quarter on an unowned note does not track a requirement the product will enforce on Friday.",
+      "A date without an owner and a test is a wish. Friday's enrollment would still open the chart the check was supposed to refuse.",
+      "A runbook after the first bad enrollment is the incident, not the requirement. The service has to refuse the wrong clinic before that enrollment succeeds.",
+      "An announcement repeats the note. It does not name an owner, build the refusal, or fail a test when the refusal is missing."
+    ]
+  },
+  {
+    "id": "d8-046",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "stem": "Administrators can change a member's bank account, reset a clinician's access, and export a clinic. The backlog has no requirement that those actions are recorded with who did them and how they ended. The team says a logging product can be bought later if an investigation ever needs the record. What is missing?",
+    "choices": [
+      "A second administrator password printed on the status page, so an investigator can sign in as the person who acted.",
+      "Disk encryption on the administrator laptop, which by itself records who changed the bank account.",
+      "Removal of every administrator action, so the backlog can stay empty and there is nothing to record.",
+      "A requirement that each privileged change records the actor, the object, and the outcome, with a test that fails when that event is missing. A product bought after an incident cannot record an event the application never emitted."
+    ],
+    "correctIndex": 3,
+    "explanation": "A record of privileged change is a behavior the product must have, so it is a requirement with a test, not a purchase to consider after something goes wrong. The application has to emit the actor, the object, and the outcome. Encryption of a laptop does not write that event. A password on a status page is another secret, not a record. Dropping the administrator actions avoids the requirement by abandoning the work.",
+    "choiceRationales": [
+      "A shared password on a status page does not say who changed a bank account. It adds a credential for an investigator to misuse.",
+      "Encrypting the laptop protects files on that machine if it is stolen. It does not emit an event when someone changes a member's bank account.",
+      "The actions are the job. Removing them to avoid a requirement leaves the clinic unable to do the work, and it is not a substitute for recording the work that remains.",
+      "Write the event into the requirement and test that it appears. The application has to emit it. A logging product bought later can only store what the application actually sent."
+    ]
+  },
+  {
+    "id": "d8-047",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "stem": "A report job builds a shell command by joining the clinic code from the request into the command line, then runs it as the account that owns the server. A tester sends a clinic code that also stops the service. Quality says the page is safe because the menu lists only real clinic codes. Which response matches the defect?",
+    "choices": [
+      "Encode the clinic code when it is shown on the finished report, and add a content security policy.",
+      "Encrypt the report archive where it is stored, and leave the command line as it is.",
+      "Stop passing the clinic code through a shell. Invoke the report with the code as data, separate from the command, and run the job as an account that cannot stop the server or read unrelated files.",
+      "Store the finished command in a slow hash so the shell will refuse any alteration."
+    ],
+    "correctIndex": 2,
+    "explanation": "The defect is untrusted input treated as part of a command. The menu is not the boundary, because the request can still carry a clinic code the menu never showed. The job should pass that code as data, not as text the shell parses, and the account that runs it should not be able to stop the server. Encoding a finished report, encrypting the archive, or hashing the command does not change how the command is built.",
+    "choiceRationales": [
+      "Encoding and a content security policy address content a browser might run. They do not stop the server from parsing the clinic code as a shell command.",
+      "Encryption of the stored archive does not change the command the request helped write, and it does not shrink the account that runs that command.",
+      "Keep the clinic code in the data channel and take the shell out of the path. An account that cannot stop the server or read the rest of the machine limits what a mistake can reach.",
+      "A hash is not a rule the shell applies to a command line. Hashing the command would not separate the clinic code from the command, and the shell would not treat that hash as an allow-list."
+    ]
+  },
+  {
+    "id": "d8-048",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "stem": "After a successful sign-in, the scheduling site sends the browser to whatever address arrived in the return parameter. A message to staff uses that parameter so that, after a real sign-in on the real site, the browser continues to a look-alike site. The team says open return addresses are how deep links work. What is the change that matches the defect?",
+    "choices": [
+      "Accept a return address only when it is on a list the site owns, and ignore every other value. A deep link still works when it is one of those addresses.",
+      "Disable transport protection so the return address cannot be concealed in transit.",
+      "Encode the return address into the page as text, which stops the browser from leaving the site.",
+      "Hide the return parameter with a style rule so the address bar looks shorter."
+    ],
+    "correctIndex": 0,
+    "explanation": "The site is sending people wherever the parameter says, including to a site that only looks like the clinic. Deep links survive if the allowed destinations are listed. Anything off that list is ignored. Transport protection does not choose a destination. Encoding the address as text does not decide the navigation. A style rule does not change where the browser is sent.",
+    "choiceRationales": [
+      "The list is the control. Destinations the site owns still work as deep links, and a look-alike address is not on the list so it is not used.",
+      "Transport protection keeps the parameter from being read or changed on the network. Turning it off does not stop the site from honoring a destination it should have rejected.",
+      "Output encoding matters when a page might treat the address as markup. This defect is the navigation after sign-in, and encoding the parameter as text does not by itself constrain that navigation.",
+      "Hiding the parameter in the address bar leaves the redirect in place. The browser still leaves for the address the parameter named."
+    ]
+  },
+  {
+    "id": "d8-049",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "stem": "The claims portal lets a clerk paste a link, and the server fetches that link to attach a file. A tester points the link at the cloud metadata address and at an internal admin page that is not reachable from the clerk's own browser. The server fetches both and stores the results. The team says the fetch is safe because the clerk is signed in. What is the response?",
+    "choices": [
+      "Encrypt the fetched bytes on disk, which stops the server from contacting internal addresses.",
+      "Move the paste box to another page so the link looks shorter to a reviewer.",
+      "Add a banner that asks clerks not to paste internal addresses.",
+      "Have the server fetch only destinations on an allow-list, and refuse link-local, metadata, and internal admin addresses. The clerk's session is not a reason for the server to reach them."
+    ],
+    "correctIndex": 3,
+    "explanation": "The server is willing to contact whatever address the request names, including addresses the clerk could not open from a browser. That is the defect. An allow-list, plus an explicit refusal of metadata and internal admin destinations, puts the choice back on the server. Disk encryption, a different page, and a banner do not decide which address the server may open. A signed-in clerk is still not allowed to aim the server at those addresses.",
+    "choiceRationales": [
+      "Encryption of the stored bytes does not choose the address. The server still connects to the metadata service and the internal admin page before anything is written to disk.",
+      "Another page still sends a link the server fetches. The screen was never the boundary.",
+      "A banner asks the clerk to be careful. The tester already sent the internal addresses, and the server fetched them. The request has to be refused.",
+      "The server decides the destination. Destinations it was not told to trust, including metadata and internal admin addresses, are refused even when the clerk's session is valid."
+    ]
+  },
+  {
+    "id": "d8-050",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "stem": "The payment-approval page can be placed inside a frame on another site. A staff member believes they are clicking a scheduling button and is actually approving a payment on the framed page, while already signed in. Output encoding was reviewed, and the approval form carries a per-request token the other site cannot read. What is still missing?",
+    "choices": [
+      "A slower hash on the stored payment record.",
+      "A refusal to let other sites frame the approval page, so the action cannot sit under someone else's buttons. The per-request token does not help when the staff member clicks the real control on the real page.",
+      "Parameterized queries for the payment amount.",
+      "A style rule that hides the approve control while the server still honors a click that reaches it."
+    ],
+    "correctIndex": 1,
+    "explanation": "The click landed on the real approval control, inside a frame the other site positioned. The per-request token was present because the page is the real page, so the token does not detect the disguise. Output encoding does not decide who may frame the page. The approval page has to refuse framing by other sites. Hiding the control in a style rule is the same class of mistake as hiding a button, and hashing the stored payment does not affect the click.",
+    "choiceRationales": [
+      "A slow hash is how a password is stored. It does not decide whether another site may wrap the approval page in a frame.",
+      "Refuse the frame. The staff member clicked the genuine control, so the token that proves the page is genuine was submitted with the click and cannot see the disguise.",
+      "Parameterized queries keep input out of a statement. This defect is the framed click, not the way a payment amount is sent to the database.",
+      "Hiding the control does not refuse the action. A click that still reaches the server is approved, and the other site can position that click under its own artwork."
+    ]
+  },
+  {
+    "id": "d8-051",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "stem": "A clinic uploads a roster file. The parser is configured to honor external references inside the file. A roster prepared by a tester makes the parser read a local configuration file the clinic should never receive, and the error page includes a fragment of that file. The team calls the upload ordinary because the extension is the expected one. What is the defect?",
+    "choices": [
+      "Cross-site scripting, because a clerk later sees the roster on a screen.",
+      "Broken access control on the upload button, which was visible to the clinic.",
+      "The parser follows instructions inside the file, including a read of a local file. Turn off external references and do not resolve remote definitions. The extension does not decide that.",
+      "Disk encryption on the upload folder, which would have stopped the parser from opening a local file."
+    ],
+    "correctIndex": 2,
+    "explanation": "The file is untrusted input, and the parser is treating structure inside it as work to perform, including reading a local file and reflecting a fragment into the error. The extension only checks the name. Disable external references and refuse remote definitions. A clerk viewing roster text is not this defect, the visible button is not why the parser read the configuration file, and disk encryption does not change what the parser is willing to resolve.",
+    "choiceRationales": [
+      "A clerk reading roster text is ordinary display. This defect is the parser performing a local read because the file told it to, then leaking a fragment of that read.",
+      "The clinic was allowed to upload a roster. The failure is what the parser did with the file, not the fact that the upload control was on the screen.",
+      "Stop the parser from following external references and remote definitions. A matching extension does not constrain what those references are allowed to open.",
+      "The application reads the local file through its own parser, using an account that already has access. Encrypting the disk does not turn that reference off."
+    ]
+  },
+  {
+    "id": "d8-052",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "stem": "The member API copies whatever origin a browser sends into the response header that names allowed origins, and it allows credentials on those responses. A page on another site can therefore call the API and read the signed-in member's claims. The team says this was set so any partner page works without a configuration change. What is the matching fix?",
+    "choices": [
+      "Allow credentials only for origins the clinic has named. Copying the caller's origin into the allow header, while credentials are on, lets any site read the response with the member's session.",
+      "Turn off transport protection so the other site cannot see the claims in the response.",
+      "Encode claim text on the way out, which is what decides which origins may call the API with credentials.",
+      "Add a second default administrator password and leave the origin header copying the caller."
+    ],
+    "correctIndex": 0,
+    "explanation": "The API tells every caller's browser that the caller's own site is an allowed origin, and it allows the session to be included. That combination lets an unrelated page read the claims. The allow list has to be origins the clinic chose, and credentials stay limited to that list. Encoding the claim text does not choose origins. Removing transport protection exposes the session. A default password does not repair the header.",
+    "choiceRationales": [
+      "Name the origins that may send a credentialed call and read the result. Reflecting whatever origin arrived, with credentials allowed, is the defect the partner-convenience setting introduced.",
+      "Transport protection is what keeps the session from being read on the network. Turning it off does not stop a foreign page from being told it may read the response.",
+      "Output encoding keeps claim text from being treated as page code. It does not decide which sites may call the API with the member's session and read the body.",
+      "A default administrator password is another opening. It does not stop the API from treating every caller's origin as allowed."
+    ]
+  },
+  {
+    "id": "d8-053",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "The claims test suite is green. Every test replaces the authorization component with one that always allows the action. A reviewer asks whether a clerk can open another clinic's claim. The lead says the suite already passed, so that question is closed. What did the suite prove?",
+    "choices": [
+      "That a clerk is refused when the claim belongs to another clinic, because the tests executed.",
+      "That the surrounding code runs when authorization is forced to allow. It did not show that the real component refuses the other clinic. A test has to run that component and expect the refusal.",
+      "That the production template's settings are safe, because the suite compiled.",
+      "That the dependency tree has no outdated library, because authorization was replaced in the tests."
+    ],
+    "correctIndex": 1,
+    "explanation": "A double that always allows never exercises the decision the reviewer asked about. The green suite shows the rest of the path works under that double. It does not show a clerk being refused. The real authorization component has to run, and a test has to expect the refusal. Compilation is not a review of the template, and replacing the authorizer says nothing about libraries.",
+    "choiceRationales": [
+      "The tests never asked the real component to refuse. A green result under an allow-everything double is not evidence the other clinic's claim stays closed.",
+      "Keep the result for what it is: the code around the check can run. Add a test that uses the real check and fails if the other clinic's claim is returned.",
+      "The suite did not load the production template. A clean compile of tests that stub the authorizer leaves the deployed settings unread.",
+      "Libraries were not what this suite replaced or inspected. A stub of authorization is not an inventory of components."
+    ]
+  },
+  {
+    "id": "d8-054",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "The pipeline's secret check reads only the latest commit and reports nothing. Last month a key was committed and then removed in a follow-up commit. The same key is still in the runtime configuration, which the check never opens. The release manager treats the empty report as proof no secret is exposed. What is that report worth?",
+    "choices": [
+      "Proof that history, clones, and the runtime configuration contain no usable secret.",
+      "Proof the key was rotated, because a check would have printed a value that still worked.",
+      "A reason to skip rotation, because the latest file is clean and the check agrees.",
+      "Evidence only about the text of the latest commit. It does not search older history, and it does not inventory secrets the running configuration still holds."
+    ],
+    "correctIndex": 3,
+    "explanation": "A check reports the inputs it was given. This one was given the latest commit, so a quiet result says that snapshot did not contain a secret the check recognizes. The key in last month's commit, in any clone of that history, and in the runtime configuration was never in those inputs. The report is not a rotation and not a reason to skip one.",
+    "choiceRationales": [
+      "The check did not read history or the running configuration. An empty report on the latest commit cannot speak for either of those places.",
+      "The check looks for a shape it knows in the text it was given. It does not contact the key's issuer, and it does not show that the value was replaced.",
+      "A clean tip is how a removed line looks. The older commit and the runtime copy are the exposure. Skipping rotation treats the narrow report as a wider one.",
+      "Use the report for the latest commit only. History and the runtime configuration remain separate reviews, and a key that reached either one still has to be rotated."
+    ]
+  },
+  {
+    "id": "d8-055",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "Static review flags a query built by joining a request value into the statement. It also flags one similar line that a reviewer confirms is a fixed constant, not input. The team turns that rule off for the whole service so the constant disappears from the report, and the joining query ships in the same release. What should they have done instead?",
+    "choices": [
+      "Keep the rule. Record a suppression on the confirmed constant, with a reason, and change the query that still joins the request. Turning the rule off for the service drops both findings.",
+      "Turn off every static rule, because one constant means the tool cannot be trusted on any file in the service.",
+      "Delete the tool's result history so the joining query no longer has a recorded finding.",
+      "Replace the rule with a banner in the editor that asks people not to join request values into statements."
+    ],
+    "correctIndex": 0,
+    "explanation": "One confirmed constant is a reason to suppress that line and write down why. It is not a reason to stop looking for joined input everywhere else. The query that still builds a statement from the request is the finding that has to be fixed. Deleting the tool's history hides the finding. A banner does not examine the next change. Disabling the whole family of rules because one line was noisy is how the real query ships.",
+    "choiceRationales": [
+      "Suppress the constant with a recorded reason, leave the rule enabled, and fix the query that joins the request. The two findings do not share a fate.",
+      "One noisy constant does not make every other finding false. Turning off the rest of the rules discards checks that were not in doubt.",
+      "Deleting history removes the record. It does not separate the statement from the request value, and the next release still contains the query.",
+      "A banner asks the author to be careful. The rule is what saw the joined query. Replacing the rule with a banner is the same loss as turning the rule off."
+    ]
+  },
+  {
+    "id": "d8-056",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "A network scan of the clinic portal's hosts finds only the expected web port and reports nothing else. Leadership cancels the application review, including how search builds its query and how a refund decides which account it may touch. They say a quiet host means quiet software. What did the scan decide?",
+    "choices": [
+      "That search uses parameterized queries, because a quiet port implies the statement is separated from the typed text.",
+      "That a clerk cannot refund another clinic's account, because the scanner connected to the host.",
+      "That those hosts were not offering unexpected ports during the scan. It did not read the query and it did not attempt a refund as a clerk. Those reviews stay scheduled.",
+      "That the pipeline's signature is valid, because a port scan checks the artifact the cluster runs."
+    ],
+    "correctIndex": 2,
+    "explanation": "A port scan answers which services answered on the network during that run. It does not open the search code, and it does not sign in as a clerk and try a refund. Canceling those reviews treats a network observation as an application review. Quiet ports are still useful. They are not the other two questions.",
+    "choiceRationales": [
+      "The scanner never saw the statement or the typed text. A closed set of ports does not tell you whether search keeps input in the data channel.",
+      "Connecting to a host is not attempting a refund. The scan had no clerk session and no account identifier to authorize.",
+      "Keep the scan for the ports it observed. Review the query and the refund decision separately, because this run did not look at either one.",
+      "A signature is checked by production against the artifact. A port scan does not perform that check and does not say who built the image."
+    ]
+  },
+  {
+    "id": "d8-057",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "A person walks the enrollment flow and finds that the same clerk can submit a new bank account and approve it. The same week a library scan ranks an unused component as its first item. The lead closes the bank-account finding so the week can be spent on the component the tool ranked first. The tool does not look at who may approve. What is the mistake?",
+    "choices": [
+      "The tool's rank is itself a design review, so the approval finding was a duplicate and was right to close.",
+      "Unused components matter only when they outrank a workflow finding, so the close followed the right rule.",
+      "The bank-account finding should be rewritten as a library upgrade so it appears on the scanner's list.",
+      "The approval split is a design defect this scanner cannot name. Its rank does not retire that finding, and it does not decide that the workflow waits behind an unused component."
+    ],
+    "correctIndex": 3,
+    "explanation": "The walk found a real decision: one person can both submit and approve a payment destination. The library scan cannot see that decision, so its ranking is about a different question. Closing the workflow finding to chase an unused component throws away the defect the tool will never raise. The component can stay on its own queue. It does not inherit the approval problem by being first.",
+    "choiceRationales": [
+      "The rank orders items the scanner knows how to see. It did not walk the enrollment flow, so it is not a second copy of the approval finding.",
+      "There is no rule that a workflow defect yields to a higher library rank. The two queues answer different questions, and the approval split stays open.",
+      "Rewriting the finding as a library upgrade loses the defect. An upgrade does not split submit from approve, and the scanner's list is the wrong home for that decision.",
+      "Leave the approval finding open because a person saw a design the tool cannot name. Work the unused component on its own list without pretending the rank replaced the walk."
+    ]
+  },
+  {
+    "id": "d8-058",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "The portal team finishes its review of the portal. Chart export is a second service. The portal shows whatever export returns and does not check the clinic again. Export was left out of the review because it belongs to another team. A tester asks the portal for a chart the portal's own rule would refuse, and export returns it. What was wrong with the scope?",
+    "choices": [
+      "Nothing. A review of the caller covers every service the caller trusts to enforce the caller's rule.",
+      "The review stopped at the portal even though the portal delegated the chart decision to export. The service that returns the chart had to be in the scope.",
+      "Export is covered because it shares a logo with the portal, and the logo was on the system the review approved.",
+      "The portal review should be discarded as well, so both teams are equally unreviewed."
+    ],
+    "correctIndex": 1,
+    "explanation": "The portal no longer makes the clinic decision. It repeats export's answer. A review that never opened export did not review the decision the tester just bypassed. Sharing a logo does not move a service into scope. Dropping the portal review would abandon the half that was done instead of adding the half that returns the chart.",
+    "choiceRationales": [
+      "The caller reviewed its own pages and then trusted export to apply the clinic rule. That trust is the part the review never looked at, so the caller review does not cover the delegate.",
+      "Put export in the scope, because it is the component that actually returned the chart. The portal's rule is not enforced if the portal does not apply it and export was not reviewed.",
+      "A logo is not a review. Export can share branding and still return a chart the portal's rule would have refused.",
+      "The portal review still covers the portal. The fix is to add the service the portal trusts, not to throw out the review that already happened."
+    ]
+  },
+  {
+    "id": "d8-059",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "Every change needs a second person. The checklist scores indentation, names, and whether the tests compile. A change lets a partner token read any account. The reviewer approves it and notes that the spacing is consistent. The author says a security review happened because a second person approved the change. What did that review do?",
+    "choices": [
+      "It scored the style items on the list. It did not ask whether this caller may have this account. A second person is not a security review unless that question is among the things they examine.",
+      "It proved object authorization, because a compiled test implies the token is limited to one account.",
+      "It replaced verification of the token, because a formatting review already covers who issued it.",
+      "It showed the production configuration is closed, because the diff was indented cleanly."
+    ],
+    "correctIndex": 0,
+    "explanation": "The checklist is what the second person was asked to do, and the checklist is style plus compilation. The token that can read any account was approved under that list without anyone asking about the account. Compilation does not scope a token. Formatting does not check an issuer. Indentation does not read production settings. The review that happened is the review the list describes.",
+    "choiceRationales": [
+      "The approval means the spacing, the names, and the compile were acceptable. Object authorization was not on the list, so it was not reviewed. Add that question or stop calling this a security review.",
+      "A compiling test shows the test ran. It does not show the token was checked against the account in the request. This change made that check fail open, and the checklist did not ask.",
+      "Issuer, signature, and audience are a different examination from indentation. A formatting note does not stand in for them.",
+      "The diff's spacing says nothing about the deployed configuration. The review never opened it, and a clean indent is not a closed setting."
+    ]
+  },
+  {
+    "id": "d8-060",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "A dynamic scan signs in as a front-desk clerk and reports no findings. It never signs in as a clinician, a patient, or a partner, and it never calls the export API. The vendor marks the site covered because the scan authenticated. How should the clinic use the report?",
+    "choices": [
+      "As coverage of every role, because a session was obtained once and the tool finished.",
+      "As proof that a patient cannot reach export, since the clerk's pages were quiet.",
+      "As information about the clerk routes that were actually requested. Clinician, patient, partner, and export remain unreviewed until a run exercises them.",
+      "As a substitute for reading the deployment template, because a signed-in scan loads every template the release uses."
+    ],
+    "correctIndex": 2,
+    "explanation": "Authentication tells you which caller the scan was. This run was a clerk, on the routes it requested, and it was quiet there. It says nothing about the other three callers or about export. A template is still a file the scan may never have loaded. The report stays useful for the clerk routes and does not grow to the size of the product because a session existed.",
+    "choiceRationales": [
+      "One session is one caller. The tool finished the clerk's job. Clinician, patient, and partner paths were not part of that job, so they are not covered by the quiet report.",
+      "The scan never tried export as a patient, or at all. Quiet clerk pages do not demonstrate that a patient is refused.",
+      "Keep the result for the clerk routes that were requested, and schedule the roles and the export API this run did not touch.",
+      "A signed-in walk of clerk pages does not open the deployment template. Settings that exist only there can sit beside a quiet clerk report."
+    ]
+  },
+  {
+    "id": "d8-061",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "Last quarter's design review concluded that the refund decision lives on the server. This quarter the page decides the refund and the server accepts that decision. The team attaches last quarter's notes to this release and skips a new review, because the feature is still called refund. What is wrong with using those notes?",
+    "choices": [
+      "Nothing. The feature's name is the scope of a review, so the notes stay valid when the decision changes tier.",
+      "The notes only need to be retyped in a new font before they apply to this release.",
+      "The browser is the right tier for a refund whenever an older review of the same name exists.",
+      "The notes review the design they were written against. Moving the decision into the page is a different design and needs its own review. The unchanged name does not carry the old conclusion forward."
+    ],
+    "correctIndex": 3,
+    "explanation": "Last quarter's notes say the server decides. This release has the page decide and the server trust it, which is the opposite design under the same name. Attaching the old notes pretends the question was asked again. A font change does not review the new tier. The name of the feature is not the design.",
+    "choiceRationales": [
+      "The name stayed and the decision moved. Scope follows the design that ships, not the word on the ticket. The old notes describe a server-side decision this release no longer has.",
+      "Retyping does not examine where the refund is decided. The notes would still describe last quarter's design after a font change.",
+      "An older review is not a reason to put the decision in the browser. The new design is what has to be reviewed, and trusting the page is the question those notes never asked.",
+      "Review this quarter's flow. The conclusion that the server decides does not transfer to a page that decides and a server that accepts the page's answer."
+    ]
+  },
+  {
+    "id": "d8-062",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "Developers pin libraries in a lockfile and review that file. The pipeline ignores it and resolves a current version of each name when the job starts. Two builds on the same day produced different trees. The lead says the lockfile still counts because it sits in the repository. What should the job do?",
+    "choices": [
+      "Install from the reviewed lockfile, and fail if that file is missing or if the resolved tree does not match it. A lockfile the job does not use is not the inventory of what shipped.",
+      "Delete the lockfile so the pipeline's floating resolve is the only copy and nobody has to review it.",
+      "Resolve from whichever registry answers first, then write a new lockfile after production is already running.",
+      "Treat a successful compile as proof the pipeline installed the tree the reviewers looked at."
+    ],
+    "correctIndex": 0,
+    "explanation": "The inventory is the tree the job actually installed. A lockfile left unread in the repository describes a build that did not happen, which is why Tuesday and Thursday differed. The job should install that reviewed file and stop when the tree does not match. Deleting the file, shopping registries, or trusting a compile each abandon the pin rather than use it.",
+    "choiceRationales": [
+      "The reviewed lockfile has to be the install input, and a mismatch fails the job. Otherwise the file is a story about a build the pipeline never performed.",
+      "Deleting the lockfile removes the only reviewed list. The floating resolve is the problem the two different trees already demonstrated.",
+      "The first registry to answer can hand back a different tree, and a lockfile written after production is running records the surprise instead of preventing it.",
+      "Compile success shows that something built. It does not show that the something was the tree the review approved."
+    ]
+  },
+  {
+    "id": "d8-063",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "The service image starts from a base image tagged stable. Tuesday's build and Thursday's build both use that tag and contain different base layers. Thursday's base adds a default account. The application lockfile did not change. The change ticket cites the tag. What should the build name instead?",
+    "choices": [
+      "The word stable, because a tag is a permanent name for one set of layers.",
+      "Whatever base is newest on the public index at deploy time, so Thursday's default account is always included.",
+      "The base image's digest, which names the layers themselves, so a moved tag cannot change the base under an unchanged application. The ticket should cite that digest.",
+      "A laptop's local copy of a base image, labeled stable after it is pushed, so the familiar tag remains."
+    ],
+    "correctIndex": 2,
+    "explanation": "A tag is a pointer. Stable moved between Tuesday and Thursday, which is why a new default account appeared without an application change. The digest names the content. Pin that, and cite it on the ticket, so a later publish under the same tag does not become this release. Taking whatever is newest, or relabeling a laptop image, keeps the pointer moving.",
+    "choiceRationales": [
+      "The two builds are the counterexample. The same tag produced different layers, including a default account the application lockfile never mentioned. The tag is not a content identity.",
+      "Newest at deploy time is a less controlled moving target. It would make Thursday's surprise the permanent policy instead of an incident.",
+      "Pin the digest and write it on the ticket. The application can stay unchanged without inheriting a new base, because the tag is no longer what the build fetches.",
+      "A laptop image labeled after the fact is not the base that was reviewed, and reusing the tag repeats the ambiguity the two builds just showed."
+    ]
+  },
+  {
+    "id": "d8-064",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "The build requires a logging package at a pinned version. The version number matches the pin. The account that published this version is not the account that published the earlier versions the team approved, and the new package runs a setup step during install. The lead says the version matched, so the component is the approved one. What else had to match?",
+    "choices": [
+      "Only the package name. The publishing account is a label and cannot change what the job installs.",
+      "A verbal recollection from the person who first typed the package name.",
+      "The appearance of the registry's website, used as a stand-in for the publisher.",
+      "The publisher the team approved. A version pin does not stop a different account from serving that same version number. The build should refuse a publisher it was not told to trust."
+    ],
+    "correctIndex": 3,
+    "explanation": "The component's identity includes who published it. A matching version number from a new account is a different publication, and this one runs a setup step the approved publisher's package was not shown to run. The build should require the approved publisher and refuse the rest. A person's memory and the look of a website are not checks the job can repeat.",
+    "choiceRationales": [
+      "The name and the version are what the new account reused. They are not evidence the bits are the ones the earlier publisher shipped. The setup step is the difference the pin on the number missed.",
+      "Memory of the original name does not constrain the account that published today's version. The expected publisher has to be in the build, where the job can refuse a mismatch.",
+      "The website's appearance is not a publisher identity. The job cannot recheck a visual impression, and it would not tell this package apart from the approved one.",
+      "Require the approved publisher along with the version. If a different account publishes that version, the build stops instead of running the new setup step."
+    ]
+  },
+  {
+    "id": "d8-065",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "Production checks a signature on each image. The public key it uses is a file any releasing engineer can replace in the same change as the image. Yesterday an engineer signed an image with a personal key, pointed production at that key, and the check succeeded. What is production actually verifying?",
+    "choices": [
+      "That the reviewed pipeline produced the image, because some signature existed and the check passed.",
+      "That the image matches a key the releaser can choose. Production has to verify against a pipeline key the releaser cannot swap in the same change, and it has to reject signatures made with personal keys.",
+      "That the image was built on a laptop, which is the identity production is supposed to prefer.",
+      "That a shared password mailed with the release is still known to the team, which is the same check."
+    ],
+    "correctIndex": 1,
+    "explanation": "A signature check is only as strong as the key it trusts. Here the person pushing the image also chooses the key, so a pass means the image matches a key that person controls, including a personal key. Production needs a pipeline key that is not replaceable in the release change, and personal signatures do not satisfy it. A passed check is not by itself evidence of the pipeline. A mailed password is shared knowledge, not that key.",
+    "choiceRationales": [
+      "Existence of a signature does not name the signer. The check passed because the engineer supplied both the signature and the key that accepts it, which a pipeline review never saw.",
+      "Fix the trust anchor. The key production uses must be one the releaser cannot replace alongside the image, and a personal key is not the pipeline's signature.",
+      "A laptop build is the path this check failed to catch. Production is not supposed to prefer it, and a personal key is how that path satisfied the check.",
+      "A password in a mail is not a signature and not a key. Anyone who received the mail can reuse it, which is a weaker check than the one production thought it had."
+    ]
+  },
+  {
+    "id": "d8-066",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "During an outage the team opened a deploy path with no signature check and no second person. The outage ended six weeks ago. The path is still open, and two ordinary releases used it because it was faster. The runbook still calls the path temporary. What should happen to it?",
+    "choices": [
+      "Close it. A bypass that outlives the incident, and that ordinary releases use, is the normal path. An emergency needs a short-lived recorded exception, not a standing unsigned door.",
+      "Leave it open and rename it so the missing checks become the written standard.",
+      "Require a signature only when the image name contains the word emergency.",
+      "Mail a shared password with each unsigned image and treat that mail as the second person."
+    ],
+    "correctIndex": 0,
+    "explanation": "Temporary ended when the outage ended. Two ordinary releases have already treated the unsigned path as the convenient one, which means the signature policy describes a door nobody has to use. Close the path. If a later incident needs an exception, record it and expire it. Renaming the hole, keying the check off a file name, or mailing a shared password each keep an unsigned deploy.",
+    "choiceRationales": [
+      "The incident is over, so the bypass closes. Ordinary releases go through the signature check and the second person. A future exception is timed and recorded, not left in place for speed.",
+      "A new name does not add the missing check. Calling the bypass standard makes the unsigned path the policy instead of an accident.",
+      "A word in a file name is not a signature policy. Ordinary images would keep using the open path, which is the failure the two releases already showed.",
+      "A password mailed with the image is shared knowledge, not a second person and not a signature. It restores a check that anyone on the mail can satisfy."
+    ]
+  },
+  {
+    "id": "d8-067",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "Every service pipeline deploys with the same production credential. That credential can change any service, not only the one the pipeline builds. The smallest service's pipeline could therefore deploy the claims service. A lead says one credential is easier to rotate. What split is required?",
+    "choices": [
+      "Store that shared credential in the source repository so a rotation is a one-line change any developer can make.",
+      "Print the credential in each service's install log so it is obvious that the pipelines match.",
+      "Give the credential to third-party setup actions so they can deploy without waiting for the pipeline.",
+      "Give each pipeline a credential that can deploy only its own service. Easier rotation is not a reason for the smallest pipeline to hold rights to every other service."
+    ],
+    "correctIndex": 3,
+    "explanation": "One deploy credential shared by every pipeline means the least trusted pipeline holds rights to the most sensitive service. Rotation can still be easy with separate credentials. It does not require them to be the same secret. Putting the secret in source, printing it in logs, or handing it to setup actions spreads the credential the split exists to narrow.",
+    "choiceRationales": [
+      "The repository is the wrong place for a production credential, and a one-line change any developer can make is a standing disclosure. Separate credentials can be rotated without being committed.",
+      "A log line is another copy of a secret that can already deploy every service. Reviewers do not need to see the value to see that the pipelines share too much power.",
+      "Setup actions are code the pipeline did not write. Giving them a credential that can deploy every service removes both the per-service split and the boundary around install.",
+      "Scope each credential to the service that pipeline deploys. A compromise of the smallest pipeline then cannot publish a claims image, and rotation remains possible for each credential on its own."
+    ]
+  },
+  {
+    "id": "d8-068",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "Test ran image digest abc, and the tests passed. Production does not run abc. It builds again from the branch named release at deploy time and runs whatever that second build produces. Two commits landed on the branch between the test run and the production build. The ticket says the tests passed. What should production run?",
+    "choices": [
+      "A fresh build of whatever the branch points at during the deploy window, because the branch name is what the tests covered.",
+      "An image an engineer tags from a laptop after reading the test log and deciding the change is small.",
+      "The same digest that was tested, promoted unchanged and still signed by the pipeline. A commit that landed later belongs to a later test, not to this release.",
+      "Thursday's rebuild, with Tuesday's test log attached, so the record looks like one continuous run."
+    ],
+    "correctIndex": 2,
+    "explanation": "The tests speak for digest abc, not for a branch that accepted two more commits and was built again. Production should run the digest that passed, promoted forward, with the pipeline's signature still checked. Rebuilding at deploy time tests one artifact and ships another. A laptop tag and a borrowed test log both invent a link the run did not have.",
+    "choiceRationales": [
+      "The branch moved after the test. A new build of its tip is a different image, and the passing log does not transfer to it just because the branch name matches.",
+      "A laptop tag is not the tested digest and not the pipeline's build. Reading the log does not make that image the one the tests ran.",
+      "Promote abc. The signature still has to verify. The two later commits wait for their own test instead of riding this release.",
+      "Attaching Tuesday's log to Thursday's image records a test the Thursday image never took. The honest record is the digest that was actually tested."
+    ]
+  },
+  {
+    "id": "d8-069",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "The lockfile pins every library the application names. During install, one pinned package runs a setup step that downloads an extra tool from the internet and leaves that tool in the image. The tool is not in the lockfile. The lead says the lockfile is complete because every name the application declared is pinned. What is incomplete?",
+    "choices": [
+      "Nothing. A setup step is outside the product, so a tool it downloads is not something the image ships.",
+      "The install rules and the inventory. The image contains a component the lockfile never named. Install has to be refused permission to fetch bits the pin did not list, and the inventory has to include what the image actually contains.",
+      "The lockfile should switch to floating ranges so the extra tool is always the newest one and is therefore known.",
+      "A successful compile of the application, which proves the downloaded tool is the one a reviewer approved."
+    ],
+    "correctIndex": 1,
+    "explanation": "What shipped is what the image contains, not only the names the application declared. The setup step added a tool after the pin, from the network, and that tool is unnamed. The install should not be able to fetch components the lockfile did not list. A floating range would make the extra fetch even less determined. Compilation shows the application built, not that a reviewer approved the downloaded tool.",
+    "choiceRationales": [
+      "The tool is in the image production will run, so it is part of the product. A setup step does not sit outside the artifact it modifies.",
+      "Stop the undeclared download, and inventory the image rather than only the lockfile. The pin is incomplete while install can add bits it never listed.",
+      "A floating range lets the next build change the tool. That is a larger gap, not a way of knowing what this image contains.",
+      "The application compiling does not identify the extra tool and does not show that anyone reviewed it. The download happened beside the compile, not inside the reviewed pin."
+    ]
+  },
+  {
+    "id": "d8-070",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "stem": "The member service stores passwords as a hash, and support cannot read a password back. Every password uses the same salt, and the function is a fast checksum meant for detecting accidental file changes. A reviewer says the store is still wrong. Why?",
+    "choices": [
+      "Because every hash is reversible, so the column should be plaintext behind an access list instead.",
+      "Because support still needs a way to turn the hash back into the password when a caller is stuck.",
+      "Because a stolen table can be guessed quickly when one salt is shared and the function is fast. Each password needs its own salt and a slow hash. Support being unable to read the password back is necessary and not sufficient.",
+      "Because the column should be encrypted with a key the application holds, and the design note should continue to call that a hash."
+    ],
+    "correctIndex": 2,
+    "explanation": "A password hash is slow, and each password has its own salt, so a stolen table is expensive to guess and two identical passwords do not look identical. A fast checksum with one shared salt fails both tests even though support cannot reverse it. Plaintext fails worse. Giving support a way to reverse the store recreates the read-it-back design. Encryption with an application key is reversible by design, which is the wrong property for a password.",
+    "choiceRationales": [
+      "A password hash is not supposed to be reversible. Switching to plaintext because the current function is weak replaces a bad store with a worse one.",
+      "Support should reset a forgotten password, not recover it. Building a way to turn the stored value back into the password is the capability the store must not have.",
+      "Use a unique salt and a slow function. The current checksum is fast and the salt repeats, so a stolen table is cheap to guess even though nobody can decrypt a row.",
+      "Encryption exists to be reversed with the key. Calling that result a hash does not make it one, and the application holding the key means the passwords can be read back."
+    ]
+  },
+  {
+    "id": "d8-071",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "stem": "Fetching one appointment checks that the caller belongs to that clinic and refuses the wrong clinic. The search endpoint takes a date and returns every appointment on that date, from every clinic, with no clinic constraint. The author says search is safe because the single-appointment call was fixed. What is still missing?",
+    "choices": [
+      "The same authorization on the collection. Search is its own read of other clinics' rows. Fixing the single-appointment call does not add a clinic constraint to the list.",
+      "Disk encryption on the database volume, which would insert the missing clinic filter into search.",
+      "A banner above the results asking the reader to skip other clinics' names.",
+      "Removal of clinic identifiers from the rows, so the list cannot be constrained and therefore cannot disclose another clinic."
+    ],
+    "correctIndex": 0,
+    "explanation": "The item call and the search call are different requests. Only the item call checks the clinic, so search still returns every clinic's day. The list needs the same constraint, enforced by the server that builds it. Encryption of the volume does not add a filter. A banner does not remove rows. Stripping the clinic identifier makes the constraint impossible and leaves the other clinics' appointments in the file.",
+    "choiceRationales": [
+      "Authorize the search, not only the item. The date filter without a clinic filter is the whole table for that day, and the fixed item call never runs for this request.",
+      "The volume key unwraps storage for the database. It does not add a clinic predicate to a query that was written without one.",
+      "The response already contains the other clinics. Asking the reader to ignore those rows is not a filter the server applied.",
+      "Without the clinic identifier the service cannot show that a row belongs to the caller. Dropping it hides the label and keeps the other clinics' appointments. Constrain on the identifier instead."
+    ]
+  },
+  {
+    "id": "d8-072",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "stem": "Partner tokens are signed, and the API checks the signature, the issuer, and the audience. Each token is valid for ten years, and nothing marks a token unusable when the partner's employee leaves. A departed employee presents last year's token and reads orders. The team says authentication succeeded because the signature checked out. What is missing?",
+    "choices": [
+      "Removal of the signature check, so a long-lived token is easier to inspect during support.",
+      "A lifetime the service enforces, and a way to reject a token that has been retired. A valid signature on a token that cannot expire is not a reason to keep honoring a departed employee's copy.",
+      "Disk encryption on the API host, which would make a ten-year-old token fail its signature check.",
+      "A design that trusts a token the caller can edit, because reissuing long-lived tokens is inconvenient."
+    ],
+    "correctIndex": 1,
+    "explanation": "The signature, issuer, and audience answers are necessary and were done. They do not answer whether this token is still in force. A ten-year lifetime with no retirement means a person who left keeps the access the token granted. The service has to reject expired tokens and tokens that have been retired. Dropping the signature check, trusting an editable token, or encrypting the disk does not create that refusal.",
+    "choiceRationales": [
+      "The signature check is what this incident did correctly. Removing it would accept altered tokens as well as stale ones. The gap is lifetime and retirement, not an excess of verification.",
+      "Enforce a real expiry and reject a retired token. The departed employee presented a signature the service still honors, which is the missing decision.",
+      "Disk encryption protects stored media. It does not inspect a token, and this token's signature was valid. The disk key would not have flipped that result.",
+      "A token the caller can edit is not a credential. Inconvenience of reissue is why the ten-year lifetime was chosen, and it is also why the departed employee could still read orders."
+    ]
+  },
+  {
+    "id": "d8-073",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "stem": "The scheduling application connects to the database as the account that owns every table and is allowed to drop them. The volume is encrypted. A faulty job deletes the appointment table. The author says encryption kept the job inside the rows that job needed. Which account should the application use?",
+    "choices": [
+      "The owner account, because encryption already limits that account to the rows the feature is supposed to touch.",
+      "The development environment's database password, so one configuration file can be copied into production without edits.",
+      "An account whose password is written into the application log, so a failure can be replayed with the same rights.",
+      "An account that can run only the statements this service needs and cannot drop tables. Encryption unwraps the volume for the database. It does not narrow the application's rights."
+    ],
+    "correctIndex": 3,
+    "explanation": "The application held owner rights, so a faulty job could drop a table. Encryption unwraps the volume so the database can read it. It does not change the statements that login is allowed to run. The service needs a login that can do its own work and cannot drop tables. Reusing the development password collapses the environments. A password in the log is a disclosed credential, not a narrower role.",
+    "choiceRationales": [
+      "The owner account is what made the drop possible. Encryption did not filter rows and did not remove the drop right. Keeping that account repeats the failure.",
+      "A password shared with development gives the development population production's rights. Convenience of a copied file is not a database role.",
+      "Writing the password into the log discloses it to whoever can read logs. It does not reduce the account to the statements the service needs.",
+      "Grant the statements this service actually runs, and withhold drop. The volume can stay encrypted. That property did not, and will not, replace the login's rights."
+    ]
+  },
+  {
+    "id": "d8-074",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "stem": "When a member requests a password reset, the service logs the full reset link. Anyone who can read the log tool can open that link and set a new password. The team says the line complies with security-event logging because it records that a reset was requested. What change fits?",
+    "choices": [
+      "Stop logging resets, so there is no way to reconstruct who asked or whether the message was sent.",
+      "Keep the event: who asked, for which account, and whether the message was sent. Drop the link. A link that sets a password is a credential and does not belong in the log.",
+      "Encrypt the link with a key that is stored on the same log line, so the log remains fully useful.",
+      "Keep the link and remove only the account name, because a usable reset link is harmless without a name beside it."
+    ],
+    "correctIndex": 1,
+    "explanation": "The event is worth keeping: the account, the requester, and the outcome. The link is not part of that event. Anyone with the link can set the password, so the log has become a second way to take over the account. Stopping all reset logs blinds the investigation the event was for. A key on the same line is not protection. The link remains usable without the account name sitting next to it.",
+    "choiceRationales": [
+      "The security event is still required. Dropping the whole line removes the record of the request and the send, which is the part the log is supposed to keep.",
+      "Record the request and the outcome, and leave the link out. The log stays useful for an investigation without handing the reader a way to set the member's password.",
+      "A key written beside the protected value does not protect it. The link should not be in the log in a form that can be turned back into a working reset.",
+      "The link is the credential. Removing the account name leaves a working reset in the log tool. The standard problem is the link, not the presence of the name."
+    ]
+  },
+  {
+    "id": "d8-075",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "stem": "National identifiers must be shown to a specific clerk, so the column is encrypted rather than hashed. The key that decrypts the column sits in a neighboring table that the same application account can read. A tester who can run a query reads both the ciphertext and the key. The author says the column is protected because it is not stored in plaintext. What is wrong?",
+    "choices": [
+      "Nothing. A key in the same database is required so every query can decrypt without a separate control.",
+      "The identifier should be stored as a slow hash instead, even though the clerk has to see the original value on screen.",
+      "The key is readable by the same account that reads the column, so the encryption adds no boundary. Keep the key where that account cannot read it, and let only a narrow path return the value to a clerk who is allowed to see it.",
+      "Volume encryption replaces the column key, so the neighboring table may keep a copy of the key for convenience."
+    ],
+    "correctIndex": 2,
+    "explanation": "The column has to be reversible because a clerk must see the identifier, so a hash is the wrong tool. Encryption only helps if the key is not available to everyone who can read the ciphertext. Here the application account reads both, so a query is enough. The key belongs in a store that account cannot read, and the unwrap path should return the value only to an authorized clerk. Volume encryption unwraps the disk for the database and does not replace that separation.",
+    "choiceRationales": [
+      "Putting the key next to the ciphertext means any query that can read the table can finish the decryption. That is the absence of a boundary, not a requirement of encryption.",
+      "A slow hash cannot be shown to the clerk as the original identifier. The business need is display, so the store has to be reversible, and the key has to be separated from the column.",
+      "Move the key out of the account's reach and unwrap only for a clerk the authorization check has allowed. Ciphertext alone was not the control the author claimed it was.",
+      "Volume encryption unlocks the volume for the database process. It does not keep the column key away from the application account, and a convenience copy in the neighboring table preserves the problem."
+    ]
+  },
+  {
+    "id": "d8-076",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "stem": "A deploy is stuck, so an engineer pastes the production storage token into the incident ticket. The ticket is mailed to the on-call list. The next day the engineer deletes that token from the ticket and pastes the replacement into the same ticket so the next deployer can copy it. The engineer says the original exposure is closed because the first value is gone and the new value is different. What is still wrong?",
+    "choices": [
+      "The replacement took the same path as the original. Mail and ticket history already hold the first value, and the new value is now in that thread too. The new token belongs in the secret store, not in the ticket.",
+      "Nothing further. Replacing the characters in the ticket updates every mailbox that already received the first message.",
+      "The ticket system is a secret store as soon as the token is long, so pasting the replacement there is the design.",
+      "Renaming the incident invalidates both the original token and the replacement."
+    ],
+    "correctIndex": 0,
+    "explanation": "Deleting the visible text does not collect mail already sent or older ticket revisions, so the first token still has to be treated as spread and must have been rotated for that reason. Pasting the replacement into the same ticket spreads the new value to the same audience. The secret store is where the next deployer should read it. A long token is not a store. A renamed incident does not invalidate a credential.",
+    "choiceRationales": [
+      "Both values left the secret store. Keep the replacement out of the ticket and the mail, and assume the first value is still in mailboxes and history even though the latest ticket text changed.",
+      "Editing the ticket changes the latest text. It does not edit mail clients that received the first message, and it publishes the new token to anyone who gets the update.",
+      "Length does not make a ticket a store. The on-call list already received the value, which is a wider audience than the deploy needs.",
+      "The incident's name is not the credential. Copies of both tokens still work if the tokens themselves were not rotated and then kept out of the thread."
+    ]
+  },
+  {
+    "id": "d8-077",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "stem": "A debug switch on the build agent prints the entire environment at the start of every job. The production deploy token showed up in the log store, which many engineers can search. The team rotated the token and left the switch on. The next run's log contains the new token. What has to change?",
+    "choices": [
+      "Nothing further. Rotation rewrites the old log lines and stops the agent from printing the environment.",
+      "Rename the log store so existing searches no longer return the token.",
+      "Mail the newest token to the engineers who can already search the log, so they do not need to open the next run.",
+      "Turn the environment dump off before rotating again. The log store already holds both values, so both are exposed, and the job has to stop writing secrets into the log."
+    ],
+    "correctIndex": 3,
+    "explanation": "Rotation replaced a token the logs already revealed, and the switch immediately wrote the replacement into the same store. The dump has to go off first, or the next secret lands beside the old one. Both values are exposed and the current one has to be rotated again after the dump is gone. Renaming the store does not edit retained logs. Mailing the token adds another copy.",
+    "choiceRationales": [
+      "Rotation does not edit retained log lines, and it does not flip the switch. The next run demonstrated that by printing the new token.",
+      "The store's name is how people find it. Copies already indexed, exported, or retained keep the token regardless of a rename.",
+      "Mailing the newest token repeats the disclosure to the same population that can search the log. The job's output is the problem to stop, not a reason to create another copy.",
+      "Disable the dump, then rotate once more, and treat every value that already reached the log store as exposed. Leaving the switch on makes each new token a later log line."
+    ]
+  },
+  {
+    "id": "d8-078",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "stem": "Sales wants a live demo of the billing screen. An engineer restores last night's production backup into the sandbox that sales staff and their contractors share. That sandbox does not have production's access controls. The engineer says this is acceptable because the data is a backup rather than the live database, and because the demo is temporary. Which rule applies?",
+    "choices": [
+      "Backups are synthetic because they are copies, so the sandbox audience is a match for the rows.",
+      "A backup of production is production data. Restoring it into a sandbox with a wider audience is a data-handling failure. Use a synthetic set that can still demo the screen.",
+      "The demo is acceptable if the sandbox is given production's host name for the afternoon.",
+      "Contractors may hold a production backup whenever the purpose is a meeting, because a meeting is not an environment."
+    ],
+    "correctIndex": 1,
+    "explanation": "A backup contains the same member and billing rows as the live database. Calling it a backup, or limiting the excuse to a demo, does not change the rows or the fact that contractors can query them. The sandbox was not built for that audience-and-data pair. A synthetic set can show the screen without those rows. A shared host name would only make the sandbox easier to confuse with production.",
+    "choiceRationales": [
+      "A copy of production rows is still those rows. Synthetic data is built so that it is not anyone's real account. The backup does not become synthetic by being restored somewhere else.",
+      "Keep production backups in an audience that matches production. The demo can run on synthetic rows shaped like the screen. Temporary does not re-label the backup.",
+      "Giving the sandbox production's name increases the chance someone treats it as production. It does not make contractor access appropriate for the backup.",
+      "A meeting is not a trust zone. The contractors receive the backup because of where it was restored, and the purpose of the meeting does not change that access."
+    ]
+  },
+  {
+    "id": "d8-079",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "stem": "The clinic's browser application includes the storage key so the page can upload images directly. Anyone who can load the page can read the key out of the downloaded script. The team rotates the key and ships a new page that contains the new key. They say the rotation closed the issue. What is the design miss?",
+    "choices": [
+      "The key should be longer, and it may remain in the page if the script file is renamed so it looks compiled.",
+      "The key should be moved into a comment, so the browser does not execute it, while the page's script can still read the comment.",
+      "A value shipped in the page is on every client, so it cannot be a secret. Rotation that puts the replacement in the next page repeats the exposure. The page should ask a service to perform the upload. That service holds the key and does not return it.",
+      "Transport protection should be turned off so the downloaded script is harder to read."
+    ],
+    "correctIndex": 2,
+    "explanation": "The key left with the page, which means every member's browser received it. A longer key, a renamed file, or a comment still arrives on the client. Rotation is required for the key that already shipped, and shipping the next key the same way publishes the replacement. The upload has to be performed by a service that holds the key. Turning off transport protection exposes the page further rather than hiding the script.",
+    "choiceRationales": [
+      "Length does not keep a value secret once the page contains it. Renaming the script does not stop a reader from opening the file the browser already downloaded.",
+      "A comment in the downloaded page is still downloaded. The browser does not need to execute the comment for a person to read the key out of it.",
+      "Move the privileged operation to a service that keeps the key. Rotate the key that already shipped, and do not place the new key in the page. Clients can ask for an upload without receiving the credential that performs it.",
+      "Transport protection hides the page from passive network observers. The member's browser still receives the script and the key. Disabling transport protection widens that exposure."
+    ]
+  },
+  {
+    "id": "d8-080",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "stem": "Production application logs are forwarded into the development log tool so engineers can search them without a production login. Contractors on the development project can query that tool. The lines include member identifiers and claim descriptions. The lead says this is not a copy of the production database, so the separation rule does not apply. What is the failure?",
+    "choices": [
+      "Production logs are production data. Forwarding them into a tool the development population can search gives that population the member identifiers. Search those logs through an access path that matches production.",
+      "The development tool is too small. The forward should add the full database rows so the log lines are easier to join with test data.",
+      "Member identifiers become development data as soon as the log line crosses the network boundary.",
+      "The separation rule is satisfied if the development log tool uses a different color scheme from production."
+    ],
+    "correctIndex": 0,
+    "explanation": "The separation is about who can see the data, not about whether the data lives in a database or in a log line. Member identifiers and claim text in the development tool are visible to contractors who do not have production access. The forward is the copy. Joining full rows would widen it. A network hop does not relabel the contents, and a color scheme does not change who can query them.",
+    "choiceRationales": [
+      "Stop the forward into the development tool. The lines are production data because of what they contain and who can search them. Engineers who need production logs need an access path built for production.",
+      "Adding full rows to a tool contractors already query would copy more production data, not repair the separation. The log line was already enough to identify members.",
+      "The network boundary does not transform the contents. A member identifier in a development tool is still that member's identifier, now in front of a wider audience.",
+      "Color is presentation. Contractors can query the identifiers either way. The rule is about audience and data, not about the tool's theme."
+    ]
   }
 ]

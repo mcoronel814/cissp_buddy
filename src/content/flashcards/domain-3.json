@@ -166,5 +166,173 @@
     "sectionId": "shared-cloud",
     "front": "What does a data-center badge not separate, and what does a migration not move?",
     "back": "Two jobs on the same nodes. Payroll is not isolated from an untrusted build because the building has a guard.\nPlace the sensitive job on nodes that do not also run that untrusted work.\nAfter a move, list the settings you can still change.\nA mailbox forward and a help-desk role that can open every mailbox are still on that list."
+  },
+  {
+    "id": "d3-c25",
+    "domainId": 3,
+    "sectionId": "principles",
+    "front": "When does a door fail secure, and when does it fail open?",
+    "back": "An unoccupied cage that is not an exit stays locked on power loss.\nNobody is inside to free, and an open strike leaves the tapes to the warehouse.\nAn occupied exit still unlocks so people can leave.\nDo not copy the lobby's failure onto every door so the settings look consistent."
+  },
+  {
+    "id": "d3-c26",
+    "domainId": 3,
+    "sectionId": "principles",
+    "front": "What is least common mechanism worried about?",
+    "back": "Two populations of different trust sharing one mechanism that holds a high right.\nA fault in the public path then reaches the privileged path.\nA banner or a faster restart does not split them.\nGive the public path a mechanism that cannot do the privileged job."
+  },
+  {
+    "id": "d3-c27",
+    "domainId": 3,
+    "sectionId": "principles",
+    "front": "What does default deny mean for a call no rule names?",
+    "back": "Unmatched means no.\nA final allow makes the partner list decorative, so an unlisted caller receives the data.\nAdd a partner with a rule, on purpose.\nThat is the decision for a request. A product that arrives already sharing is an earlier, different mistake."
+  },
+  {
+    "id": "d3-c28",
+    "domainId": 3,
+    "sectionId": "principles",
+    "front": "When does a high right end, and what can release a dangerous batch?",
+    "back": "Hold the high right only for the step that needs it, then drop it before untrusted input is parsed.\nA release that must survive one stolen password needs two independent approvals, each under that person's own credential.\nA longer password, or one password two people share, is still a single condition.\nIf the job requires the read, record it where that reader cannot delete the record."
+  },
+  {
+    "id": "d3-c29",
+    "domainId": 3,
+    "sectionId": "models",
+    "front": "Who may lower a label so a gateway will send the file?",
+    "back": "Not the person who wants to send it.\nChanging Restricted to Public and then sending is the write down, done by editing the label first.\nThe gateway only sees the label it is handed.\nDowngrade stays with someone whose job is classification."
+  },
+  {
+    "id": "d3-c30",
+    "domainId": 3,
+    "sectionId": "models",
+    "front": "What does Biba's no write up stop?",
+    "back": "A low-integrity process overwriting a store that trusted work relies on.\nThe public quote path does not get to edit the price book.\nThat harm is corruption from below, not a secret moving to a wider audience.\nA longer password on the form does not remove the write."
+  },
+  {
+    "id": "d3-c31",
+    "domainId": 3,
+    "sectionId": "models",
+    "front": "What is Clark-Wilson still missing when two people already approve?",
+    "back": "The program has to enforce the rule. Two clicks do not check a weight limit or a balanced drawer.\nA direct database statement is not that program, even if someone calls the password a second person.\nThe second person approves inside the path that knows the rule.\nA console around the side is an unconstrained change."
+  },
+  {
+    "id": "d3-c32",
+    "domainId": 3,
+    "sectionId": "models",
+    "front": "What is the other side of a Chinese Wall?",
+    "back": "The rival, not a second folder of the client you already serve.\nOpening more of the same client is the work, not the conflict.\nThe wall follows the person who saw the rival. A colleague who never opened that side is not already behind it.\nA firm-wide ban can be an extra rule. It is not a clearance stamped on the client."
+  },
+  {
+    "id": "d3-c33",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "front": "What is a reversible encoding with no key?",
+    "back": "A puzzle, not encryption.\nAnyone who knows the steps can recover the file. A second encoding on top is the same puzzle.\nConfidentiality needs a key the reader holds and the path does not.\nA hash does not hide the file either."
+  },
+  {
+    "id": "d3-c34",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "front": "Where does an encryption key sit relative to the ciphertext?",
+    "back": "Somewhere the loss of the ciphertext does not include the key.\nA slip in the same case, a copy in the same truck, or a key printed on the case all travel with the drive.\nEncryption still hides the file from someone who does not have the key.\nStoring the key badly is not a reason to stop encrypting and switch to a hash."
+  },
+  {
+    "id": "d3-c35",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "front": "Which key do verifiers get, and why are decrypt and sign different keys?",
+    "back": "Verifiers get the public key. The private key stays with the signer.\nShipping the private key lets every verifier sign as the signer.\nA key that both decrypts the formulas and signs the approval makes every reader an approver.\nUse a different key for each job, held by the people who do that job."
+  },
+  {
+    "id": "d3-c36",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "front": "What does a retired cipher still prove, and what does a signature hide?",
+    "back": "A cipher you retired because it breaks does not hide the file from the published method.\nCalling that result encrypted overstates what it still does. Encrypt again under a cipher you trust.\nA signature does not hide the bytes. The path can read a signed file that was not encrypted.\nIf the path must not read it, encrypt it to the reader."
+  },
+  {
+    "id": "d3-c37",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "front": "Can the authority mail your private key again after the token breaks?",
+    "back": "No. It bound your name to the public key. It should not hold the private key, and it cannot rebuild that key from the public one.\nCreate a new key where you will keep it, and certify that new public key.\nIf the broken token may be in someone else's hands, revoke the old certificate.\nWaiting for the end date leaves the old binding trusted."
+  },
+  {
+    "id": "d3-c38",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "front": "What can a copied issuer key sign, and what can an extra root sign?",
+    "back": "A copied intermediate can mint the next leaf. Revoking one leaf leaves the issuer in place.\nStop trusting that intermediate and the issuances you cannot account for.\nA root added to the trust store can sign a certificate for any name, including the bank.\nYour own healthy certificate does not cancel a second certificate for the same name."
+  },
+  {
+    "id": "d3-c39",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "front": "What do you do with a healthy certificate nine days from expiry?",
+    "back": "Replace it with one that overlaps, then switch. Do not serve past the end date.\nDo not revoke a key you still control just because the date is close.\nRevocation is for a binding you no longer trust, such as a key that left custody.\nTurning date checks off accepts expired certificates in general."
+  },
+  {
+    "id": "d3-c40",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "front": "When does a revocation lookup fail closed, and which key may sit in the recovery safe?",
+    "back": "If you cannot learn the status for a high-value partner, do not treat the timeout as not revoked.\nA stolen key stays accepted whenever that check can be blocked.\nA decryption key for archives may sit in a safe two officers must open, or the archive dies with the laptop.\nDo not put the signing key in that safe. A restore must not include the ability to sign."
+  },
+  {
+    "id": "d3-c41",
+    "domainId": 3,
+    "sectionId": "physical",
+    "front": "What does a second badge reader fail to stop in the air?",
+    "back": "Air shared with a paint booth, a kitchen, or a dock.\nThe reader decides who walks in. It does not choose what the handler pulls.\nSeparate the room's air.\nPropping the door for hallway air gives up the zone."
+  },
+  {
+    "id": "d3-c42",
+    "domainId": 3,
+    "sectionId": "physical",
+    "front": "What keeps water off disks when a line runs above them?",
+    "back": "The line not being above them. Move the line or move the shelves.\nA wet sensor that opens a ticket reports a leak. It does not stop the drip, and a second ticket can sit unread too.\nEncryption does not waterproof a disk.\nSilencing the sensor drops the warning and leaves the line in place."
+  },
+  {
+    "id": "d3-c43",
+    "domainId": 3,
+    "sectionId": "physical",
+    "front": "Where do a delivery, a visitor badge, and a public screen each stop?",
+    "back": "Deliveries stop in a receiving room, not in the rack aisle. A camera on the pallets is not that wall.\nA visitor badge ends with the visit and does not open the inner store.\nA screen the waiting room can read is a window. Turn the work away.\nRecording the chairs does not make the notes private."
+  },
+  {
+    "id": "d3-c44",
+    "domainId": 3,
+    "sectionId": "physical",
+    "front": "What is the wrong agent for tapes, and what does not stop a car?",
+    "back": "Water aimed at a tape library destroys the media even when the room is empty.\nPick an agent that does not soak the tapes, and still let the weekly visitor out before a discharge.\nA camera on a parking stall records the next car. It does not stop it.\nA barrier, or a room that is not on that wall, is what changes the impact. Paper is not helped by calling it encrypted."
+  },
+  {
+    "id": "d3-c45",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "front": "Who can read objects protected by a key the provider holds?",
+    "back": "The provider can. Support that can decrypt is support that can read.\nA building badge does not take that key away, and a promise does not either.\nIf the promise is that the provider cannot read the images, the customer holds a key the provider does not have.\nThe provider can still operate the storage."
+  },
+  {
+    "id": "d3-c46",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "front": "Who closes an admin port the customer allowed, and a password that left in source?",
+    "back": "The customer. A security group is the customer's rule. A hypervisor patch does not edit it.\nA password in the build repository is the customer's, including a clone that already left.\nDeleting a platform login does not change that password on the database.\nTake it out of the source and change it. A visitor log does not do that either."
+  },
+  {
+    "id": "d3-c47",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "front": "Who sets audit retention, and who can delete the only backups?",
+    "back": "The customer sets retention on a hosted application. One day means the trail is gone after a day.\nThe vendor's patch does not keep what the customer told the product to drop.\nThe customer also chooses who can delete backups the provider merely stores.\nThere is no hidden provider copy. Split backup deletion from the production administrator."
+  },
+  {
+    "id": "d3-c48",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "front": "What does a generator test not decide, and what does federation not grant?",
+    "back": "The colo's generator, cameras, and hall badge are the facility's.\nThe cage badge list and the switch you racked are yours. A power test does not edit them.\nA federated login means the provider honored your identity provider's assertion.\nIf that assertion maps guests to admin, you granted it. Narrow the group."
   }
 ]

@@ -166,5 +166,173 @@
     "sectionId": "privacy-and-vendors",
     "front": "Purpose, location, and the end of a vendor contract?",
     "back": "A new use is a new purpose, even when the column already exists.\nA copy in a new region needs the owner and the contract.\nWhen the contract ends, require return or destruction you can account for.\nA certificate does not make those decisions."
+  },
+  {
+    "id": "d2-c25",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "front": "What does a tag-rate prove?",
+    "back": "A percentage of tagged files is not a harm decision.\nA default of Internal tags the payroll export too.\nThe owner still has to match the label to the harm.\nMeasure the match, not the presence of a tag."
+  },
+  {
+    "id": "d2-c26",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "front": "Two companies share a label word. What is mapped?",
+    "back": "The handling, based on the harm.\nTheir Internal may allow personal mail. Yours may not, or the file may not be Internal at all.\nThe spelling is not the control.\nTranslate the incoming file into your scheme."
+  },
+  {
+    "id": "d2-c27",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "front": "What keeps an exception from becoming the rule?",
+    "back": "A named owner, a written reason, and an end date.\nThe approved path stays the default.\nChats that never expire are a second scheme.\nPeople will quote the chat the next time the path feels slow."
+  },
+  {
+    "id": "d2-c28",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "front": "The laptop register is complete. What is still open?",
+    "back": "Who owns the information, and what harm it causes.\nA serial number tracks hardware.\nIt does not classify the files on the disk.\nAsset security here follows the information."
+  },
+  {
+    "id": "d2-c29",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "front": "Who may widen the audience of a file?",
+    "back": "The data owner.\nThe custodian applies the list the owner already approved.\nA user can ask. The ask is not the approval.\nEdit rights on the share are the custodian's tool, not a new authority."
+  },
+  {
+    "id": "d2-c30",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "front": "What does platform ownership allow?",
+    "back": "Running the system so it meets the label.\nIt does not allow a new copy for a new purpose.\nA demo tenant full of customer rows is a disclosure.\nThe data owner has to approve it."
+  },
+  {
+    "id": "d2-c31",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "front": "Steward versus data owner?",
+    "back": "A steward can own definitions and quality.\nClassification and disclosure stay with the data owner.\nFitness for use is advice.\nAdvice is not permission to send the extract."
+  },
+  {
+    "id": "d2-c32",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "front": "May a custodian turn off a required log to save money?",
+    "back": "Not alone.\nThe handling standard comes from the label the owner set.\nA cheaper setting below that standard is an exception.\nThe owner accepts it on the record, or the control stays."
+  },
+  {
+    "id": "d2-c33",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "front": "A briefing, no file. Is the scheme involved?",
+    "back": "Yes, if the information is classified.\nSpoken figures are still the figures.\nHandling includes who can overhear them.\nA glass room on visitor day is a handling failure."
+  },
+  {
+    "id": "d2-c34",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "front": "What does a printout inherit from the server?",
+    "back": "Not the label, and not the storage.\nThe page is a new copy.\nIt needs a banner and the print handling.\nThe mark on the disk stays on the disk."
+  },
+  {
+    "id": "d2-c35",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "front": "When may redaction lower a label?",
+    "back": "After the owner reviews what remains.\nA script that drops one column is not that review.\nNames, dates, and a clinic can still be Restricted.\nPublic is a decision about the output."
+  },
+  {
+    "id": "d2-c36",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "front": "The watermark is correct. Is handling done?",
+    "back": "The watermark shows the level.\nStorage, mail, and disposal still have to match it.\nA right mark in a personal-cloud sync is still the wrong place.\nThe label does not perform the rule it names."
+  },
+  {
+    "id": "d2-c37",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "front": "Encrypted server, page on the copier. Which copy is covered?",
+    "back": "The server copy, at rest.\nThe page is a different copy, in the open.\nPick it up, store it, and destroy it under the handling rule.\nDisk encryption does not wrap ink."
+  },
+  {
+    "id": "d2-c38",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "front": "Screen share versus the recording of it?",
+    "back": "The screen is data in use.\nThe recording is a new copy at rest in the vendor cloud.\nLaptop disk encryption does not wrap that file.\nDecide whether the recording may exist, who can play it, and how long it stays."
+  },
+  {
+    "id": "d2-c39",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "front": "What did tokenization move?",
+    "back": "The sensitive value, into the vault.\nThe cashier sees a token. The vault still holds the number.\nThat vault is data at rest.\nA token on a screen does not empty it or lower it."
+  },
+  {
+    "id": "d2-c40",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "front": "Before naming a tool, what do you name?",
+    "back": "The state of this copy.\nA key baked into an image is at rest in the registry.\nA cache at the edge is at rest until it expires.\nA later hop with no encryption is in transit.\nThe control you already have covers only its own state."
+  },
+  {
+    "id": "d2-c41",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "front": "The mailbox is empty. Are the tapes done?",
+    "back": "Not if the tapes can restore the mail.\nRetention follows the information onto backups and snapshots.\nA seven-year rotation needs its own purpose.\nOtherwise the tapes age out with the schedule."
+  },
+  {
+    "id": "d2-c42",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "front": "Clear, and then the disk leaves the building?",
+    "back": "Clear fits ordinary reuse while you still control the media.\nA leased copier disk going back to the vendor is not that.\nConfidential scans need a purge or destruction before it leaves.\nAn internal handoff method is the wrong end state outside."
+  },
+  {
+    "id": "d2-c43",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "front": "When is deleting the disk key enough?",
+    "back": "When every copy of the key is destroyed.\nA recovery copy on a share still opens the disk.\nCrypto-erase fails if that share survives.\nDo not donate the machine while the key remains."
+  },
+  {
+    "id": "d2-c44",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "front": "Counsel releases a hold. Which clock runs?",
+    "back": "The schedule's clock.\nThe release ends the pause.\nA past hold is not a new purpose.\nKeep the record of the hold and the release, then destroy on the date the schedule already set."
+  },
+  {
+    "id": "d2-c45",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "front": "A deletion request meets a hold. What stays?",
+    "back": "The records the hold names.\nProfile data the request covers, and no exception keeps, can go.\nA payment dispute does not freeze a newsletter preference.\nThe request does not destroy what counsel said to preserve."
+  },
+  {
+    "id": "d2-c46",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "front": "Who may add a subprocessor?",
+    "back": "The data owner, through the contract.\nA new shop that sees the letters is a new handler.\nA certification does not add a party.\nNotice and a contract change come before the work moves."
+  },
+  {
+    "id": "d2-c47",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "front": "What may tailoring not do?",
+    "back": "Drop a requirement that still applies.\nTailoring changes how you meet it.\nA startup PIN people dislike is not a reason to remove disk encryption.\nScoping is only for a requirement that cannot apply."
+  },
+  {
+    "id": "d2-c48",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "front": "When is a file still personal after the name is removed?",
+    "back": "When a person is still identifiable.\nA rare job, a small clinic, and exact dates can be enough.\nPurpose and minimization still apply.\nThe word anonymous is not a finding."
   }
 ]

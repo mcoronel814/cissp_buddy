@@ -798,5 +798,805 @@
       "Replace it, or keep it only under an explicit acceptance and with real limits on who can reach it. The proposed network plan is neither.",
       "A certificate on the login page is not a security fix for the unsupported application. The vendor's missing patches are still missing."
     ]
+  },
+  {
+    "id": "d2-041",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "stem": "The classification dashboard is green: every file on the finance share carries a tag. The tagging tool stamps Internal on anything a person does not manually change, and this month's payroll export still says Internal. Leadership wants to tell the board the asset program is complete because the percentage is 100. What should the security manager say?",
+    "choices": [
+      "Report the program complete. A tag on every file is the classification decision, and the default saves the owner from having to look.",
+      "Change the default to Public so the percentage stays perfect and the payroll export looks less alarming.",
+      "A default tag is not a harm decision. Payroll is not Internal because a tool stamped it. The measure that matters is whether an owner matched the label to the harm, not whether a tag is present.",
+      "Delete the dashboard. If the percentage cannot be 100, the company should stop classifying."
+    ],
+    "correctIndex": 2,
+    "explanation": "A tag rate counts marks. It does not ask whether the mark is true. The tool's default of Internal applied a convenient label to payroll, which is the same failure as letting a person pick Internal for speed. Management owns the scheme, including what done means. Done is an owner decision that the label matches the harm, and handling that follows that label. A green dashboard can hide the worst files. Switching the default to Public would make the metric prettier and the data more exposed. Removing the dashboard removes a view. It does not create a decision.",
+    "choiceRationales": [
+      "The presence of a tag is not the owner's harm decision. A default that nobody reviewed is how payroll gets the wrong label.",
+      "A lower default makes the metric easy and the payroll export worse. The default is still not an owner looking at the harm.",
+      "Keep the program aimed at whether the label is right. Payroll stays misclassified until an owner sets the label the handling can actually protect.",
+      "The failure is the definition of complete, not the existence of a report. Stopping the work leaves the payroll export unlabeled in substance."
+    ]
+  },
+  {
+    "id": "d2-042",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "stem": "A supplier delivers unreleased safety-test failures under its own label, Internal. In the supplier's company that word allows forwarding to a personal mailbox. The buyer's company uses the same word, and its Internal rule allows the same mailbox path. A buyer says the words match, so the files can follow the buyer's Internal mail rule with no further mapping. What is the right call?",
+    "choices": [
+      "Map by the harm, not by the spelling. These failures are not mailbox-safe because both firms printed Internal. Management has to place them in the buyer's scheme at the level the harm actually supports.",
+      "Accept the supplier's mail rule. The company that created the file defines handling inside every recipient company.",
+      "Relabel the files Public on receipt. A label from outside the company has no meaning and can be dropped.",
+      "Keep both Internal rules in force and let each employee pick the one that clears the mailbox faster."
+    ],
+    "correctIndex": 0,
+    "explanation": "A level name is not a universal control. The supplier's Internal describes the supplier's handling, including a personal-mail path. The buyer's Internal happens to use the same word and the same loose path. The files describe unreleased safety failures, so the harm may not tolerate that path at all. Management's job is to map the incoming information onto the buyer's scheme by harm, and then apply that handling. The creator does not get to write the recipient's rule by using a familiar word. Dropping the label to Public on the way in misstates the files. Letting each person pick the faster of two Internal rules is how the loose path wins.",
+    "choiceRationales": [
+      "Decide the buyer's label from the harm of the safety failures. The shared word is not a finding that personal mail is acceptable.",
+      "The supplier can classify for its own scheme. It does not set the handling rule inside the buyer's company.",
+      "An outside label is a signal to translate, not a reason to call the files public. Dropping it on receipt understates the harm.",
+      "Two mail rules and a race to the faster one is the defect. Mapping exists so people do not improvise a path."
+    ]
+  },
+  {
+    "id": "d2-043",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "stem": "This quarter a director approved about forty transfers of Restricted files by chat message. None of the approvals names an expiry, none is written in the exception log, and staff now quote the chats when they skip the approved transfer service. The director says the scheme is flexible, which is what the chats show. What should management do?",
+    "choices": [
+      "Treat the chats as a new handling level called Flexible, with no log, because that is how the quarter actually worked.",
+      "Keep approving by chat, and copy the security team on the messages so the log is optional.",
+      "Ban every exception forever. A Restricted file may never move, even when the owner records a time-bounded reason.",
+      "Put exceptions back under the scheme: a named owner, a written reason, and an end date, with the transfer service as the default. An unrecorded pile of chats has become the real rule."
+    ],
+    "correctIndex": 3,
+    "explanation": "A scheme that allows exceptions still has to own them. An exception without an owner, a reason, and an end date does not expire, and people will cite it the next time the approved path feels slow. Forty of those chats means the written transfer rule is no longer what the company does. Management's job is to make the recorded rule the default again. Calling the pile a level named Flexible just renames the failure. Copying security on the chat does not create an end date. Forbidding every exception, including one the owner would record and time-bound, throws away a control the scheme can contain. The fix is to contain them, not to pretend the chats are a policy.",
+    "choiceRationales": [
+      "Naming the pile Flexible does not give it an owner or an end. It makes the skip official.",
+      "A copied chat is still an unrecorded exception with no expiry. The audience on the message is not the control.",
+      "The scheme can allow a rare, written, time-bounded exception. The failure is the untracked pile, not the existence of a path for a real one.",
+      "Restore the written rule as the default. Any exception needs an owner, a reason, and a date when it stops."
+    ]
+  },
+  {
+    "id": "d2-044",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "stem": "Finance has finished the asset register. Every laptop has a serial number, a purchase date, and a cost center. The finance lead tells security that asset security is complete and the classification project can stop. None of the rows says what information the laptops hold or who decides the label. What is still missing?",
+    "choices": [
+      "Nothing. A complete hardware register is the classification program, because the laptop is the only asset this domain means.",
+      "An owner and a harm decision for the information on those machines. The serial list tracks equipment. It does not decide how the files must be handled.",
+      "A second register of the same serials, kept by security, so the list exists twice.",
+      "Permission for each employee to pick a label, since the hardware owner is whoever is holding the laptop that day."
+    ],
+    "correctIndex": 1,
+    "explanation": "In this work, the asset that has to be classified is the information, and the media matters because it holds that information. A purchase record proves the company owns a laptop. It does not say whether the laptop holds a cafeteria menu or a payroll extract, and it does not name the person who answers for the harm. Stopping at the serial list leaves the files with no classification and no one accountable for the handling. Duplicating the serial list adds no decision. Treating today's holder as the owner repeats the mistake of confusing possession of the hardware with accountability for the information.",
+    "choiceRationales": [
+      "The register answers where the hardware is and what it cost. Classification answers how much harm the information would cause.",
+      "Finish the information decision: who owns it, what label matches the harm, and which handling follows. The serial row does not do that.",
+      "Two copies of the same hardware fields still say nothing about the files or the owner.",
+      "Holding the laptop does not assign the owner role, and a personal choice of label is not the company's scheme."
+    ]
+  },
+  {
+    "id": "d2-045",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "stem": "The Restricted handling rule is usable: approved transfer only, no personal mail. Three people mailed Restricted customer lists to personal accounts anyway. Management's response is a new all-hands slide that repeats the rule. The written consequence, removing access and recording the event, is not used. The director says another reminder is the serious response. What should happen instead?",
+    "choices": [
+      "Add a second slide and keep access in place. A scheme is working if the sentence is visible, even when the transfers continue.",
+      "Drop the Restricted rule so the mail matches what people already do. Behavior is the real policy.",
+      "Publish the customer lists on the intranet so the personal mail is no longer a special case.",
+      "Apply the consequence the scheme already names, and record it. A reminder does not restore a rule people have learned is optional."
+    ],
+    "correctIndex": 3,
+    "explanation": "Management owns the levels, the handling, and the consequences of ignoring them. The rule here is clear and can be followed, so this is not a scheme people must break in order to work. The personal mail happened, and the stated consequence was not applied. Another slide teaches that the slide is the whole response. The program recovers when the consequence is real. Lowering the label to match the violation makes the violation the scheme. Publishing the lists widens the breach to avoid classifying the mail. The missing act is enforcement of a rule the company already wrote.",
+    "choiceRationales": [
+      "Visibility of the sentence is not enforcement. Access that stays in place after the mail tells the next person the rule is optional.",
+      "Rewriting Restricted to allow personal mail adopts the failure as the standard. The harm of the customer lists did not change.",
+      "A wider publication is not a remedy for a bad transfer. It abandons the label instead of applying it.",
+      "Remove the access the scheme said to remove, and record the event. Consequences are part of the program, not a poster beside it."
+    ]
+  },
+  {
+    "id": "d2-046",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "stem": "A product project ends on Friday when the charter expires. The project manager says classification expires with the charter, and wants the leftover customer extracts moved from the Restricted share onto an open team drive so people can reuse the research. No owner has reviewed the extracts, and nothing has been destroyed under a method the company can account for. What is the right call?",
+    "choices": [
+      "Move the extracts. A charter date is a declassification date for every file the project touched.",
+      "Move them if the file names no longer contain the project code. The name is the label, and a renamed file has left the scheme.",
+      "Leave them under Restricted handling. Closing the project does not retire the scheme. The extracts stay as they are until the owner reclassifies them or a destruction method accounts for them.",
+      "Email the extracts to the team before Friday so the copy happens while the charter still exists."
+    ],
+    "correctIndex": 2,
+    "explanation": "End of life is the last handling step, not the moment a project name comes off a slide. The extracts are still the customer information, still capable of the same harm, and still subject to the label an owner gave them. The charter clock does not edit that decision. An open team drive is a new, wider handling that nobody authorized. Renaming a file does not reclassify it. Mailing it before the deadline only moves the same failure inside the week. Management's scheme still applies on Saturday: an owner decides any new label, or the information is destroyed in a way the company can stand behind.",
+    "choiceRationales": [
+      "The charter ending changes a project's status. It does not decide that the customer extracts are safe on an open drive.",
+      "A file name is not a classification. Removing a project code leaves the information exactly as sensitive as it was.",
+      "Keep the current handling until an owner changes the label or the extracts are destroyed accountably. Project closure is not that decision.",
+      "Sending the extracts early still discloses them under a story about a deadline. The charter does not authorize the disclosure."
+    ]
+  },
+  {
+    "id": "d2-047",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "stem": "Restricted printouts have a written handling card: a cover sheet, a locked cabinet, and cross-cut shredding the same day. During a busy night the supervisor takes the card down and tells the floor to use good judgment, because the card feels slow. Printouts of claim files then sit on a shared bench. The supervisor says judgment is more mature than a card. What should the security manager require?",
+    "choices": [
+      "Leave the card down. Professional judgment is a second classification level, and it outranks a written handling rule.",
+      "Put the card back and follow it. The published handling is the rule for that label. Judgment is not a private level management has approved.",
+      "Rewrite Restricted overnight so the bench is compliant. The rule should describe whatever the shift already did.",
+      "Keep the bench, and add a camera. Recording a broken handling step satisfies the handling rule."
+    ],
+    "correctIndex": 1,
+    "explanation": "Management's job is a rule the person on the night shift can follow, and then the expectation that they follow it. The card is that rule: cover sheet, cabinet, shredder. Taking it down replaces a known handling with personal taste, and the bench is the result. Judgment can help someone apply a rule to a messy fact. It is not a license to retire the rule during a rush. Changing the level to match the bench lets the rush rewrite the harm. A camera records the exposure. It does not apply the cover sheet, the cabinet, or the shredder.",
+    "choiceRationales": [
+      "The scheme has one handling for Restricted printouts. A supervisor's taste is not a new level above the written rule.",
+      "Restore the card and the practice it names. The night shift needs a rule it can follow, and this one was already written.",
+      "The claim files did not become less sensitive because the bench was closer. Rewrite the rule only if the harm decision changed.",
+      "A recording of the bench does not store, cover, or destroy the printouts. It documents the gap and leaves it open."
+    ]
+  },
+  {
+    "id": "d2-048",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "stem": "The data owner approved six people on the project team for a Restricted claims share. An analyst asks the custodian to add the other forty people in the department so nobody is blocked during a vacation. The custodian can change the access list. The analyst says a custodian who can edit the list is allowed to decide the audience. Who decides?",
+    "choices": [
+      "The analyst. A user who will be out can widen access so the work does not wait.",
+      "The custodian, because the ability to edit the list includes the authority to choose who belongs on it.",
+      "The owner. The custodian applies the audience the owner already approved. Adding the department is a new authorization, and the analyst's request is not that authorization.",
+      "Whoever opens the first ticket. Queue position is the approval."
+    ],
+    "correctIndex": 2,
+    "explanation": "The owner decides who may have the data at the business level. The custodian keeps the permissions in line with that decision, including saying no to a wider list. Being able to click the control is the custodian's tool, not a transfer of the owner's authority. The analyst is a user with a convenience problem. The six approved people remain the audience until the owner adds to it. A ticket's place in a queue does not classify or authorize anything.",
+    "choiceRationales": [
+      "Being blocked is a reason to ask the owner. It does not let the user replace the approved list with the whole department.",
+      "The custodian's job is to apply the owner's authorization. Edit rights on the share are how that job is done, not a new right to choose the audience.",
+      "Keep the six. If the department should have access, the owner has to say so. The custodian does not grow the list to be helpful.",
+      "A ticket records a request. The order of tickets does not decide who may see Restricted claims."
+    ]
+  },
+  {
+    "id": "d2-049",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "stem": "The platform owner for the billing system wants a copy of production customer rows in a sales demo tenant so demonstrations look real. The rows include names, account numbers, and balances. She says that operating the platform includes making whatever copies the platform team finds useful, and that sales is an internal team. The data owner has not agreed. What is the right split?",
+    "choices": [
+      "Refuse the copy until the data owner approves it. Platform ownership is the duty to run the system so it meets the label. A demo tenant is a new copy for a new purpose, and internal sales is still a disclosure.",
+      "Allow it. Anyone who administers production may reuse production rows for any internal demo.",
+      "Allow it if the demo tenant is on the same vendor bill. A shared invoice transfers the owner's rights.",
+      "Allow it after the file is renamed demo.xlsx. A new name is a new classification the platform owner may set."
+    ],
+    "correctIndex": 0,
+    "explanation": "The person who runs the servers has to meet the handling the label requires: access, backups, disposal. That duty does not include inventing a sales use for customer balances. The demo would copy sensitive rows into a tenant built to be shown. Same company is not the same purpose, and it is not the same audience. Only the data owner can accept that. A shared invoice does not move ownership. A filename does not reclassify the rows.",
+    "choiceRationales": [
+      "The platform owner protects the copies the data owner allowed. This demo is a new purpose, so the data owner has to decide before any copy is made.",
+      "Administration is custody. It is not a standing right to reuse customer rows wherever an internal demo would look better.",
+      "Paying the same vendor does not decide purpose or classification. The invoice is not the owner.",
+      "Renaming a file does not change the harm of account balances, and the platform owner does not get to set that label."
+    ]
+  },
+  {
+    "id": "d2-050",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "stem": "The customer-master steward maintains the field definitions and the quality rules for the account table. A partner has asked for a bulk extract of that table. The steward is ready to approve the extract and says stewardship is ownership, so disclosure is part of the role. The data owner, the VP of customer operations, has not been asked. What should security tell the steward?",
+    "choices": [
+      "Send the extract. Quality ownership includes the right to decide who outside the company receives the rows.",
+      "Send a sample of the most sensitive rows only. A smaller breach is an approved disclosure.",
+      "The steward becomes the data owner automatically on the day a partner asks. The request itself transfers the role.",
+      "The steward can say whether the extract is fit for the stated use. The data owner is the one who may approve the disclosure. Stewardship of definitions is not that approval."
+    ],
+    "correctIndex": 3,
+    "explanation": "A steward is accountable for meaning and quality: what a field means, whether it is fit to use, how defects get fixed. Those duties matter to a disclosure, because a bad extract is a bad disclosure. They are not the same duty as deciding that a partner may have the customer master. That authorization is the data owner's. The VP has not given it. Sending the most sensitive sample is still a disclosure, and a worse one. A partner's request does not rewrite the owner field.",
+    "choiceRationales": [
+      "Defining the fields does not authorize a bulk export to a partner. The steward is advising on the data, not granting it.",
+      "Choosing the riskiest rows makes the disclosure worse. A sample is not a substitute for the owner's decision.",
+      "An outside request does not appoint a new owner. The VP remains the person who has to say yes or no.",
+      "Let the steward judge fitness for the use. Get the disclosure decision from the data owner before anything is sent."
+    ]
+  },
+  {
+    "id": "d2-051",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "stem": "The handling standard for the Confidential contract store includes access logs that name the user, the file, and the time. The custodian turns those logs off to cut a licensing bill and does not tell the data owner. He says custodians run day-to-day protection, so a cost cut inside the store is his to make. What is the role error?",
+    "choices": [
+      "There is no error. A custodian may drop any control that has a price, because custody includes rewriting the handling standard.",
+      "The custodian applied a weaker control than the label requires and did not take it to the owner. Day-to-day custody is not permission to lower the standard. The logs stay unless the owner accepts the exception on the record.",
+      "The error belongs to the auditor who would have read the logs. If nobody has asked for a log this week, the control is optional.",
+      "The error is that the owner was told too little about font choices in the log viewer. Logging is a preference, not a handling rule."
+    ],
+    "correctIndex": 1,
+    "explanation": "The owner sets the classification, and the handling standard says what that classification demands. The custodian carries it out. Turning off named access logs saves money and removes a control the standard required. That is an exception, and exceptions are the owner's to accept or refuse. Silence is not acceptance. Custody includes saying no to requests that break the standard. It does not include quietly lowering the standard. Whether an auditor has asked this week is irrelevant to a rule that is already in force. Font choices are not the control at issue.",
+    "choiceRationales": [
+      "Price does not move the handling standard. The custodian implements the standard. He does not rewrite it to fit a license invoice.",
+      "Restore the logs or get a recorded owner acceptance. A private cut is not custody. It is an unapproved exception.",
+      "A control the standard requires does not become optional in a quiet week. The duty is independent of who has read the log lately.",
+      "The missing notice is about a required control, not about cosmetics. Logging was part of the handling, and it was removed."
+    ]
+  },
+  {
+    "id": "d2-052",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "stem": "An intern built the compensation workbook the company now uses for salary decisions. The named data owner is the VP of compensation, who wants the file marked Restricted. The intern refuses and says the creator owns the file for its whole life, so the intern's choice of Internal is final even after the internship ends. What should security record?",
+    "choices": [
+      "The VP is the owner and sets the label. Creating the workbook does not assign the owner role. The intern is a user of a file the business is accountable for.",
+      "The intern remains owner for as long as the file exists, and a VP cannot classify a file someone else created.",
+      "The file has no owner once the internship ends. Creator-owned files become Public on the intern's last day.",
+      "Whoever last saved the workbook is the owner. The save button transfers classification authority."
+    ],
+    "correctIndex": 0,
+    "explanation": "Ownership here is accountability for the harm: who decides the label, who may authorize use, who accepts an exception. The VP was named because salary decisions sit in that role. The intern's authorship explains who typed the first formulas. It does not move accountability to someone who may already have left. Internal is the intern's preference, not the decision. The file also does not become ownerless or public at the end of an internship. The last person to hit save is a user who edited a copy, not a new owner.",
+    "choiceRationales": [
+      "Record the VP as the owner and Restricted as the label if that is the VP's decision. The creator does not hold a veto over the business role.",
+      "Creation is not the owner role. A VP accountable for compensation harm is allowed to classify the workbook that carries it.",
+      "The end of an internship does not declassify salary data or erase the owner. The business role remains.",
+      "A save records an edit. It does not appoint an owner or change the harm of the salaries."
+    ]
+  },
+  {
+    "id": "d2-053",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "stem": "A new column of precise location history has been added to a database that both the retail VP and the insurance VP use. Each VP says the other owns the column, so neither will classify it. The custodian asks security whether to mark it Internal just to clear the empty field. No delegation is in writing. What should happen?",
+    "choices": [
+      "Let the custodian pick Internal. An empty owner field authorizes the custodian to choose any label that closes the ticket.",
+      "Split the column down the middle and give each VP half the rows, so nobody has to classify the whole thing.",
+      "Name one accountable owner, or a single written path for a joint decision, before the column is treated as classified. Until then it is unowned, and the custodian does not invent the label to fill the silence.",
+      "Mark it Public until an incident. Unclassified location history is Public by default."
+    ],
+    "correctIndex": 2,
+    "explanation": "An asset with two unwilling executives is an asset with no owner. The location history has harm either way: it describes where people were. Someone accountable has to accept that harm and set the label. Pointing at the other VP is not a joint decision path. The custodian's job is to apply a decision, not to mint one so a form looks finished. Internal, chosen to close a ticket, is a convenient label. Public, chosen because the field was empty, is worse. The management act is to name the owner or the path, and then classify.",
+    "choiceRationales": [
+      "The custodian closes the handling gap after a label exists. Filling the owner field with a guess is not custody.",
+      "Dividing the rows does not decide the harm of the column, and it leaves both halves still pointing at the other VP.",
+      "Get a named owner or a real joint path. Do not store a placeholder label and call the location history handled.",
+      "An empty decision is not Public. Location history stays sensitive while the owners delay."
+    ]
+  },
+  {
+    "id": "d2-054",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "stem": "A processor that prints customer letters engages a subcontractor to run optical character recognition and says the contract's phrase about vendors needed to operate already allows any helper. The business has never heard of the subcontractor. The processor says choosing helpers is an operational detail a processor may decide, and that the purpose of the letters has not changed. Who may add that handler?",
+    "choices": [
+      "The processor. Any party that does not change the sentence of the purpose can be added without the business.",
+      "The subcontractor. Once it holds the scans, it becomes the data owner and may approve itself.",
+      "The mailroom supervisor at the business, because paper passed through that room last year.",
+      "The data owner, through the contract. Adding a party that handles the letters is not a detail the processor gets to decide alone. The purpose staying the same does not appoint a new handler."
+    ],
+    "correctIndex": 3,
+    "explanation": "A processor handles data for the purpose the business already set, with the parties the business agreed to. A new recognition shop receives the customer letters. That is a new disclosure to a new custodian, even if the text of the purpose is unchanged. A vague vendors clause is not a standing assignment of the owner's right to appoint handlers. The subcontractor does not become the owner by receiving the scans. A mailroom that saw paper once is not the owner either. The business that decides purpose has to authorize the new party, and the contract has to say so.",
+    "choiceRationales": [
+      "Keeping the same purpose does not include a private right to choose new parties. The processor operates inside the agreed handlers.",
+      "Possession by the subcontractor does not transfer ownership. The subcontractor cannot approve its own receipt.",
+      "A room that once handled paper is not the role that authorizes a new processor. Last year's path is not this decision.",
+      "The data owner has to agree before the letters go to the new shop. Put that handler in the contract instead of treating it as an internal detail."
+    ]
+  },
+  {
+    "id": "d2-055",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "stem": "A Restricted pricing discussion is held out loud in a glass conference room on a day the lobby is full of visitors. Nobody copies a file. The speaker says classification applies only to documents, so spoken figures are outside the scheme, and the glass does not matter. What is the handling defect?",
+    "choices": [
+      "There is no defect. If no file was created, no information was handled.",
+      "The figures are still Restricted. Handling includes who can overhear them. The room exposes the discussion to visitors, and the absence of a document does not take the information out of the scheme.",
+      "The defect is the lack of a second, higher label created just for speech. Spoken words need a different scheme from files.",
+      "The defect is that the visitors were not given printed copies. Equal distribution would have made the room acceptable."
+    ],
+    "correctIndex": 1,
+    "explanation": "Classification follows the information. A price the company is not ready to release is the same price on a page, on a screen, or in a sentence. The handling rule for Restricted includes limiting who can perceive it. A glass room on visitor day fails that rule even though nobody created a new file. Speech does not need its own parallel scheme. It needs the same harm decision and a place that honors it. Handing the visitors a printout would spread the information further. The fix is a room the rule allows, not a larger audience.",
+    "choiceRationales": [
+      "The information was handled when it was spoken where visitors could hear it. A file is not the only form the scheme covers.",
+      "Move the discussion. Restricted handling applies to the figures in the room, and the glass defeats it.",
+      "A second scheme for speech would give one fact two rule sets. The existing label already tells the speaker how to handle the figures.",
+      "Sharing printouts with the lobby widens the disclosure. The rule is a smaller audience, not an even one."
+    ]
+  },
+  {
+    "id": "d2-056",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "stem": "A Confidential claims report is labeled on the file server. An adjuster prints it with no banner and leaves it in the shared printer tray. The admin says the server label covers every copy, including paper, so the tray needs no further handling. What is missing?",
+    "choices": [
+      "A lower label on the paper. Printed copies are automatically one level below the file, so the tray is fine once someone thinks of them as Internal.",
+      "Encryption of the printer's power cord. If the printer is plugged in, the pages are under the server's control.",
+      "Permission for the whole floor to read the tray. A shared printer implies a shared audience for whatever it holds.",
+      "A label and the print handling on the paper itself. The page is a new copy. The server mark does not appear on it, and the tray is not the cabinet the handling rule requires."
+    ],
+    "correctIndex": 3,
+    "explanation": "Labeling is how the classification shows up on the asset someone is actually holding. The page in the tray has no banner, no cover sheet, and no custody. People walking by cannot apply a rule they cannot see, and the tray is the wrong storage even if they could. The server label remains true for the file. It does not migrate onto paper. Printing does not downgrade the report. Encrypting a power cord is not a control on a page. Widening the audience to match the room would misread a shared device as a shared right to the claims.",
+    "choiceRationales": [
+      "Paper does not get a discount. The claims are as sensitive on the page as they were in the file, and the tray is still the wrong place.",
+      "The power cord is not the copy. The page is readable by anyone at the printer, which no property of the plug changes.",
+      "A shared device is a reason to be careful, not a reason to treat the floor as authorized readers of a Confidential report.",
+      "Banner the page, control it, and store or destroy it the way the Confidential print rule says. The server label does not do that work."
+    ]
+  },
+  {
+    "id": "d2-057",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "stem": "A price change is not announced. The only copy of the new prices is a draft workbook marked Public. The author says drafts are not official records, so they cannot be sensitive, and Public is the honest label until the announcement. What should the owner require?",
+    "choices": [
+      "A label that matches the harm of unreleased prices. A draft can be more sensitive than the eventual public statement. Unfinished is not the same word as Public.",
+      "No label until the announcement. Drafts sit outside classification until a communications team calls them final.",
+      "The Restricted label on the day of announcement, and Public before that. Sensitivity starts when the public can already see the prices.",
+      "The author's personal preference, because a draft belongs to the person still typing."
+    ],
+    "correctIndex": 0,
+    "explanation": "The harm is in the unreleased prices, and this workbook is where those prices live. Calling it a draft describes its editing status, not its classification. The public statement later may be fine to mark Public, because the company will have chosen to release it. The draft before that release is the sensitive asset. Waiting for an announcement to classify it leaves the only copy unlabeled while it matters most. Classifying it as Restricted only after the public already has the prices inverts the harm. The typist does not own the label.",
+    "choiceRationales": [
+      "Mark the draft for the harm of a price that has not been released. Official is not a classification level.",
+      "The gap before announcement is when the draft needs a label. Leaving it outside the scheme hides the only copy.",
+      "Once the prices are public, that released text can be relabeled. The danger is the earlier window, not the morning of the announcement.",
+      "Typing the draft does not assign ownership or make Public a personal choice. The owner sets the label from the harm."
+    ]
+  },
+  {
+    "id": "d2-058",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "stem": "A Restricted clinic extract contains names, account numbers, visit dates, and clinic locations. A script deletes the account-number column and writes the output with the label Public. Nobody on the owner side reads the output. The engineer says redaction is classification, and removing one column always yields Public. What should happen before anyone uses that file?",
+    "choices": [
+      "Ship it as Public. Any automated removal of a column is a declassification the owner cannot revisit.",
+      "Ship it as Public if the script's log says it succeeded. A success code is the owner's review.",
+      "Hold it. The owner has to classify what remains. Names, dates, and clinics can still identify people, and a script does not make that harm decision.",
+      "Add the account numbers back so the file can stay Restricted without a review. Restoring the column is the review."
+    ],
+    "correctIndex": 2,
+    "explanation": "Redaction can support a lower label. It is not itself the decision. The owner has to look at the residual harm. This output still has names, visit dates, and locations, which may be enough to identify a person and may still be Restricted. A success code means the column was removed. It does not mean the remaining file is public. Automatic promotion to Public is how a careful edit becomes an under-classification. Putting the account numbers back avoids the question instead of answering it. The required act is a human classification of the file the script actually wrote.",
+    "choiceRationales": [
+      "Automation removed a column. It did not decide how much harm the remaining columns still cause, and the owner is allowed to reject the output label.",
+      "The log shows the script finished. It is not a substitute for reading the names, dates, and clinics that are still there.",
+      "Stop the release until the owner classifies the output. If what remains is still sensitive, Public is the wrong label.",
+      "Restoring a column does not review anything. The decision is about the file that will be used, not about undoing the edit."
+    ]
+  },
+  {
+    "id": "d2-059",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "stem": "A clinician emails a lab. The attachment is a Restricted file with a proper banner. The subject line includes the diagnosis, the patient's full name, and the date of birth. The sender says the attachment label is the classification, and the subject is only routing text, so the subject can say anything. What is the defect?",
+    "choices": [
+      "The attachment should have been marked Public so it would match a subject line that anyone on the mail path can read.",
+      "The subject line is the same information in another place. It carries the diagnosis and the identity with no Restricted handling. A banner inside the attachment does not cover the header.",
+      "There is no defect if the attachment is encrypted. Encryption of the file rewrites the subject to a harmless string.",
+      "The defect is the use of email at all. Restricted information may only be spoken, never written in a header or a file."
+    ],
+    "correctIndex": 1,
+    "explanation": "Handling follows every place the information appears. The subject is visible to mail systems, notifications, and often to people who never open the attachment. It already states the diagnosis and a direct identifier. That is a Restricted disclosure in the header, regardless of the banner on the file. Lowering the attachment to match the subject would mislabel the lab result. Encrypting the file does not rewrite the subject. And the scheme does not require speech instead of writing. It requires the header to be handled too: a subject that does not contain the result, and a path the label allows.",
+    "choiceRationales": [
+      "Downgrading the lab file would make both copies wrong. The fix is to take the identity and the diagnosis out of the subject, not to relabel the result.",
+      "Rewrite the subject so it does not carry the result or the identity, and send the file by the Restricted path. The banner does not sanitize the header.",
+      "File encryption is a control on the attachment. The subject is a separate copy of the facts, and it stays readable.",
+      "Writing is allowed when the handling is right. The defect is the unprotected subject, not the existence of a document."
+    ]
+  },
+  {
+    "id": "d2-060",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "stem": "Confidential engineering drawings are watermarked with the right label and then saved in a folder that syncs to a personal cloud drive. That sync is permitted for Internal files. The folder owner says the watermark satisfies Confidential handling, because the classification is visible on every page, including on the personal drive. What is the defect?",
+    "choices": [
+      "The mark shows the level. It does not perform the storage rule. Confidential handling forbids that personal-cloud sync, so a correct watermark in the wrong place is still a broken handling.",
+      "There is no defect. A visible watermark replaces storage, transmission, and disposal rules.",
+      "The drawings should be relabeled Internal so the sync becomes allowed. The tool the folder uses is the classification method.",
+      "The personal drive should be called a backup, and backups are exempt from the label that appears on them."
+    ],
+    "correctIndex": 0,
+    "explanation": "Labeling and handling are different duties. The watermark tells a person which rule applies. The rule for this label says where the file may sit, and a personal cloud sync is not that place. Visibility on the wrong system makes the failure easier to see. It does not authorize the system. Relabeling the drawings to fit the sync chooses the label from the tool, which is backwards. Calling the drive a backup does not exempt it. A backup would carry the same label and the same storage rule, not a free pass.",
+    "choiceRationales": [
+      "Move the drawings to storage the Confidential rule allows. Keep the watermark, and stop treating it as a substitute for the rule.",
+      "The watermark is how you know which rule applies. It is not the storage control, the mail control, or the disposal control.",
+      "Changing the label to legalize the sync misstates the drawings. The harm did not fall because a folder was convenient.",
+      "A backup is not exempt. If this were a real backup it would still be Confidential and would still need an allowed location."
+    ]
+  },
+  {
+    "id": "d2-061",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "stem": "The Restricted template puts the label in a footer that any editor can change. There is no record of the change. Several working files now say Public in the footer while the register still says Restricted. Users say the footer is just text, so editing it is ordinary word processing. What should the owner require?",
+    "choices": [
+      "Trust the footer. The last person to edit the text is the classifier, and the register should be updated to Public to match.",
+      "Trust neither, and mark every company file Restricted so footers can say whatever they like.",
+      "Remove labels from templates. If the footer can be edited, the company should stop marking files at all.",
+      "Treat a user-editable footer as an untrusted mark. Changing the visible label has to be controlled, and the mark a handler sees has to match the owner's decision in the register."
+    ],
+    "correctIndex": 3,
+    "explanation": "A label is useful only if the person holding the file can believe it. A footer anyone can rewrite, with no record, will drift from the decision, and it already has. Handlers are looking at Public on files the owner still calls Restricted. That is how the wrong mail rule gets applied. The editor is not the classifier. Raising every file to Restricted to avoid fixing the footer recreates the failure of a label nobody can live with. Removing labels entirely leaves the register invisible at the point of use. The owner needs a mark that people cannot casually change and a practice that keeps it aligned with the register.",
+    "choiceRationales": [
+      "The last editor did not become the owner by typing in the footer. Updating the register to Public would adopt an unauthorized downgrade.",
+      "Labeling everything Restricted so the footer can lie still leaves handlers with a mark they cannot trust, and it trains people to ignore the word.",
+      "The editable footer is a bad mechanism. The response is a mark that holds still, not a company with no marks at all.",
+      "Control changes to the visible label and reconcile it to the register. A handler should be able to believe the footer."
+    ]
+  },
+  {
+    "id": "d2-062",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "stem": "Payroll files are encrypted on the file server. A manager prints the bonus run and leaves the pages on the copier overnight. She tells security the office is covered because the pages came from an encrypted server, so the paper is still data at rest under that control. What should the review say?",
+    "choices": [
+      "The server encryption follows the bytes onto paper. A page printed from an encrypted file cannot be read by anyone who finds it.",
+      "The pages are in transit for as long as they sit on the copier, because printing is a network. Transit controls on the server therefore apply.",
+      "The server control stopped at the server. The pages are a separate copy in the open. They need physical handling: pickup, storage, and destruction. Disk encryption does not wrap a page.",
+      "The pages have no state. Paper is outside rest, transit, and use, so no control is required once the print succeeds."
+    ],
+    "correctIndex": 2,
+    "explanation": "Encryption of the server protects those files at rest on that server. Printing creates a new copy that the key does not cover. Anyone at the copier can read the bonus figures. That copy has to be handled as paper: who may pick it up, where it is locked, when it is shredded. Calling the page in transit because a printer was involved misnames a stack that is sitting still. Calling paper stateless is how the stack gets left overnight. Name the copy in front of you. This one is not the encrypted file.",
+    "choiceRationales": [
+      "The key wraps the server copy. It does not wrap ink. The page is readable without any secret.",
+      "A page that sits on the copier overnight is not moving across a path. The transit label is being used to borrow controls that do not apply to the stack.",
+      "Pick up the pages, store them under the payroll handling rule, and destroy them when the purpose ends. Do not cite the server encryption as the control for the copier.",
+      "Paper is still the information. Leaving it out of the three states is a way to leave it out of the program."
+    ]
+  },
+  {
+    "id": "d2-063",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "stem": "During a design review an engineer screen-shares a Restricted schematic. The conferencing tool records the meeting, including the screen, into the vendor's cloud. The laptop disk is encrypted. The engineer says the recording is still data in use on the laptop, so the disk encryption covers the vendor's copy. What is the better reading?",
+    "choices": [
+      "The screen share was use on the laptop. The recording is a new copy at rest in the vendor cloud. Laptop disk encryption does not wrap that file. The recording needs its own decision: whether it may exist, who can play it, and how long it is kept.",
+      "The recording is covered because the laptop was encrypted at the moment the share started. A control in force at the start follows every later copy.",
+      "The recording is in transit for its whole life, because a conference is a network. Transit has no rest copy.",
+      "The schematic became Public when it was displayed. A screen share is a publication, so the recording needs no label."
+    ],
+    "correctIndex": 0,
+    "explanation": "Data in use here is the schematic on the screen during the call. The moment the service writes a recording, there is another copy, stored by a vendor. The laptop's disk encryption never applied to that store. Whether the company may make that copy, who can view it, and when it is deleted are handling decisions for a Restricted asset at rest. A control present at the start does not chase later copies. A conference being networked does not mean the stored file is still in transit. Displaying the schematic to a review team is not a decision to publish it.",
+    "choiceRationales": [
+      "Decide the fate of the recording as its own rest copy. Do not describe the vendor's file as if it were still in the laptop's memory.",
+      "Encryption of the laptop disk stopped at that disk. Later copies do not inherit it by happening afterward.",
+      "The file in the vendor cloud is stored. Calling it transit forever would skip the rest control it actually needs.",
+      "A limited design review is not a public release. The schematic and the recording remain Restricted unless the owner declassifies them."
+    ]
+  },
+  {
+    "id": "d2-064",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "stem": "Cashiers see a token, not a card number. The token vault that maps tokens back to card numbers sits on a file share the whole IT department can open. A lead says tokenization means the card numbers are gone, so the vault is an ordinary Internal file and needs no further rest control. What did tokenization actually do?",
+    "choices": [
+      "It destroyed the card numbers. A token system has no rest copy of the original value by definition.",
+      "It moved the card numbers into transit, where they remain. A vault is a path, not a store.",
+      "It lowered the card numbers to Public. A token anywhere in the building declassifies the original value.",
+      "It relocated the sensitive value into the vault. The cashier's screen is a different state. The vault is data at rest and needs a control matched to the card numbers, not a share the whole department can read."
+    ],
+    "correctIndex": 3,
+    "explanation": "Tokenization lets the cashier work without the card number. The number still exists, in the vault, and anyone who can open that map can turn tokens back into card numbers. That file is the sensitive asset at rest. Calling it Internal because the cashier's screen looks harmless confuses two states. The vault is not a path the bytes are moving through. It is a store. And the existence of a token does not declassify the value the token stands for. The rest control belongs on the vault: a small audience, encryption appropriate to the value, and handling that matches the card data.",
+    "choiceRationales": [
+      "The map would be pointless if the card numbers were gone. They were moved, not destroyed.",
+      "A vault that people open and read is stored data. Naming it transit does not put a control on the file share.",
+      "The token is a substitute in one system. It is not a decision that the card numbers are public.",
+      "Protect the vault as card data at rest, and keep the department off the share. The token on the screen is not the value."
+    ]
+  },
+  {
+    "id": "d2-065",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "stem": "An engineer bakes a production API key into a container image so the service can start without a vault lookup. Months later the live cluster secret is rotated. The old image remains in the registry and can still be pulled. She says the rotation covered the key, because the running cluster now uses the new secret. What should the review say?",
+    "choices": [
+      "The rotation rewrote every image that ever contained the key. A live secret and a stored image are the same copy.",
+      "The image in the registry is a rest copy of the old key. Rotating the cluster secret does not rewrite that image. Treat the registry copy as its own stored secret: remove it, or protect it as the key it still is.",
+      "The image is data in use for as long as it exists, even when no container is running. Use controls on the cluster therefore cover the registry.",
+      "Baking a key into an image converts it to Public metadata. Registry contents are not sensitive."
+    ],
+    "correctIndex": 1,
+    "explanation": "The running cluster and the image are different copies. Rotation replaced the secret the live service uses. The image still contains the old key, at rest, in a registry other people can pull. That is the state the review has to name. The image is not in use while it is only stored. Build metadata is not a declassification. The practical decision is to stop distributing that image and to deal with the key it still holds, not to point at the cluster and call the registry done.",
+    "choiceRationales": [
+      "The cluster secret and the image are two copies. Changing one leaves the other intact.",
+      "Name the registry image as data at rest, and handle the key that is still inside it. The live rotation did not reach it.",
+      "Nothing is handling the image while it sits in the registry. Calling it use borrows controls from the cluster that do not apply.",
+      "A key written into a layer is still a key. The registry does not become public because the value was convenient to build."
+    ]
+  },
+  {
+    "id": "d2-066",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "stem": "Nightly backups of the claims database are encrypted on the disk array at the clinic and encrypted again on the array at the recovery site. The replication job between the two sites sends the backup stream in the clear across the wide-area link. The operator says both copies are encrypted at rest, so the stream is covered. What should the review say?",
+    "choices": [
+      "The operator is right. Transit between two encrypted rest copies inherits encryption from the endpoints.",
+      "The stream is data in use, because a job is running. Endpoint encryption therefore wraps the job and the link.",
+      "The stream is data in transit and it is not encrypted. Rest encryption at each array stops at that array. The path needs its own protection, or it is a clear copy of the claims.",
+      "Drop encryption at both arrays. A cleartext stream means the backups should be unclassified so the three states match."
+    ],
+    "correctIndex": 2,
+    "explanation": "Each array's encryption is a rest control for the files on that array. The moment the job transmits the backup, those bytes are in transit on the link, and this job does not encrypt them. A listener on that path gets the claims even though both disks would have been unreadable at rest. Calling the stream in use because a scheduler is running misnames a path. Removing the rest encryption would expose the arrays too. The review should require protection on the replication path and keep the rest controls.",
+    "choiceRationales": [
+      "Endpoint encryption does not reach backward into a path. The stream is a separate state and this one is clear.",
+      "A running job is not the definition of data in use. The exposed object is the stream on the link, which is transit.",
+      "Encrypt the replication path or stop sending the backup in the clear. The array encryption does not cover the link.",
+      "The clear stream is a gap to close. Unclassifying the claims would describe the data falsely and would not protect either array."
+    ]
+  },
+  {
+    "id": "d2-067",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "stem": "Clinic results travel to the company mail gateway over TLS. The gateway then forwards a copy to physicians' personal phones through a legacy notification product that does not encrypt. The admin points at the TLS configuration on the first hop and says the results are protected in transit end to end. What did that TLS cover?",
+    "choices": [
+      "The path from the clinic system to the gateway, and nothing after it. The unencrypted forward is its own transit. The first hop's TLS does not wrap the second hop.",
+      "Every hop that happens later, because transit is a single state for the whole day once any hop uses TLS.",
+      "The phones' storage. A transit control on the first hop encrypts every later rest copy.",
+      "The classification. TLS on any hop lowers the results to Public for the rest of the trip."
+    ],
+    "correctIndex": 0,
+    "explanation": "Data in transit is a property of a path, not of the document's whole day. The TLS hop protects bytes while they are on that hop. When the gateway creates a new send over a legacy product with no encryption, that send is a new transit, in the clear, to a personal phone. Citing the first configuration as end-to-end protection skips the hop that is actually bare. It also does not encrypt the phone. And it does not change the label. The fix is on the second path, or the second path has to stop.",
+    "choiceRationales": [
+      "Protect the forward or stop using it. Report the first TLS setting as coverage for the first path only.",
+      "Later hops do not inherit encryption from an earlier one. Each path is protected or it is not.",
+      "Transit protection ends when the path ends. The phone's stored copy is rest, and this TLS never reached it.",
+      "A channel control is not a classification decision. The results are not public because one hop was encrypted."
+    ]
+  },
+  {
+    "id": "d2-068",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "stem": "A content delivery network caches authenticated pages, including account balances, at the edge. The origin disks are encrypted, and the connection from the origin to the edge uses TLS. An engineer says the edge cache is still data in transit, because the vendor is a network company, so origin encryption and the TLS hop cover it. What is the cache?",
+    "choices": [
+      "Still the origin disk. A cache is not a copy, so the origin key wraps every edge.",
+      "Data at rest at the edge until it expires or is purged. Origin encryption and the TLS hop do not wrap that stored object. The vendor's business does not decide the state.",
+      "Data in use by every customer at once. A cache is memory on the user's laptop, wherever the edge happens to be.",
+      "Unclassified by design. Network caches are Public even when the page shows a balance."
+    ],
+    "correctIndex": 1,
+    "explanation": "The origin encryption protects the origin at rest. The TLS hop protects the path between origin and edge. The cache is a stored object on the edge, with its own lifetime and its own readers. That is data at rest, and it holds balances. Calling it transit because the vendor sells network services names the company instead of the copy. It is not the user's memory, and it is not on the origin disk. A cache of an authenticated page is also not public by virtue of being a cache. The review has to decide whether those balances may be stored at the edge at all, and under what access and expiry.",
+    "choiceRationales": [
+      "The edge holds its own object. The origin key does not follow a cache the origin is not writing.",
+      "Treat the cached page as a rest copy of account data. Give it a control that matches that state, or do not cache it.",
+      "The user's laptop is a different place. This object sits at the edge whether or not a given customer still has it open.",
+      "A balance does not become public because it was copied into a cache. The label follows the information."
+    ]
+  },
+  {
+    "id": "d2-069",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "stem": "The schedule destroys mailbox items at 18 months, and the live mailbox job is doing that. The tape library keeps monthly full backups for seven years, and those tapes include the same mailboxes. Records management says the schedule is satisfied because a user who opens the mailbox sees nothing older than 18 months. What is the gap?",
+    "choices": [
+      "There is no gap. A backup is an IT artifact with no retention, whatever it can restore.",
+      "The tapes are copies of the same information. A seven-year rotation is a retention decision, not a side effect. The mail on tape needs its own purpose that justifies seven years, or it has to age out with the schedule.",
+      "The live job should be stopped. If any backup exists, the mailbox must be kept forever so the two clocks match at the longer one.",
+      "The tapes should be relabeled Public so the schedule no longer applies to them."
+    ],
+    "correctIndex": 1,
+    "explanation": "Retention follows the information, including the copies that can bring it back. An empty live mailbox does not empty a tape that still restores the message. Seven years may be a real purpose, for example a recovery need someone will defend. It is not a purpose the company has stated. Until someone states it, the tape library is a quiet decision to keep mail the schedule said to destroy. Stopping the live job would make the live system worse to match an unjustified tape. Relabeling tapes Public to escape the schedule misstates the mail.",
+    "choiceRationales": [
+      "If the tape can restore the mailbox, it is the mailbox for retention purposes. The backup team does not get a private archive.",
+      "Justify the seven years as a purpose, or bring the tapes in line with the 18-month schedule. The visible mailbox is not the only copy.",
+      "The longer clock is the thing that needs a reason. Extending the live mailbox to forever adopts the gap instead of closing it.",
+      "A new label does not change what the tape restores. Public would be a false classification used to dodge destruction."
+    ]
+  },
+  {
+    "id": "d2-070",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "stem": "A leased copier is going back to the vendor, which will lease it to other companies. Its disk stored Confidential claim scans. IT runs the same file-system clear it uses before handing an office PC to another employee inside the building, then schedules the pickup. What is wrong with that end state?",
+    "choices": [
+      "Clear is aimed at ordinary reuse while the company still controls the media. Releasing this disk to a lessor is a different end. Confidential scans need a purge or destruction the media actually undergoes before it leaves.",
+      "Nothing is wrong. A method approved for internal reuse is approved for any later holder of the disk.",
+      "The wrong step is the pickup. If the copier stays on the lease but moves to a hallway, clear becomes destruction.",
+      "The scans should be emailed to the lessor first so the lessor can confirm it can read them before the clear."
+    ],
+    "correctIndex": 0,
+    "explanation": "Clear, purge, and destroy are different outcomes. Clear can be enough when the media will be reused inside continued control and the classification tolerates that residual risk. This disk will leave the company's control and it held Confidential claims. The end state has to resist recovery by the next holder, which means a purge that works on that disk, or destruction of the disk. Moving the copier to a hallway does not destroy anything. Sending the scans to the lessor as a check is a new disclosure, not a sanitization step.",
+    "choiceRationales": [
+      "Do not ship the copier on the strength of an internal-reuse clear. Purge or destroy the disk in a way that matches Confidential, then account for that result.",
+      "The next lessee is not another employee. The method was chosen for a different end state and a different custodian.",
+      "Location inside the building is not destruction. The end state is about the media and the data, not about which hallway it sits in.",
+      "A readability test for the lessor gives the claims to the vendor. That is the opposite of sanitization."
+    ]
+  },
+  {
+    "id": "d2-071",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "stem": "A team says it crypto-erased donated laptops by deleting the disk key from each machine. The same key was copied to an IT share so drives could be recovered if a laptop failed. The share is still online. The laptops held employee medical files. The team wants to donate them this week. What should security require first?",
+    "choices": [
+      "Donate them. Deleting the key on the laptop sanitizes the disk even when a recovery copy of the key remains.",
+      "Degauss the key store. A degausser erases both the key share and the laptop flash in one pass.",
+      "Rename the key files so they no longer match the laptop serials. A renamed key cannot open the disk.",
+      "Treat the recovery copies as live keys. Crypto-erase is only done when every copy of the key is destroyed. While the share can still open the disks, the medical files are still there, and donation is not an end state."
+    ],
+    "correctIndex": 3,
+    "explanation": "Destroying the key can sanitize encrypted media when the encryption covered the data and every surviving copy of the key is actually destroyed. A recovery share is a surviving copy. Anyone with that share can decrypt the donated laptop. The local key delete is then housekeeping, not a purge. Degaussing does not erase a file share and does not erase laptop flash. Renaming key files does not destroy them. The required order is to deal with every key copy, confirm nothing remains that can open the disks, and only then release the hardware. If that cannot be shown, the media itself has to be purged or destroyed another way.",
+    "choiceRationales": [
+      "A second copy of the key means the data was not made unrecoverable. Donation would hand out medical files with the lock still available.",
+      "Degaussing is for magnetic media. It does not wipe the key share, and it does not sanitize the laptop flash.",
+      "A new filename does not destroy key material. The share still holds the secret that opens the disk.",
+      "Destroy every copy of the key, or do not call this a crypto-erase. Do not donate the laptops while the share can decrypt them."
+    ]
+  },
+  {
+    "id": "d2-072",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "stem": "A known destruction vendor hauled away the finance server drives last month. The only record in the file is a line from the vendor's newsletter saying the firm recycles electronics responsibly. There are no serial numbers, no date tied to these drives, and no method. Audit asks whether end of life is complete. What should the company say?",
+    "choices": [
+      "Yes. A known vendor plus a public slogan is evidence for every drive the company has ever owned.",
+      "Yes, if finance remembers that the truck looked official. Memory of a pickup replaces an asset list.",
+      "No. The record has to identify these drives and the method applied to them. A slogan does not show that these serials were destroyed. Get a record the company can stand behind, or the end state is still open.",
+      "Yes, because the drives are no longer in the server rack. Absence from the rack is destruction."
+    ],
+    "correctIndex": 2,
+    "explanation": "End of life includes custody until destruction is real, and then evidence that it happened to the media you handed over. A known vendor is better than an unknown bin, and it is still not a record of these drives. The newsletter states a brand position. It does not name a serial, a date, or a method. Memory of a truck is not an inventory. An empty rack shows the drives left the room. It does not show they were purged or destroyed rather than resold. The company should get a destruction record for those assets. Until it can, it cannot tell audit the finance data has reached an end state.",
+    "choiceRationales": [
+      "The vendor's identity does not attach a method to these serials. A slogan covers a marketing page, not this pickup.",
+      "Recollection is not a record. Audit needs the assets and the method, not a description of the truck.",
+      "Ask the vendor for a record that names these drives and what was done to them. Without that, end of life is not done.",
+      "Leaving the rack starts a custody problem. It is not the destruction. The drives could still be intact anywhere."
+    ]
+  },
+  {
+    "id": "d2-073",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "stem": "No one has sued, and counsel has placed no hold. The schedule keeps customer chats for 18 months. Operations has been keeping all of them for ten years because someone might sue someday, and asks security to bless the ten years as a legal hold. What is the decision?",
+    "choices": [
+      "Bless it. A possible future lawsuit is a hold, and a hold may be declared by any team that is worried.",
+      "Refuse. A hypothetical suit is not a purpose and not a hold. Follow the 18-month schedule until counsel names records and places an actual hold.",
+      "Keep the chats, and also keep every other customer record for ten years so the worry is applied evenly.",
+      "Delete the schedule. If a worry exists, retention periods are no longer allowed."
+    ],
+    "correctIndex": 1,
+    "explanation": "The schedule is the decision about how long the support purpose justifies keeping chats. A hold is a separate act: counsel names records tied to a real matter and preservation replaces destruction for that set. A someday lawsuit names no matter and no records. It is indefinite retention with a legal-sounding reason. Operations does not get to declare that hold. Extending the worry to every customer record multiplies the problem. Throwing out the schedule leaves the company with no rule at all. Keep the 18 months. If a real dispute appears, counsel can hold the chats that matter.",
+    "choiceRationales": [
+      "Worry is not a hold. Counsel has not named a matter, and operations does not acquire the authority by using the word.",
+      "Destroy on the schedule. If a real matter starts, counsel can preserve the named chats then. Do not keep ten years of everyone else's chats in advance.",
+      "Applying a baseless clock to more records increases what can be lost or produced. Evenness is not a purpose.",
+      "The schedule is what makes destruction defensible. A vague worry is not a reason to abandon it."
+    ]
+  },
+  {
+    "id": "d2-074",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "stem": "Counsel placed a hold on a set of customer chats, then released it on Tuesday after the dispute settled. The schedule would have destroyed those chats months ago. Operations wants to keep them indefinitely now, because deleting records that were once held would look like the company ignored the complaint. What is the right call?",
+    "choices": [
+      "Keep them forever. Any record that was ever named in a hold leaves the schedule permanently.",
+      "Delete the hold notice and keep the chats. Without the notice, there is nothing to explain.",
+      "Ask the customers to relabel the chats Public so destruction is unnecessary.",
+      "Return those chats to the schedule. The release ended the preservation duty. A past hold is not a new purpose. Keep the record of the hold and the release, then destroy the chats the schedule already called for."
+    ],
+    "correctIndex": 3,
+    "explanation": "A hold pauses destruction for the records it names, for as long as it is in effect. The release is counsel saying the pause is over. The ordinary purpose ended months ago, which is why the schedule date has already passed. Keeping the chats so the story looks better invents a retention period nobody approved and leaves complaint data sitting with no purpose. Destroying the notice instead of the chats hides the history and saves the wrong object. The company should be able to show the hold, the release, and then the destruction. Relabeling the chats Public to avoid that work misstates them.",
+    "choiceRationales": [
+      "The hold's power ended on Tuesday. Former status is not a permanent archive, and it is not a reason to ignore the schedule.",
+      "The notice is the history of a duty the company met. Deleting it and keeping the chats reverses what each object is for.",
+      "Public is a classification about who may read the chats. It is not a trick to avoid a destruction the schedule requires.",
+      "Destroy the chats under the schedule, and file the hold and the release so the pause and the end of the pause are both visible."
+    ]
+  },
+  {
+    "id": "d2-075",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "stem": "A customer shows that orders have been going to a previous house for months because the shipping address on the account is wrong. Support says the privacy program only limits how many fields the form collects, and that corrections wait for an annual cleanup if anyone has spare time. What duty is being skipped?",
+    "choices": [
+      "None. Minimization is the only privacy duty, so a wrong address is acceptable as long as no new field was added.",
+      "The duty to collect a government identifier as well, so the bad address is harder to notice.",
+      "The duty to correct personal data the company is keeping, once the person shows it is wrong. Collecting fewer fields does not leave a known bad address in place. Fix this one.",
+      "The duty to keep the wrong address forever so a history of errors exists for marketing."
+    ],
+    "correctIndex": 2,
+    "explanation": "Minimization asks whether the company needed the address at all. This company does need a shipping address, and it has one that sends orders to the wrong house. Keeping personal data includes making it right when the person demonstrates the error. An annual maybe-cleanup leaves the harm in place. Adding a government identifier does not fix the address and expands the collection. Keeping the bad value on purpose, for marketing, is a new use of a known error. The support reply treated collect-less as if it exhausted the program. It does not. Update the address.",
+    "choiceRationales": [
+      "The form's field count is not the whole program. A field you are allowed to keep still has to be accurate enough to use.",
+      "Another identifier increases the data and the duties. It does not correct the house the orders are going to.",
+      "Change the shipping address now. Minimization does not schedule a known error for next year.",
+      "Retaining a known-wrong address for marketing keeps bad data and invents a purpose. The fix is correction, not an archive of the mistake."
+    ]
+  },
+  {
+    "id": "d2-076",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "stem": "The contract names the subprocessors that may handle customer letters and requires notice to the company before any new one. The vendor starts sending letters to a recognition shop that is not on the list and was never mentioned. The vendor cites its security certification. The data owner was not asked. What should the company require?",
+    "choices": [
+      "Stop the new flow. A certification does not add a handler. The shop waits until the owner agrees and the contract is changed to name it.",
+      "Allow it. Any certified vendor may choose certified helpers, and the list in the contract is only an example.",
+      "Allow it if the shop is in the same building. Physical proximity replaces a subprocessor clause.",
+      "Relabel the letters Public so the subprocessor clause no longer matches the work."
+    ],
+    "correctIndex": 0,
+    "explanation": "The contract already decided which parties may see the letters, and it already decided that a new party is a change the company must hear about first. The recognition shop is a new disclosure. The vendor's certification is evidence about the vendor's own controls at a point in time. It is not an edit to the list and not the owner's approval. Same building does not change who the party is. Relabeling the letters to slip a clause misstates the customer data. The flow stops until the owner accepts the shop and the contract says so.",
+    "choiceRationales": [
+      "Hold the letters to the named parties. Add the shop only with the owner's decision and a contract change, not with a certificate.",
+      "The list is the agreement. Calling it an example lets the vendor rewrite who handles customer letters.",
+      "A street address does not appoint a processor. The clause is about the party, not about the floor they sit on.",
+      "Public would be a false label used to dodge a handler restriction. The letters stay what they are."
+    ]
+  },
+  {
+    "id": "d2-077",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "stem": "The baseline requires full-disk encryption on laptops that store customer exports. Users complain that the startup PIN costs them a minute. Engineering removes disk encryption, marks the requirement tailored for usability, and reports it as met. The exports are still on the disks. Which description fits?",
+    "choices": [
+      "Scoping. A requirement people dislike does not apply to this system.",
+      "A completed tailor. Changing a requirement to not done is one way to meet it.",
+      "Minimization. Removing encryption reduces the amount of security data the company collects.",
+      "Neither scoping nor tailoring. The requirement applies because the exports are on the disks. Tailoring would change how encryption is met. Removing it because of a minute is dropping it."
+    ],
+    "correctIndex": 3,
+    "explanation": "Scoping removes a requirement that cannot apply, such as a local login control on a system with no local users. These laptops store the exports, so full-disk encryption applies. Tailoring adjusts the way an applicable requirement is satisfied. It does not mark the requirement met after the control is gone. A startup delay is inconvenience. The baseline still applies. Minimization is about personal data collection, not about deleting a control and calling the deletion a privacy principle. The requirement stays, and the implementation has to actually encrypt the disks.",
+    "choiceRationales": [
+      "Dislike does not decide applicability. The exports are present, so the control is in scope.",
+      "A tailor still meets the requirement. Reporting a removal as a success records a gap and calls it a method.",
+      "Minimization limits collection of people's data. It is not a word for turning off disk encryption.",
+      "Put encryption back, or propose a real alternative that still covers the disks. Do not record the PIN complaint as a tailor."
+    ]
+  },
+  {
+    "id": "d2-078",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "stem": "A research file is offered to a partner as anonymous. It has no names. It does have a rare job title, a clinic with a small staff, and the exact dates of visits. Two people inside the company can name the patient from those three fields. The product owner says anonymous data is outside purpose limits, so the partner may use it for anything. What should security say?",
+    "choices": [
+      "Agree. Removing the name is anonymization, and a file without a name has no privacy duty left.",
+      "Disagree. The person is still identifiable from the job, the clinic, and the dates. Purpose limits and minimization still apply. Calling the file anonymous does not make that finding.",
+      "Add the patient's name back. A file is only governed when the full name is present, so the fix is to collect more.",
+      "Publish the file. Identifiable research is safest when it is public, because publicity replaces a purpose."
+    ],
+    "correctIndex": 1,
+    "explanation": "Anonymization is a result, not a slogan. If people who know the context can point to the patient, the file is still personal data. The rare job, the small clinic, and exact dates are enough in this case, and staff have already done it. The partner's later use still needs a purpose the company can defend, and the file should not have been treated as out of scope. Removing the name was a step. It was not the whole test. Putting the name back would make the file more identifiable. Publishing it would disclose it. Stop the share until the file is actually not identifiable, or until a real purpose and a real disclosure decision exist for identifiable data.",
+    "choiceRationales": [
+      "A missing name is not the test. Identifiability is the test, and this file still meets it.",
+      "Keep the file inside the privacy duties. Do not send it to the partner as if purpose no longer applied.",
+      "Adding the name enlarges the identifier set. The duty is already attached because the person can be singled out.",
+      "Public release is a broader disclosure. It does not supply the purpose the share was missing."
+    ]
+  },
+  {
+    "id": "d2-079",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "stem": "Procurement is ready to sign a hosting contract that never mentions classification, retention, location, or return of customer data. The vendor's security report is attached, and the buyer says the report replaced those clauses because it shows the vendor runs a serious program. What should be in the contract before signature?",
+    "choices": [
+      "The handling duties themselves: the label the vendor must meet, how long the data may be kept, where it may sit, and how it comes back or is destroyed. The report is evidence about controls. It is not those terms.",
+      "Only the price. A security report makes handling terms unnecessary for the life of the contract.",
+      "A sentence that names the vendor as data owner for the term, so the missing clauses belong to the vendor.",
+      "A clause that adopts whatever label is cheapest to operate, with the report as the classification decision."
+    ],
+    "correctIndex": 0,
+    "explanation": "A security report can support a belief that a vendor's controls exist. It does not state this company's classification, this retention schedule, the regions the company allows, or the duty to return or destroy data when the contract ends. Those are the owner's terms, and they have to be promises the company can enforce. Price does not carry them. Naming the vendor as owner would give away the decision the contract is supposed to protect. Letting the report pick a cheap label confuses evidence about a control set with the harm decision. Write the duties in, then use the report as one input to whether the vendor can meet them.",
+    "choiceRationales": [
+      "Add the terms, then sign. Keep the report as evidence, not as a substitute for the agreement.",
+      "The price is what the company pays. It does not say how customer data must be handled or ended.",
+      "Hosting does not transfer ownership. A sentence that says otherwise is the defect, not the repair.",
+      "The vendor's report does not classify the company's data. The cheapest operational label is not the harm decision."
+    ]
+  },
+  {
+    "id": "d2-080",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "stem": "A customer asks the company to delete their profile. Separately, counsel has a hold on that customer's order records for a payment dispute. Marketing wants to delete nothing at all, including the newsletter preferences, because of the dispute. Engineering wants to delete everything, including the order records the hold names. What should the company do?",
+    "choices": [
+      "Follow marketing. Any dispute freezes every record about the person, including preferences that have nothing to do with the payment.",
+      "Follow engineering. A deletion request overrides a hold, because the customer spoke more recently than counsel.",
+      "Delete the profile data the request covers and no exception keeps, including the newsletter preferences. Keep the order records the hold names. The dispute does not freeze the rest, and the request does not destroy what counsel said to preserve.",
+      "Keep the orders and the profile, but rename both files so neither the request nor the hold can find them."
+    ],
+    "correctIndex": 2,
+    "explanation": "Two duties name different records. The deletion request is about the person's profile and should be honored for data the company has no independent reason to keep. Newsletter preferences are in that set. The hold is about the order records for a payment dispute, and destruction of those records waits until counsel releases them. Marketing's answer uses the dispute to keep data the dispute does not need. Engineering's answer uses the request to destroy data the hold protects. Renaming files to dodge both duties is evasion. Apply each duty to the records it actually covers.",
+    "choiceRationales": [
+      "The dispute justifies keeping the order records counsel named. It does not justify an indefinite newsletter profile.",
+      "The later sentence does not cancel the hold. Engineering can delete the profile and still has to preserve the orders.",
+      "Split the work by the records each duty names. Preferences go. Orders stay until the hold is lifted.",
+      "Renaming to hide records from a request and from counsel defeats both duties. The files remain what they are."
+    ]
   }
 ]

@@ -166,5 +166,173 @@
     "sectionId": "other-peoples-evidence",
     "front": "What is a vendor questionnaire, an old vendor test, and leftover production data?",
     "back": "A questionnaire is the vendor's own account, not an independent audit.\nA vendor test supports its goal, its platform, and its date, not your later tenant.\nA finding does not let the tester keep production rows past the agreed destruction date.\nHandling rules survive the report."
+  },
+  {
+    "id": "d6-c25",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "front": "A goal-driven test used a scanner, and the operators' nightly job emailed baseline drift. What is each?",
+    "back": "A scanner used while pursuing an authorized goal does not turn the test into a vulnerability scan.\nThe appendix is scanner output. The goal and the rules stay on the label.\nA drift email from a job the operators themselves run is their own check.\nIt can feed an audit. It is not the independent opinion."
+  },
+  {
+    "id": "d6-c26",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "front": "Who may gather audit samples, and when is a scored rehearsal an audit?",
+    "back": "The people who run the process can pull the logs. Gathering is not the opinion.\nAn independent party judging those samples against a stated standard is the audit.\nA facilitator who does not run the process, scoring a rehearsal against a written standard, is auditing that plan.\nAn intruder in the scenario does not make the scoring a penetration test."
+  },
+  {
+    "id": "d6-c27",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "front": "When are employees, or a crowd of researchers, doing a penetration test?",
+    "back": "A stated goal and rules of engagement decide the method.\nA calendar title and an employee badge do not.\nA published goal, an allowed set of hosts, and a forbidden system are those rules.\nMany researchers and no single contract do not make the work a vulnerability scan."
+  },
+  {
+    "id": "d6-c28",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "front": "Does a page of repair advice cancel an independent opinion?",
+    "back": "No. The opinion stays an audit when it used a stated criterion and the author does not operate the control.\nThe advice is advice.\nThe failures stay open until they are fixed or formally accepted.\nA suggested repair is not an acceptance and not a penetration test."
+  },
+  {
+    "id": "d6-c29",
+    "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
+    "front": "A current scan of the payment hosts is clean. What does that do to a price-override flaw?",
+    "back": "The scan supports the known checks it ran, on the hosts it reached.\nA business rule the scanner is not built to see stays outside that result.\nA quiet report does not close a flaw the developers have already reproduced.\nNot detected by these checks is not the same as absent."
+  },
+  {
+    "id": "d6-c30",
+    "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
+    "front": "A penetration-test goal was met, and a refund suite passed only on staging. What may each claim?",
+    "back": "A met goal supports that goal, under those rules, in that window.\nIt does not mean every other control failed or every excluded network was tested.\nA staging pass supports the staging cases, the test key, and the stub.\nIt does not sign off production or the live dependency the stub replaced."
+  },
+  {
+    "id": "d6-c31",
+    "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
+    "front": "The tester reached the share one way and stopped, with days still left. What is unproven?",
+    "back": "The path that was used is in the result.\nIn-scope paths that were not tried are not cleared.\nUnused time does not test the hosts nobody touched.\nOne success is not a map of every way in."
+  },
+  {
+    "id": "d6-c32",
+    "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
+    "front": "A security test went red before its assertion, and a green test checked only the status code. What did each show?",
+    "back": "A run that dies on a missing account never reached the control.\nThat red mark does not prove the control held or that it is gone.\nA pass on HTTP 200 supports the status code.\nIt does not support which account was paid if the test never looked."
+  },
+  {
+    "id": "d6-c33",
+    "domainId": 6,
+    "sectionId": "false-results-and-sampling",
+    "front": "The lab keeps a vulnerable package on purpose, and the scanner alerts. What kind of alert is that?",
+    "back": "A true positive. The package and the weakness are really there.\nWanting the weakness for training does not make the alert a false positive.\nA false positive would be an alert with no issue behind it.\nWhat you do with a training image is a later disposition, not a new definition of the alert."
+  },
+  {
+    "id": "d6-c34",
+    "domainId": 6,
+    "sectionId": "false-results-and-sampling",
+    "front": "What trade does lowering detection thresholds make?",
+    "back": "Looser rules pull in more alerts that have no real issue behind them.\nThat is a shift toward false positives, taken so fewer real issues stay silent.\nA louder queue does not mean both errors fell.\nA real alert can still sit unworked inside the extra noise."
+  },
+  {
+    "id": "d6-c35",
+    "domainId": 6,
+    "sectionId": "false-results-and-sampling",
+    "front": "Stores sent the registers they wanted reviewed, and twenty access owners sent nothing. What can you claim?",
+    "back": "You can claim the machines that actually arrived were examined.\nYou cannot claim the machines the stores kept back.\nAn owner who returned no attestation did not approve the access.\nSilence after a deadline is an outstanding review, not a yes."
+  },
+  {
+    "id": "d6-c36",
+    "domainId": 6,
+    "sectionId": "false-results-and-sampling",
+    "front": "The gateway log has aged out, and a UTC stamp was read as local time. What can the review clear?",
+    "back": "A window that is no longer on disk cannot be reviewed.\nA note that the clocks once agreed does not restore deleted events.\nA shared time source does not fix a stamp read in the wrong zone.\nConvert both logs to one zone before anyone is cleared."
+  },
+  {
+    "id": "d6-c37",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "front": "Who can accept a pricing risk, and what is a deferral to next quarter?",
+    "back": "The general manager who carries the pricing revenue can accept it, with an expiry.\nThe security director cannot accept it to clear a launch list.\nA named quarter for a firmware fix is a schedule.\nThe tickets stay open. A deferral is not a close and not an acceptance."
+  },
+  {
+    "id": "d6-c38",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "front": "A proxy blocks the one request the scanner sends, and the vulnerable code is unchanged. Is the finding fixed?",
+    "back": "No. The proxy is a workaround in front of the same code.\nA quiet scanner is not a retest of the code.\nThe ticket stays open as not fixed.\nThe residual can be accepted only by the business owner, with an expiry."
+  },
+  {
+    "id": "d6-c39",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "front": "What has to happen before a scanner row is accepted, and what does a vendor patch close?",
+    "back": "Validate the condition before you accept it or call it false.\nA launch vote does not perform that check, and the row stays visible while it is unknown.\nA vendor fix covers the deployment the vendor patched.\nYour own unchanged copy stays open until that copy is retested or formally accepted."
+  },
+  {
+    "id": "d6-c40",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "front": "The example request now fails, and someone lowered the severity to informational. What still blocks a close?",
+    "back": "If another parameter still uses the broken check, the condition is not fixed.\nRetest the check, not only the first sentence in the ticket.\nA lower severity needs new evidence about reach or impact.\nAn edit made so an auto-close timer will fire hides the finding."
+  },
+  {
+    "id": "d6-c41",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "front": "Closures rose, the critical backlog rose, and the median patch time looks short. What do you still show?",
+    "back": "Closures can show the team finished more work.\nThe open critical count shows whether the list shrank. Inflow can make both rise.\nA median describes the center of the set.\nIt does not display the aged tail. Name the items that are far past the standard."
+  },
+  {
+    "id": "d6-c42",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "front": "Every system has an owner, and tool spend per employee is flat. Which risk questions do those numbers answer?",
+    "back": "The owner percentage answers whether someone is named.\nIt does not answer least privilege.\nSpend per employee might change a budget conversation.\nIt does not say whether internet-facing criticals are still open. Put that count on the risk pack."
+  },
+  {
+    "id": "d6-c43",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "front": "The agreed risk count got worse, and someone wants a friendlier definition for the same quarter. What do you report?",
+    "back": "Report the movement under the definition that was already agreed.\nA count of tickets is not a count of items older than the standard.\nA new definition can start next quarter.\nDo not write it backward over a quarter whose result is already known."
+  },
+  {
+    "id": "d6-c44",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "front": "Detection time fell after customer-found incidents were removed, and a satisfaction score is offered in place of aged exceptions. What stays?",
+    "back": "The shorter average speaks only for the cases still inside it.\nShow the customer-reported incidents that were taken out.\nAged access exceptions stay on the risk line when that count would change the cleanup.\nAn auditor satisfaction score does not say which exceptions are still open."
+  },
+  {
+    "id": "d6-c45",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "front": "A provider report says the opinion depends on the customer reviewing administrator access. Who does that work?",
+    "back": "The customer does.\nNaming that duty in the provider's report does not move it onto the provider.\nIf you skip the review, the opinion does not cover the gap.\nThe residual work stays on your side of the decision."
+  },
+  {
+    "id": "d6-c46",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "front": "What is a design description read on one day, and what is a contractual right to audit?",
+    "back": "A single-day design write-up supports the design that day.\nIt does not show the control operated through the rest of the period.\nA right to audit is permission to go look later.\nThe clause is not a completed audit, and it is not evidence the reviews ran."
+  },
+  {
+    "id": "d6-c47",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "front": "The named person halted the test, and last night's target was outside the signed scope. What stands?",
+    "back": "The halt stands when production is stumbling. Being close to a result does not override it.\nFurther requests wait for a window management agrees to.\nWork already done outside the scope does not become authorized the next morning.\nA later signature does not move last night inside the rules."
+  },
+  {
+    "id": "d6-c48",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "front": "Production rows were moved into a tracker, and a current report covers the vendor's status page. What does each support?",
+    "back": "Moving rows off a laptop into a tracker that keeps them is not destruction.\nA keeper needs a separate decision that names the rows and the end date.\nA status-page report supports the status page it examined.\nIt does not describe a payroll module the report never mentions."
   }
 ]

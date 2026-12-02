@@ -798,5 +798,805 @@
       "Every privileged session needs a log, including sessions run by senior staff, so the named account is tied to the change.",
       "Stopping the junior logs removes accountability for them too. A change ticket is a request, not a record of the privileged session."
     ]
+  },
+  {
+    "id": "d5-041",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "The new payroll site shows a familiar logo and asks for the usual password. The certificate on the site does not name the payroll host, and several clerks have already typed passwords into a lookalike page opened from a phish message. The vendor says user authentication is the control that matters and the site does not need to prove its own identity first. What should the security manager require?",
+    "choices": [
+      "Require the site to prove its identity to the clerk before the clerk submits a password. A user login does not authenticate the site.",
+      "Keep collecting passwords. A correct password proves the site is genuine, because only the real payroll host can check that secret later.",
+      "Add a second password on the same page. Two passwords authenticate both the clerk and the site in one submission.",
+      "Treat a logo that matches the intranet as the site's identity, so the password can be typed as soon as the logo appears."
+    ],
+    "correctIndex": 0,
+    "explanation": "Authentication of the user and authentication of the service are different proofs. The lookalike page collected real passwords because the clerks never received proof of which host they had reached. The payroll site has to present its own identity, such as a certificate that names that host, before it asks for a factor. A logo is a picture, and a second password is still the clerk authenticating to whoever painted the form.",
+    "choiceRationales": [
+      "The site must prove which host it is before the clerk gives up a factor. The user's later proof does not authenticate the service.",
+      "A lookalike can collect a correct password without being the payroll host. Checking the secret afterward, on the real host, does not make the collecting page genuine.",
+      "Another password is still the clerk authenticating. It does not prove that the page belongs to payroll.",
+      "A logo is not a proof the host can present. The lookalike already showed that a familiar mark is not the site's identity."
+    ]
+  },
+  {
+    "id": "d5-042",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "A clerk's payroll password shows up in a phishing kit. Help desk resets the password and tells the clerk the intruder is locked out. That afternoon the intruder, still holding the old session cookie, changes a bank account on the pay portal. The portal does not ask for the password again during a session. What should the security manager require?",
+    "choices": [
+      "Nothing further. A reset password invalidates every session, because a session is only a stored copy of the password.",
+      "Leave the cookie until it expires on its own. The intruder already authenticated, and a completed proof cannot be withdrawn.",
+      "Revoke the existing sessions when the password is reset. The earlier proof already succeeded, and the cookie is still being honored.",
+      "Send the new password to the whole payroll team so work can continue, and treat the old cookie as harmless once the secret changes."
+    ],
+    "correctIndex": 2,
+    "explanation": "The password reset changes the secret that the next login must present. It does not, by itself, end a session the portal has already accepted. The cookie is that accepted proof, and the bank-account change shows the portal is still honoring it. The sessions have to be revoked in the same step as the reset. Sending the new password to the team would only create another shared secret and would still leave the cookie alive.",
+    "choiceRationales": [
+      "This portal kept the session after the secret changed. The cookie is not a stored copy of the password, which is why the reset did not stop it.",
+      "An accepted session can be withdrawn. Leaving the cookie because the password once worked keeps the intruder inside the pay portal.",
+      "The reset stops the next login. Revoking the sessions stops the proof the portal already accepted and is still treating as the clerk.",
+      "Sharing the new password does not revoke the cookie, and it lets the rest of the team act as the clerk."
+    ]
+  },
+  {
+    "id": "d5-043",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "After an audit finding, the billing application hides the export-all-claims button from everyone except the audit role. A tester who is not in that role pastes the export address into the browser and downloads the full file while signed in as an ordinary biller. The developer says the hidden button is the authorization. What should the security manager require?",
+    "choices": [
+      "Accept the hidden button. People who cannot see a control are unauthorized, so the export address does not need a check of its own.",
+      "Enforce the allow decision on the export itself. Hiding the button neither allows nor refuses the file.",
+      "Show the button to every biller. If the address stays open, the menu should advertise the export so the screen matches the file.",
+      "Change the export address each month. An address that moves is the allow decision, so the role check can come off."
+    ],
+    "correctIndex": 1,
+    "explanation": "Authorization is the decision at the object, here the export of every claim. The menu only hides one path to that object. The tester was authenticated as a biller and was never allowed to take the file, yet the address returned it. The export itself has to allow the audit role and refuse everyone else. Showing the button to every biller would widen the action. A new address that still does not check the caller is still an open export.",
+    "choiceRationales": [
+      "The tester could not see the button and still received the file. Whether the control is visible is not the allow decision.",
+      "The export has to allow the audit role and refuse the biller. The hidden button never made that decision on the file.",
+      "Showing the button to every biller grants the export more widely. The defect is the missing check, not an inconsistent menu.",
+      "A new address does not decide who may call it. Whoever learns the address next still has the same open export."
+    ]
+  },
+  {
+    "id": "d5-044",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "Every billing clerk has a unique login, and the claim system writes an audit row when a payout account changes. Those same clerks can open the audit table and delete the rows for their own changes. The product owner says accountability is already satisfied because the login is unique and a row is created at the time of the change. What should the security manager require?",
+    "choices": [
+      "Nothing more. A unique login plus a row that was written at the time meets accountability, even if the clerk deletes that row later.",
+      "Let the clerks delete rows, and mail a copy of each deletion to the clerk who made it. That mailbox becomes the record.",
+      "Drop unique logins and keep the audit table as it is. The table is the control, and the name on the row is optional.",
+      "Keep the unique login and the audit row, and remove the clerks' ability to delete or edit those rows."
+    ],
+    "correctIndex": 3,
+    "explanation": "Accountability needs a unique identity and a record of the action that the organization can still use later. A row the clerk can erase does not hold the payout change or the person who made it. The unique login should stay, and the audit row has to sit outside the clerk's ability to change it. A copy sent to the clerk's own mailbox is still the clerk's to discard. Removing unique logins would throw away the other half of the requirement.",
+    "choiceRationales": [
+      "The row does not survive the clerk who wants it gone. A record the actor can delete cannot be used to hold that actor responsible.",
+      "The mailbox belongs to the same clerk. Mail they can delete is not a substitute for an audit row they cannot touch.",
+      "A table that does not name a person cannot support accountability. The unique login has to stay, along with a record the clerk cannot edit.",
+      "The clerk remains a unique identity, and the row that records the payout change stays even when the clerk would rather remove it."
+    ]
+  },
+  {
+    "id": "d5-045",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "A script grants ledger-admin to everyone on the all-finance mailing list and removes it when they leave the list. Finance uses that list for Friday notes. The members include interns and a printing vendor who receive the newsletter. The script owner says membership on the list is the authorization to administer the ledger. What should the security manager decide?",
+    "choices": [
+      "Stop using the mailing list as the grant. The list names who receives notes. Ledger-admin has to be its own allow decision.",
+      "Keep the script. A mailing list is a job role, so everyone who can read the Friday notes is supposed to administer the ledger.",
+      "Leave the grant tied to the list, and rename the list to ledger-admins without changing who is on it.",
+      "Create a second mailing list with the same people and grant ledger-admin from both lists, so the decision is made twice."
+    ],
+    "correctIndex": 0,
+    "explanation": "The all-finance list answers who should receive a message. Interns and the printing vendor are on it because they are part of that audience, not because they may change the ledger. Ledger-admin is an allow decision those recipients have not been given. Renaming the list, or copying it into a second list, does not turn a distribution group into that decision. The grant has to name the people who are actually allowed to administer the ledger.",
+    "choiceRationales": [
+      "The list is a message audience. Administering the ledger is a different decision and has to be granted on its own.",
+      "Reading the Friday notes is not membership in an administrative job. The interns and the vendor show how far the list reaches.",
+      "A new name with the same members still makes the interns and the vendor ledger administrators.",
+      "A second list still only names people who receive mail. Two copies of the audience are not two allow decisions."
+    ]
+  },
+  {
+    "id": "d5-046",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "The HR feed creates a directory record on the day a person accepts an offer, which is often two weeks before they start. The warehouse application treats any new directory record as a reason to enable shipping-admin, on the view that the record proves the person will be an employee. What should the security manager require?",
+    "choices": [
+      "Keep the automatic shipping-admin grant. A directory record is the authorization, stored at the moment the offer is accepted.",
+      "Delay creating the directory record until the first day, and keep the rule that any record receives shipping-admin.",
+      "Let the feed create the identity when the offer is accepted, and do not grant shipping-admin until a separate decision allows that right for the job.",
+      "Grant shipping-admin from the acceptance date, and rely on the hiring manager to notice if the person never uses it."
+    ],
+    "correctIndex": 2,
+    "explanation": "The directory record is the identity, and creating it early only means the person can be named before the first day. It does not say what that person may do in the warehouse. Shipping-admin is an allow decision for a job, and this person does not have the job yet. The feed can keep creating the row. The warehouse right has to wait for its own grant. Holding the row back while leaving the automatic grant in place only postpones the same attachment of admin rights to a bare identity.",
+    "choiceRationales": [
+      "The record names the future employee. It is not a decision that this person may administer shipping.",
+      "Waiting to create the row leaves the bad rule in place. Whenever the record appears, shipping-admin would still be attached to it.",
+      "The identity may exist before the start date. The shipping right waits for a separate allow decision tied to the job.",
+      "Hoping a manager notices an unused admin right leaves the right in force. The grant should not be made from the directory row alone."
+    ]
+  },
+  {
+    "id": "d5-047",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "The wire desk adds a hardware-token prompt immediately before a wire is released. The product owner says that prompt is the authorization, because only someone who may send wires would hold a token, and a successful prompt should release whatever wire the signed-in user submits. Several clerks who must not send wires were issued tokens so they could sign in. What should the security manager say?",
+    "choices": [
+      "The owner is right. A second proof, stronger than the password, replaces the allow decision on the wire.",
+      "The prompt authenticates the clerk again. It does not decide whether that clerk may send the wire. Keep a separate allow decision.",
+      "Drop the token prompt and keep only the allow decision. Someone who is allowed to send a wire does not need a fresh proof at that moment.",
+      "Treat the token as the authorization for wires under the desk's usual dollar line, and delete the role check for those wires."
+    ],
+    "correctIndex": 1,
+    "explanation": "The token prompt asks the clerk to prove again that the person at the desk is the signed-in clerk. That is authentication, and it matters because a wire is a high-impact action and the earlier login may have been left open. It does not ask whether this clerk is allowed to send a wire. Clerks who hold tokens only so they can sign in are the evidence that possession of the token is not the allow decision. Removing the prompt would leave an open session able to submit a wire. A dollar line does not turn the token into a permission.",
+    "choiceRationales": [
+      "A stronger proof still only proves who is there. Clerks who have tokens and must not send wires show why the prompt is not the allow decision.",
+      "The extra prompt confirms the person is still at the desk. Authorization still has to allow or refuse the wire for that person.",
+      "The allow decision does not prove who is at the keyboard. The token prompt is what stops an unattended session from releasing the wire.",
+      "A smaller amount does not convert a token into a permission. Clerks outside the wire role would still be able to release those wires."
+    ]
+  },
+  {
+    "id": "d5-048",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "A monthly board pack is built by a scheduled job that signs in with the CFO's password, which an operator pasted into the scheduler while she was out sick. The job still runs that way. She wants the password out of the scheduler, and the operator says the job has to be the CFO because the pack is hers. What should the security manager require?",
+    "choices": [
+      "Leave her password in the scheduler. The pack is her deliverable, so the job's identity should remain hers even though she does not run it.",
+      "Move the same password into a team vault so three analysts can keep the job running. The log should continue to say the CFO produced the pack.",
+      "Keep her password on the job, and add a footer on the pack saying a scheduler produced it. The footer corrects who acted.",
+      "Give the job its own identity and only the rights needed to build the pack. Remove the CFO's password from the scheduler."
+    ],
+    "correctIndex": 3,
+    "explanation": "The subject of the scheduled run is the job, not the CFO. Her password makes every run look like an action she took, including nights she was not there, so the record points at the wrong person. A footer on the pack does not change the identity the scheduler presented. A shared vault keeps her secret in other people's hands and keeps the false subject. The job needs an identity of its own, limited to building the pack, and her password has to come out of the scheduler.",
+    "choiceRationales": [
+      "She is not the party running the job. Leaving her password makes each monthly run look like her personal action.",
+      "Putting her password in a team vault lets more people act as the CFO, and the log still names her for the pack.",
+      "A footer does not change the authenticated subject. The platform still recorded the CFO as the account that built the pack.",
+      "The job becomes the subject, with rights limited to the pack, and the scheduler no longer presents the CFO's secret."
+    ]
+  },
+  {
+    "id": "d5-049",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "A plant manager will be on a ship with no connectivity for ten days. She tells her assistant to use the manager's login to approve safety exceptions while she is gone, and to stop when she returns. The assistant already has a unique account that cannot approve exceptions. What should the security manager allow?",
+    "choices": [
+      "Grant the approval right on the assistant's own account for those ten days. Do not let the assistant use the manager's login.",
+      "Allow the password sharing for the ten days. A temporary loan of the login is a delegation, and the log will show the manager approved each exception.",
+      "Let the assistant use the manager's login, then have the manager sign a paper afterward adopting the exceptions. The paper supplies accountability.",
+      "Disable both accounts until the manager returns, so no exception is approved under either identity during the trip."
+    ],
+    "correctIndex": 0,
+    "explanation": "The manager can delegate the approval for a limited time. That right belongs on the assistant's own account, so each exception is tied to the assistant, and it comes off when the ten days end. Sharing the manager's login would record the manager as the approver of actions the assistant took. A paper signed after the trip does not repair the daily record. Disabling both accounts would stop approvals the plant still has to make while she is unreachable.",
+    "choiceRationales": [
+      "The assistant approves under the assistant's own identity for a dated grant. The manager's login stays only the manager's.",
+      "The log would name the manager for approvals the assistant made. Lending the login hands over the identity, not only the right.",
+      "A paper after the trip does not show, at the time of each exception, which person actually approved it.",
+      "The plant still needs exceptions approved during the ten days. The assistant's account can hold that right without turning off the manager."
+    ]
+  },
+  {
+    "id": "d5-050",
+    "domainId": 5,
+    "sectionId": "factors",
+    "stem": "The brokerage site asks for a single password. Staff unlock a password manager in the browser with a master password, and the manager types the site password. The deployment lead calls this multifactor, because the laptop is something the clerk has and the master password is something the clerk knows. The site checks no token and no biometric. What should the security manager conclude?",
+    "choices": [
+      "It is multifactor. The laptop is possession, the master password is knowledge, and the site password is a third factor the site verifies.",
+      "It is not multifactor at the site. The site receives one password. A manager on the same laptop, opened with another password, does not add a second category.",
+      "It is multifactor when the master password is longer than the site password. The longer secret counts as something the clerk has.",
+      "It is multifactor because the manager stores the site password in a file on disk. A stored secret is something the clerk is."
+    ],
+    "correctIndex": 1,
+    "explanation": "The brokerage site sees one password, which is something the clerk knows. The manager runs on the same laptop and is opened with another password, so the clerk has presented knowledge twice, and the site never checks the second value. The laptop is not a possession factor the site verifies. Length does not change a password's category, and a file on disk is not a biometric. A second factor would be a different category the site actually checks.",
+    "choiceRationales": [
+      "The site does not check possession of the laptop or the master password. It checks one password, so those other values are not factors at the site.",
+      "One password at the site is one factor. Unlocking a manager on that same machine with another password repeats knowledge. It adds no category the site verifies.",
+      "Length does not turn a password into possession. Both the master password and the site password are something the clerk knows.",
+      "A file is not a body characteristic. Something the clerk is would be a biometric the site checks against the person."
+    ]
+  },
+  {
+    "id": "d5-051",
+    "domainId": 5,
+    "sectionId": "factors",
+    "stem": "The pharmacy will keep each pharmacist's password and add an approval prompt on a tablet bolted behind the counter. Every pharmacist on the shift can reach the tablet, and it is left unlocked. The vendor calls the tablet something that individual pharmacist has. What should the security manager decide?",
+    "choices": [
+      "Accept the tablet as the second factor. A device in the building is something each pharmacist has, including when every pharmacist can approve on it.",
+      "Accept the tablet if the prompt shows the pharmacist's name. The name makes the shared tablet that person's possession for that prompt.",
+      "Drop the password and keep the tablet. A device the whole shift can see is a stronger factor than a password known to one pharmacist.",
+      "Reject the shared tablet as that pharmacist's possession factor. Keep the password, and require a token or device that pharmacist controls."
+    ],
+    "correctIndex": 3,
+    "explanation": "Something you have has to be under that person's control. The counter tablet is unlocked and reachable by the whole shift, so whoever is standing there can approve. Printing the pharmacist's name on the prompt does not change who can press it. Dropping the password would leave only the shared device. The password can remain the knowledge factor, and the second factor has to be a token or device that one pharmacist controls.",
+    "choiceRationales": [
+      "A device anyone on the shift can use is not in one pharmacist's possession. The building's tablet does not belong to the person the prompt names.",
+      "The name on the prompt identifies the intended pharmacist. It does not stop the next person at the counter from approving.",
+      "Removing the password leaves a factor the whole counter shares. That is a weaker tie to one pharmacist, not a stronger one.",
+      "The password stays the knowledge factor. The second factor has to be something that pharmacist controls, not the unlocked tablet behind the counter."
+    ]
+  },
+  {
+    "id": "d5-052",
+    "domainId": 5,
+    "sectionId": "factors",
+    "stem": "Genuine cardholders are being turned away by the ATM fingerprint reader, and complaints are up. The vendor can loosen the match threshold so fewer customers are rejected. Marketing tells the board the change will make the reader more accurate. Fraud asks what actually changes. What should the security manager say?",
+    "choices": [
+      "The threshold move trades errors. Fewer false rejects and more false accepts. It does not improve the matcher's crossover error rate.",
+      "Loosening the threshold lowers the crossover error rate, because a reader that rejects fewer genuine customers is a better balanced matcher.",
+      "Only the false-accept rate changes when the threshold moves. The false-reject rate stays where it is, so the complaints will not fall.",
+      "The change clears both error types. A looser match is more accurate by definition, and the crossover rate no longer applies."
+    ],
+    "correctIndex": 0,
+    "explanation": "The crossover error rate describes how well this matcher separates genuine users from impostors. It is a property of the matcher, not of the day's complaints. The threshold only picks an operating point on that matcher's curves. Loosening it admits more people: false rejects fall and false accepts rise. Customers may complain less. The board should not be told the reader became more accurate, because the crossover did not move.",
+    "choiceRationales": [
+      "The knob trades one error for the other on the same matcher. The crossover error rate is unchanged by that trade.",
+      "A lower crossover would mean a better balance of the device. This change moves the operating point, not the crossover.",
+      "The two rates move in opposite directions when the threshold moves. Fewer genuine rejects is the same move that admits more impostors.",
+      "A looser match does not erase either curve. It accepts more impostors in exchange for turning fewer customers away."
+    ]
+  },
+  {
+    "id": "d5-053",
+    "domainId": 5,
+    "sectionId": "factors",
+    "stem": "The loading-dock gate opens on a face match. Guards have been holding a phone photo of an authorized driver up to the camera, and the gate opens. The vendor says a face is something you are, so a photo of that face is the same factor the driver would present. What should the security manager decide?",
+    "choices": [
+      "Accept the photo. A biometric is the characteristic itself, and the picture contains the characteristic the driver would have presented.",
+      "Accept the photo when the guard also types a PIN. The PIN converts the picture into something the driver has.",
+      "Reject matches of a photograph. The factor has to be a live presentation by the driver, not a picture someone else can hold up.",
+      "Reject face checks on the gate. Any biometric that can be photographed is only something the driver knows."
+    ],
+    "correctIndex": 2,
+    "explanation": "Something you are has to be presented by the person, at the gate, as a live characteristic. A phone photo is a copy, and the guard who holds the phone is the one presenting it. The driver does not have to be there. A PIN the guard types is the guard's knowledge, not a repair of the face check. The dock can keep a face check if it requires a live person and refuses a picture. The category does not collapse into knowledge just because a camera exists.",
+    "choiceRationales": [
+      "The face in the photo is not being presented by the driver. The gate is matching a copy the guard can carry without the driver.",
+      "The guard's PIN does not bind the photo to the driver. It adds a secret the guard knows to a check that still accepts a picture.",
+      "The match has to be the live driver. Accepting a phone photo lets anyone with the picture open the gate as that driver.",
+      "A face presented live is still something the person is. The defect is the accepted copy, not the category of the factor."
+    ]
+  },
+  {
+    "id": "d5-054",
+    "domainId": 5,
+    "sectionId": "factors",
+    "stem": "After the password succeeds, the customer portal texts a one-time code. The same password can change the mobile number on the profile, with no other check, before the code is sent. A run of account takeovers used that path. The product owner still calls the text message a second factor. What should the security manager conclude?",
+    "choices": [
+      "It is a second factor. A text is something the customer has, and the password being able to change the number does not change that category.",
+      "It is not an independent factor. Whoever has the password can point the code at a phone they control, so the text adds no second category.",
+      "It is a second factor when the code has six digits. A short numeric code is something the customer is, a different category from the password.",
+      "It is a second factor because the phone company generates the code. The phone company is something the customer has."
+    ],
+    "correctIndex": 1,
+    "explanation": "A second factor has to remain outside the reach of the first. Here the password alone can change the destination of the text, so the person who stole the password receives the code on a phone they picked. The portal never checks possession of the customer's phone. The length of the code does not make it a biometric, and the phone company is not a device the customer presents. The number change needs a check the password cannot satisfy alone, or the code has to use a channel that password cannot rewrite.",
+    "choiceRationales": [
+      "If the password can retarget the text, the stolen password is enough to receive the code. The text never tests possession of the customer's own phone.",
+      "The attacker changes the number, receives the code, and passes both steps with the password alone. That is one factor, used to fetch a code.",
+      "How many digits the code has does not make it a body characteristic. It is still a secret sent to a number the password can change.",
+      "The phone company is not something the customer has. The customer's phone would be, and this design lets the attacker choose a different phone."
+    ]
+  },
+  {
+    "id": "d5-055",
+    "domainId": 5,
+    "sectionId": "factors",
+    "stem": "The data-center turnstile has no badge reader. A camera compares the person with every enrolled employee and opens as whichever template scored highest. Last week it admitted a visitor as an engineer who was not in the building. The vendor calls the camera authentication because a biometric was checked. What should the security manager call the check, and what should change?",
+    "choices": [
+      "It is authentication. Comparing the face with every employee is stronger than checking one claimed identity, because more comparisons are more proof.",
+      "It is authentication of the visitor. The highest score produces a unique identity, so the miss belongs to the door's allow rule rather than to the biometric.",
+      "It is multifactor. The camera is something the person has, and the face is something the person is, so the search counts as two factors.",
+      "It is identification, a search for who the face might match. Require a claimed identity, then verify the biometric against that one person."
+    ],
+    "correctIndex": 3,
+    "explanation": "Comparing one face with every enrolled employee asks who this might be. That is identification, and a highest score can name the wrong person, which is how a visitor was recorded as an engineer who was elsewhere. Authentication starts when the person claims an identity and the biometric is verified against that claim alone. Searching a larger gallery makes this kind of miss more likely, not less. The camera belongs to the data center. It is not a factor the visitor possesses.",
+    "choiceRationales": [
+      "A search across every template is not proof of one claim. There was no claim. The turnstile picked a name from the gallery.",
+      "The visitor never proved the engineer's identity. The wrong name came from the search itself, not from an allow rule applied after a good proof.",
+      "The camera is the organization's device, not something the visitor has. One face, searched against the gallery, is not two factors.",
+      "The turnstile should take a claimed identity and verify the live biometric against that single template, instead of searching the whole employee set."
+    ]
+  },
+  {
+    "id": "d5-056",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "stem": "The owner of a design share grants one supplier read access for a prototype review. That supplier's account on this platform can pass the same read on, and two more firms now have the file. The owner calls the spread a failure of mandatory control and asks for labels. The platform has no labels. Owners decide who may read and whether a recipient may re-grant. What should the security manager do?",
+    "choices": [
+      "Add classification labels and take the decision away from the owner. Any spread of a sensitive file is mandatory control.",
+      "Leave the extra firms in place. Once an owner grants read, only the recipient decides how much further the file travels.",
+      "Keep the owner as the decision maker. Revoke the extra firms and turn off the supplier's ability to re-grant.",
+      "Replace the share with a trader role and an after-hours rule. Re-granting is a schedule problem, not an owner problem."
+    ],
+    "correctIndex": 2,
+    "explanation": "Discretionary access control leaves the grant with the owner, including, on this platform, whether a recipient may pass that grant on. The owner did not want the extra firms, and the owner can take the access back and stop the supplier from granting it further. No label is being enforced, so calling the spread mandatory control invents a model the platform does not have. A trader role and a clock do not describe an owner grant that was passed along.",
+    "choiceRationales": [
+      "An unwanted copy of a sensitive file does not create labels. The platform still lets the owner decide, which is discretionary control.",
+      "The owner can revoke. A discretionary grant does not become the recipient's permanent right to give the file away.",
+      "The owner revokes the extra firms and removes the supplier's re-grant. The owner remains the one who decides, which is this platform's model.",
+      "Nobody defined a trader role, and no clock was involved. The event is an owner grant that the supplier was allowed to pass on."
+    ]
+  },
+  {
+    "id": "d5-057",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "stem": "Claims already has one adjuster role. The access lead now wants forty more roles, one for each pairing of region and product, such as adjuster-ohio-auto and adjuster-utah-home. People would join and leave those roles as their book of business changes. What should the security manager decide?",
+    "choices": [
+      "Keep the single adjuster role for the job. Use attributes for region and product instead of a role for every pairing.",
+      "Mint the forty roles. Putting region and product in the role name makes the model attribute-based, because the attributes are written down.",
+      "Drop the adjuster role and let each adjuster own the claim files and grant them one by one. Pairings are an owner decision.",
+      "Replace the roles with a rule that blocks the application after 18:00. Region and product are a time-of-day restriction."
+    ],
+    "correctIndex": 0,
+    "explanation": "The job is adjuster, and that is what a role should carry. Region and product vary by person and by file. They are attributes, not forty job titles. A role whose name contains a region is still a role, and the team would be adding and removing people from a pile of them whenever a book of business changes. Personal grants by each adjuster would abandon the job role for a different model. A clock does not know the product on a file.",
+    "choiceRationales": [
+      "One role carries the job. Region and product can be attributes on the person and the file, without a new role for each pair.",
+      "Writing region and product into a role name does not create an attribute decision. It multiplies roles by every pairing.",
+      "The adjusters are not being asked to hand out their own files. The organization wants a rule about region and product, not a set of owner grants.",
+      "Time of day does not express which region and product an adjuster handles. The clock would be a different control entirely."
+    ]
+  },
+  {
+    "id": "d5-058",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "stem": "Order entry allows people in the trader role, and a separate system rule blocks every login from 20:00 to 06:00. A project manager wants the trader role deleted so only the clock remains to maintain. During the day the application would then accept any employee who can reach the screen. What should the security manager decide?",
+    "choices": [
+      "Delete the trader role. A clock that blocks the night acts as the daytime role, because anyone who can reach the screen is effectively a trader.",
+      "Delete the clock and keep the role. Membership in the trader role already covers the overnight hours, including for people who are not traders.",
+      "Delete both, and let each trader grant access to a personal book of orders. Two controls means the platform should fall back to owner grants.",
+      "Keep both. The clock does not decide who may enter orders during the day. The trader role does."
+    ],
+    "correctIndex": 3,
+    "explanation": "The time rule answers when order entry is closed, and it closes the platform even for people in the trader role. The role answers who may enter orders while the platform is open. Deleting the role would let any employee who can reach the screen enter orders all day. Deleting the clock would let traders in overnight. The two controls answer different questions, and the clock is not a stand-in for membership.",
+    "choiceRationales": [
+      "The clock never checks who is a trader. Deleting the role would admit any employee between 06:00 and 20:00.",
+      "The role does not say what happens at night. Without the clock, a trader login still works after 20:00, and non-traders were never the clock's only target.",
+      "The role and the clock are not personal grants by each trader. Removing both would drop the two controls the platform is actually using.",
+      "Daytime access stays with the trader role. The clock stays so that everyone, including traders, is refused overnight."
+    ]
+  },
+  {
+    "id": "d5-059",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "stem": "Two gift officers split the work: one creates a payee, the other approves the grant. One officer will be out for three weeks. The director wants the remaining officer placed in a standing coverage role that includes both duties, so the next vacation does not require another access change. What should the security manager allow?",
+    "choices": [
+      "Assign the coverage role and leave it. A two-person office cannot keep these duties apart, so the combined role becomes the normal arrangement.",
+      "For those three weeks, add the missing duty to the remaining officer's own account, record the payees and approvals, and remove the extra duty when the other officer returns.",
+      "Give both officers the coverage role now. Two people who can each perform both duties still count as a split, because two names are involved.",
+      "Let the remaining officer use the absent officer's login until the vacation ends. The absent identity keeps the two duties separated in the log."
+    ],
+    "correctIndex": 1,
+    "explanation": "Creating the payee and approving the grant to that payee remain incompatible in ordinary operation. A three-week absence is a bounded exception, not a reason to install a standing role that combines both duties for every future vacation. The officer who is here can receive the missing duty on their own account, with the actions recorded and a date when the extra duty comes off. If each officer can do both steps, either one can complete a payment alone. Using the absent officer's login would record the wrong person.",
+    "choiceRationales": [
+      "The office already separates the duties with two people. One vacation does not make a permanent combined role the arrangement to keep.",
+      "The extra duty is on the officer who is present, it is recorded, and it ends when the other officer is back. The standing combination is refused.",
+      "If each officer can create a payee and approve the grant, either person can finish both steps. A second name does not restore the split.",
+      "The log would show the absent officer approving grants during the vacation. Sharing that login hides the person who actually acted."
+    ]
+  },
+  {
+    "id": "d5-060",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "stem": "An executive cleared for internal-use material wants a restricted propulsion file opened. She asks the file owner to raise her clearance, and she asks the security manager to confirm that people may move their own label up when the work calls for it. In this organization, clearances are assigned centrally, not by file owners. What should the security manager say?",
+    "choices": [
+      "She may raise her own clearance. Mandatory control lets the subject pick the label that matches the work they have decided to do.",
+      "The file owner may raise her clearance. Owning a restricted file includes the right to clear other people up to that file's label.",
+      "Neither she nor the file owner may raise her clearance. The organization assigns it, and a missing clearance is what keeps the file closed.",
+      "Put her in a propulsion job role and treat the role name as the clearance. A title is the label, so no clearance change is required."
+    ],
+    "correctIndex": 2,
+    "explanation": "A clearance is the organization's statement of how far a person may be trusted, and this organization assigns that statement centrally. The executive cannot write it about herself, and the owner of the file cannot write it either. If she is not cleared for the restricted file, the label comparison is supposed to refuse the read. Wanting the file is a request for the organization to consider, not a self-service change. A job-role name is not a clearance and does not raise one.",
+    "choiceRationales": [
+      "Mandatory control is in place so the subject does not set their own label. Her request for the file is not a clearance.",
+      "A file owner does not assign clearances here. An owner deciding who may read would be a different model, and it would not raise her label.",
+      "Clearance stays with the organization. Neither the executive nor the file owner can raise it in order to open the restricted file.",
+      "A job title does not change the label comparison. The file stays closed until the organization clears her for it."
+    ]
+  },
+  {
+    "id": "d5-061",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "stem": "Ward nurses receive their permissions only through the ward-nurse role. On a busy weekend an administrator also attached discharge-patients directly on one nurse's account, not on the role. She has since moved to a clinic role, and the direct grant is still there. The administrator says a one-person exception sits outside the model and can remain. What should the security manager require?",
+    "choices": [
+      "Remove the direct grant. If a job should discharge patients, put that permission on the role. A permission stuck to the person bypasses the role.",
+      "Leave the direct grant. Role-based control covers only permissions that were attached to roles, so a grant on the account is out of scope.",
+      "Leave the grant and put her back in the ward-nurse role as well, so the direct permission and the old job agree.",
+      "Turn the direct grant into a weekend rule that allows every account, including hers, to discharge patients on Saturday and Sunday."
+    ],
+    "correctIndex": 0,
+    "explanation": "Role-based access control holds when permissions live on roles and people receive them by membership. The discharge grant was stuck to one account, so it survived the move to the clinic. That is the role model being bypassed, not a grant the model is allowed to ignore. If some job should discharge patients, the permission belongs on that job's role and will follow membership. It does not belong on this person after she has left the ward, and it is not a weekend rule for every account in the hospital.",
+    "choiceRationales": [
+      "The direct grant outlived the ward job. Permissions belong on the role, and this one has to come off the person who no longer holds that job.",
+      "A grant on the account is still access. Hurrying it in over a weekend does not place it outside the model the hospital is using.",
+      "Returning her to the ward-nurse role restores a job she left. The clinic move is the reason the extra permission should be gone.",
+      "A weekend rule for every account would let the whole hospital discharge patients. It does not return the permission to a role."
+    ]
+  },
+  {
+    "id": "d5-062",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "stem": "A claims rule allows a processor to open a file only when the processor's region matches the file's region. The region in that decision is a value the browser sends, and processors have edited it to open other regions' files. The developer says this is attribute-based control and the browser is a valid source of the attribute. What should the security manager require?",
+    "choices": [
+      "Keep the browser value. An attribute the person types is the best source, because the processor knows their own region better than a directory does.",
+      "Replace the region check with a clearance label the processor can edit on the same screen. An editable label is mandatory control and will stop the other-region opens.",
+      "Drop the attribute and create one role per region, then let the processor select that role in the same browser form before the file opens.",
+      "Keep the region comparison, and read the processor's region from the directory the processor cannot edit. Do not use the browser value."
+    ],
+    "correctIndex": 3,
+    "explanation": "An attribute decision is only as trustworthy as the attributes. Region is a fact about the processor that the organization holds. A value the browser sends is a fact the processor chooses, which is why files from other regions opened. The comparison can stay. The region has to come from the directory, or another source the requester does not control. A label the processor can edit is not a clearance, and a role the processor picks in the same form repeats the same requester-controlled value.",
+    "choiceRationales": [
+      "The processor is the one changing the value to reach other regions. Their typed region is the fact the rule cannot trust.",
+      "A label the processor edits on the form is not a clearance the organization assigned. It would not hold the region match.",
+      "Letting the processor pick a regional role in the browser is the same self-selected value, moved into a role name.",
+      "The match on region can remain. The processor's region has to be read from a directory they cannot change, not from the browser."
+    ]
+  },
+  {
+    "id": "d5-063",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "stem": "A payroll supervisor moves to marketing on Monday. She asks to keep the payroll-supervisor role for ninety days so former coworkers can still bring her questions. The move ticket adds the marketing role and does not mention payroll. What should the security manager do with the payroll-supervisor role?",
+    "choices": [
+      "Leave it for ninety days. Questions from the old team are a business need, and a quarter with no end date in the system is a normal overlap.",
+      "Remove it on the move. If one question truly needs payroll access, grant a narrow right with a short end date, not the supervisor role for ninety days.",
+      "Hold back the marketing role until next year's access review confirms she has stopped answering payroll questions.",
+      "Keep the payroll-supervisor role and copy it onto the marketing team, so anyone in marketing can answer the old questions."
+    ],
+    "correctIndex": 1,
+    "explanation": "Monday's move changes the job, and the supervisor role belonged to the job she is leaving. It comes off as part of that move. Answering a leftover question, if it is truly required, can be a narrow grant that ends soon. Ninety days of the full role, with the ticket silent on removal, is how the old authority becomes permanent. Holding back marketing would deny the job she is starting. Copying payroll-supervisor onto the marketing team would spread the old job instead of ending it.",
+    "choiceRationales": [
+      "Ninety days of the full supervisor role continues the old job. An overlap that is not written down as a short, narrow grant does not end.",
+      "The move removes the old role. A real leftover need is a small grant with an end date, not a quarter of payroll-supervisor.",
+      "She is starting the marketing job now. The new role is the one to grant, and the payroll role is the one to remove.",
+      "The marketing team does not hold the payroll job. Copying that role widens the leftover access instead of closing it."
+    ]
+  },
+  {
+    "id": "d5-064",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "stem": "A warehouse hire has completed the identity check and has a directory record. The start date is the first of next month. The hiring manager wants the account enabled this week, with the receiver role, so the person can look through the shipping system before day one. What should identity staff do?",
+    "choices": [
+      "Enable it this week with the receiver role. The identity check is finished, so the start date is paperwork and access can begin early.",
+      "Enable it this week with shipping-admin instead of receiver, so the look-through is not limited to a job the person has not started.",
+      "Enable one shared look-through login for every pending hire, and leave that login on between start dates.",
+      "Leave the account disabled until the start date, then enable the receiver role. The job, and its access, have not started."
+    ],
+    "correctIndex": 3,
+    "explanation": "The person is already identified, and the receiver job starts on the first of the month. The account can be built and waiting, and it should not work before then. Enabling it this week creates a live identity for someone who is not employed in that job yet. Switching the early access to shipping-admin would widen a grant that should not be on at all. A shared login for pending hires would have no single person and no end. On the start date, identity staff enable the receiver role.",
+    "choiceRationales": [
+      "A finished identity check means the account can be bound to this person. It does not mean the receiver job has started.",
+      "Shipping-admin is not the receiver job. Turning on a wider role before the start date moves further from the job they were hired for.",
+      "A shared login for people who have not started has no one to hold responsible and stays on after each person arrives.",
+      "The account stays disabled until the first of the month. The receiver role is what gets enabled then, not an earlier look-through."
+    ]
+  },
+  {
+    "id": "d5-065",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "stem": "A nurse starts a six-month leave and is expected to return to the same job. Her manager wants the account left fully active so she can read scheduling mail now and then. HR wants the account deleted so a person on leave cannot come back to a working login. What should the security manager do?",
+    "choices": [
+      "Suspend the account for the leave so it cannot be used, including sessions already open, and restore the same job's access when she returns.",
+      "Leave it active. A leave is not a departure, so the password, the open sessions, and the chart access should keep working for the six months.",
+      "Delete the identity now and create a new person record if she returns. A long leave is the same directory event as a termination.",
+      "Leave the account active, remove only the password, and let any session that is already open keep reaching charts."
+    ],
+    "correctIndex": 0,
+    "explanation": "She has not ended employment, and she is not here to do the job. An active account for six months is chart access with nobody at work, and an open session is still that access. Deleting the identity treats the leave as a termination and throws away the person record the hospital will need on the day she returns. Suspension stops use for the leave and keeps the identity so the same job's access can be turned back on when she is back.",
+    "choiceRationales": [
+      "Suspension stops sign-in and open sessions during the leave, keeps the identity, and allows the same job's access to be restored on her return.",
+      "Six months of a working login is not a harmless way to read mail. She is not in the job while she is on leave.",
+      "Deleting the person record forces a new identity later and matches a termination, which is not the event HR is processing.",
+      "Taking the password off while leaving sessions open does not stop chart access that is already signed in. The account has to be unusable."
+    ]
+  },
+  {
+    "id": "d5-066",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "stem": "A contractor's purchase order ends on the 30th. The ticket that disables contractor accounts is often opened days late, and last quarter three of those logins still worked weeks after the purchase order ended. The project manager says the end date is a procurement fact and does not belong on the account. What should the security manager require?",
+    "choices": [
+      "Keep relying on the exit ticket alone. Procurement dates move too often to store on accounts, and a late ticket is still the control that was designed.",
+      "Disable the contractor on the day the purchase order is signed, so a missed end date is impossible because the account never works.",
+      "Store the purchase-order end date on the account so the login disables on that date even when the exit ticket is late.",
+      "Replace the named contractor account with a shared project login that has no end date, so a missed ticket no longer matters."
+    ],
+    "correctIndex": 2,
+    "explanation": "The account should live as long as the purchase order and no longer. A ticket someone has to remember is why three logins outlived the contract. Writing the end date on the account disables it on the 30th whether or not the ticket is on time. The ticket can still be opened. Disabling on the day the purchase order is signed would block the work the contract is paying for. A shared project login would remove both the person and the end date.",
+    "choiceRationales": [
+      "The late ticket is the failure from last quarter. The purchase-order end date is the fact that should drive the account, not only the procurement file.",
+      "The contractor needs the login during the purchase order. Disabling it at signature turns off the right period of work.",
+      "The account carries the 30th and disables that day. A late exit ticket is no longer the only thing standing between the contract end and a live login.",
+      "A shared project login cannot name one contractor and never expires. It keeps the missed-ticket problem in a worse form."
+    ]
+  },
+  {
+    "id": "d5-067",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "stem": "A quarterly review flags a buyer who uses a treasury-wire entitlement every week. She received it two years ago while covering treasury for a month, and the buyer role does not include wires. Her manager wants to attest the entitlement because a right she uses every week cannot be extra. What should the security manager say?",
+    "choices": [
+      "Attest it. Weekly use is the proof that the entitlement matches the work, whatever the buyer role says.",
+      "Remove it. Weekly use shows the extra authority is live. The review compares the entitlement to the buyer job, not to how often it is used.",
+      "Leave it, and add her to the treasury role as well, so the wires become part of a second job she is not in.",
+      "Remove the buyer role instead. The entitlement she uses is the one to keep, and the role she holds is the one that is idle."
+    ],
+    "correctIndex": 1,
+    "explanation": "The wire entitlement is leftover from a one-month coverage assignment two years ago. That is privilege creep, and the weekly use makes it more serious, not less, because a buyer is actually sending wires. The review's job is to compare the entitlement with the current job and remove what that job does not include. Attesting it because it is busy keeps the creep. Adding a treasury role would pretend she holds a job she does not hold. Removing the buyer role would take away the job she does hold.",
+    "choiceRationales": [
+      "The buyer role is the job. Weekly use of a treasury entitlement means a buyer is sending wires, not that the entitlement belongs on the account.",
+      "The coverage grant should have ended with the month. The review removes it because the buyer job does not include wires, use notwithstanding.",
+      "A treasury role would record the old coverage as if it were her current job. The wires are the leftover authority, not a promotion.",
+      "She is a buyer. The review removes the entitlement that does not fit the job, not the role that is the job."
+    ]
+  },
+  {
+    "id": "d5-068",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "stem": "An accounts-payable clerk is promoted to approver. The promotion ticket adds the approver role and says nothing about the clerk role. Approvers release payment on invoices that clerks enter. Her manager says a promotion ticket only needs to add access. What should identity staff require before they complete the ticket?",
+    "choices": [
+      "Add the approver role and leave the clerk role. A promotion only gains access, and she should keep entering invoices she will also release.",
+      "Add both the clerk role and the approver role to everyone else in payables, so she is not the only person who can do both steps.",
+      "Park the ticket until the annual review. A promotion changes a job description, and access can wait for that review.",
+      "Add the approver role and remove the clerk role on the same ticket, so the new job does not keep the old incompatible one."
+    ],
+    "correctIndex": 3,
+    "explanation": "The promotion is a move from one job to another. The new job releases payment, and the old job enters the invoices that payment releases. Those do not belong with one person. A ticket that only adds the approver role leaves the clerk role in place, which keeps the incompatible pair. Identity staff should remove the clerk role in the same change that grants approver. Giving both roles to the rest of the team would copy the conflict. Waiting for the annual review would leave the pair in force now.",
+    "choiceRationales": [
+      "Keeping the clerk role lets her enter an invoice and release its payment. The promotion does not make those two duties compatible.",
+      "Handing both roles to the rest of payables copies the conflict onto every person. It does not correct her ticket.",
+      "The job is changing with the promotion. Access has to change now, not at the next annual review.",
+      "The ticket that grants approver also removes clerk, so the duty of entering invoices does not survive into the approving job."
+    ]
+  },
+  {
+    "id": "d5-069",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "stem": "Reception keeps one login named guest, with the password printed on a card at the desk, for every visitor who needs the conference-room display. The password has not changed in a year. The login is an ordinary account with no end date. What should the security manager require?",
+    "choices": [
+      "Issue a unique login for each visit and disable it when the visit ends. Retire the standing guest password.",
+      "Keep the guest login and change the printed password once a year. An annual change gives the shared account an end.",
+      "Keep the guest login and add it to the domain administrators, so a visitor can repair the display without calling anyone.",
+      "Disable the guest login only if that visitor is later hired. Until a hire, the printed password is the visitor process."
+    ],
+    "correctIndex": 0,
+    "explanation": "A visitor identity should start for one visit and stop when that visitor leaves. The standing guest login is shared, so the display log cannot show which visitor acted, and nothing ever disables it. Changing the printed password once a year leaves the shared account in place between visits. Domain administrator rights would turn a display login into standing privilege. A later hire is not the event that ends a visitor's access. Each visit gets its own login, and that login is disabled at the end of the visit.",
+    "choiceRationales": [
+      "One login for that visitor, disabled when they leave, replaces a shared password that has no person and no end.",
+      "A yearly password change does not name the visitor and does not disable anything when the visit is over.",
+      "Domain administration is far past a conference-room display. The shared login would become a standing privileged account.",
+      "Most visitors are never hired. Waiting for a hire leaves the printed password working for every other visit."
+    ]
+  },
+  {
+    "id": "d5-070",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "stem": "Mail and payroll both trust the same workforce identity provider. On a shared ward computer, a nurse signs out of mail and leaves. Payroll stays open in another tab, and the identity-provider session was not ended. The help article says signing out of any one application signs the person out everywhere. What should the security manager correct?",
+    "choices": [
+      "Correct the article and the sign-out behavior. Sign-out has to end the identity-provider session and the application sessions. Mail alone left payroll open.",
+      "Leave the article and the behavior. Under single sign-on a sign-out is cosmetic, because the payroll tab already authenticated and may remain for the shift.",
+      "Tell nurses to close the mail tab only. The identity-provider session is not part of access once payroll has its own window.",
+      "Tape a shared ward password to the computer so the next nurse does not need the identity provider after the first sign-out."
+    ],
+    "correctIndex": 0,
+    "explanation": "Single sign-on lets one authentication open mail and payroll. On a shared ward computer that only works if ending the session closes both. Signing out of mail left the identity-provider session and the payroll tab for the next person at the keyboard. The article is telling nurses something the design does not do. Sign-out has to end the provider session and the application sessions. A password taped to the computer would add a shared secret on top of the abandoned session.",
+    "choiceRationales": [
+      "The provider session is what both applications trusted. Ending mail did not end it, so sign-out has to cover the provider and each application.",
+      "An abandoned payroll tab is still a signed-in session on a shared computer. Single sign-on does not make that leftover session cosmetic.",
+      "Closing the mail tab leaves the provider session, which can open payroll again. The window is not the whole sign-in.",
+      "A password on the computer is a secret the whole ward shares. It does not end the provider session the nurse walked away from."
+    ]
+  },
+  {
+    "id": "d5-071",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "stem": "A university agreement let named faculty open the library portal through the university's identity system. The agreement ended on March 1. The trust was left up so people could finish the term. In April the portal still accepts university assertions, and the university is now asserting its entire directory, including people the agreement never listed. What should the security manager do?",
+    "choices": [
+      "Leave the trust up until a patron complains. An ended agreement still covers assertions during a grace period the portal can choose for itself.",
+      "Keep the trust and treat every asserted person as library staff. The end of the agreement turns the directory into local employees.",
+      "Disable the trust. The agreement that named who could be asserted is over, so April assertions have nothing left to stand on.",
+      "Keep the trust for the whole directory, and collect university passwords so the portal can check them now that the agreement is over."
+    ],
+    "correctIndex": 2,
+    "explanation": "The portal relied on the university only as far as the agreement, and only for the faculty that agreement named. The agreement ended on March 1. Leaving the trust in place let a wider directory keep signing in through April, including people who were never covered. The portal does not get to invent a grace period in place of the contract. The trust should be disabled. Collecting the university's passwords does not revive the agreement, and it hands the portal secrets federation was meant to avoid.",
+    "choiceRationales": [
+      "The portal cannot replace the agreement with a grace period of its own. After March 1 there is no agreement saying whose assertions are accepted.",
+      "The contract ending does not hire the university directory. Local staff access is not created by continuing to accept their assertions.",
+      "The trust comes down with the agreement. Assertions in April, especially for people the agreement never named, should be refused.",
+      "Storing university passwords spreads secrets and does not restore an agreement that has ended. The trust is what has to be turned off."
+    ]
+  },
+  {
+    "id": "d5-072",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "stem": "A supplier assertion is issued so a supplier employee can open the retailer's billing portal. A developer copies that assertion and presents it to the HR application. HR checks the signature, finds it valid, and signs the caller in. The assertion names the billing portal as the application it was issued for. HR then shows employee records. What should the security manager require?",
+    "choices": [
+      "Accept any assertion whose signature verifies. A valid assertion is a general proof of identity and may be presented to any retailer application.",
+      "Reject it at HR. It was issued for the billing portal. HR accepts assertions issued for HR, and HR still decides which employee records open.",
+      "Accept it at HR and skip the local allow decision. A signature that verifies means the supplier may see employee records.",
+      "Have HR stop checking assertions and start trusting a copy of the supplier's passwords, because a copied assertion means federation has failed."
+    ],
+    "correctIndex": 1,
+    "explanation": "A valid signature shows the assertion came from the supplier's identity system. It does not show the assertion was meant for HR. This one names the billing portal, so HR has to reject it. An assertion issued for HR would identify the caller and would still leave employee records as a local allow decision. The copied assertion is a reason to enforce which application it was issued for. It is not a reason for HR to collect supplier passwords.",
+    "choiceRationales": [
+      "The signature can be valid while the assertion still names billing. Replaying it at HR uses a proof that was issued for a different application.",
+      "HR rejects an assertion issued for billing. Identity for HR has to be asserted for HR, and employee records remain a local allow decision.",
+      "A valid signature is not permission to open employee records. Accepting the billing assertion at HR skips both the intended application and the allow decision.",
+      "Federation is how HR avoids holding supplier passwords. The fix is to honor the application named on the assertion, not to collect those passwords."
+    ]
+  },
+  {
+    "id": "d5-073",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "stem": "The benefits vendor will let employees in if the company uploads a nightly file of employee password hashes. The vendor will check typed passwords against that file and will not take an assertion from the company's identity provider. The project calls the upload federation, because employees would type one password at both sites. What should the security manager decide?",
+    "choices": [
+      "Upload the hashes and call it federation. One password at the company and at the vendor is single sign-on, and the file is the assertion.",
+      "Upload the passwords in cleartext instead, so the vendor is not limited to the company's hash method. Cleartext is a stronger assertion than a hash.",
+      "Upload hashes only for employees who will open benefits. The shorter file is the vendor's authorization decision, which is what federation requires.",
+      "Do not upload passwords or hashes. Let the company's identity provider assert the employee, and let the benefits application authorize locally."
+    ],
+    "correctIndex": 3,
+    "explanation": "Sending the hash file gives the vendor the secret material the company uses to prove an employee's identity. That is password synchronization, even though the project calls it federation and even though the person types the same password in two places. Typing the same secret at two sites is not single sign-on. Federation would have the company's identity provider assert who the employee is, and the vendor would never receive the password. The benefits application would still decide what that employee may do, which does not require the hash file.",
+    "choiceRationales": [
+      "A nightly hash file is not an assertion, and the same password typed at two sites is not single sign-on. The vendor would be checking a copy of the company's secrets.",
+      "Cleartext gives the vendor the passwords themselves. That is a worse copy of the secret, not an assertion of identity.",
+      "A shorter list is still the password file. The vendor does not need those secrets in order to allow or refuse a proven employee.",
+      "The identity provider asserts the employee, the hashes stay at the company, and benefits still makes its own allow decision."
+    ]
+  },
+  {
+    "id": "d5-074",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "stem": "The first time the library portal accepts a faculty assertion, it creates a local account and copies the groups from the pilot account. The pilot user is a librarian, so every new faculty account lands in librarian-admin. The developer says the assertion authorized that group because the copy is automatic. What should the security manager require?",
+    "choices": [
+      "Keep accepting the assertion as identity, create the local account without librarian-admin, and grant only the access the agreement actually allows.",
+      "Keep copying the pilot account. The first local account is the template for every federated person, including its administrator group.",
+      "Refuse faculty assertions until the university sends each person's password for the portal to store on the new admin account.",
+      "Leave every faculty member in librarian-admin and turn off further local decisions. The assertion's signature replaces the group check."
+    ],
+    "correctIndex": 0,
+    "explanation": "The assertion tells the portal which faculty member is signing in, within the agreement. Creating a local account from that assertion is reasonable. Copying the pilot librarian's admin group gives every faculty member authority the agreement never gave them. The account should be created without that group, and the portal should grant only what the agreement allows. The signature identifies the caller. It does not replace the local grant. The university's passwords do not belong in the library directory.",
+    "choiceRationales": [
+      "The assertion can create the identity. Librarian-admin stays off unless a separate grant, inside the agreement, allows that access.",
+      "The pilot account is an administrator because that person is a librarian. New faculty are not that person and do not inherit the group.",
+      "The portal federates so it does not have to store university passwords. The copied admin group is the defect, not a missing password.",
+      "Stopping local decisions would leave either the copied admin group or the signature as a blanket grant. The portal still has to authorize."
+    ]
+  },
+  {
+    "id": "d5-075",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "stem": "When the approval service is down, production support opens a sealed envelope that holds one administrator password. The password has not changed in three years, the envelope has been opened and taped shut again, and the log shows only the shared account. Leadership still wants a path that works if just-in-time approval is unavailable. What should the security manager require?",
+    "choices": [
+      "Keep the envelope as it is. An emergency password is exempt from naming a person, because the approval service is down and no request can be tied to anyone.",
+      "Keep an emergency path: check a unique credential out to one named person, alarm when it is used, log the session, and replace the credential after use.",
+      "Post the envelope password in the incident channel when approval fails, so anyone on the incident can make the production change.",
+      "Remove every emergency path, including for an approval outage, so production changes wait until the approval service is back."
+    ],
+    "correctIndex": 1,
+    "explanation": "A failure of just-in-time approval is a real reason to have a break-glass path. The envelope is a shared password with no named actor and no change after someone has seen it. The path that replaces it checks a credential out to one named person, raises an alarm on use, logs the session, and retires that credential so the opened secret does not stay in circulation. Posting it in the incident channel makes it a secret the whole incident shares. Banning any emergency path leaves production with no administrator in the hour the approval service is the thing that failed.",
+    "choiceRationales": [
+      "The approval outage does not make the actor unknowable. The envelope fails because the log can only name the shared account.",
+      "One named person checks the credential out, use is alarmed and logged, and the credential is replaced so the opened secret does not live on.",
+      "Putting the password in the incident channel gives every participant the administrator secret. That widens the shared credential.",
+      "The path exists for the hour when a request cannot be approved. Removing it strands the change that the outage is blocking. The path still has to name the person."
+    ]
+  },
+  {
+    "id": "d5-076",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "stem": "The billing batch runs as svc-billing, a local administrator, and a named owner still works at the company and is responsible for that account. Operators also sign in to the server as svc-billing, using the password from the team vault, when they want to see the queues. After a bad restart the log shows only svc-billing. What should the security manager change?",
+    "choices": [
+      "Leave the interactive sign-ins. A named owner on the service account means each operator session is already attributed to that owner.",
+      "Write the password on the team whiteboard and ask operators to add initials beside it. The service account should remain the interactive login.",
+      "Store a hardware token for svc-billing in the same vault and keep signing in as svc-billing. The token makes the shared use multifactor.",
+      "Deny interactive sign-in on svc-billing. Operators use their own administrative accounts for the queues, and the service account keeps the batch's rights."
+    ],
+    "correctIndex": 3,
+    "explanation": "The named owner is accountable for why the service account exists, what it may do, and how its secret is handled. The owner is not the person who restarted the server. When operators sign in as svc-billing, the log cannot show which operator acted. A token kept in the same vault is still presented by the team as the service account. Interactive sign-in should be denied. Operators use administrative accounts of their own, and svc-billing keeps the rights the batch actually needs.",
+    "choiceRationales": [
+      "The owner did not perform the restart. Owning the service account does not put the owner's name on an operator's interactive session.",
+      "Initials on a whiteboard are not the session record. The identity that signed in is still svc-billing, whichever operator typed it.",
+      "A shared token next to a shared password is still the team acting as svc-billing. The log does not gain a person.",
+      "Operators sign in as themselves. svc-billing loses interactive sign-in and keeps the batch rights, so the restart is no longer hidden behind the service name."
+    ]
+  },
+  {
+    "id": "d5-077",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "stem": "Administrators reach production only through a jump host. The idle timeout there is eight hours, copied from the cafeteria kiosk standard, because the jump host was filed as an internal tool. One administrator's session stayed open through lunch and was used by someone else at the same desk. The treasury wire console already times out after a few minutes. What should the security manager set on the jump host?",
+    "choices": [
+      "Set the idle time from the production administration the jump host can reach, in the same spirit as the short wire-console timeout, not from the kiosk.",
+      "Keep eight hours. The jump host is an internal menu, and the sensitivity that counts is the menu screen, not the systems the menu opens.",
+      "Raise the wire console to eight hours as well, so the jump host, the console, and the kiosk share one company idle time.",
+      "Remove the idle timeout from the jump host. Administrators sign in once a shift, and locking the session would weaken their individual admin accounts."
+    ],
+    "correctIndex": 0,
+    "explanation": "The jump host is the path into production administration, so its idle time has to follow the sensitivity of that work. Eight hours came from a low-impact public screen, which is the wrong template, and the open lunchtime session was usable by someone else at the desk. The wire console's short timeout is the closer comparison. Stretching every system to eight hours would spread the kiosk number onto higher-impact work. Removing the timeout would leave the production path open after the administrator walks away, which does not affect whether the admin account is individually named.",
+    "choiceRationales": [
+      "The session can administer production. Its idle time should be short for that reason, as the wire console's is, rather than copied from the kiosk.",
+      "Calling the jump host an internal tool does not lower the sensitivity of the production systems behind it. The lunchtime use is what eight hours allowed.",
+      "One company-wide number hides the difference the wire console already reflects. The kiosk is the wrong source for either system.",
+      "Dropping the timeout leaves production administration open at an empty desk. A lock does not undo the named administrative account."
+    ]
+  },
+  {
+    "id": "d5-078",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "stem": "The customer portal locks an account after five bad passwords. That same rule was copied onto the six domain-administrator accounts. During a test, an intern submitted five bad passwords against each of those six names and locked every administrator out of the domain while a production incident was open. What should the security manager change?",
+    "choices": [
+      "Keep the copied rule. Administrator passwords are more valuable than customer passwords, so those accounts should lock at least as quickly.",
+      "Set the administrator threshold to one. A single bad password should lock each administrator immediately, which stops guessing faster than five.",
+      "Stop using the customer threshold on administrator accounts. Keep a defense against online guessing that does not let one person lock out the whole administrator team.",
+      "Remove lockout from customers and apply it only to administrators, so the intern's test becomes the pattern for the domain."
+    ],
+    "correctIndex": 2,
+    "explanation": "Lockout trades guessing resistance against the ability to sign in. On the portal, locking one customer is a support problem. On the only six domain administrators, the same five-try rule let an intern deny every administrator during an incident. Those accounts still need a defense against online guessing, such as an alarm and a response that does not take the whole team offline at five tries. A threshold of one would make that denial easier. Customer lockout is a separate decision and should not be dropped to make the administrator mistake look consistent.",
+    "choiceRationales": [
+      "More valuable passwords do not make a denial of every administrator a good trade. The copied threshold is what the test just used to lock the team out.",
+      "A threshold of one means a single try locks each administrator. That makes the outage from the test easier to cause, not harder.",
+      "Guessing still has to be resisted. The administrator setting must not let five tries against each name remove the entire team from an open incident.",
+      "Customers and administrators do not share the same cost of a lockout. Removing the portal control does not repair the administrator rule."
+    ]
+  },
+  {
+    "id": "d5-079",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "stem": "Database administrators can request production sysadmin through an approval tool. Approvers have been granting the right on Monday through Friday so the same people do not have to ask for each change. Most of those days have no schema change at all. Audit asks whether this pattern is just-in-time access. What should the security manager say?",
+    "choices": [
+      "Yes. Any grant that carries an end date is just-in-time, including a weekday grant that is not tied to a change.",
+      "No. Grant the right for the change and remove it when the change is done. A week with no task is standing privilege that happens to expire on Friday.",
+      "Yes, as long as the Friday grant is renewed the same day for the following week. Renewal keeps each week temporary.",
+      "No. Retire the approval tool and put the administrators in production sysadmin permanently so they no longer need windows."
+    ],
+    "correctIndex": 1,
+    "explanation": "Just-in-time access puts the privilege on for the task and takes it off afterward. A Monday-through-Friday grant covers days when nobody is changing a schema, which is production sysadmin for the work week with an approval filed on Monday. Renewing that grant every Friday keeps the same stretch in place. The tool should stay, and the window should wrap the change rather than the calendar week. Permanent membership is the condition the tool was introduced to end.",
+    "choiceRationales": [
+      "An end date on Friday does not make the right timely. From Monday on, it is privilege while no schema change is underway.",
+      "The grant should match the change and then come off. Days with no schema work should not carry production sysadmin.",
+      "Renewing a week-long grant every Friday never returns the account to an ordinary right. The renewal is how the standing access continues.",
+      "Removing the tool would restore all-day sysadmin. The change to make is a shorter grant shaped to the task, not a return to permanent membership."
+    ]
+  },
+  {
+    "id": "d5-080",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "stem": "Privileged-session logging on the database jump host records the administrator's name, the start time, and the end time. It does not record commands. Last week a production table was dropped. The record shows which administrator was connected during that window and does not show whether that session issued the drop. What should the security manager require the log to include?",
+    "choices": [
+      "Nothing more. The name and the clock times are the session log. Which command ran can be rebuilt later from the administrator's memory.",
+      "A chat note from the administrator listing the commands they remember. The connect record remains the system record of the drop.",
+      "Commands for junior administrators only. Senior administrators stay at a name and a time window, which matches their experience.",
+      "The commands or other actions inside the session, tied to that named administrator, not only the fact that a connection opened and closed."
+    ],
+    "correctIndex": 3,
+    "explanation": "The connect record shows who had a session that could have dropped the table. It does not show the drop. A privileged session log has to include the actions in the session so the named administrator is tied to what was done, not only to a span of time. A later memory, or a chat note about what the person recalls, is not that record. Leaving senior administrators at connect-only would keep the same gap on the sessions that carry the most consequence. The missing commands are what last week's drop exposed.",
+    "choiceRationales": [
+      "A recollection after the fact is not a log. The start and end times cannot show that this session is the one that dropped the table.",
+      "A chat note is separate from the session and depends on what the administrator chooses to write. The system record still lacks the command.",
+      "Omitting commands for senior administrators leaves the gap on the people whose sessions are the most sensitive. Their actions belong in the log too.",
+      "The log should show the actions taken in the session under that administrator's name, so a dropped table can be tied to the person who was connected."
+    ]
   }
 ]

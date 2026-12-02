@@ -166,5 +166,173 @@
     "sectionId": "privileged-access-and-sessions",
     "front": "May senior staff skip privileged-session logging?",
     "back": "No. Log every privileged session, including senior staff.\nTenure is not a substitute for the record.\nA chat note is not a session log, and a change ticket is not one either.\nAn individual admin account still needs the log, or the change is never tied to that person."
+  },
+  {
+    "id": "d5-c25",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "front": "What has to happen before a clerk types a password into a payroll site?",
+    "back": "The site has to prove its own identity first.\nA logo is not that proof.\nThe clerk's password authenticates the clerk, not the host.\nA lookalike page can collect a real password when the host never proves itself."
+  },
+  {
+    "id": "d5-c26",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "front": "Does resetting a password end sessions the portal already accepted?",
+    "back": "Not by itself.\nThe reset changes the secret the next login must present.\nA cookie from an earlier proof still works until that session is revoked.\nRevoke the sessions in the same step as the reset."
+  },
+  {
+    "id": "d5-c27",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "front": "Does hiding a button decide who may export the file?",
+    "back": "No. The menu only hides a path.\nAuthorization is the allow or deny on the export itself.\nA person who pastes the address still receives the file if the file never checks.\nHide the button only after that check exists."
+  },
+  {
+    "id": "d5-c28",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "front": "A unique login wrote an audit row. What else does accountability need?",
+    "back": "A record the actor cannot delete or change.\nA row the clerk can erase does not hold anyone.\nKeep the unique identity.\nPut the audit of the action outside that clerk's reach."
+  },
+  {
+    "id": "d5-c29",
+    "domainId": 5,
+    "sectionId": "factors",
+    "front": "What does moving a biometric threshold change, and what does it leave alone?",
+    "back": "It trades false rejects against false accepts.\nLooser means fewer genuine users turned away and more impostors admitted.\nThe crossover error rate stays the matcher's balance.\nMoving the threshold does not make the matcher more accurate."
+  },
+  {
+    "id": "d5-c30",
+    "domainId": 5,
+    "sectionId": "factors",
+    "front": "What is the difference between a biometric search and a biometric verification?",
+    "back": "A search compares one person with every template and asks who this might be. That is identification.\nVerification checks the biometric against one claimed identity. That is authentication.\nThe highest score in a search can name the wrong person.\nRequire a claim, then verify that one template."
+  },
+  {
+    "id": "d5-c31",
+    "domainId": 5,
+    "sectionId": "factors",
+    "front": "When is a texted one-time code not a second factor?",
+    "back": "When the password alone can change the number that receives the code.\nThe person who stole the password then receives the text.\nA second factor has to stay out of reach of the first.\nThe length of the code does not create a new category."
+  },
+  {
+    "id": "d5-c32",
+    "domainId": 5,
+    "sectionId": "factors",
+    "front": "Why is a phone photo of a driver not something you are at the gate?",
+    "back": "Something you are has to be the live person.\nA photo is a copy anyone at the gate can hold up.\nThe camera then opens for the picture, not for the driver.\nKeep a face check only if it requires a live presentation."
+  },
+  {
+    "id": "d5-c33",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "front": "What should you do when each region and product pair would need its own role?",
+    "back": "Keep one role for the job.\nPut region and product in attributes of the person and the file.\nA role named adjuster-ohio-auto is still a role, not an attribute decision.\nA role per pairing only multiplies the membership changes."
+  },
+  {
+    "id": "d5-c34",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "front": "If a clock already blocks overnight trading, can the trader role come off?",
+    "back": "No. The clock says when the platform is closed, including to traders.\nThe role says who may trade while it is open.\nRemoving the role admits every employee during the day.\nKeep the rule and the role."
+  },
+  {
+    "id": "d5-c35",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "front": "Who can raise a person's clearance?",
+    "back": "The organization that assigns clearances.\nThe person cannot raise their own label.\nThe owner of a file cannot raise it either.\nA job title is not a clearance."
+  },
+  {
+    "id": "d5-c36",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "front": "Where must an attribute such as region come from?",
+    "back": "From a source the requester cannot edit, such as the directory.\nA browser field the processor can change is not that source.\nAn attribute decision is only as good as the attribute.\nA self-selected region opens other regions' files."
+  },
+  {
+    "id": "d5-c37",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "front": "What should a move or promotion ticket contain besides the new role?",
+    "back": "Removal of the old role, on the same ticket.\nA payroll role does not stay so someone can answer questions.\nAn approver does not keep the clerk role that enters the invoices.\nAny leftover need is a narrow grant with an end date."
+  },
+  {
+    "id": "d5-c38",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "front": "What should happen to an account during a long leave when the person returns to the same job?",
+    "back": "Suspend it so it cannot be used, including sessions already open.\nDo not leave it active for the months away.\nDo not delete the identity. A leave is not a termination.\nRestore the job's access when the person returns."
+  },
+  {
+    "id": "d5-c39",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "front": "Does weekly use of a right prove the person still needs it?",
+    "back": "No. Use shows the right is live authority.\nThe review compares the right with the current job.\nA wire right left from an old coverage assignment does not belong on a buyer.\nAttesting it because it is used keeps the extra authority."
+  },
+  {
+    "id": "d5-c40",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "front": "What end should a contractor account and a visitor account carry?",
+    "back": "The contractor account disables on the purchase-order end date, even if the exit ticket is late.\nA visitor gets a unique login that disables when the visit ends.\nA standing guest password names nobody and never ends.\nChanging that password once a year does not add the end."
+  },
+  {
+    "id": "d5-c41",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "front": "Does signing out of one single sign-on application sign the person out of the others?",
+    "back": "Only if the identity-provider session and the other application sessions end.\nClosing mail can leave payroll open on a shared computer.\nOne authentication opened both.\nOne partial sign-out does not close both."
+  },
+  {
+    "id": "d5-c42",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "front": "What happens to a federation trust when the agreement ends?",
+    "back": "Disable the trust.\nLater assertions have no agreement to stand on.\nThe other party does not get to widen who it asserts.\nThe portal does not invent a grace period in place of the agreement."
+  },
+  {
+    "id": "d5-c43",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "front": "May a signed assertion for the billing portal be replayed at HR?",
+    "back": "No. The signature shows who issued it.\nThe audience shows which application it was issued for.\nHR rejects an assertion that names billing.\nEven a proper HR assertion would still leave employee records as a local allow decision."
+  },
+  {
+    "id": "d5-c44",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "front": "Is a nightly file of password hashes a federation?",
+    "back": "No. That file is password synchronization.\nFederation sends an assertion, not the secret that proves identity.\nThe identity provider asserts the employee.\nThe receiving application authorizes locally and does not store the password."
+  },
+  {
+    "id": "d5-c45",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "front": "What still has to be true of an emergency administrator credential?",
+    "back": "A named person checks it out.\nUse raises an alarm, and the session is logged.\nReplace the credential after it is used.\nA sealed password shared for years has no actor."
+  },
+  {
+    "id": "d5-c46",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "front": "May operators sign in as the batch service account to see the queues?",
+    "back": "No. Deny interactive sign-in on that account.\nOperators use their own administrative accounts.\nThe service account keeps the rights the batch needs.\nA named owner does not make the operators' sessions into that owner's actions."
+  },
+  {
+    "id": "d5-c47",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "front": "How long should a just-in-time administrator grant last?",
+    "back": "As long as the task, then it comes off.\nA grant from Monday until Friday covers days with no change.\nThat is standing privilege with an end date.\nRenewing the week each Friday keeps the same pattern."
+  },
+  {
+    "id": "d5-c48",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "front": "What does a privileged session log need besides who connected and when?",
+    "back": "The actions in the session, tied to that named administrator.\nA connect record shows who could have dropped the table.\nIt does not show who did.\nA chat note afterward is not the log."
   }
 ]

@@ -798,5 +798,805 @@
       "Exercise the failover and require the spare to enforce the real policy. Until that has worked, the second chassis is not redundant capacity.",
       "Copying an allow-any onto both boxes lets a switchover succeed by not deciding. That is not the spare the diagram claimed to provide."
     ]
+  },
+  {
+    "id": "d4-041",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "stem": "A public library put the catalog servers, the staff computers, and the public floor computers on three VLANs and called the work segmentation. The core router still forwards every VLAN to every other VLAN. A browser on a public computer opened the staff share. Leadership wants the three names to count as the boundary. What is missing?",
+    "choices": [
+      "A fourth VLAN for the share, with the same allow-every-VLAN routing. Another name would create the decision the first three missed.",
+      "A default deny between the VLANs. The tag only separates broadcast domains. The boundary is the policy on traffic that crosses, and that policy is not there.",
+      "A longer address lease on the public VLAN, so a guest computer keeps one address and the router can treat that address as a staff credential.",
+      "Bridge the three VLANs into one. A single broadcast domain is easier to secure than three that can already reach each other."
+    ],
+    "correctIndex": 1,
+    "explanation": "A VLAN marks a broadcast domain. Once a router forwards freely between those domains, a public computer and a staff share are one blast radius with an extra header. Segmentation is the decision on the traffic that crosses. Another VLAN name, a longer lease, or collapsing the three networks back together does not create that decision.",
+    "choiceRationales": [
+      "Another VLAN with the same any-to-any routing adds a label. The public computer reached the share because nothing between the VLANs refused the session.",
+      "Traffic between the zones should be refused unless an owned allow names it. Three VLAN names never made that decision, so the share was a short walk from the public floor.",
+      "A lease timer does not say who may open the staff share. An address that lasts longer is still just an address the router already forwards.",
+      "Bridging the three VLANs removes the broadcast split and still leaves no policy. One flat segment is the problem the project was supposed to shrink."
+    ]
+  },
+  {
+    "id": "d4-042",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "stem": "A pharmacy wholesaler lets a refrigeration vendor maintain a temperature application through a tunnel. The tunnel ends on the subnet where the ordering database lives, so the vendor reaches the application with no further rules. A misused vendor login read order tables the contract does not cover. Where should that partner path land?",
+    "choices": [
+      "On the ordering database subnet. A tunnel has already proved the vendor, so every host on the landing subnet is in scope for the contract.",
+      "On the public website subnet, and move the database there too. Partners belong as close to the internet as possible, and the website name makes that zone safe.",
+      "On a shared mailbox. Retire the application and have the vendor email spreadsheets to an inbox the whole warehouse can read.",
+      "In a zone of its own. Allow only the application flows the contract names. Arrival through the tunnel is not a reason to sit beside the ordering data."
+    ],
+    "correctIndex": 3,
+    "explanation": "The tunnel is a path from a company the wholesaler does not control. Ending it on the database subnet means a vendor login is already inside the data's neighborhood. Land the partner in a limited zone and let only the named application flows cross inward. Moving the database onto the public site, or replacing the application with a mailbox the warehouse shares, gives more people a copy of the orders. The tunnel did not sign the contract.",
+    "choiceRationales": [
+      "The tunnel built a path from the vendor. It did not authorize every table on the subnet where the tunnel happens to end.",
+      "The public website is a limited-trust place for what the outside must reach. Putting the ordering database there gives more callers a path to the data.",
+      "An inbox the whole warehouse can read replaces one partner path with a pile of copies. It does not name the flows the temperature work actually needs.",
+      "The vendor's systems should land in their own zone. The application flows in the contract can be allowed inward. The ordering tables stay off that landing zone."
+    ]
+  },
+  {
+    "id": "d4-043",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "stem": "A ferry operator keeps the booking office off the network that runs vessel systems. A technician's laptop has stayed plugged into both for months so log files can be dragged across. After a mailbox compromise on that laptop, sessions opened toward a vessel workstation. The office firewall never saw them. What failed?",
+    "choices": [
+      "The laptop is the path. A host with a leg in each zone carries sessions the firewall never sees. Copy the logs through a transfer that still has a decision on it.",
+      "The vessel side should trust the booking office. The technician is an employee, and an employee subnet is the same thing as a person.",
+      "Publish the vessel workstation addresses on the public booking site, unplug the laptop, and let the office reach the ship over the internet.",
+      "The firewall failed because it remembers flows. Replace it with a hub on the booking floor so every port can watch the vessel sessions."
+    ],
+    "correctIndex": 0,
+    "explanation": "The two networks stayed separate only until one laptop sat on both. Traffic between the mailbox and the vessel workstation went through that laptop, so the firewall never got a vote. A controlled transfer puts the copy on a path that can still be allowed or refused. Trusting the office subnet, publishing the vessel addresses, or repeating frames to a hub leaves the bridge in place or adds a worse path.",
+    "choiceRationales": [
+      "Two interfaces made the laptop the route between booking and the vessel systems. Remove that bridge and move logs across a path that still has a decision on it.",
+      "The booking subnet is a location. The compromised mailbox was already there, and treating that location as a person is how the vessel side got opened.",
+      "Publishing vessel addresses on the booking site adds an internet path to systems that were supposed to stay off the office network. It does not retire the dual-homed laptop as a design.",
+      "A hub repeats frames. It does not restore a boundary the laptop bypassed, and it does not stop a session the vessel side accepted from the second interface."
+    ]
+  },
+  {
+    "id": "d4-044",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "stem": "A housing authority's door controllers and HVAC panels were installed on the same subnet as the domain controllers. The building contractor said they must share a network or the doors cannot see the staff directory. A thermostat was left with its default password, and from that interface an outsider reached a domain controller. What should change?",
+    "choices": [
+      "Give each thermostat a domain-admin account so the building gear can repair the directory if a controller locks out.",
+      "Rename the subnet to facilities and leave the addresses as they are. The new name is the zone, and the default password becomes a facilities credential.",
+      "Put the door and HVAC gear in its own zone. Allow only the specific flows those systems need, and take unpatched building devices off the identity subnet.",
+      "Move the domain controllers onto the lobby guest wireless so the doors and the directory sit closer to the people who badge in."
+    ],
+    "correctIndex": 2,
+    "explanation": "Devices the authority cannot patch, still using a default password, had a direct path to the identity systems. The doors may need a narrow flow toward a directory. They do not need to share a subnet with a domain controller. A rename does not inspect traffic, and a shared address plan is not what makes a directory lookup work. Putting domain controllers on the lobby wireless hands identity to visitors.",
+    "choiceRationales": [
+      "A domain-admin account on a thermostat makes the weakest device an administrator of identity. That widens the path the outsider already used.",
+      "The name on the subnet does not filter traffic, and a default password is not a credential the authority manages. The domain controller was reachable because it sat on the same segment.",
+      "Building systems that cannot be held to the same standard belong in their own zone. Allow the flows they actually need. Identity systems should not share that blast radius.",
+      "Guest wireless is a network for visitors. Moving domain controllers there removes a boundary instead of placing one between the lobby gear and the directory."
+    ]
+  },
+  {
+    "id": "d4-045",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "stem": "Two newspapers merged, and every subnet of the acquired paper was routed to every subnet of the parent, including payroll and the publishing system, so the combined help desk would not need extra rules. A compromised workstation at the acquired paper read parent payroll the same week. The integration lead says the merger itself was the trust decision. What should the interconnection allow?",
+    "choices": [
+      "Every route that exists today. A signed purchase authenticates every workstation at the acquired paper, so payroll has already accepted the session.",
+      "Only the named flows the combined work needs. Buying a paper does not merge the two blast radii, and the rest should stay refused.",
+      "Parent payroll, moved onto the acquired paper's guest wireless, so both companies reach it without maintaining routes between the buildings.",
+      "No application check. Turn authentication off on parent payroll, because the route between the companies is the sign-in and a second check only slows the help desk."
+    ],
+    "correctIndex": 1,
+    "explanation": "A merger is a business event. It does not make a workstation at the acquired paper a safe caller of parent payroll. The help desk needs specific paths, and those can be allowed and owned. Everything else should still be refused. A contract is not a network identity, guest wireless is not a home for payroll, and a route is not an application sign-in.",
+    "choiceRationales": [
+      "The purchase did not authenticate the compromised workstation and did not authorize a payroll query. Full routing treated a contract as a zone.",
+      "Name the flows the combined staff actually need and allow those. A workstation on the acquired side should not have a default path into parent payroll.",
+      "Guest wireless is a less trusted network. Moving payroll there so both sites can reach it drops the boundary the parent already had.",
+      "Removing sign-in makes the route the only control, and the workstation used that route. Payroll still has to decide whether this caller may read it."
+    ]
+  },
+  {
+    "id": "d4-046",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "stem": "A blood bank's backup servers can mount volumes in every zone: donor records, the public appointment site, and the lab systems. Backups were exempted from the zone rules because the jobs are easier when every mount is open and because backups were called infrastructure. Ransomware on a backup server encrypted the donor volumes over those mounts. What was that reachability?",
+    "choices": [
+      "A normal management path. Systems labeled infrastructure are supposed to write every zone, and the encryption shows the mounts were doing their job.",
+      "A screened subnet. Anything that serves the rest of the bank belongs in the zone that faces the public, including the backup mounts.",
+      "Evidence the donor zone was already isolated. The backup server sits in a closet, and a closet is a separate trust domain from the records.",
+      "A flat path under another name. Backup reachability is still reachability. Each job should mount what it must, not give one server a standing path into every zone."
+    ],
+    "correctIndex": 3,
+    "explanation": "The backup server could see every zone because the design excused it from the boundaries used everywhere else. When that server was compromised, the mounts were a write path to the donor data. A backup can be necessary and still be held to named flows. Calling it infrastructure, moving the idea into the public zone, or pointing at the closet does not change what those mounts could reach.",
+    "choiceRationales": [
+      "A management path is how administrators reach a console when the user network is unhealthy. An open mount into every volume is a data path, and this one was used to encrypt the records.",
+      "A screened subnet is a limited-trust place for systems the outside must reach. Backup mounts into donor records are not that place, and they should not be open because of the label infrastructure.",
+      "The closet did not isolate the donor zone. The mounts crossed into it, which is why the encryption reached the records.",
+      "Limit each backup job to the volumes it has to read or write. A server that can mount every zone is one blast radius, whatever the diagram calls the network."
+    ]
+  },
+  {
+    "id": "d4-047",
+    "domainId": 4,
+    "sectionId": "placement",
+    "stem": "An airport's baggage network uses private addresses. The internet edge accepted packets that arrived from outside using those same private sources, because an address the airport uses was treated as an airport system. The packets were not replies to anything the airport had opened. What should the edge do with them?",
+    "choices": [
+      "Accept them. A source address inside the baggage range is an employee credential, so the packet has already authenticated.",
+      "Rewrite the source to a public address and forward the packet inward. Translation is the allow, and the baggage hosts should see a public caller.",
+      "Drop them at the edge. Packets from the internet must not use the baggage network's own source addresses. Refusing those packets is not a user login, and the services the airport publishes still need their own allows.",
+      "Deliver them to every baggage host. A packet that claims an internal source is safer once the whole subnet has seen it."
+    ],
+    "correctIndex": 2,
+    "explanation": "Packets from the internet that claim an internal source are not the airport's systems calling home. The edge the airport controls should drop them, because nothing outside should originate those addresses. The drop does not identify the person behind a real session, and it does not decide which published services are allowed. Rewriting the source hides the forgery instead of refusing it. Spraying the packets across the subnet removes the one place the check belonged.",
+    "choiceRationales": [
+      "A source address is not a person. Treating the baggage range as a credential is the trust mistake the edge is there to refuse.",
+      "Changing a header field does not decide that this unsolicited packet may enter. Translation can sit beside a policy, and it does not do the policy's job.",
+      "The outside is not a place the airport's private range should come from. Drop those packets at the edge. Published services still need their own allows, and a real user still has to be authenticated.",
+      "Handing the forged packets to every host spreads them. The edge is the path the airport controls, and the refusal belongs there before the baggage subnet sees them."
+    ]
+  },
+  {
+    "id": "d4-048",
+    "domainId": 4,
+    "sectionId": "placement",
+    "stem": "A school district allows the whole lab subnet to reach a learning site. After one lab computer was misused, an administrator added a deny for that computer at the bottom of the list, under the allow for the subnet. The computer still reaches the site. The ticket is closed because the deny exists. Why does the session still pass?",
+    "choices": [
+      "The first matching rule wins. The subnet allow matches before the later deny is considered, so the deny never fires. The specific refusal has to sit where the packet will actually hit it.",
+      "The deny is impossible. A firewall cannot refuse one computer that belongs to a subnet it also allows, no matter which line comes first.",
+      "Move the deny into a printed binder and leave the device list unchanged. The paper copy is evaluated before the device's first match.",
+      "Give the learning site the lab administrator password so the site can recognize the computer, and delete the firewall rules."
+    ],
+    "correctIndex": 0,
+    "explanation": "This list uses first match. The subnet allow already matches the lab computer, so evaluation stops and the deny under it is never consulted. A host rule is legal. It only works if it is the rule that matches. A binder is not on the packet path, and handing the site the lab password abandons the path control instead of ordering it.",
+    "choiceRationales": [
+      "The allow for the whole lab matches first and accepts the session. A tighter deny below that line does not get a vote. Move the specific refusal above the broader allow, or the computer stays permitted.",
+      "A single computer can be refused while its subnet is allowed, if that computer's rule matches first. The address being inside the subnet is why order matters, not a reason the host rule is invalid.",
+      "The device does not read the binder. The live list still matches the subnet allow first, which is why the computer kept its session.",
+      "Sharing the lab administrator password makes the learning site a holder of a powerful credential. Deleting the rules removes the decision the district was trying to add."
+    ]
+  },
+  {
+    "id": "d4-049",
+    "domainId": 4,
+    "sectionId": "placement",
+    "stem": "A food bank allows outbound TCP 443 from staff computers. The change ticket calls that line the inventory vendor only. After a mailbox compromise, a copy of the donor list was posted to a personal storage site that also uses 443, and the firewall allowed it. What was wrong with the exception?",
+    "choices": [
+      "Nothing that can be fixed in a rule. Port 443 belongs to one vendor worldwide, so the storage site must have been the inventory vendor.",
+      "The direction. Outbound should stay allow-any, and the donor list should be published on the public website so a copy leaving is ordinary use.",
+      "Name lookup. Block name lookup only, leave every numeric destination open, and delete the 443 line so the rule list stays short.",
+      "The match. A port is not a vendor. If the need is the inventory vendor, the allow has to name that destination, and other 443 targets stay refused."
+    ],
+    "correctIndex": 3,
+    "explanation": "The rule matched a port, and the ticket described a vendor. Those are not the same match. Any service listening on 443 satisfied the allow, including the storage site that received the donor list. The exception should name the destination the food bank actually needs. Publishing the list, or opening every numeric address, widens the path the port rule already left open.",
+    "choiceRationales": [
+      "A large share of web services use 443. The storage site did not become the inventory vendor by listening on the same port.",
+      "Allow-any outbound is the opposite of a named vendor. Publishing the donor list makes the loss normal instead of putting a destination on the rule.",
+      "Name lookup is one way to refer to a host. Leaving every numeric destination open keeps the wide door, and deleting the 443 line does not by itself name the vendor.",
+      "The firewall allowed a destination the ticket never named, because the rule only named a port. Write the exception for the inventory vendor and refuse the other 443 destinations."
+    ]
+  },
+  {
+    "id": "d4-050",
+    "domainId": 4,
+    "sectionId": "placement",
+    "stem": "A dental lab bought a device that can drop known-bad design files. Installers attached it to a mirror of the upload switch so the check would not sit in the path of the milling jobs. A known-bad file still reached the mill. The mirror showed the same file, and the device logged a drop. Why did the file arrive?",
+    "choices": [
+      "The mirror put the device inline. A copy is the packet, so a drop logged against the mirror removes the file from the mill as well.",
+      "The device only saw a copy. Dropping the copy does not drop the original, which continued to the mill. A block has to sit on the path the file actually takes.",
+      "The mirror was aimed at the wrong building. Point it at the lobby guest wireless, because visitor phones use the same design files the mill uses.",
+      "The mirror should have been a hub. Repeating every frame to every port withdraws the file from the mill once every port has seen it."
+    ],
+    "correctIndex": 1,
+    "explanation": "A mirror feeds something that watches. The milling path never depended on the device, so the device could log a drop against a copy while the mill received the original. Enforcement has to be inline on the upload the mill actually accepts. Aiming the mirror at the lobby, or repeating frames to every port, still does not refuse that upload.",
+    "choiceRationales": [
+      "The original and the copy are different deliveries. The mill received the file because its path never passed through the device that logged the drop.",
+      "Keep the mirror if a record is useful. To stop the file, the checker has to refuse the bytes the mill will receive, which means sitting on that path.",
+      "Guest wireless is not the upload to the mill. A drop observed there leaves the design-file transfer untouched.",
+      "A hub repeats frames, including toward the mill. Showing the file to more ports does not withdraw the copy the job already accepted."
+    ]
+  },
+  {
+    "id": "d4-051",
+    "domainId": 4,
+    "sectionId": "placement",
+    "stem": "A solar-farm operator allowed a research partner to reach one monitoring host for a two-week study. The rule names an owner and cites the study as the reason. The study ended eight months ago. The partner account was later misused and still reached the host, because nobody removes a rule whose ticket still reads as a reason. What should happen to that allow?",
+    "choices": [
+      "Keep it. A reason that was true when the ticket was written stays true for the life of the firewall, and the owner name renews it.",
+      "Widen it to every host the partner owns. A finished study means the partner is now part of the farm, so the exception should grow.",
+      "Remove it. The reason ended with the study. An allow needs an end as well as an owner, and silence does not renew a project that closed.",
+      "Replace the single host allow with a final allow-any, so expired partner lines do not have to be reviewed one rule at a time."
+    ],
+    "correctIndex": 2,
+    "explanation": "The rule was a real exception with an owner and a reason, and both were about a study that is over. Leaving it because the ticket once made sense turns a finished project into permanent policy. Delete the partner reachability. Do not widen it, and do not replace it with an allow-any that makes the rest of the list optional. The device will not notice the end date on its own.",
+    "choiceRationales": [
+      "The owner name records who asked. It does not extend the study. Eight months after the end, the original reason is history, not a current allow.",
+      "A finished study is a reason to take the exception out, not to treat the partner as internal. Widening it gives a misused account more hosts.",
+      "Delete the allow when the study ends. The next reach from that partner should have to ask again, with a new reason and a new end.",
+      "A final allow-any does not retire the stale partner rule. It stops the rest of the rule base from mattering, which is a larger exception than the study ever was."
+    ]
+  },
+  {
+    "id": "d4-052",
+    "domainId": 4,
+    "sectionId": "placement",
+    "stem": "A public radio station's main firewall refuses outbound traffic unless a destination is named. A backup LTE circuit for remote broadcasts was left at allow-any so a live show would not get stuck. A compromised editing computer sent raw interview files out through the LTE path. The main firewall never logged the transfer. What policy does that second circuit need?",
+    "choices": [
+      "The same default deny as the main path. A second circuit does not inherit rules it does not cross, so this one has to name its own exceptions or it is a standing allow.",
+      "Allow-any as a permanent emergency setting. A backup circuit should not judge traffic, including on ordinary days after the broadcast.",
+      "No policy of its own, and the main firewall should be removed. One wide LTE path is easier to explain than a strict firewall plus a bypass.",
+      "The main firewall's deny list, printed and stored in the LTE radio's case. A paper copy covers packets that take the other circuit."
+    ],
+    "correctIndex": 0,
+    "explanation": "The interview files left on a path the strict firewall does not see. The LTE allow-any is its own policy, and it accepted what the main path would have refused. A backup circuit needs the same default of deny, with owned exceptions for the broadcasts that actually need it. Calling the opening permanent, removing the main firewall, or filing a paper copy does not put a decision on the packets that took the LTE route.",
+    "choiceRationales": [
+      "Traffic on the LTE circuit never hits the main rule base. Until that circuit refuses by default and allows only the destinations a remote broadcast needs, it is the wide door.",
+      "An open backup stays open on days when nobody is on the air, which is when these files left. An emergency path still has to say what it permits.",
+      "Removing the strict firewall leaves the station with only the allow-any. The bypass became the real policy because it was the path the files could use.",
+      "The LTE gear does not enforce a sheet of paper in the case. Only a policy on that circuit could have refused the packets that followed it."
+    ]
+  },
+  {
+    "id": "d4-053",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "An occupational-health clinic shipped its lab portal with certificate checks turned off, because a test host used a name the certificate did not match and clinicians were tired of the warning. At a conference, a clinic laptop reached a portal that looked like the lab and completed the session with no warning. Lab credentials were typed there. What did turning the check off change?",
+    "choices": [
+      "It made the laptop immune to a lookalike. With validation disabled, any portal the laptop reaches is the lab.",
+      "It stopped the laptop from learning whether it had reached the lab. The session can still be encrypted, and it is encrypted to whoever answered.",
+      "It encrypted the lab backups stored on the laptop. A disabled check protects files at rest even when the portal is the wrong one.",
+      "It authenticated the clinician. A missing warning is the user's identity, so the lab no longer needs its own sign-in."
+    ],
+    "correctIndex": 1,
+    "explanation": "Certificate validation is how the client checks that the server is the one named for that service. With the check off, the conference portal could finish a protected session without proving it was the lab. Encryption to an unverified peer is a channel to whoever showed up. It does not encrypt files sitting on the laptop, and it does not identify the clinician. The warning was the control the clinic removed.",
+    "choiceRationales": [
+      "Disabling the check does not bind the name to the lab. The laptop proceeds no matter who answers, which is how the conference portal collected the credentials.",
+      "The clinic gave up the check that would have failed the conference portal. A session can be confidential and still be confidential to an impostor.",
+      "Transport protection aimed at the right server still would not encrypt files stored on the laptop. Disabling validation does not create a control for data at rest.",
+      "A missing warning does not name the person at the keyboard. The lab still has to authenticate the clinician, and the impostor collected that secret because the server was never checked."
+    ]
+  },
+  {
+    "id": "d4-054",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "A grain cooperative's site-to-site tunnel shows as up at both elevators. A more specific route sends the scale-house file copy out a plain internet circuit instead of into the tunnel. The copy was readable on that circuit. The project was closed because the tunnel status was green. What decides whether those files were protected?",
+    "choices": [
+      "The status light. If the tunnel is up, every packet between the elevators is inside it, including packets a more specific route sends somewhere else.",
+      "The scale-house application. Software that can save a file encrypts every path it uses, whether or not the route points at the tunnel.",
+      "A monitor that can ping the tunnel endpoint. If the endpoint answers, the scale-house copy used the tunnel.",
+      "The route or selector that puts a packet into the tunnel. Traffic that follows a more specific path around it stays outside, whatever the status light says."
+    ],
+    "correctIndex": 3,
+    "explanation": "A tunnel protects packets that are sent into it. The cooperative had a more specific route that did not do that, so the scale-house copy traveled in the clear while the tunnel sat idle and green. The application did not wrap a path it was not using. An endpoint that answers shows the tunnel can carry traffic, not that this copy entered it. Point the route at the tunnel, and check the path the files actually take.",
+    "choiceRationales": [
+      "Up means the tunnel can carry what it is given. It does not pull in packets a more specific route has already sent around it. The readable copy is the evidence.",
+      "The files were readable on the plain circuit. The application did not encrypt that path, and the brand of the software does not change the route.",
+      "The endpoint answering shows the tunnel is able to pass traffic. It does not show that the scale-house route points at it. The copy left on the other circuit while the endpoint could still have answered.",
+      "Put the scale-house copy into the tunnel with a route or a selector, then confirm the path the files take. The green status was a different fact from the route."
+    ]
+  },
+  {
+    "id": "d4-055",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "A legal-aid nonprofit's client portal presents a valid certificate, and browsers show a padlock. The portal then skips the password on any computer that has visited before, because the padlock is treated as the client's identity. On a shared lobby computer, the next visitor opened the previous family's case file. What did the padlock establish?",
+    "choices": [
+      "That the browser reached the nonprofit's portal, if validation ran. It did not identify the family at the keyboard. The application still has to authenticate the person and decide which case that person may open.",
+      "That the person now in the lobby is the previous family. A padlock sticks to a computer as that family's credential until the certificate expires.",
+      "That the case file is encrypted on the lobby computer's disk. The padlock is a data-at-rest control for any machine that has visited the site.",
+      "That the lobby wireless is the nonprofit's network. A valid certificate means the computer's current network can be trusted with every case file."
+    ],
+    "correctIndex": 0,
+    "explanation": "The certificate let the browser check the server. The shared computer was never asked who was sitting at it, so the next visitor inherited a session the portal had tied to the machine. Server authentication and the caller's identity are different checks. The padlock does not encrypt the lobby disk, and it does not make the lobby network the nonprofit. Put the sign-in back on the person, and do not treat a returning computer as a returning client.",
+    "choiceRationales": [
+      "The padlock answered whether the browser had reached the portal. It did not answer which family this is, or which case that person may open. The skipped password was the missing check.",
+      "The certificate belongs to the server, not to the previous family. A later visitor on the same computer is a different person, and that is who opened the file.",
+      "A transport padlock does not encrypt the disk in the lobby. The case file was exposed because the application skipped the person.",
+      "The portal's certificate says something about the portal. It says nothing about the wireless network in the lobby, and it is not permission to open every case."
+    ]
+  },
+  {
+    "id": "d4-056",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "A county election office gives staff a remote-access VPN so they can reach a ballot-tracking application from home. The client installs routes to the entire county network. A compromised home laptop reached the ballot inventory server, which that worker does not use. The office says the VPN login authorized the inventory query because the laptop had connected. What should those routes include?",
+    "choices": [
+      "Every county host. A successful VPN login authorizes the whole network, and narrower routes would only hide systems from people who already signed in.",
+      "The worker's home printer, with county servers told to initiate connections toward the apartment. Remote access should publish the office back to the house.",
+      "The set that role needs, such as the tracking application, and not the rest of the county. Connecting the person is not a grant of every internal route.",
+      "No routes at all, and no authentication on the inventory server. A laptop that knows the VPN name is already identified, so the server should answer anyone who can route."
+    ],
+    "correctIndex": 2,
+    "explanation": "The VPN established a session from that laptop and then handed it a routing table for the whole county. The inventory server was reachable because a route said so, not because the worker's role includes inventory. Remote access should expose the applications that role needs. It should not export the entire internal network, point county servers at a home printer, or replace the inventory server's own check of the caller.",
+    "choiceRationales": [
+      "The login established a remote session. It did not authorize an inventory query this worker does not perform. A full routing table made that query a network default.",
+      "Pointing county servers at a home printer publishes the office toward the house. The worker needed a path to one application, not a reversal of who connects to whom.",
+      "Advertise routes to the tracking application this role uses. Leave the inventory server off that client's table so a compromised laptop does not start with a path to it.",
+      "Dropping the route limits and the server's authentication makes the VPN name the only check. The compromised laptop already had the client. The inventory server still has to authorize the caller."
+    ]
+  },
+  {
+    "id": "d4-057",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "A medical courier sends manifests to a partner on a connection set to use TLS if the partner offers it. The partner's listener stopped offering TLS after a change, and the manifests went in the clear for a week. The courier's monitor stayed green because a connection still completed. The manifests include routing details that are not supposed to travel unprotected. What should the courier require?",
+    "choices": [
+      "Nothing further. A completed connection keeps the protection the partner used to offer, even after that offer is gone.",
+      "A mail authentication record on the courier's domain. Publishing it forces the partner listener to encrypt, and it covers the week of manifests already sent.",
+      "The warehouse guest wireless name on both ends. A shared wireless name is a required channel, and the partner listener will inherit it.",
+      "A channel that fails when TLS is not negotiated. If the manifests must not travel in the clear, a preference that falls back to a plain connection is not a requirement."
+    ],
+    "correctIndex": 3,
+    "explanation": "Opportunistic TLS encrypts when the other side agrees and sends in the clear when it does not. The partner stopped agreeing, the connection still completed, and the manifests were exposed. A requirement fails that session instead of downgrading it. A mail record does not force a partner listener to encrypt, and a guest wireless name is not the channel for these manifests. Green meant the connection worked, not that the protection was negotiated.",
+    "choiceRationales": [
+      "The connection completed in the clear after the offer disappeared. Completion is not the same fact as a negotiated protected channel.",
+      "A mail authentication record helps receivers judge messages that claim a domain. It does not turn the partner's listener into a TLS requirement, and it does not go back and cover the week already sent.",
+      "The warehouse guest network is not the path to the partner, and its name does not negotiate protection with the partner's listener.",
+      "Refuse to send when the protected channel cannot be built. A setting that continues in the clear will do what it did this week."
+    ]
+  },
+  {
+    "id": "d4-058",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "A newsroom sends laptop lookups to a public resolver over an encrypted DNS path, so a coffee-shop network cannot see the names. An editor says the newsroom zone is therefore signed and a forged answer is no longer possible. In a test, that resolver returned a wrong address for the draft system and the laptop used it. The zone was not signed. What did the encrypted lookup change?",
+    "choices": [
+      "It signed the zone. An encrypted query makes every answer authentic, so the wrong address has to be the real draft system.",
+      "It hid the query from the coffee shop. It did not sign the zone or check that the answer came from that zone. Privacy of the lookup and proof of the record are different checks.",
+      "It authenticated the reporter. An encrypted DNS session is the newsroom login, so the draft-system password can be removed.",
+      "It isolated the laptop from other guests. Once lookups are encrypted, the coffee-shop wireless cannot deliver a wrong address."
+    ],
+    "correctIndex": 1,
+    "explanation": "Encrypting the lookup keeps the coffee shop from reading the name the laptop asked. The resolver that was asked still supplies the answer, and nothing checked that the answer belonged to the newsroom zone. Proof of the record is a signed zone plus validation, which this zone did not have, and encryption does not create that signature. The encrypted path also did not sign the reporter in or segment the wireless network. Hiding the query is not the same control as authenticating the record.",
+    "choiceRationales": [
+      "The query was protected on the way to the resolver. The record was not signed, which is why a wrong address was accepted. Encrypting the question is not a signature on the answer.",
+      "The coffee shop could not read the name, and the zone still had no signature for anyone to check. Hide the query if privacy is the goal. Sign the zone and validate answers if a forged address is the worry. This test had only the first change.",
+      "A DNS session does not identify the reporter to the draft system. Removing the password would send credentials to whatever address the resolver handed back.",
+      "An encrypted lookup does not create a private wireless segment. Other guests can still share the network, and the wrong address arrived on this path anyway."
+    ]
+  },
+  {
+    "id": "d4-059",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "A civil engineering office allows SSH to a jump host for administration. An engineer also opened a local forward from a laptop in a cafe, so a license server's admin port appeared on the laptop and a render job could reach it. The laptop was stolen with that session still up. The office says an admin shell includes any forward the engineer finds useful. What did the forward add?",
+    "choices": [
+      "A published internal port on whatever network the laptop is using. The forward is its own exposure decision, not a free part of the shell to the jump host.",
+      "Encryption of the files stored on the stolen laptop. A local forward protects data at rest for as long as the SSH session lasts.",
+      "A site-to-site tunnel from the cafe to the license server. Every other customer in the cafe became an office site when the forward opened.",
+      "Authentication of the render job. The forwarded port proves which engineer started it, so the license server can stop asking who is calling."
+    ],
+    "correctIndex": 0,
+    "explanation": "SSH to the jump host protects that administrative shell. The local forward took an internal admin port and bound it to a laptop on a cafe network, which was then stolen. That is a new listener in a place the office does not control. It does not encrypt the laptop disk, it does not turn the cafe into a second site, and it does not identify the render job to the license server. A forward should be named, rare, and closed when the job is done.",
+    "choiceRationales": [
+      "The license admin port was reachable from the laptop's network because the forward put it there. Approve that path on purpose or do not open it. The shell to the jump host did not require it.",
+      "A forward relays a connection. It does not encrypt files stored on the laptop, and the theft took the machine while the port was still exposed.",
+      "One forwarded port is not a tunnel between two networks, and the other people in the cafe did not become office sites. The exposure is the port on the stolen laptop.",
+      "The license server saw a connection through the forward, not a person it had authenticated. The forwarded port is not a credential for the render job."
+    ]
+  },
+  {
+    "id": "d4-060",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "A rural electric cooperative's member-services mail matches a bulletin: a known domain used by a specific fraud kit. The detection owner wants to wait until the anomaly baseline learns that domain before anyone quarantines a message. Quarantining a false hit delays a member email. It does not drop power or the control network. What fits this indicator?",
+    "choices": [
+      "Wait for a month of mail that includes the fraud domain, then let the baseline treat it as normal. A known-bad destination cannot be matched until it looks ordinary.",
+      "Remove the anomaly sensor. One bulletin means departures from normal no longer matter, and the mail gateway should stop scoring.",
+      "A signature or an explicit quarantine for that domain. A pattern they can already name does not wait on a picture of normal, and a delayed email is the acceptable miss on this path.",
+      "Block all member mail while the baseline learns. If no mail flows, the fraud domain cannot arrive, and the bulletin is handled."
+    ],
+    "correctIndex": 2,
+    "explanation": "Anomaly detection looks for departures from a baseline. A domain named in a bulletin is already a pattern, and waiting for it to look normal teaches the sensor the wrong lesson. On member mail, holding a suspicious message is a delay, not an outage of the cooperative's operations, so a signature that quarantines fits. Retiring anomaly detection would drop a different signal. Stopping all member mail creates the outage the quarantine was meant to avoid.",
+    "choiceRationales": [
+      "Putting the fraud domain into the baseline would make it look normal. A known indicator is something to match on purpose, not something to wait out.",
+      "Anomaly detection still matters for departures nobody has named. One bulletin is a reason to add a signature, not a reason to stop looking for unnamed cases.",
+      "Match the domain and quarantine the message. They already know the pattern, and a false quarantine costs a delayed email rather than a halted operation.",
+      "Stopping every member message is a loss of the service the mailbox exists to provide. The bulletin named a domain, not a month without mail."
+    ]
+  },
+  {
+    "id": "d4-061",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "A card-personalization bureau runs an approved vulnerability scanner every Tuesday from one host. The network sensor pages on that scan, and the queue fills with alerts the team expected. Leadership wants the sensor removed so an approved scan cannot page anyone. What removes the noise without dropping detection?",
+    "choices": [
+      "An exception for that scanner only: the source, the window it may run, and the targets it may touch. Leave detection in place for every other source.",
+      "Delete the sensor and the alert history. An approved scanner means the bureau no longer needs a way to notice any other scan.",
+      "Teach every staff laptop the scanner's address as a trusted source, so any laptop that presents it is an approved scan and should not be logged.",
+      "Raise the score until the Tuesday scan and every other scan go silent. An empty queue is a tuned queue."
+    ],
+    "correctIndex": 0,
+    "explanation": "The Tuesday pages are authorized activity from one host. Stop treating that activity as a surprise, and keep the scope as narrow as the approval. Everyone else who scans is still the event the sensor should catch. Removing the sensor, letting any laptop wear the scanner's address, or lifting the threshold until nothing can page solves a calendar problem by discarding detection.",
+    "choiceRationales": [
+      "Match the approved scanner and its window, and keep matching everyone else. The page was noisy because a known job looked like an unknown one, not because detection was the mistake.",
+      "Deleting the sensor removes the control that will notice a scan that is not the Tuesday job. The history is also how the bureau would show what the exception covered.",
+      "A free pass for any laptop that presents the scanner's address is a wider hole than the Tuesday job, and it skips the log of whoever uses it.",
+      "A threshold that hides the approved scan by hiding all scans is silence. The bureau would no longer hear the unapproved scan either."
+    ]
+  },
+  {
+    "id": "d4-062",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "A university press sends manuscripts to editors over TLS. A network sensor on the office uplink cannot read those files, and one manuscript left inside a protected session. The proposed fix is to turn TLS off on the manuscript system so the sensor can see the bytes. Authors were promised the channel. What should the press do instead?",
+    "choices": [
+      "Turn TLS off. A sensor that cannot read a payload is defective, and the promise to authors is optional once a sensor has been purchased.",
+      "Replace the sensor with a hub on the uplink. A hub reconstructs a protected file because every port receives the same ciphertext.",
+      "Move the sensor to the guest wireless and aim it at visitor phones. That is the same path as an editor session, so the manuscript will appear there.",
+      "Keep the channel. See the manuscript where it is already in the clear, such as the endpoint, or at an inspection point the press has deliberately limited. Do not strip the protection to feed a passive sensor."
+    ],
+    "correctIndex": 3,
+    "explanation": "The sensor reported what its vantage can support: a protected session, not the manuscript. Removing TLS would expose the file to the path so one sensor could read it, and it would break the channel authors were promised. A hub does not read ciphertext. Guest wireless is not this upload. Use the endpoint that already handles the clear file, or a break the press chooses, scopes, and accepts the cost of.",
+    "choiceRationales": [
+      "Turning the channel off widens who can read the manuscript so that one sensor can. The sensor's limit is not a reason to abandon the path authors were promised.",
+      "A hub repeats frames. Ciphertext copied to more ports is still ciphertext. The manuscript does not become readable because more jacks saw the protected payload.",
+      "Visitor phones are not the editor session. Moving the sensor there leaves the uplink transfer unwatched and still protected.",
+      "The endpoint already handles the clear manuscript, or a deliberate inspection point can be built for a named purpose. Either one sees the file without making the ordinary path unprotected."
+    ]
+  },
+  {
+    "id": "d4-063",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "A cinema chain raised its detection threshold after a noisy month until the queue stayed empty, and called that tuning. A scheduled drill that should have matched a test indicator produced no alert. Leadership told an auditor the chain detects intrusions because the queue is clean. What does the drill show?",
+    "choices": [
+      "The detector is healthy. A clean queue means nothing unwanted happened, including during a drill built to be noticed.",
+      "The threshold sits above the point where a known test can fire. That is silence, not tuning. A drill should still produce an alert someone can show.",
+      "The drill was excluded because it was approved. Approved activity is invisible to every sensor, so a test indicator is not allowed to match.",
+      "The chain needs a second sensor with the same threshold and the same empty queue. Two silent boxes are a stronger practice than one."
+    ],
+    "correctIndex": 1,
+    "explanation": "Tuning should cut noise and leave detection able to fire. After this change, a test the chain scheduled produced no score. The empty queue shows the sensor cannot hear the drill, not that the month was quiet. An approved drill is supposed to match. A second copy of the same threshold does not create a signal. Bring the score back to where the drill fires, and handle noise as specific exceptions.",
+    "choiceRationales": [
+      "The drill was an event the chain asked the sensor to see. A queue that stayed empty through that test is not a record of a quiet network.",
+      "Restore a score the test indicator can trip, and have someone own the alert the drill produces. Until that works, the clean queue is a detector that can no longer speak.",
+      "Approval of a drill does not make a test indicator invisible. The point of the drill is that it matches. The threshold is what stopped it.",
+      "A second sensor that also cannot fire on the drill is another empty log. The missing piece is a live alert with an owner, not another silent appliance."
+    ]
+  },
+  {
+    "id": "d4-064",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "A produce distributor staffs a detection queue. The sensor sees traffic between ordering and payroll, and those systems share one flat network. It alerted while a misused ordering account was already reading payroll. Leadership says the alert is the segmentation, because someone is watching. What is the alert not a substitute for?",
+    "choices": [
+      "A boundary. The page arrived after payroll was already readable from ordering. If that path should not exist, watching it does not put the boundary back. The path has to be removed or forced through a decision that can refuse it.",
+      "A sensor placed too close to the traffic. Move it to the public marketing site so an internal payroll read is watched from the internet.",
+      "A successful page. Reconfigure the sensor to delete the payroll store whenever it alerts, which is how a segment is built.",
+      "Proof the queue matters. A staffed queue means ordering and payroll are different zones, whatever the routes allow."
+    ],
+    "correctIndex": 0,
+    "explanation": "The sensor did what a sensor can do: it reported a flow it could see. The flow was possible because ordering and payroll share a flat network, and the read finished before anyone acted on the page. Watching is not the same control as refusing the path. Moving the sensor to the marketing site drops the vantage. Wiping payroll is not a boundary. Staffing the queue does not change the route that allowed the read.",
+    "choiceRationales": [
+      "A segment would mean the ordering account cannot open payroll, or must cross an allow someone owns. The alert is late relative to that goal, and it does not create the missing decision.",
+      "The marketing site is a different conversation. The internal read was visible where the sensor already sat. Moving it would throw that view away.",
+      "Deleting the payroll store when a page fires destroys the data to avoid a design choice. The boundary belongs on the path between the two systems.",
+      "People watching a queue do not create a zone. The account read payroll because the network allowed it, and staffing did not change that allow."
+    ]
+  },
+  {
+    "id": "d4-065",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "A dairy's bottle line uses a sensor that fails open, so a reboot cannot stop the filler. That profile was copied onto the formula-upload path that feeds the recipe controller. During a checker reboot, an uninspected formula was accepted and loaded. Quality says an unapproved formula is worse than a wait. What was wrong with using the filler profile there?",
+    "choices": [
+      "Nothing. Fail open is a plant-wide property, and a formula is another packet the filler profile was already right to accept.",
+      "The upload should fail open and also refuse uninspected files. Naming the profile twice makes the checker pass the file and block it together.",
+      "Fail mode belongs to the path. The filler accepts a gap so the line stays up. The formula path should accept a wait so an uninspected recipe does not load. One profile cannot say both.",
+      "The checker should be removed from the formula path and the copied profile kept on a shelf. A profile that is not installed is a fail mode recorded for that path."
+    ],
+    "correctIndex": 2,
+    "explanation": "The filler and the formula upload do not share a failure preference. On the filler, passing traffic during a reboot keeps the line moving and leaves a gap the dairy has accepted. On the formula path, the same behavior loaded a recipe nobody inspected, which quality already ranked as the worse outcome. Copying the profile copied the wrong choice. The formula path has to fail closed, and the delay is the cost. A checker that is removed enforces neither mode.",
+    "choiceRationales": [
+      "The filler's choice was about a halt on the line. The formula path loads a recipe the controller will trust. Those are different losses, and one profile hid the difference.",
+      "Passing and refusing are the two outcomes. Naming the profile twice does not produce both at once. The reboot showed which one the copy actually does.",
+      "Use fail open only where an uninspected gap is the accepted cost of staying up. Use fail closed on the formula upload, where the uninspected file is the outcome quality refused.",
+      "Taking the checker off the upload leaves the path with no inspection. The file still arrives, which is the gap, without anyone having chosen it for this path."
+    ]
+  },
+  {
+    "id": "d4-066",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "A hospice network wired an indicator feed straight to a drop on the clinical path. Overnight the feed listed a range that belongs to the electronic prescribing service the nurses use, and prescribers could not reach it. The drop is still there the next afternoon because reversing a feed entry is nobody's job. What should have been true before a feed entry could block that path?",
+    "choices": [
+      "Nothing else. A paid feed is already an owner, and a listed range should stay blocked even when it is the prescribing service.",
+      "A page to every employee. Noise replaces a person who can reverse one entry, as long as the drop is loud.",
+      "The prescribing service should be moved onto the listed range on purpose, so the feed and the clinical path agree.",
+      "A person who can narrow or reverse the entry. On a path that must stay up, an unreviewed feed is not a kill switch, and a block needs a backout."
+    ],
+    "correctIndex": 3,
+    "explanation": "The feed supplied a lead, and the hospice turned every lead into a drop on the path prescribers need. The listed range was shared infrastructure, not a caller the hospice had decided to refuse. That drop is an availability decision, and it stayed unowned through the next afternoon. Someone has to be able to scope a feed entry or take it back. Paging the whole staff, or moving the prescribing service into the blocked range, does not name that person.",
+    "choiceRationales": [
+      "The subscription pays for indicators. It does not decide that a prescribing service the nurses need should be unreachable, and it does not name who may remove the entry.",
+      "A page to everyone does not assign the reversal. The drop stays in place while people learn to ignore the noise, which is the afternoon the hospices already had.",
+      "Moving the clinical service onto a range the feed will keep blocking schedules the next outage. The path has to reach the service, not agree with the list.",
+      "Own the entry, narrow it to what was actually confirmed, and remove it when it hits a service care depends on. A feed can inform that decision. It should not be the unreviewed decision on this path."
+    ]
+  },
+  {
+    "id": "d4-067",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "A city recreation department broadcasts a guest name and a staff name from the same controller. Both names are bridged onto the staff VLAN, because a second VLAN looked like extra work. A guest laptop opened the roster share. The department says the guest name is the segmentation. What is that name?",
+    "choices": [
+      "A separate segment. Devices that join a different name are on different networks even when they share addresses and can open the same share.",
+      "Guest isolation. A second name stops clients from talking to each other and from opening the roster, whatever VLAN they use.",
+      "A per-person identity. Picking the guest name authenticates the visitor, so the roster is a reasonable next step for anyone who picked it.",
+      "A label. The VLAN and the routes decide who can reach the roster. A second name on the staff VLAN is still the staff network, and isolation is a separate setting."
+    ],
+    "correctIndex": 3,
+    "explanation": "The laptop reached the roster because it was bridged onto the staff VLAN. The text on the menu was never the boundary. A different name does not create a segment, does not turn on client isolation, and does not identify the visitor. Put guests on their own VLAN with no route to the roster except an allow someone owns, and turn on isolation if guests should not see each other either.",
+    "choiceRationales": [
+      "They shared the staff VLAN, and the roster opened. The name on the menu did not place the laptop on a different network from the share.",
+      "Isolation is its own configuration. A second name does not turn it on, and this laptop was not only seeing another guest. It reached a staff share.",
+      "The visitor picked a name from a list. That choice is not a credential the department checked, and it is not permission to open the roster.",
+      "Change the VLAN and the routing, not the label. Guests can keep a name of their own and still be unable to route to the roster."
+    ]
+  },
+  {
+    "id": "d4-068",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "A home-nursing agency moved staff phones off a shared passphrase and onto 802.1X. Every phone uses one directory account, wireless-staff, printed in the onboarding packet. A nurse who left last month still joins, because the phone still has that account. The closeout says the enterprise method makes the join per person. What is wireless-staff?",
+    "choices": [
+      "A personal certificate. 802.1X turns a shared password into a credential that expires when that nurse's badge is returned.",
+      "A group secret carried inside an enterprise method. The method can be 802.1X and the identity can still be one account the whole agency knows. Revoking one nurse requires an account that one nurse had.",
+      "Proof the old passphrase is gone. A phone that joins with the printed account has been approved individually, because the onboarding packet is checked at association.",
+      "A client-isolation switch. One account for the staff phones stops those phones from reaching each other and removes a leaver without any other change."
+    ],
+    "correctIndex": 1,
+    "explanation": "802.1X is how the device authenticates. It does not create a separate person when the agency issues one username to everyone. The leaver's phone joined because it still knew wireless-staff. Disabling that nurse's mailbox would not have touched the shared account. Per-person identity means the agency can revoke that nurse without rotating a secret printed in the packet. Isolation is a different setting and was not what this account provided.",
+    "choiceRationales": [
+      "The method did not issue a certificate tied to the badge. The phone presented the same account every other phone presents, which is why the leaver still matched.",
+      "Give each nurse an account the agency can disable, or a certificate issued to that nurse. A password in the onboarding packet is a group secret with a newer method in front of it.",
+      "The packet is how the secret was distributed. The access point does not read onboarding when the phone associates, and it cannot tell which nurse is holding a phone that knows the shared account.",
+      "One shared login does not keep the phones from reaching each other. The leaver joined the staff network. Isolation was not the control that failed, because it was not the control in use."
+    ]
+  },
+  {
+    "id": "d4-069",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "A city print shop uses 802.1X on the staff wireless. The plotters cannot, so a hardware-address bypass was added on that same staff network for the plotter addresses. A laptop set to present a plotter's hardware address joined and reached the job server without authenticating. What should replace the bypass?",
+    "choices": [
+      "A segment for devices that cannot do 802.1X, with only the flows a plotter needs. A bypass on the staff network is a hole, and a laptop can state the address the bypass trusts.",
+      "A longer bypass list. Add every staff laptop beside the plotters so the shop no longer has to notice an address being reused.",
+      "The plotter address printed on the job tickets. A laptop that states an address printed by the shop has presented a credential issued to a person.",
+      "No 802.1X anywhere in the shop. One plotter that cannot authenticate is a reason the staff phones should not authenticate either."
+    ],
+    "correctIndex": 0,
+    "explanation": "The bypass told the staff network to skip authentication for any device that states a plotter's hardware address. The laptop did that. Devices that cannot speak 802.1X should sit on their own segment, where the allows are the ones a plotter needs, instead of punching a hole in the network staff authenticate to. A longer bypass list, a printed address, or dropping 802.1X for the phones widens the hole.",
+    "choiceRationales": [
+      "Move the plotters off the staff network and allow the print flows they use. The staff network can then require 802.1X without an address-shaped exception a laptop can wear.",
+      "More addresses that skip authentication means more values a laptop can present. It does not restore the check the bypass removed.",
+      "The hardware address is a field the joining device states. Printing it on a ticket does not bind it to a person, and the laptop stated it without being a plotter.",
+      "The plotter is the device that cannot participate. Removing authentication from the phones to match the plotter gives up the staff control instead of placing the plotter somewhere else."
+    ]
+  },
+  {
+    "id": "d4-070",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "At a sports arena, a phone on the guest wireless can open the access point's administration page. The page still uses the vendor default password printed on the device. During a game a visitor changed the staff wireless settings. The wireless lead says guests cannot touch management because they joined the guest name. What is that page?",
+    "choices": [
+      "A guest amenity. The administration page is part of the visit, and the printed default password is fine because visitors already know the guest name.",
+      "A captive portal. Anyone who loads it has authenticated as staff, so a settings change is an ordinary guest action.",
+      "An admin interface on the guest segment. Management of the access points is an administrative path, and guests should not be able to reach it.",
+      "Proof the guest name is isolated. A visitor who can open a page shows the guest network is working, and staff settings are meant to be edited from the seats."
+    ],
+    "correctIndex": 2,
+    "explanation": "The guest name did not stop a phone in the seats from reaching the device that runs the wireless network. That page is management, and it was exposed with a password the vendor printed. Administration belongs on a network guests cannot route to, with a credential the arena controls. The page is not a visitor benefit, loading it is not a staff sign-in, and reachability from the seats is the failure.",
+    "choiceRationales": [
+      "Guests get a path the arena chose for visitors. They do not get the controls of the access point. A printed default password makes the exposed page usable by anyone who can open it.",
+      "Loading an administration page does not authenticate the visitor as staff. A notice page, if the arena uses one, is a different page from the one that changes the staff wireless.",
+      "Keep the admin interface off the guest segment, and replace the default password. The visitor edited staff settings because the management path was reachable from the seats.",
+      "Isolation would mean the guest phone cannot reach the access point's admin page. This phone did. That is the opposite of a working guest boundary."
+    ]
+  },
+  {
+    "id": "d4-071",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "Property assessors join an open wireless name at field offices and type the directory password into a browser page that then opens the assessment system. The association itself is not protected. Someone in the parking lot captured the sign-in. The office calls the browser page staff authentication. What should the join be?",
+    "choices": [
+      "Authenticated and encrypted at association, with a credential issued to that assessor. A password typed into a page on an open radio is not a protected join.",
+      "The browser page on the open name. A form is the same check as association-time authentication, and a parking lot is too far away to hear the radio.",
+      "A passphrase printed on the field-office door and used on that same open network. Printing it turns the open association into a per-person credential.",
+      "A hidden name with the same open association and the same page. Hiding the name encrypts the directory password as it is typed."
+    ],
+    "correctIndex": 0,
+    "explanation": "The assessors associated in the clear and then typed a directory password into a page anyone who could hear the radio could capture. Staff join needs protection and identity at association, not a web form after an open network has already accepted the laptop. A door passphrase is a group secret on the same unprotected radio. Hiding the name does not encrypt the sign-in. The capture showed the parking lot was close enough.",
+    "choiceRationales": [
+      "Authenticate the assessor and encrypt the link as they join. Until then, the directory password is typed on a radio that does not protect it.",
+      "The page sits on an association anyone nearby can observe. The capture showed the parking lot was near enough. A form does not add protection to an open join.",
+      "A passphrase on the door is shared by everyone who can read it. Using it on an open network does not create a per-person check or encrypt the session.",
+      "A hidden name is not encryption. The open association still exposes the password the page collects, and devices that use the network still reveal the name."
+    ]
+  },
+  {
+    "id": "d4-072",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "A public defender's office connected an investigator's home mesh router as a site-to-site peer so a printer in the apartment could reach a case share. A tenant's laptop, which the office does not own, could route into the share as well. The investigator says a home printer means the apartment is a second office. What should this remote access be?",
+    "choices": [
+      "A site-to-site tunnel from the apartment. The tenant's laptop is an office workstation because it shares a kitchen with the printer.",
+      "The office passphrase taped to the home router. Any device in the apartment that knows it is the investigator, and the case share should trust the apartment.",
+      "A full set of office routes advertised toward the apartment, and the apartment's routes advertised back. A print job is a reason to merge the two networks.",
+      "The investigator's own client, reaching the applications that role needs. The apartment is not a site, and the rest of the household should not ride that tunnel or gain a route into the case share."
+    ],
+    "correctIndex": 3,
+    "explanation": "The office needed one person to reach a case share. It did not need the apartment as a peer. The site-to-site tunnel made every device on the home LAN a possible caller, and the tenant's laptop used it. Remote access here is the investigator's client. A household is not a second office, a taped passphrase is a group secret, and exchanging full route tables joins two blast radii for a printer.",
+    "choiceRationales": [
+      "The tenant was not issued an office computer. Sharing a kitchen with a printer does not make that laptop an office endpoint, which is why a site-to-site path was the wrong shape.",
+      "A passphrase on the router is a secret the household can reuse. It does not identify the investigator, and it invites the apartment onto the case share.",
+      "Advertising every route in both directions is how the tenant reached the share. A print job does not require the office to treat the apartment as an internal network.",
+      "Give the investigator a client that can reach the case share, and keep the home LAN off that tunnel. Local printing can be solved without making the tenant a caller of the share."
+    ]
+  },
+  {
+    "id": "d4-073",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "An environmental lab issues a certificate to each staff laptop and uses those certificates for the staff wireless. A technician was fired and the directory account was disabled the same day. A month later the laptop still joins. The certificate lasts two years, and the wireless check does not look at revocation. The lab says disabling the account closed the wireless door. What is still open?",
+    "choices": [
+      "Nothing. The directory account is the only wireless credential, so disabling it revokes every certificate on the laptop even if the join never checks revocation.",
+      "The old shared passphrase. Certificate authentication falls back to the lobby key when revocation is not configured, so the laptop joined with that key.",
+      "The certificate the join actually checks. Nothing in that check asks whether the certificate was revoked, so the disabled account is not on the path the laptop used.",
+      "Guest isolation. Until the certificate expires, the fired technician is supposed to remain on the staff network, and isolation will expire the certificate early."
+    ],
+    "correctIndex": 2,
+    "explanation": "The join checks the certificate, and the lab never asks whether that certificate has been revoked. Disabling the directory account matters to systems that consult the directory account. This association did not. A two-year certificate with no revocation check is a credential the lab cannot take back when someone leaves. The laptop did not fall back to a lobby passphrase, and isolation does not shorten a certificate. Revocation has to be on the path the join already uses.",
+    "choiceRationales": [
+      "The laptop still joined after the account was disabled, which shows the account was not the credential the wireless check consulted. The certificate stood on its own.",
+      "The incident does not describe a fallback to a shared key. The certificate was presented and accepted. The missing piece is revocation of that certificate.",
+      "Check revocation when the laptop joins, and revoke the technician's certificate. Until that check exists, disabling the directory account leaves the wireless credential valid for the rest of its two years.",
+      "Isolation does not shorten a certificate and does not remove a leaver from the staff network. The laptop associated because the certificate was still accepted and nobody asked if it had been revoked."
+    ]
+  },
+  {
+    "id": "d4-074",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "A regional arts presenter put its ticket site behind a scrubbing service after a flood took the origin down. Public DNS for the site points at the scrubber. A second name, used so monitoring can skip the scrubber, still points at the origin. The next flood used that second name. The origin fell over and the scrubber stayed idle. What has to change?",
+    "choices": [
+      "The origin must not be reachable around the scrubber. Monitoring can use a path that is not a public shortcut. A filter that attack traffic can bypass is not on the path that failed.",
+      "The origin link should be shrunk so fewer buyers connect. A smaller pipe makes the scrubber matter even when buyers are sent straight to the origin.",
+      "The scrubber should be removed and only the origin address published. A service that saw no traffic during the flood has failed and should leave DNS.",
+      "The administrative login should move onto the direct origin name. Staff need a public path the scrubber cannot shed during a flood."
+    ],
+    "correctIndex": 0,
+    "explanation": "The scrubber only filters traffic sent to it. The flood used a public name aimed at the origin, so the capacity the presenter bought never saw the packets. Health checks do not need a second public door. Take that name out of public DNS and reach the origin on a path the presenter controls. Shrinking the origin link, deleting the scrubber, or hosting administration on the bypass makes the next direct flood worse.",
+    "choiceRationales": [
+      "Point public names at the scrubber and stop advertising the origin. Check the origin from the inside, or through the scrubber. The idle scrubber meant the attack had a way around it.",
+      "A thinner origin link reduces legitimate buyers as well as junk, and it does not stop the bypass from being a bypass. The flood still skips the scrubber.",
+      "The scrubber was idle because it was not on the path, not because filtering had failed. Removing it leaves only the origin that just fell over.",
+      "An admin login on the public origin name is another service on the address the flood already saturated. Staff need a way in that does not depend on that address."
+    ]
+  },
+  {
+    "id": "d4-075",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "A city 311 center's session firewall showed a quiet circuit while new calls from the floor could not be tracked. The session table was full of short connections that opened and never completed. Operators still had bandwidth on the graph and no way into the logging application. The on-call lead says this cannot be capacity because the link is idle. What ran out?",
+    "choices": [
+      "The name of the logging application. An idle link means the firewall has stopped resolving names, and the full table is a graphing error.",
+      "Spare bandwidth on the public marketing site. Move logging onto those pages so it inherits whatever capacity the marketing site has.",
+      "Nothing that matters. Incomplete connections are free, and a full table should still accept operators because the circuit graph is the only capacity that counts.",
+      "Session slots on the firewall. A table that tracks flows can fill while the link looks quiet. New legitimate sessions fail until there is room, which is an availability problem."
+    ],
+    "correctIndex": 3,
+    "explanation": "The firewall spends a slot on each flow it tracks. The short connections filled those slots, so operator sessions could not be created even though the bandwidth graph looked fine. That is capacity of the device on the path. Shedding or timing out the incomplete flows, and watching the table, is what gives the operators a slot. The application's name did not expire because the circuit was idle, and parking logging on the marketing site does not add table entries.",
+    "choiceRationales": [
+      "Operators failed to get a session through a full table. The name of the application did not disappear because the circuit was quiet. The graph and the table measure different limits.",
+      "The marketing site is a different service. Moving the logging application there does not free slots in the table that just filled.",
+      "Each tracked connection costs a slot, and the firewall does not have an endless supply. The idle graph did not keep slots open for the floor.",
+      "Treat the table as a limit to watch. Drop or time out the connections that are not real calls, and keep room for operators. Bandwidth left on the circuit does not answer a full table."
+    ]
+  },
+  {
+    "id": "d4-076",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "An alumni association's own mail servers are authorized, they sign, and receivers are told to reject failures. A scholarship vendor then started sending award letters as the association's domain, with no SPF change and no aligned signature. Member universities rejected the letters. The vendor says the policy is broken because the association's own servers still get through. What has to be added?",
+    "choices": [
+      "A second reject policy aimed at the universities. The current policy covers only the association's own servers, so vendor mail is exempt until the schools are named.",
+      "The vendor as a sender. Authorize that system and sign its mail so the signature aligns, or receivers that honor the policy will keep rejecting award letters that claim the domain.",
+      "The universities' domain names, registered by the association. The rejects mean those schools are lookalike domains, and registering the names will deliver the letters.",
+      "Nothing. A vendor that sends as the association inherits the association's signature automatically, even if the vendor never signs and was never named."
+    ],
+    "correctIndex": 1,
+    "explanation": "The policy did what the association published: receivers rejected mail that claimed the domain and failed the checks. The association's own servers still pass because they are authorized and aligned. The vendor is a new sender that is neither. Add it to the sender authorization and sign its mail with alignment, then confirm a real award letter passes. The universities are not lookalike domains for following the policy. A sender does not inherit a signature it does not apply.",
+    "choiceRationales": [
+      "One policy already tells receivers how to treat failures. The vendor mail failed because it was not authorized, not because the universities were missing from a second policy.",
+      "Every system that sends as the domain has to be named and aligned, including one hired after the policy was already working. Then confirm a real award letter passes.",
+      "The rejects mean the letters failed the association's checks. They do not mean the member universities are cousin domains. Authorizing the vendor is what those receivers were missing.",
+      "The association's signature is applied by the systems configured to sign. The vendor was not one of them, which is why its letters had no aligned signature."
+    ]
+  },
+  {
+    "id": "d4-077",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "A benefits co-op runs the member portal at a primary site and a spare site. Both sites answer, and both send every sign-in through the same external identity service. When that service stopped, the portals stayed up and nobody could sign in, including staff posting benefit changes. The failover notes list the two sites and do not list sign-in. What does the spare still share with the primary?",
+    "choices": [
+      "The right coupling. Sign-in should die whenever that outside service dies, and a portal that cannot be entered is the spare working as designed.",
+      "A simpler secret. Pin one shared password into the portal and turn the identity service off for good, so a sign-in path can no longer be an outage.",
+      "A single identity dependency. Both sites need a way to authenticate that does not live only in that one service, and the failover notes have to include it.",
+      "Nothing, once the identity service is moved onto the guest wireless at the primary site. Visitor networks stay up because visitors bring phones."
+    ],
+    "correctIndex": 2,
+    "explanation": "A portal that cannot complete a sign-in is not available for the change the staff came to post. Failing over the site did nothing for authentication, because both sites call the same identity service. The notes stopped at the two portals and skipped a dependency both of them use. A break-glass path, or a second authentication path that does not die with that service, belongs in the design and in the failover. A shared password baked into the portal is a new group secret. Guest wireless is not a second identity path.",
+    "choiceRationales": [
+      "The spare exists so one failure does not take the member service down. Leaving sign-in tied only to one external service puts that failure in front of both sites.",
+      "A password written into the portal is shared by anyone who learns it, and it is not limited to the outage. The co-op needs an authentication path it can operate, not a secret in the application.",
+      "Give people a sign-in path that survives that identity service, and practice it with the portal failover. Until that works, the second site is not a spare for the action members came to perform.",
+      "Moving the only identity service onto guest wireless does not create a second path. Both portals would still share one service, now sitting on a network built for visitors."
+    ]
+  },
+  {
+    "id": "d4-078",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "A port terminal has two edge routers, and either one can carry the yard's external routes. The maintenance note said to update the pair, so the night crew rebooted both in the same window. External routing was gone until the first router finished booting. The second router had been bought so one could be touched without an outage. What should the procedure do?",
+    "choices": [
+      "Reboot both every time. Redundant routers only count if they fail together, so a shared window is how the pair is proved.",
+      "Shift the yard onto one router, confirm it is carrying the routes, and only then reboot the other. A change that hits every member of the pair is one failure.",
+      "Leave the second router unplugged in the same rack. A router that is never in service cannot be rebooted, so maintenance cannot take the pair down.",
+      "Remove the second router from the design. The outage happened during a change, so a second path is what made the work risky."
+    ],
+    "correctIndex": 1,
+    "explanation": "The second router existed so the yard would keep a route while one device was updated. The procedure used both at once and produced the outage a single router would have caused. Shift traffic, confirm the remaining path, then maintain the idle one, then come back. Rebooting both on purpose, leaving the spare unplugged, or removing it turns the pair back into one path. Redundancy does not survive a shared action.",
+    "choiceRationales": [
+      "Taking them down together is the outage the second router was bought to avoid. A test that drops both does not show that one can carry the yard.",
+      "Move the yard to one router, check that routing still works, and maintain the other. Repeat in the other order. Both devices should not be in a reboot at the same time.",
+      "An unplugged spare carries nothing if the live router is the one being rebooted. The crew would be maintaining the only path that was up.",
+      "The outage came from touching every path in one window. Removing the second router leaves the next failure, and the next change, with nowhere to shift the yard."
+    ]
+  },
+  {
+    "id": "d4-079",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "A teleradiology practice copies the day's images to the other building each evening over the same link clinicians use to open studies. The copy has no cap and no lower priority than the reads. Twice this month the copy ran into the afternoon and radiologists could not open studies, while the link was full of replication. Nobody outside the practice caused it. What should happen when the copy and the reads compete?",
+    "choices": [
+      "The reads win. The copy is bulk work the practice scheduled, and it has to yield to the service that must stay reachable. A link the practice filled is still an outage for someone waiting on a study.",
+      "The copy wins, and reads wait until the replica finishes. A complete copy is the availability target, and clinicians can pause because the traffic is the practice's own.",
+      "The link is cut down to the size of one study so replication cannot start. A link that small cannot fill, which meets the availability goal.",
+      "Monitoring is silenced during the copy window so a full graph does not page anyone. The reads return when the copy ends, and a page would only interrupt the transfer."
+    ],
+    "correctIndex": 0,
+    "explanation": "The practice kept its own radiologists from working by letting a scheduled copy take the whole path. When the link is full, availability is which traffic loses. Reads have to win, and replication has to slow, wait, or use a path that is not required for an open study that afternoon. Shrinking the link reduces the reads as well. Silencing the graph hides the contention instead of deciding it. No outside flood is required for this outage.",
+    "choiceRationales": [
+      "Give clinical reads priority, and hold replication to the leftover capacity or to a window that does not collide with the service. That choice can be made before the next afternoon.",
+      "The replica matters, and it is not the traffic a waiting radiologist is blocked on. Finishing the copy by stopping reads makes the transfer the service.",
+      "A smaller link is less room for the reads, not a decision about priority. The copy can still fill whatever remains if nothing tells it to yield.",
+      "The graph was showing a real collision. Turning it off during the copy leaves the radiologists to discover the outage, which is what already happened."
+    ]
+  },
+  {
+    "id": "d4-080",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "A city utility failed its billing portal over to the spare during a test. Staff on the operations floor saw the spare within a minute. The public record had a one-day lifetime, and residents were still resolving the dead address the next morning. The runbook marks the test passed because the floor could reach the spare. What did the test miss?",
+    "choices": [
+      "Whether the spare exists. If the floor saw it, residents saw it, because a public record lifetime applies only inside the operations building.",
+      "The physical entry. A record lifetime is a conduit, so a one-day value means the spare shares a trench with the primary and both failed together.",
+      "Mail policy for the utility's domain. Residents kept the dead address because receivers rejected the DNS record.",
+      "The address residents still have cached. Their failover waits out the record lifetime, not the minute the floor observed. Shorten it before the day you need the spare, or the test did not measure their path."
+    ],
+    "correctIndex": 3,
+    "explanation": "The operations floor was not a stand-in for every resolver still holding the old address. A one-day lifetime means a household can keep using the dead site long after the spare is ready. The test has to include that wait, or the lifetime has to be lowered before failover is something the utility promises residents. That timer is not a trench, it is not limited to the operations floor, and mail policy does not choose which address a resolver returns. The portal is available to residents when residents resolve the spare.",
+    "choiceRationales": [
+      "Staff who queried a resolver that already had the new answer are not the households still holding the old one. The public lifetime is the residents' delay.",
+      "The lifetime is how long a previous answer may be reused. It is not a shared trench, and this failure was a stale address rather than a second fiber cut.",
+      "Mail policy tells receivers how to treat messages that claim a domain. It does not pin a billing address into a household resolver.",
+      "Lower the lifetime before the change, and test from a resolver that still holds the old record. The floor's minute is not the resident's morning."
+    ]
   }
 ]
