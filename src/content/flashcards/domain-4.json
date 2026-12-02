@@ -68,5 +68,103 @@
     "sectionId": "channels",
     "front": "SSH, TLS, or IPsec: which path?",
     "back": "SSH for an administrative shell, often via a jump host.\nTLS for an application session, such as a browser to a service.\nIPsec for IP-layer protection between gateways or hosts.\nA jump host reduces exposed admin doors and still needs strong authentication."
+  },
+  {
+    "id": "d4-c11",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "front": "What is a screened subnet for, and what should stay out of it?",
+    "back": "A limited-trust zone for systems the outside must be able to reach.\nThe public tier can sit there. The data vault should not.\nA path from that zone inward is an owned allow, not a default.\nThe name on the diagram does not inspect traffic inside the zone."
+  },
+  {
+    "id": "d4-c12",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "front": "Where should a partner or vendor path land?",
+    "back": "In a zone of its own, with only the flows the agreement names.\nTerminating the tunnel on the payment subnet skips the boundary.\nArrival through the tunnel is not a reason to skip sign-in.\nA faster support login is not a blast-radius design."
+  },
+  {
+    "id": "d4-c13",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "front": "What does a perimeter fail to decide about east-west traffic?",
+    "back": "Two hosts in the same zone can talk without crossing the edge.\nA perimeter rule does not judge those internal hops.\nSegmentation, or a watched internal path, is what sees them.\nA protected building can still be flat, and a flat inside still fails open."
+  },
+  {
+    "id": "d4-c14",
+    "domainId": 4,
+    "sectionId": "placement",
+    "front": "What does address translation not decide?",
+    "back": "It rewrites how an address appears on the packet.\nIt does not allow or deny the conversation.\nIt does not encrypt the session or prove who sent it.\nPrivate addresses plus translation are not a substitute for default deny."
+  },
+  {
+    "id": "d4-c15",
+    "domainId": 4,
+    "sectionId": "placement",
+    "front": "What should a border do with outside packets that use an inside source?",
+    "back": "Drop them. An outside network should not originate your internal addresses.\nThat drop places a check on a path you control.\nIt does not authenticate the person behind a real session.\nIt does not replace default deny for the services you actually publish."
+  },
+  {
+    "id": "d4-c16",
+    "domainId": 4,
+    "sectionId": "channels",
+    "front": "What does DNSSEC change about a lookup?",
+    "back": "A validating resolver can reject an answer that was altered or is not from the zone.\nThe signature does not hide the name you asked a resolver to look up.\nPrivacy of the query depends on which resolver path you use.\nThe service still authenticates itself. A signed record is not a user login."
+  },
+  {
+    "id": "d4-c17",
+    "domainId": 4,
+    "sectionId": "detect",
+    "front": "Fail open or fail closed when a checker dies?",
+    "back": "Fail open passes traffic and leaves an uninspected gap.\nFail closed stops traffic and takes the outage.\nWrite down which outcome you refuse, before the device reboots.\nA bypass left in for a trial is that choice, made by the cable."
+  },
+  {
+    "id": "d4-c18",
+    "domainId": 4,
+    "sectionId": "detect",
+    "front": "When does a detection appliance count as detection?",
+    "back": "When an owner works the queue and acts on the score.\nA powered, licensed box with a week of unread alerts is a log.\nA second appliance with the same empty ownership does not fix it.\nPaging everyone is not the same as naming someone accountable."
+  },
+  {
+    "id": "d4-c19",
+    "domainId": 4,
+    "sectionId": "detect",
+    "front": "What can a network sensor honestly say it saw?",
+    "back": "Traffic that crossed its vantage point, in the form on the wire.\nA protected payload is not the file carried inside that session.\nA copy between two internal servers never reaches an edge sensor.\nWatch the path you care about, or make that path cross a point you watch."
+  },
+  {
+    "id": "d4-c20",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "front": "What do a hidden name, a hardware-address list, and a shared passphrase fail to prove?",
+    "back": "A hidden name still shows up in ordinary traffic from devices that joined.\nA hardware address is a value the device states, not an employee you can revoke.\nA current WPA generation can protect the link and still use one passphrase.\nPer-person authentication is separate. A matching name is not your network."
+  },
+  {
+    "id": "d4-c21",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "front": "What does a guest acceptance page prove, and which ports need admission?",
+    "back": "A house-rules click and a typed email are not an identity.\nGuests still need their own segment, with no free path into the servers.\nA lobby Ethernet jack on the staff network skips a wireless-only posture check.\nAdmission has to sit on the door a person can actually use."
+  },
+  {
+    "id": "d4-c22",
+    "domainId": 4,
+    "sectionId": "availability",
+    "front": "When are two circuits still one failure?",
+    "back": "When one cut, one building entry, or one upstream takes both.\nTwo invoices in the same conduit are a shared fate, not diversity.\nA spare counts after a real switchover passes the policy you intend.\nA labeled diagram that has never carried traffic is not capacity."
+  },
+  {
+    "id": "d4-c23",
+    "domainId": 4,
+    "sectionId": "availability",
+    "front": "How can name resolution take a spare site down with the primary?",
+    "back": "By living only in the office the spare was meant to survive.\nThe application can be up and still unable to resolve its own name.\nGive the spare a resolving path that does not share that office's fate.\nThe failover notes have to list that dependency, not only the application."
+  },
+  {
+    "id": "d4-c24",
+    "domainId": 4,
+    "sectionId": "availability",
+    "front": "What should be true before receivers reject mail failures, and after a flood filter?",
+    "back": "Authorize real senders and sign the mail before you ask receivers to reject failures.\nA reject policy with no SPF or DKIM alignment punishes legitimate mail.\nConfirm real mail passes, then tighten. A lookalike name is still another domain.\nA flood filter that blocks the people you serve needs an owner and an end."
   }
 ]

@@ -318,5 +318,485 @@
       "Reachability is not authorization. The signed exclusion still applies to a path that happens to exist.",
       "Management owns the scope. It remains the signed marketing-site scope until management itself changes it."
     ]
+  },
+  {
+    "id": "d6-017",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "stem": "A compliance analyst who does not administer the file servers walks the published hardening standard and marks each setting pass or fail. The server owner tells the steering group the work was a penetration test, because a failed line could have been a way in. The security manager has to name the work in the record. What is it?",
+    "choices": [
+      "An audit. She checked the servers against a stated standard, and she does not operate the control.",
+      "A penetration test. Any pass-or-fail list that mentions an intruder is an authorized attempt to meet a goal.",
+      "A vulnerability scan. A written standard is the same thing as an automated search for known weaknesses.",
+      "A completed risk acceptance. Marking a line as a failure and filing the sheet closes that exposure."
+    ],
+    "correctIndex": 0,
+    "explanation": "An audit checks practice against a stated criterion and is independent of the people who run the control. The analyst used the hardening standard and does not administer the servers. Nobody set a goal or rules of engagement, and nobody ran an automated search for known weaknesses. The owner's intruder story does not rename the work.",
+    "choiceRationales": [
+      "The standard is the criterion, and the analyst is independent of server administration, so this work is an audit.",
+      "There was no goal and no rules of engagement. Imagining how a failed setting might be abused does not create a penetration test.",
+      "She compared settings with a written standard by hand. That is not an automated match against known weaknesses.",
+      "A failed line is an open result. Filing the sheet does not name an owner, set an expiry, or accept the risk."
+    ]
+  },
+  {
+    "id": "d6-018",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "stem": "An outside firm has five days to copy one file from the guest wireless network onto the finance share. Medical devices are forbidden. The contract lists no criterion for judging how the finance team works day to day. The audit committee chair wants the report filed as an external audit because the firm does not work here. What should the security manager call the job?",
+    "choices": [
+      "An external audit. Any firm that does not operate the control is auditing, whatever the contract tells them to do.",
+      "A penetration test. The contract states a goal, a time box, and forbidden targets, which are rules of engagement.",
+      "A vulnerability scan. Guest wireless plus a five-day window is an automated search for known weaknesses.",
+      "An assessment by the finance team. The firm is only advising the people who already run the share."
+    ],
+    "correctIndex": 1,
+    "explanation": "A penetration test is an authorized attempt to meet a stated goal under rules of engagement. Copying one file within five days, while leaving medical devices alone, is that job. An outside firm is independent of the finance team, but independence without a criterion is not an audit. The contract never asks the firm to judge daily practice against a standard.",
+    "choiceRationales": [
+      "Independence is required for an audit and is not enough by itself. This contract has a goal and rules, not a criterion for daily practice.",
+      "The goal, the five-day limit, and the forbidden medical devices are the rules of engagement. That is a penetration test.",
+      "The firm was hired to reach a file, not to match versions and known weaknesses automatically.",
+      "The finance team is not doing the work, and the firm is not advising them. The firm is attempting a stated goal."
+    ]
+  },
+  {
+    "id": "d6-019",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "stem": "Each month a scanner signs in, compares installed packages with known weaknesses, and on a few of them runs a safe check that confirms the weakness is actually present. Operations files every PDF in the penetration-test folder, because a check that confirms a match is being treated as a person pursuing a goal. What belongs on the label?",
+    "choices": [
+      "Penetration test. A safe confirmation is rules of engagement, and the monthly calendar entry is the goal.",
+      "Audit. The scanner profile is a criterion, and a scheduled job is independent of the administrators.",
+      "Vulnerability scan. Confirming a known weakness automatically is still an automated search, not a goal under rules of engagement.",
+      "Risk acceptance. A report that lists confirmed matches has already been accepted by whoever scheduled the job."
+    ],
+    "correctIndex": 2,
+    "explanation": "A vulnerability scan finds known weaknesses automatically. A safe check that confirms a known match is still that search. It does not become a penetration test because the tool went one step past a version banner. A penetration test needs a stated goal and rules of engagement. A scanner profile is not an audit criterion, and a match list is not an acceptance.",
+    "choiceRationales": [
+      "A safe check and a recurring calendar entry are not a goal or rules of engagement. The method is still an automated search.",
+      "Nobody judged practice against a stated criterion. A vendor profile on a schedule is not an independent audit.",
+      "The job matches and confirms known weaknesses without a stated goal. The folder should call it a vulnerability scan.",
+      "Scheduling a scanner does not name a risk owner or an expiry. Confirmed matches stay findings until someone treats them."
+    ]
+  },
+  {
+    "id": "d6-020",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "stem": "After a merger, the acquired company's patching lead walks the parent through how her team patches, where the work slips, and what she would change. She still runs that process. The parent audit committee wants her slides entered as the internal audit of patching, because she knows the failures better than an outsider would. What is the right classification?",
+    "choices": [
+      "An internal audit. Expertise about the failures matters more than independence from the process.",
+      "A penetration test of the patch pipeline. Describing a slip is an authorized attempt to meet a goal.",
+      "A vulnerability scan. Slides that mention missed patches are an automated search for known weaknesses.",
+      "An assessment. The operator can advise on her own process. She cannot issue the independent audit opinion on it."
+    ],
+    "correctIndex": 3,
+    "explanation": "An assessment can be broad and advisory, and the person who runs the control is often the right one to give that advice. An audit has to be independent of the operators and has to check practice against a stated criterion. Her slides can inform the parent. They are not the audit. Knowing the slips does not replace independence.",
+    "choiceRationales": [
+      "Knowing the failures is useful and does not make the operator independent. She cannot audit the process she still runs.",
+      "There is no stated goal and no rules of engagement. A briefing about slips is not a penetration test.",
+      "She did not run an automated search. A narrative about missed patches is not a vulnerability scan.",
+      "Her review advises the parent from inside the process. That is an assessment, and the independent audit is still undone."
+    ]
+  },
+  {
+    "id": "d6-021",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "stem": "A facilitator spends a morning asking the incident team what they would do if the clinic system were unreachable. Nobody touches a live system. She labels the attendance sheet a penetration test because the questions were adversarial, and she asks the security manager to sign that label for the regulator. What should he sign?",
+    "choices": [
+      "An assessment of the response plan. The team rehearsed decisions. They attempted no goal on a live system and checked no criterion.",
+      "A penetration test, because any session that imagines an attacker is an authorized attempt under implied rules of engagement.",
+      "A vulnerability scan of the clinic system, because talking through an outage finds known weaknesses automatically.",
+      "An audit of the clinic system, because a facilitator from another team is independent and the questions are the criterion."
+    ],
+    "correctIndex": 0,
+    "explanation": "The morning rehearsed the response plan. It never attempted a goal against a system, never searched for known weaknesses, and never checked live practice against a stated criterion. Calling the questions adversarial does not change the method. The sheet should describe an assessment of the plan, not a test of the clinic system.",
+    "choiceRationales": [
+      "The work stayed on the plan. It is an assessment of those decisions, with no goal, no scan, and no criterion applied to the live system.",
+      "Imagining an attacker is not rules of engagement, and no goal was attempted on a system. The label would misstate the morning.",
+      "Conversation is not an automated search, and the clinic system was not examined for known weaknesses.",
+      "A facilitator from another team is not enough to make an audit. There was no stated criterion, and the live system was not checked."
+    ]
+  },
+  {
+    "id": "d6-022",
+    "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
+    "stem": "A script logs into the clinic portal every ten minutes, books a dummy appointment, and pages someone if that page fails to load. It has not paged in six weeks. The operations director tells the board the script proves the portal's access checks, the payment step, and the staff scheduling screens are sound. What can that sentence honestly claim?",
+    "choices": [
+      "The full sentence. A script that completes a booking has walked every control the portal contains.",
+      "Only that this scripted booking still returns a page on the schedule it actually runs. It does not speak for paths it never calls.",
+      "That a penetration test of the portal met its goal, because a repeating script is rules of engagement.",
+      "That an independent audit of access control passed, because a quiet pager means the criterion was met."
+    ],
+    "correctIndex": 1,
+    "explanation": "A synthetic transaction shows that one scripted path responded as the script expected, at the times it ran. This script books a dummy appointment and watches the page load. It never tries the access checks, the payment step, or the staff screens. A quiet month supports the path it walks. It is not a penetration test, and it is not an audit opinion.",
+    "choiceRationales": [
+      "The script does not visit those other controls. Finishing one booking does not exercise the rest of the portal.",
+      "The result covers the dummy booking and the page load on that schedule. Paths the script never calls stay outside the claim.",
+      "There is no stated goal and no rules of engagement. A health-check script is not a penetration test.",
+      "Nobody checked practice against a stated criterion. A pager that stayed quiet is not an audit opinion."
+    ]
+  },
+  {
+    "id": "d6-023",
+    "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
+    "stem": "The refund service reports 90 percent test coverage, and the release manager wants security sign-off to say the service is safe to pay refunds. The uncovered lines are the branch that sends money to a bank account added the same day. Every test that ran uses a bank account already on file. What should the sign-off rely on?",
+    "choices": [
+      "The 90 percent figure. Coverage that high means the remaining branch cannot move money either.",
+      "The senior tester's confidence. A coverage number from a senior person covers branches the suite never executed.",
+      "A statement about the branches the suite actually executed. The same-day bank account was not among them, so the figure does not clear it.",
+      "An audit opinion against the refund standard. A coverage percentage is that standard, and the pipeline is the independent party."
+    ],
+    "correctIndex": 2,
+    "explanation": "Coverage describes which code the tests executed. It does not describe whether the design is safe, and it says nothing about lines the suite never reached. The same-day account branch is the one that changes where money goes, and these tests never entered it. The sign-off can talk about the paths that ran. It cannot clear the branch that did not.",
+    "choiceRationales": [
+      "The remaining ten percent includes the branch that redirects funds. A high percentage does not test code the suite skipped.",
+      "Seniority does not execute a branch. Confidence does not substitute for a test that never took the new-account path.",
+      "The suite used accounts already on file. The report can support those branches and cannot support the same-day account branch.",
+      "A coverage percentage is not a stated criterion for an audit, and the pipeline that produced it is not an independent opinion."
+    ]
+  },
+  {
+    "id": "d6-024",
+    "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
+    "stem": "Billing's tests pass, and the tax service's tests pass. In production, a new account number is handed from billing to tax with a trailing space, and tax files the return against the wrong account. Neither suite calls that handoff. The release manager asks which result already proved the handoff was safe. What is the honest answer?",
+    "choices": [
+      "Billing's suite. If billing can build the account number, the next system is bound to read it the same way.",
+      "The tax suite. A service that passes its own tests has already proved every input its callers might send.",
+      "Both suites together. Two green results prove the seam between the services, because each side was checked by someone.",
+      "Neither suite. Each one saw its own service. The defect is in the handoff neither suite called, so the green runs do not cover it."
+    ],
+    "correctIndex": 3,
+    "explanation": "Tests of each service support the cases those tests ran. The trailing space appears only when billing's output becomes tax's input, and that handoff was not in either suite. Two green results do not add up to a test of the seam. The release needs a result from the handoff itself before anyone calls that path proven.",
+    "choiceRationales": [
+      "Billing can be right about the number it stores and still send a form the next system misreads. Its suite never called tax.",
+      "The tax suite never received billing's live output. Passing on its own fixtures does not prove another system's format.",
+      "Adding two suites that both skip the handoff still skips the handoff. Green plus green is not coverage of the seam.",
+      "The wrong account came from the handoff neither suite called. Only a test of that handoff can support a claim about it."
+    ]
+  },
+  {
+    "id": "d6-025",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "stem": "A critical exposure on the warehouse VPN was accepted eight months ago by the operations director, with a six-month expiry. The expiry has passed, the exposure is unchanged, and she asks the security manager to let the old acceptance continue so the register stays dark before the holiday freeze. What should happen to the item?",
+    "choices": [
+      "Bring it back for a new decision. The old acceptance ended on its expiry, and silence does not extend it.",
+      "Let it continue. An acceptance by the right owner stays in force until someone remembers to renew the paperwork.",
+      "Close it as a false positive. An acceptance that lasted past six months shows the original report was wrong.",
+      "Delete the original record. A holiday freeze is a standing exception, and the calendar retires expired items on its own."
+    ],
+    "correctIndex": 0,
+    "explanation": "Acceptance is a decision with an end date so it can be made again. This one ended two months ago. The operations director may still be the right owner, but the expired record is not a new acceptance, and a wish to keep the register quiet is not one either. The item returns until she accepts it again, with a new expiry, or until it is fixed.",
+    "choiceRationales": [
+      "The six-month decision has lapsed. The exposure stays visible until the owner records a new acceptance or the condition is fixed.",
+      "The expiry is the point of the date. An old signature does not roll forward because a freeze would rather not see the item.",
+      "Nothing has shown the exposure is absent. Months of living with a real condition do not make the original report a false positive.",
+      "Deleting the record to protect a freeze buries the finding. A holiday calendar does not retire an open exposure."
+    ]
+  },
+  {
+    "id": "d6-026",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "stem": "A scanner flags a critical weakness on the payroll host, tied to a package version. The administrator shows the package is not installed, the banner is left over from an old image, and the condition cannot be reproduced. She wants the ticket closed before the morning stand-up. What is a sound close?",
+    "choices": [
+      "Leave it open forever. A scanner match may never be closed, because a later image might bring the package back.",
+      "Close it as a false positive, and keep the evidence that the package is absent and the condition could not be reproduced.",
+      "Close it as risk accepted by the administrator, with no expiry, because she was the person who checked the host.",
+      "Delete the scanner output. A leftover banner is embarrassing, and the queue should not retain how the alert was disproved."
+    ],
+    "correctIndex": 1,
+    "explanation": "Validation asks whether the condition is real. Here it is not: the package is absent and the weakness cannot be reproduced. Closing it as a false positive is honest. The evidence stays with the ticket so the next person can see why. A weakness that had been reproduced would stay open. This one was not.",
+    "choiceRationales": [
+      "A match that has been shown to be unreal does not stay open forever. The close is allowed when the evidence says the condition is absent.",
+      "The missing package and the failed reproduction support a false-positive close, and that evidence remains on the record.",
+      "She checked a host. She did not accept a business risk, and there is no remaining condition to accept if the package is not there.",
+      "Throwing out the disproof hides why the ticket closed. The next scan will raise the same banner and nobody will know it was answered."
+    ]
+  },
+  {
+    "id": "d6-027",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "stem": "A researcher who is not a customer emails a working demonstration that the appointment site returns another patient's name when a record number is incremented. The marketing vice president wants the email deleted because there is no contract with the sender and the board tour is Thursday. What should the security manager do with the report?",
+    "choices": [
+      "Delete it. A finding from someone under no contract is not the company's to track.",
+      "Publish the demonstration on the company site before Thursday so the tour can see that defects are discussed openly.",
+      "Validate it and track it. The missing contract does not decide whether the condition is real, and the tour does not erase it.",
+      "File it as a passed penetration test. An unsolicited email is rules of engagement, and sending it means the goal was authorized."
+    ],
+    "correctIndex": 2,
+    "explanation": "The report describes a condition on the company's site. The manager's job is to learn whether that condition is real and, if it is, to keep it visible until it is fixed or formally accepted. The sender's lack of a contract does not make a patient-name leak unreal. Deleting the email before the tour buries it. Publishing the demonstration does not fix the exposure.",
+    "choiceRationales": [
+      "Contract status does not decide whether patient names are leaking. Deleting the email takes the finding off the record.",
+      "Posting a working demonstration before a fix widens the exposure. Openness is not a disposition of the finding.",
+      "Check whether changing the record number returns another patient's name, then keep the item tracked until it is fixed or accepted.",
+      "Nobody authorized a goal or wrote rules of engagement. An unexpected email is not a penetration test the company passed."
+    ]
+  },
+  {
+    "id": "d6-028",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "stem": "The ticket for a broken authorization check on the claims service is marked fixed because a developer merged a change last night. Nobody has retried the original request that bypassed the check. The product owner wants the item off the launch list this morning. What should the security manager require before the close?",
+    "choices": [
+      "The merge comment. A sentence that says the item is fixed is the retest.",
+      "A new vulnerability scan of the whole company. Any green scan closes every open authorization ticket.",
+      "The developer's assurance in the stand-up. The person who merged the change is the independent check.",
+      "A retest of the same request that used to bypass the check. The ticket stays open if that request still succeeds."
+    ],
+    "correctIndex": 3,
+    "explanation": "A change in the repository is not evidence that the condition is gone. The finding was a specific request that skipped authorization. Someone has to send that request again against the build that will launch. If it still succeeds, the item is not fixed. If it now fails as it should, that result belongs on the ticket, and then the close is earned.",
+    "choiceRationales": [
+      "The comment records an intention. It does not show that the bypass request now fails.",
+      "A company-wide scan may never send this request. A green result on other hosts does not close this ticket.",
+      "The author of the change is not a retest. Their assurance does not replace sending the original request again.",
+      "Retry the bypass against the launch build. Close the ticket only if that same condition no longer works, and keep the result."
+    ]
+  },
+  {
+    "id": "d6-029",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "stem": "One missing patch is open on fourteen warehouse scanners, and the queue has fourteen tickets. An analyst closes thirteen as duplicates of the first and leaves the host names off the surviving ticket, so the daily report shows one item. The security manager reviews the edit before the meeting. What should she require?",
+    "choices": [
+      "Every affected scanner stays on the record. A duplicate close that drops the host list hides thirteen of the fourteen.",
+      "The thirteen closes stand. One example is enough, because identical patches appoint a single owner for every host automatically.",
+      "Close all fourteen. Duplicate findings are false positives by definition, and the daily report should be empty.",
+      "Treat the thirteen as accepted. A duplicate label is an acceptance, and the first ticket's owner covers them with no expiry."
+    ],
+    "correctIndex": 0,
+    "explanation": "The weakness is real on each scanner that has it. Collapsing fourteen tickets into one is fine only if the surviving record still names every host and someone owns the work. Dropping the names so the daily report shows a single item buries thirteen exposures. The meeting should see fourteen scanners, whether they sit on one ticket or on fourteen.",
+    "choiceRationales": [
+      "The paperwork can be collapsed only if all fourteen scanners remain listed and tracked until each is fixed or formally accepted.",
+      "An identical patch does not appoint an owner, and one example does not patch the scanners that fell off the ticket.",
+      "A repeated real condition is not a false positive. Emptying the report hides the warehouse fleet rather than disposing of the finding.",
+      "Marking a ticket duplicate does not name a risk owner or an end date. The thirteen scanners are not accepted by a label."
+    ]
+  },
+  {
+    "id": "d6-030",
+    "domainId": 6,
+    "sectionId": "false-results-and-sampling",
+    "stem": "Internal audit draws 30 change tickets out of 900 from the same system and finds no missing approval. The draw came from the whole set, not from a tidy subset. The audit manager wants the report to say the population contains no missing approvals. What may the report say?",
+    "choices": [
+      "That no missing approval exists in the 900. A sample that finds nothing is proof the rest of the tickets match.",
+      "That these 30 tickets had no missing approval. The other 870 were not examined, so the report cannot claim they are clean.",
+      "That the result is a false negative. Zero defects in a sample means the auditor missed defects that were surely present.",
+      "That the review was a penetration test of the change system, and finding no defect means the authorized goal was met."
+    ],
+    "correctIndex": 1,
+    "explanation": "A sample can support a bounded statement about the population it was drawn from. It cannot turn 30 clean tickets into a fact that the other 870 contain no missing approval. The report may say what the draw showed. It may not say the population is free of exceptions. The sample was not narrowed by skipping a messy system, and it is still not a census.",
+    "choiceRationales": [
+      "The other 870 tickets were not opened. Zero findings in the draw is not a certificate that every remaining ticket is clean.",
+      "The report can stand behind the 30 tickets that were read. It cannot say the unsampled tickets have no missing approval.",
+      "A clean sample is not automatically a false negative. It is a result with a boundary, not proof that defects were overlooked.",
+      "Reading change tickets is not a penetration test, and a draw with no exceptions is not a goal that testers were authorized to meet."
+    ]
+  },
+  {
+    "id": "d6-031",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "stem": "The backup slide is green: 99 percent of nightly jobs reported success this quarter. Nobody has restored the payroll database from those copies. The operations director wants the board pack to treat the green slide as proof the payroll restore will work on the morning it is needed. What should the security manager do with that claim?",
+    "choices": [
+      "Let it stand. A job that reports success has already restored the files, so a separate restore would count the same result twice.",
+      "Replace the slide with the number of backup policies stored on the intranet. That count is the risk figure for a failed restore.",
+      "Keep the job-success figure as the performance result, and say plainly that payroll has not been restored from backup, so the recovery claim is unsupported.",
+      "Recolor the job-success slide red. A performance figure is invalid until every system in the company has been restored in production."
+    ],
+    "correctIndex": 2,
+    "explanation": "Jobs that finish are a performance result, and 99 percent can be a true description of the jobs. A restore of payroll is a different fact. Without that test, the board cannot be told the copies will come back as a working database. The pack should show the job result and the missing restore, rather than letting one green number answer the recovery question.",
+    "choiceRationales": [
+      "A success flag means the job completed. It does not mean anyone brought payroll back from the copy and checked it.",
+      "A count of policy documents does not say whether these copies restore. It drops the job result and still hides the gap.",
+      "Report the 99 percent for the jobs, and state that the payroll restore was not tested. Green jobs do not prove recovery.",
+      "The jobs did what the slide measures. Painting them red invents a process failure and still does not report a restore that never happened."
+    ]
+  },
+  {
+    "id": "d6-032",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "stem": "Every employee finished the annual phishing module, and the completion rate is 100 percent. In the same month a drill sent finance a lookalike invoice portal, and 11 of 28 people entered a password. The training lead wants the board to see only the completion slide. What should the security manager show beside it?",
+    "choices": [
+      "Only the completion slide. A perfect performance result means the related risk result is green as well.",
+      "The running time of the training video. That length is the risk figure for passwords entered on a fake portal.",
+      "A completion rate of zero. The drill cancels the fact that people finished the module, so the performance number must be erased.",
+      "The completion rate, and the drill result as the risk figure. Finishing the module does not make the eleven passwords a green result."
+    ],
+    "correctIndex": 3,
+    "explanation": "Finishing a module is a performance result, and it can be truly complete. Passwords entered on the lookalike portal are a risk result, and they are not fine. The board needs both, because the drill is what should change the next action with finance. A green training chart does not cancel those passwords, and hiding the drill lets the performance number stand in for a risk that moved the wrong way.",
+    "choiceRationales": [
+      "The module was finished and the passwords were still entered. One result does not force the other to match.",
+      "Video length does not describe the eleven passwords. An unrelated count hides both the completion figure and the drill.",
+      "People did finish the module. Erasing that number pretends the process failed and still fails to name the drill.",
+      "Show that completion is 100 percent and that eleven finance staff entered a password. The drill is the risk figure the module does not replace."
+    ]
+  },
+  {
+    "id": "d6-033",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "stem": "The monthly pack counts security policies posted on the intranet. The count has sat at 14 for a year. The reporting lead says it should stay because the board is used to seeing it, even though nobody would do anything different if the count became 13 or 15. What should the security manager do with that number?",
+    "choices": [
+      "Drop it from the decision pack. A figure that cannot change an action is decoration, and the space should go to a number that can.",
+      "Keep it as the risk figure. A stable count of policies proves the risks those policies name are stable too.",
+      "Triple it by splitting each policy into sections so the line finally moves and the pack looks active.",
+      "Retire the decisions and keep the count. If a number cannot change a decision, the decisions were the problem."
+    ],
+    "correctIndex": 0,
+    "explanation": "A metric earns its place when a movement would change what someone does. This count would not. Leaving it because the board is used to the slide spends attention on a number with no consequence. Splitting documents to manufacture a trend does not create a decision either. The pack should carry figures that would alter a fix, an acceptance, or a test.",
+    "choiceRationales": [
+      "Fourteen policies do not tell the board what to do differently. Remove the count and keep measures that would change an action.",
+      "A flat document count is not evidence that risk is flat. It does not show whether the policies are followed or whether exposures moved.",
+      "Splitting files to move a line makes a vanity trend. The work did not change, and the number still would not change a decision.",
+      "Decisions are the point of the pack. A decorative count does not replace them, and dropping the decisions leaves the meeting with nothing to do."
+    ]
+  },
+  {
+    "id": "d6-034",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "stem": "The continuity slide says the order-system recovery plan was reviewed in March, and the director wants that review date reported as the quarter's recovery result. The plan says the order system should be taking orders again within four hours. No failover was run. What belongs in the result?",
+    "choices": [
+      "The March review date. Reading the plan is the recovery test, because a current document shows the four-hour outcome was met.",
+      "The fact that no timed failover was run. A review date is not a result against the four-hour target, and the pack should not present it as one.",
+      "A penetration-test conclusion. Skipping the failover means the goal of taking orders was attempted and missed under rules of engagement.",
+      "A performance result of 100 percent. The plan exists, and existence is the same measure as a completed failover inside four hours."
+    ],
+    "correctIndex": 1,
+    "explanation": "Reviewing a document can show that someone read it. It does not show that the order system came back within four hours. That claim needs a failover that was timed. Until one is run, the honest result is that recovery was not measured. The March date can sit in a document log. It cannot stand in for the test.",
+    "choiceRationales": [
+      "A review confirms the text was looked at. It does not start the order system or measure the four hours.",
+      "Report that the failover was not run. The review date does not answer whether orders can resume inside the target.",
+      "Not running a failover is not a penetration test, and there were no rules of engagement for a goal that nobody attempted.",
+      "A document on a shelf is not a completed recovery. Scoring existence at 100 percent invents a result the quarter did not produce."
+    ]
+  },
+  {
+    "id": "d6-035",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "stem": "The patch standard says critical weaknesses are remediated within 30 days. Last month the team closed 40 tickets on day 29 and opened the same 40 the next morning because the packages were never applied. The dashboard shows 100 percent closed inside the window. The operations lead wants that percentage as the quarter's patch result. What should the security manager present?",
+    "choices": [
+      "The 100 percent. A ticket closed inside the window meets the standard, and a later reopen belongs to the next month.",
+      "A count of patch meetings held. The meetings are the risk figure for packages that were never applied.",
+      "The same 40 weaknesses, still unpatched. The percentage records a paperwork close and hides that those tickets were open again the next morning.",
+      "No timeliness figure at all. Any reopen means the organization must stop measuring whether work finished inside 30 days."
+    ],
+    "correctIndex": 2,
+    "explanation": "The dashboard answered a paperwork version of the 30-day question. The packages were not applied, and the same 40 weaknesses were open again the next morning. A percentage produced by closing and reopening is not remediation. The pack should show that the condition remained. Timeliness can still be measured, on the condition, not on a ticket that was bounced to stay green.",
+    "choiceRationales": [
+      "Closing a ticket is not applying a package. The standard is about the weakness, and these forty were back the next day.",
+      "A meeting count does not say whether the packages landed. It replaces both the gamed percentage and the weaknesses that remain.",
+      "Show that the same forty were reopened because the packages were not applied. The 100 percent describes the paperwork, not the fix.",
+      "The 30-day measure can stay. The failure is treating a close-and-reopen as success, not the existence of a timeliness figure."
+    ]
+  },
+  {
+    "id": "d6-036",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "stem": "Procurement holds a current service-organization report for the payroll provider and says the company can skip reading it because the cover names a well-known firm. The report's period ended nine months ago, and an exception says administrator access reviews were not performed. Payroll administration is what the company wants to hand over. What is the report's proper place?",
+    "choices": [
+      "It waives the company's review. A familiar firm on the cover means the exception and the old period do not apply to this customer.",
+      "It replaces the contract. An exception in a controls report is the provider's acceptance of liability for the missed reviews.",
+      "It must be ignored. A single exception means the whole report is useless and the provider cannot be considered at all.",
+      "It is evidence, including the old period and the access-review exception. Those limits belong in the vendor decision, not in a skipped footnote."
+    ],
+    "correctIndex": 3,
+    "explanation": "The report is evidence about the provider's controls for the period it covers, and the exception is part of that evidence. Nine months since the period ended are not covered. A missed administrator review matters because the company wants this provider to administer payroll access. None of that waives the company's decision, and none of it is a reason to pretend the body of the report was never read.",
+    "choiceRationales": [
+      "The cover does not extend the period or clear the exception. The company still has to read what the report actually says about access reviews.",
+      "An exception is a disclosed control gap, not a contract and not a transfer of liability to the provider.",
+      "An exception is a reason to read more carefully. It is not a reason to discard the rest of the evidence or to refuse every provider that has one.",
+      "Use the report, the nine-month gap, and the access-review exception as inputs. They shape the residual risk of handing over payroll administration."
+    ]
+  },
+  {
+    "id": "d6-037",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "stem": "The payroll provider's report covers the application and explicitly carves out the data center, which a different company runs. Procurement says the carve-out is only formatting, and that the report still covers the building, the power, and physical access to the machines. What does this report actually give the company?",
+    "choices": [
+      "Evidence about the application controls that were in scope. The data center was carved out, so this report does not speak for the building, the power, or physical access.",
+      "Evidence about both companies. Naming the data-center firm in the carve-out is the same thing as testing that firm's controls.",
+      "A waiver of physical risk. Once a report carves a topic out, the customer no longer has to ask about that topic.",
+      "A penetration test of the data center. Carve-out language is rules of engagement for an authorized attempt against the building."
+    ],
+    "correctIndex": 0,
+    "explanation": "A carve-out means the opinion stops where the scope stops. This opinion covers the application and leaves the data center to someone else. The company does not yet have evidence about power, physical access, or the building. It can seek that evidence from the data-center company or accept the gap on purpose. It cannot treat a formatting argument as coverage.",
+    "choiceRationales": [
+      "The report says what it covered. The data center is outside that scope, so physical access, power, and the building are not in this evidence.",
+      "Naming another company does not test it. The carve-out is the statement that those controls were not part of this opinion.",
+      "Leaving a topic out of a report does not take it out of the company's risk. The gap still has to be covered by other evidence or accepted.",
+      "A scope exclusion is not a penetration test, and nobody authorized an attempt against the building."
+    ]
+  },
+  {
+    "id": "d6-038",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "stem": "A claims-processing vendor returns a long questionnaire, filled in by its own sales engineer, describing its access reviews and its encryption. There is no independent report. The purchasing manager wants the questionnaire filed as the external audit of the vendor so the contract can be signed this week. What is the questionnaire?",
+    "choices": [
+      "It is the external audit. Answers from the vendor are independent because the document is long and uses control names.",
+      "It is the vendor's own account of its practices. It can inform the decision, and it is not an independent audit.",
+      "It is a penetration test. Writing down access reviews is an authorized attempt to meet a goal under rules of engagement.",
+      "It waives residual risk. Once a vendor describes a control, the way this company will configure the service is already covered."
+    ],
+    "correctIndex": 1,
+    "explanation": "A questionnaire records what the vendor says about itself. That can be a useful input, and it can be wrong. It was not produced by someone independent of the vendor, and it does not check the answers against a criterion. Filing it as an external audit overstates the evidence. The company can use the answers while it asks for something stronger. The label still has to stay honest.",
+    "choiceRationales": [
+      "Length and control vocabulary do not create independence. The sales engineer is describing his own company, which is not an external audit.",
+      "Treat the answers as the vendor's statement. They can inform the purchase, and filing them under an audit label does not make them one.",
+      "Nobody attempted a goal against a system, and there are no rules of engagement. A completed form is not a penetration test.",
+      "The vendor's description does not cover how this company will configure, staff, or load the service. That residual risk remains."
+    ]
+  },
+  {
+    "id": "d6-039",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "stem": "The contract said the test team would destroy production customer rows within ten days of the report. On day twelve the appendix still holds two thousand real account numbers. The lead tester says the finding about weak export controls entitles the team to keep the rows until the next engagement. What should the security manager enforce?",
+    "choices": [
+      "Let them keep the rows. A real finding transfers ownership of the data to the tester for as long as the rows stay useful.",
+      "Widen the scope to the tester's laptop. Keeping the rows is a new goal the lead may adopt without a further management decision.",
+      "Require destruction under the rule already set. The finding does not rewrite the handling agreement or extend the ten days.",
+      "Circulate the appendix to more internal staff so they can study the account numbers. A wider audience completes the handling rule."
+    ],
+    "correctIndex": 2,
+    "explanation": "Data-handling rules are set by management before the test, and they still bind the team after a finding. The appendix is a copy of production the agreement said to destroy within ten days. The export weakness is a reason to fix the export, not a reason to retain customer rows. The security manager enforces the destruction. The tester does not get a new scope because the rows are already on a laptop.",
+    "choiceRationales": [
+      "A finding is not a transfer of the data. Usefulness to a later engagement was not the agreement the company signed.",
+      "The tester does not add their laptop to the scope, and keeping the rows breaks the handling rule rather than starting an authorized goal.",
+      "The ten-day destruction rule still applies. Track the export finding, and make the team destroy the production rows.",
+      "Sending real account numbers to more staff multiplies the copy. The agreed rule was destruction, not a larger audience."
+    ]
+  },
+  {
+    "id": "d6-040",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "stem": "The benefits vendor emails a two-year-old penetration-test summary. The goal was to reach the vendor's corporate email from the vendor's guest wireless network, on the vendor's previous platform. The company is about to upload employee files into a tenant it will configure itself, with its own administrators. Procurement says the summary clears that upload. What can the summary support here?",
+    "choices": [
+      "The upload. Any penetration test of a vendor, at any age and against any goal, covers the customer's later configuration.",
+      "The company's administrators. Reaching the vendor's email shows this tenant's administrators are already safe.",
+      "A waiver of the company's review. Once a vendor has had a penetration test, residual risk in the customer's use is closed.",
+      "A statement about that old goal, on that old platform, in that window. It does not describe this tenant, these administrators, or this upload."
+    ],
+    "correctIndex": 3,
+    "explanation": "A test supports its own goal, scope, and window. This one is two years old, aimed at guest wireless and corporate email, on a platform the company is not about to use. The tenant, the company's administrators, and the employee-file upload were not in it. The summary can inform a question about that old test. It cannot clear the deployment the company is about to make.",
+    "choiceRationales": [
+      "Age, goal, and platform all limit the result. A past test of a different target does not cover a configuration that was not in the test.",
+      "The testers were not examining this tenant's administrators. Reaching the vendor's email does not say who this company will appoint.",
+      "A vendor test does not waive the customer's residual risk. How this company configures and staffs the tenant remains its own decision.",
+      "Keep the summary attached to the old guest-wireless goal. Decide the upload with evidence about this tenant, not with that summary."
+    ]
   }
 ]

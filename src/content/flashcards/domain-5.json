@@ -68,5 +68,103 @@
     "sectionId": "privileged-access-and-sessions",
     "front": "What tradeoff does account lockout make, and what should set a session timeout?",
     "back": "Lockout resists online guessing.\nIt also lets someone lock a legitimate user out by trying.\nThe threshold has to balance those two results.\nSession idle time should match the sensitivity of the data and the action, not one global convenience window."
+  },
+  {
+    "id": "d5-c11",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "front": "Who is the subject, and what is the object?",
+    "back": "The subject is the active party asking for access, a person or a process acting for that person.\nThe object is the resource being used, such as a file or a record.\nProtecting the file does not make the file the subject.\nA clerk opening a claim is the subject. The claim is the object."
+  },
+  {
+    "id": "d5-c12",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "front": "Why can a shared login authenticate and still fail accountability?",
+    "back": "Authentication can succeed for a secret several people know.\nThe log then names the shared account, not a person.\nAccountability needs a unique identity and a record of the action.\nA shift login or a team mailbox leaves nobody to hold."
+  },
+  {
+    "id": "d5-c13",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "front": "What has to be true before a secret is issued or a pay stub is shown?",
+    "back": "An employee number or a badge name is a claim, not proof.\nA matching row does not show that the person at the keyboard is that employee.\nConfirm which person will hold the account, and record that, before issuing a secret.\nA hiring manager's email naming a start date is not that confirmation."
+  },
+  {
+    "id": "d5-c14",
+    "domainId": 5,
+    "sectionId": "factors",
+    "front": "Which additions are actually a second factor?",
+    "back": "A token plus a PIN is something you have and something you know.\nA password plus the name of a first team lead is knowledge twice.\nA serial number printed on the token travels with the token. It is not a separate secret.\nA corporate network is a condition of the request. It can be a rule, and it is not a second factor."
+  },
+  {
+    "id": "d5-c15",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "front": "What does separation of duties change about creating a payee and paying them?",
+    "back": "Incompatible actions sit with different people.\nThe person who creates a payee should not approve the grant or payment to that payee.\nA new role title does nothing if one person still holds both permissions.\nTrust and same-day speed do not replace the split."
+  },
+  {
+    "id": "d5-c16",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "front": "How is a clearance different from the access you should grant?",
+    "back": "A clearance is a ceiling, the most a person could be allowed to see.\nNeed to know and least privilege cut that down to the work actually assigned.\nA label covering a whole program is not a grant of every package under it.\nGive the assigned package, and no more."
+  },
+  {
+    "id": "d5-c17",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "front": "How do you tell a system rule from a role?",
+    "back": "A role grants permissions by membership, such as teller or ward nurse.\nA rule is enforced even for people who already have the role, such as time of day.\nBlocking valid traders after 20:00 is a rule, not a new role.\nDo not rename the clock as a role and call the model role-based."
+  },
+  {
+    "id": "d5-c18",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "front": "When is a leaver's account disabled?",
+    "back": "When the person leaves, not in the next weekend batch.\nAn open session on a phone is still access.\nDisable the account the same day, including live sessions.\nA badge collected at the door does not cover a login that still works."
+  },
+  {
+    "id": "d5-c19",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "front": "What does a real access review do, and what does a rehire receive?",
+    "back": "Compare each grant with the current job, and remove what that job does not need.\nApprove-all leaves privilege creep in place.\nA rehire receives the role for the new job, not the rights stored from earlier employment.\nA prior approval is not a license that follows the person into a narrower job."
+  },
+  {
+    "id": "d5-c20",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "front": "What does a personal email assertion cover?",
+    "back": "It can assert the email address, and only as far as the agreement.\nA deliverable mailbox is not a license, a job, or a clearance.\nThe hospital still checks the person and still decides which records open.\nDo not collect the other party's passwords, and do not accept people the provider never asserted."
+  },
+  {
+    "id": "d5-c21",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "front": "What is an API access scope, and what is it not?",
+    "back": "A scope is a delegated permission on an API, such as reading orders.\nIt is not a person and not proof of who is calling.\nWho is calling still needs an identity assertion, the kind SAML or OpenID Connect carries.\nA broader action, such as a refund, stays a local authorization decision."
+  },
+  {
+    "id": "d5-c22",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "front": "What is a sound fallback when the single sign-on provider is down?",
+    "back": "The outage is concentration of risk, showing up as lost availability.\nDo not post one shared password for the whole company.\nUse individual local emergency accounts issued to named people on the critical applications.\nDisable those accounts when the provider returns. Each application still authorizes."
+  },
+  {
+    "id": "d5-c23",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "front": "What is wrong with all-day admin rights on the account that reads mail?",
+    "back": "Elevate for the task, then remove it. Standing membership leaves the rights on all day.\nMail and browsing stay on the everyday account.\nAdministration uses a separate account that belongs only to that person.\nSkipping a second login is not a reason to put domain admin on the daily session."
+  },
+  {
+    "id": "d5-c24",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "front": "May senior staff skip privileged-session logging?",
+    "back": "No. Log every privileged session, including senior staff.\nTenure is not a substitute for the record.\nA chat note is not a session log, and a change ticket is not one either.\nAn individual admin account still needs the log, or the change is never tied to that person."
   }
 ]

@@ -358,5 +358,445 @@
       "An open link is exposure by configuration. Hoping nobody guesses it is not a control and is not the provider's silent promise.",
       "Nothing in the scenario says the platform encrypts every backup under a key the customer cannot mishandle. The readable documents were still the customer's data-handling choice."
     ]
+  },
+  {
+    "id": "d3-019",
+    "domainId": 3,
+    "sectionId": "principles",
+    "stem": "A municipal permit counter requires a new 16-character password every week and blocks the password manager the city already issued. Clerks have started keeping the current password on a note under the keyboard. A supervisor wants the notes gone by shortening the week to a day and writing up anyone caught with paper. What should change?",
+    "choices": [
+      "Shorten the change to every day and treat a note as misconduct, so the workaround becomes a firing offense rather than a habit.",
+      "Post one counter-wide password on the whiteboard each Monday and throw the notes away.",
+      "Allow the issued password manager and pick a change interval clerks can meet on a shift. Notes under the keyboard mean the rule is already failing.",
+      "Remove individual passwords and let anyone who can see the counter reset every clerk's account from the public terminal."
+    ],
+    "correctIndex": 2,
+    "explanation": "Psychological acceptability asks whether a person can live with the control and still keep the property. A weekly 16-character secret, plus a ban on the manager the city issued, is why the notes appeared. A faster rotation and a write-up do not give clerks a way to hold the secret. A shared whiteboard password and a public reset drop the individual secret instead of making a livable control.",
+    "choiceRationales": [
+      "A shorter cycle and a penalty do not make a long secret memorable. The notes are the symptom of a rule people cannot work with.",
+      "One password on a whiteboard is a public secret. Throwing the notes away does not fix how the counter signs in.",
+      "The issued manager is a store clerks can use, and the interval has to fit the shift. That keeps the secret off the keyboard without dropping individual passwords.",
+      "A reset anyone at the counter can perform removes accountability for the account. It is not a usable replacement for a secret the clerk can keep."
+    ]
+  },
+  {
+    "id": "d3-020",
+    "domainId": 3,
+    "sectionId": "models",
+    "stem": "A fraud investigator is allowed to read a restricted case file. The investigator pastes three paragraphs, including account numbers, into the company-wide facilities chat so night staff can find a room. Every employee can read that chat. The investigator did not open a file above the granted clearance. What rule did the paste break?",
+    "choices": [
+      "Bell-LaPadula's no write down. Restricted content moved into a channel a much wider group can read.",
+      "Biba's no read down. The chat is less trusted, so the investigator should not have read the chat before pasting.",
+      "Clark-Wilson, because a second investigator did not approve the room number before it was sent.",
+      "Brewer-Nash, because facilities and the fraud team are rivals in one conflict class."
+    ],
+    "correctIndex": 0,
+    "explanation": "Bell-LaPadula protects confidentiality. No write down means content from a restricted file must not be copied into a lower channel where more people can read it. The investigator was allowed to read the file. The failure is the paste into a chat the whole company can open. Biba's arrows protect integrity, not a wider audience. A second approver and a conflict wall describe different problems than this leak.",
+    "choiceRationales": [
+      "The paste wrote restricted account detail down into a chat every employee can read. That is the confidentiality rule the clearance to read the file did not permit.",
+      "Biba stops trusted work from ingesting untrusted input. The harm here is a wider audience for a secret, not corruption of the case file.",
+      "A second approver is a separation-of-duties control. The paste is a disclosure into a lower channel, not an unbalanced ledger line.",
+      "Facilities staff and the fraud team are not two sides of a client conflict. The chat is simply visible to more people than the file."
+    ]
+  },
+  {
+    "id": "d3-021",
+    "domainId": 3,
+    "sectionId": "models",
+    "stem": "A furniture store's return program refuses any refund over $200. The same clerk can enter the refund and approve it. The internal audit lead likes the dollar cap and asks whether this is a well-formed change with the duties split. What is still missing?",
+    "choices": [
+      "A clearance label on the refund table so clerks cannot read amounts above their grade.",
+      "A Chinese Wall between two customers who happen to stand in the same line that afternoon.",
+      "A ban that stops the clerk from reading the refund form the clerk just filled in.",
+      "A second person has to approve. The cap is the well-formed check. One clerk still performs both duties."
+    ],
+    "correctIndex": 3,
+    "explanation": "Clark-Wilson allows a constrained change only through a program that enforces the rule, and it splits the duties so one person does not both prepare and approve. The $200 ceiling is the well-formed part. It does not supply the second person. Labels, a conflict between customers in line, and a ban on reading one's own draft are other models, and they are not the gap the audit lead is looking at.",
+    "choiceRationales": [
+      "Nothing in the return desk is a clearance lattice. The cap is about how a refund may change, not who may read a higher label.",
+      "Two shoppers in one line are not a conflict-of-interest class. Blocking one of them would not split the clerk's duties.",
+      "The clerk is supposed to see the draft they are entering. The missing piece is a different person approving it, not a ban on reading downward.",
+      "The program already refuses an amount over the cap. Clark-Wilson still requires that the person who enters the refund not be the person who approves it."
+    ]
+  },
+  {
+    "id": "d3-022",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "stem": "A spice company sends a weekly blend sheet to a co-packer. The sheet must not be readable while it crosses the carrier network, and the co-packer must be able to reject a copy that was altered on the way. The network owner plans to encrypt the file and skip any check that the encrypted bytes still match what was sent. What should the company ask for instead?",
+    "choices": [
+      "A hash of the sheet placed in the same folder as the file, and no encryption, because the co-packer only needs to know whether a byte changed.",
+      "The co-packer's login password on the first line of the sheet so the receiver can see which account was meant to open it.",
+      "Encryption the co-packer can undo with a key it already holds, and a check that fails if those encrypted bytes were changed.",
+      "A faster carrier link so the file spends less time in transit and an alteration becomes unlikely."
+    ],
+    "correctIndex": 2,
+    "explanation": "The sheet needs two properties: confidentiality on the wire, and a way to reject an altered copy. Encryption hides the bytes and does not, by itself, prove they arrived unchanged. A hash can show a change only when its own path is trusted, and a hash does not hide the sheet. Putting a password in the file discloses a credential. A faster link does not detect tampering.",
+    "choiceRationales": [
+      "A hash beside the file does not hide the blend sheet, and a digest stored with the file can be replaced along with it. The carrier path still needs confidentiality.",
+      "A password written into the sheet exposes an account. It neither hides the recipe from the path nor proves the bytes were not edited.",
+      "The co-packer can read the sheet with a key it holds, and a failed check rejects a copy whose encrypted bytes were modified. That is both properties the shipment needs.",
+      "A shorter time on the wire does not tell the co-packer that this copy is the copy the company sent."
+    ]
+  },
+  {
+    "id": "d3-023",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "stem": "Two canneries share one secret, and each can compute the same code over a shipment file. They later dispute which cannery created a file that authorized a costly scrap. Each side can produce a matching code for that file. What would let an outsider tell which cannery approved it?",
+    "choices": [
+      "A signature made with a private key that only the approving cannery holds, checked with that cannery's public key.",
+      "A longer shared secret, still known to both canneries, used to compute the same kind of code.",
+      "Encryption of the file under the shared secret, so the ciphertext itself names the side that sent it.",
+      "A hash of the file stored in the shipment folder beside the file, recomputed by whichever side wants to settle the dispute."
+    ],
+    "correctIndex": 0,
+    "explanation": "A code both sides can compute shows that some holder of the shared secret touched the file. It cannot show which holder. A longer secret both sides still know has the same limit. Encryption under that secret hides the file and does not identify the sender. A hash stored beside the file can be replaced with the file and names nobody. A signature checked with one cannery's public key points at the private key only that cannery was supposed to hold.",
+    "choiceRationales": [
+      "Only the approving cannery should hold that private key. An outsider checking the public key can tie this file to that cannery rather than to whoever shares a secret.",
+      "Length does not change who can produce the code. Both canneries would still be able to create a match.",
+      "Ciphertext shows that someone encrypted the file. With a secret both sides hold, either cannery could have produced it.",
+      "A hash kept next to the file can be swapped when the file is swapped, and it identifies no signer."
+    ]
+  },
+  {
+    "id": "d3-024",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "A registrar offers a credit union a certificate for the billing name, with normal dates. The registrar will create the key pair, keep the private key on the registrar's mail server, and send that private key to the union's accounts mailbox as an attachment. What is wrong with accepting the offer?",
+    "choices": [
+      "Nothing is wrong. The issuer is supposed to hold the subject's private key so it can renew the name binding later.",
+      "The private key has to be created and kept where the union controls it. Sending it through mail means custody has already failed, whatever the dates say.",
+      "The certificate should leave the billing name off so the public key cannot be tied to the union.",
+      "The private key should be placed inside the certificate so every verifier can read it when checking the dates."
+    ],
+    "correctIndex": 1,
+    "explanation": "A certificate binds a name to a public key for a period. The private key that matches it has to stay with the union. A registrar that generates that key and emails it has already put the key where other people can take it. Validity dates do not repair that. Omitting the name would break the binding the certificate is for, and putting the private key in the certificate would publish it.",
+    "choiceRationales": [
+      "The issuer binds the name to the public key. Holding the private key, and mailing it, is the opposite of keeping that key in the union's custody.",
+      "The union should generate the key where it will remain, or receive it only inside a module the union controls. An attachment to accounts mail is already a loss of custody.",
+      "The name is the point of the binding. Dropping it would leave a public key that verifiers cannot tie to the billing identity.",
+      "A certificate is published so verifiers can use the public key. Embedding the private key would hand that key to every verifier."
+    ]
+  },
+  {
+    "id": "d3-025",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "A theater's payment page presents a certificate that is inside its dates, chains to an issuer the browsers trust, and is not revoked. The name on the certificate is a different theater the company sold last year. Browsers warn. A developer wants to ignore the warning because the dates and the issuer look fine. What is the warning about?",
+    "choices": [
+      "The certificate has already expired in practice, because a sold theater cannot have a current end date.",
+      "The issuer's office was not visited this quarter, so the chain is only a courtesy.",
+      "The warning means a paper revocation list was not filed. An unrevoked certificate should be rejected until that paper is in a drawer.",
+      "The certificate binds a public key to the wrong name. Trusted, current, and unrevoked does not make it this theater."
+    ],
+    "correctIndex": 3,
+    "explanation": "The useful binding is this name to this public key. A certificate can be inside its dates, chained to a trusted issuer, and not revoked, and still be the wrong theater. Ignoring the name would let the sold theater's key speak for this payment page. The dates are not the failure. A site visit and a paper list are not what the warning is checking.",
+    "choiceRationales": [
+      "The stem says the dates are still good. Selling the other theater did not move this certificate's end date. The mismatch is the name.",
+      "Trust in the issuer is already granted in the stem. A missed site visit does not explain a warning about which name is on the certificate.",
+      "The certificate is not revoked. Filing a paper list would not turn the sold theater's name into this theater's name.",
+      "Verifiers have to check that the certificate names this payment page. A healthy date, chain, and revocation status for a different name is still a failure."
+    ]
+  },
+  {
+    "id": "d3-026",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "Signing in to a parts portal feels slow, so an engineer turns off revocation checks and keeps every accepted certificate until its printed end date. The next week a supplier reports a stolen signing key, and the issuer revokes that certificate. Portals that skipped the check still accept the supplier's signatures. What should those portals do?",
+    "choices": [
+      "Wait for the printed end date. A revocation the portal refused to fetch cannot matter to a cache built to ignore it.",
+      "Ask the supplier to keep signing with the stolen key until the cache expires so both sides match.",
+      "Look up revocation and drop the cached acceptance. A validity date does not outrank a revocation the issuer has published.",
+      "Delete the supplier's legal name from the contract so the old key no longer matches a company."
+    ],
+    "correctIndex": 2,
+    "explanation": "Revocation exists because a private key can leave custody before the end date. A portal that never asks, and that caches acceptance until expiry, will keep trusting the stolen key. Waiting out the date is how the gap was built. Continuing to use the stolen key spreads the compromise. Renaming the supplier does not tell the portal to stop accepting the key.",
+    "choiceRationales": [
+      "The cache was a choice to ignore revocation. The right correction is to consult the issuer's revocation, not to honor the cache until the printed date.",
+      "Asking the supplier to keep using a stolen key leaves the thief able to sign, and it leaves the portal accepting those signatures.",
+      "The issuer has already said the certificate is no longer good. The portal has to fetch that status and stop treating the cached acceptance as current.",
+      "The contract name was not the failure. The portal is still accepting a key the issuer revoked, whatever the supplier is called."
+    ]
+  },
+  {
+    "id": "d3-027",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "The key that signs meter firmware sits in a file on a build laptop. The passphrase is on the team wiki so any of six people can sign during a vacation week. Leadership wants a release signature to require two people, and wants the key off that laptop. What matches the request?",
+    "choices": [
+      "Hold the key in a hardware module that will not produce a signature unless two authorized people complete the action, and remove the wiki copy of the passphrase.",
+      "Email the key file to all six people so the vacation week is covered without a wiki page.",
+      "Hash the wiki page and store that hash beside the key file so a changed passphrase is noticed later.",
+      "Encrypt the laptop disk and leave the key file and the wiki passphrase where they are."
+    ],
+    "correctIndex": 0,
+    "explanation": "Custody of a signing key includes who can cause a signature. A file plus a passphrase the whole team can read means any one of the six can sign alone, and a copy can walk away on the laptop. A module that requires two people keeps the key from being a shared file and matches the two-person ask. Mailing the file multiplies copies. A hash of the wiki page does not limit who can sign. Disk encryption does not change the fact that any of the six can unlock the key.",
+    "choiceRationales": [
+      "The key stays in a module instead of a laptop file, and a signature happens only when two authorized people complete it. The shared wiki passphrase has to go.",
+      "Emailing the file gives six more copies of the private key. Vacation coverage becomes six independent ways to sign.",
+      "A hash can show that the wiki page changed. It does not stop any of the six from using the passphrase that is still on the page.",
+      "Disk encryption protects the laptop if the drive is removed. Anyone who can read the wiki can still sign, and the key is still a file on that machine."
+    ]
+  },
+  {
+    "id": "d3-028",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "stem": "Warehouse gate servers have been starting with a loader a technician copied from a thumb drive. The platform records a measurement of that loader and still finishes booting into it. Operations wants the machine to refuse to start when the loader is not one the company signed. Which control is that refusal?",
+    "choices": [
+      "Full-disk encryption by itself, on the theory that an encrypted disk will only start a loader that was imaged at the factory.",
+      "Secure boot, which stops the startup when the next component is not signed by a key the platform trusts. The measurement they already keep is a record, and this machine still boots.",
+      "A longer boot splash that names the approved loader and asks the technician to click Continue.",
+      "Revoke the server's website certificate so browsers warn anyone who later opens an application on that host."
+    ],
+    "correctIndex": 1,
+    "explanation": "Secure boot refuses the next startup component when the signature is not one the platform trusts. That is the behavior operations asked for. A measurement that is recorded while the copied loader still runs is evidence, not a refusal. Disk encryption protects stored data and does not decide which loader is allowed to start. A splash screen is a prompt a technician can click through. A website certificate is a different key and does not control the boot loader.",
+    "choiceRationales": [
+      "Encrypting the disk keeps stored data confidential if the drive leaves. The machine can still start from a loader the company did not sign and then unlock.",
+      "Secure boot is the refusal. The measurement already in place did not stop this boot, so recording the loader again would not meet the request.",
+      "A splash screen asks the technician to agree. It does not stop an unsigned loader from being the one that starts.",
+      "A website certificate names a service browsers connect to. Revoking it does not decide which loader the gate server is willing to start."
+    ]
+  },
+  {
+    "id": "d3-029",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "At a map library, staff badge through a single door and a second person often walks in behind them. The library wants the follow-in stopped. The safety officer will reject any arrangement that holds people inside when the fire alarm sounds. What fits both constraints?",
+    "choices": [
+      "A sign that asks the second person to go back and badge, with the door left as it is.",
+      "A camera aimed at the door and a review of the recording at the end of the month.",
+      "A two-door vestibule that stays locked on alarm so a follower cannot enter and also cannot leave.",
+      "A two-door vestibule that admits one badged person at a time, and unlocks on alarm so people can exit."
+    ],
+    "correctIndex": 3,
+    "explanation": "The follow-in is a zone problem: one authorization should admit one person. A vestibule that opens the inner door only after the outer door closes does that. The room is occupied, so the lock has to release on alarm or people can be trapped. A sign does not stop the second person. A recording reviewed next month does not stop today's entry. A vestibule that stays locked on alarm meets the follow-in goal and fails the safety officer's constraint.",
+    "choiceRationales": [
+      "A sign leaves the single door unchanged. The second person can still walk in behind a badge the door has already accepted.",
+      "A recording can show that a follow-in happened. It does not stop the person at the door, and a monthly review is late.",
+      "A vestibule that stays locked on alarm can trap occupants. The safety officer already rejected that failure mode.",
+      "One badged person is admitted at a time, which stops the follow-in. On alarm the vestibule unlocks so people can leave."
+    ]
+  },
+  {
+    "id": "d3-030",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "A film archive can lease a cheap basement on a street that has flooded twice in ten years, or a higher floor that costs more. The basement comes with a newer badge reader. The holdings are original negatives that cannot be shot again. Which placement matches the risk?",
+    "choices": [
+      "Take the higher floor. A badge reader does not keep floodwater off negatives in a basement that has already flooded.",
+      "Take the basement and rely on the badge reader, because the physical control that matters is the lock.",
+      "Take the basement and encrypt the labels on the cans so water cannot read the titles.",
+      "Take the basement for the negatives and move only the empty cans to the higher floor."
+    ],
+    "correctIndex": 0,
+    "explanation": "Site selection is part of the architecture when water can reach the holdings. Two floods in ten years on that street are a reason not to put irreplaceable negatives below grade there. The newer reader controls who badges in. It does not control the river. Encrypting a paper label does not keep film dry. Storing the negatives in the basement and the empty cans upstairs protects the wrong objects.",
+    "choiceRationales": [
+      "The higher floor takes the negatives out of a street that has already flooded. The badge reader is not a substitute for that placement.",
+      "The lock decides who walks in during dry weather. It does not answer the flood that has already reached that street twice.",
+      "Encryption is not a property of a paper label in a flood. Water damages the negatives whether or not a title is scrambled.",
+      "The negatives are the asset that cannot be replaced. Leaving them in the basement keeps the loss where the water was."
+    ]
+  },
+  {
+    "id": "d3-031",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "A print shop's machine room is staffed for several hours a day. Facilities wants the building's wet-pipe heads, already aimed at the presses, to be the only fire response. Water can flow with no separate warning while a person is still in the aisle. What should the design do?",
+    "choices": [
+      "Aim more heads at the presses so a fire is drowned faster while the person finishes the current job.",
+      "Shut the heads off permanently and leave the room with no suppression, so water is never a concern.",
+      "Warn occupants and give them a way out before suppression discharges, and do not treat soaking an occupied aisle as the only plan.",
+      "Lock the aisle door when the alarm sounds so the person stays with the presses and can report the water damage."
+    ],
+    "correctIndex": 2,
+    "explanation": "An occupied room has to get the person out. Suppression that discharges onto someone still in the aisle, with no warning, treats the presses as more important than the operator. Adding heads makes that worse. Turning suppression off leaves the fire with no response. A lock that holds the operator in on alarm is the failure mode life safety rejects. The design needs a warning and an exit path before a discharge, and a response that is not only water on an occupied aisle.",
+    "choiceRationales": [
+      "More water on the aisle, with the operator still there and no warning, increases the harm to the person. It does not fix the order of operations.",
+      "Avoiding water by deleting suppression leaves the fire unanswered. The room still needs a response that gets people out first.",
+      "People leave before a discharge. The plan also has to be more than soaking an aisle that is still occupied.",
+      "Locking the aisle on alarm traps the operator with the discharge. Life safety rejects a lock that holds an occupied room shut."
+    ]
+  },
+  {
+    "id": "d3-032",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "A glass studio's annealer loses the whole run if power drops for even a second. The same studio has to finish a firing during a utility outage that can last most of a day. The generator on the pad takes about a minute to come online. The owner proposes buying only that generator. What covers both failures?",
+    "choices": [
+      "The generator alone. A one-minute start is short enough that a one-second sensitivity will not matter.",
+      "An uninterruptible supply that carries the annealer across the blip and the generator start, and the generator to carry the long outage.",
+      "A second utility account on the same feeder, and no local ride-through. Two bills mean the feeder will not drop.",
+      "A posted instruction to hold the annealer's power button during any outage so the run keeps its state."
+    ],
+    "correctIndex": 1,
+    "explanation": "The two failures are different lengths. A generator that needs a minute does not cover a one-second drop or its own start. An uninterruptible supply covers that gap, and the generator covers the hours. A second account on the same feeder fails when that feeder fails. A sign telling someone to hold a button is not a power source.",
+    "choiceRationales": [
+      "The annealer cannot tolerate a one-second drop, and the generator is dark for about a minute while it starts. The generator alone misses the blip.",
+      "The uninterruptible supply rides through the short gap and the generator start. The generator then carries the outage that lasts most of a day.",
+      "Two accounts on one feeder are the same outage. Neither bill keeps power local while the feeder is down.",
+      "A posted instruction does not supply electricity. The annealer still loses the run when the outlet goes dead."
+    ]
+  },
+  {
+    "id": "d3-033",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "A museum loading dock and the staff walk from the lot are covered by cameras. Last quarter the lamps were removed to cut the energy bill. The recordings are nearly black, and staff have started parking on the street rather than use the walk. A vendor proposes more cameras of the same type. What is the better correction?",
+    "choices": [
+      "Restore lighting so people can see the walk and so the cameras have a scene to record. Additional cameras in the dark do not do either.",
+      "Add the cameras and leave the walk dark. The physical control is the camera count.",
+      "Remove the remaining cameras so a dark walk is no longer something the museum records.",
+      "Turn up the brightness on the guard's monitor so a black image is displayed as gray."
+    ],
+    "correctIndex": 0,
+    "explanation": "People have to be able to see the walk, and a camera has to have light if the recording is going to show who was there. Removing the lamps defeated both. More cameras of the same type inherit the same darkness. Taking the cameras down drops a control without making the walk usable. Monitor brightness does not invent detail the sensor never captured.",
+    "choiceRationales": [
+      "Light lets staff use the walk and gives the existing cameras a scene. The count of cameras was not the thing that failed.",
+      "Another dark camera records another black frame. The walk stays unused because people still cannot see it.",
+      "Removing cameras does not light the walk. It only stops the museum from keeping a record of a scene it also cannot see.",
+      "Display brightness cannot recover an image the camera did not capture. The dock is still dark for the person walking it."
+    ]
+  },
+  {
+    "id": "d3-034",
+    "domainId": 3,
+    "sectionId": "physical",
+    "stem": "On a newsroom floor, the network closet has become the place coats, a spare fridge, and visiting technicians' tool bags accumulate. The door stays propped with a carton because the latch is stiff. The switches for three departments sit in that room. What should change?",
+    "choices": [
+      "Write the carton down as the approved door stop and leave the closet as shared storage.",
+      "Move the switches out into the hallway so the closet can remain a coat room without network gear in it.",
+      "Set a password on the switch console and leave the door propped. A login replaces the room.",
+      "Treat the closet as its own zone: a door that latches, nothing stored there that invites traffic, and technician access that is escorted and temporary."
+    ],
+    "correctIndex": 3,
+    "explanation": "The closet is a trust boundary because the switches are there. A propped door and a coat pile mean anyone on the floor can walk up to them. Recording the carton as approved keeps the boundary open. Moving the switches into the hallway removes the room and leaves the gear in the traffic. A console password does not stop someone who can reach a port, pull a cable, or walk off with a device. The door should latch, the storage should leave, and vendor time in the room should be escorted and short.",
+    "choiceRationales": [
+      "Naming the carton as a door stop documents the open door. It does not put a boundary back around the switches.",
+      "The hallway is a worse zone. Everyone who already walks the floor would then walk past the switches.",
+      "A console password does not cover a person who can touch the hardware. The propped door is still the path into the room.",
+      "A latching door, no reason for general traffic to enter, and escorted temporary vendor access put the switches back in a zone."
+    ]
+  },
+  {
+    "id": "d3-035",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "A freight company moved its dispatch virtual machines to a hosted infrastructure service. The provider patches the physical hosts and the hypervisor. The company stopped patching the guest operating systems and said the move had transferred that work. A month later a guest vulnerability is still open on the dispatch machines. Who had the patch?",
+    "choices": [
+      "The provider. Every operating system that runs in the provider's building is part of the platform they sell.",
+      "The company. On infrastructure it rents, the guest system is still its system to patch. The provider's host work did not include that guest.",
+      "Nobody. A virtual machine does not have an operating system once it leaves the company's own building.",
+      "The hypervisor patch. A vulnerability in the guest closes when the host is patched, because the guest is only a configuration file."
+    ],
+    "correctIndex": 1,
+    "explanation": "On this kind of service the provider operates the hosts and the hypervisor. The guest operating system is the customer's image, and the customer still patches it. Stopping that work because the machine is hosted leaves the guest hole in place. The host patch does not replace a guest patch. Virtual machines still run the operating system the company installed.",
+    "choiceRationales": [
+      "The building and the host platform are the provider's. The dispatch guest is the system the company brought, and the provider did not take its patches.",
+      "The company still patches the guest. The provider's work on hosts and the hypervisor was a different layer, and it did not close this vulnerability.",
+      "Virtual does not mean the operating system vanished. The guest that has the open vulnerability is still the company's system.",
+      "Patching the hypervisor does not apply the guest's missing fix. The guest is a running system, not a note that updates itself."
+    ]
+  },
+  {
+    "id": "d3-036",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "A county recorder bought a scheduling product the vendor runs. The vendor patches the application. A clerk gave every front-desk account a full export of all appointments, including names and phone numbers, and turned on a public booking link that asks for no sign-in. The office says the vendor handles security. Where is the miss?",
+    "choices": [
+      "The office still decides who has an account, how wide the export is, and whether the link is public. The vendor patching the application does not take those settings.",
+      "The office should have patched the vendor's application servers instead of changing any roles.",
+      "The vendor failed by shipping a product in which a customer is allowed to assign a role.",
+      "The public link is acceptable because a hosted address is unlisted unless the vendor prints it."
+    ],
+    "correctIndex": 0,
+    "explanation": "The vendor operates the application and patches it. The office still chooses accounts, the export, and the unauthenticated link. Those are the misses in the finding. Patching the vendor's servers is not the office's job and would not undo the export. A product that lets a customer assign roles is how the customer does the customer's part. Hosting does not make a link the clerk turned on into a private one.",
+    "choiceRationales": [
+      "Accounts, the full export, and the open booking link are the office's settings. The vendor's patch does not choose them and does not erase them.",
+      "The office does not patch the vendor's servers. That work is the vendor's, and it is not the control that would close this export or this link.",
+      "Letting a customer assign roles is the customer's control surface. The miss is the wide export and the open link, not the fact that an administrator can act.",
+      "The clerk turned the link on without a sign-in. Hosting does not hide a link the office chose to expose."
+    ]
+  },
+  {
+    "id": "d3-037",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "A bookstore runs its order application on a platform service that patches the language runtime for them. The application still has a debug path that returns customer order rows to anyone who requests the path. The team points at the provider's latest runtime patch report and closes the review. What is the right close?",
+    "choices": [
+      "Close it. A patched runtime means the application cannot expose a path the team wrote.",
+      "Move the ticket to the provider. Customer order rows are the platform's data once the runtime is rented.",
+      "The team removes the debug path. Runtime patching is the provider's work. The path is the application's, and the team shipped it.",
+      "Leave the path and add the word confidential to the page title so the rows are labeled."
+    ],
+    "correctIndex": 2,
+    "explanation": "The provider's patch covers the runtime they operate. It does not rewrite the application. The debug path is code the team deployed, and it is still theirs to close. Handing the ticket to the provider assigns them a decision they did not make. A word in the title does not stop the path from returning rows.",
+    "choiceRationales": [
+      "A runtime patch does not delete a path the application still serves. Closing the review on the patch report leaves the rows available.",
+      "The order rows are the bookstore's data, and the path is the bookstore's code. Renting the runtime did not transfer that path to the provider.",
+      "The provider keeps patching the runtime. The team removes the debug path it shipped, which is the setting the review actually found.",
+      "A title does not change what the path returns. Anyone who can request it still receives the order rows."
+    ]
+  },
+  {
+    "id": "d3-038",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "At a tool manufacturer, the payroll job and the public marketing site's build workers are placed on the same shared nodes because the cluster view showed spare capacity. The payroll lead says the provider's data-center badge rule separates the two workloads. What decision matches the exposure?",
+    "choices": [
+      "Keep the shared nodes. A badge at the data-center door is the isolation boundary between two jobs on one machine.",
+      "Rename the marketing site's region in the dashboard and leave both jobs on the same node pool.",
+      "Encrypt the marketing build logs and leave payroll on the same nodes as those untrusted builds.",
+      "Run the payroll job on nodes that do not also run the untrusted builds. The provider's building badge does not separate those jobs."
+    ],
+    "correctIndex": 3,
+    "explanation": "Spare capacity is not a trust decision. The payroll job and the marketing builds do not become separate because they sit in a building with a badge reader. A region rename that keeps the same pool does not move the work. Encrypting the marketing logs does not stop an untrusted build from sharing the payroll machine. Put the sensitive job where those builds do not run.",
+    "choiceRationales": [
+      "A badge at the building controls who walks into the data center. It does not place a boundary between two jobs scheduled onto the same nodes.",
+      "A new region name with the same node pool leaves payroll beside the marketing builds. The dashboard label is not a move.",
+      "Encrypting the marketing logs protects those logs. Payroll is still running on a machine shared with builds the manufacturer does not trust.",
+      "Payroll moves to nodes the untrusted builds do not use. The provider's door control is a different boundary and does not do that separation."
+    ]
+  },
+  {
+    "id": "d3-039",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "A photo lab replaced an order server with a hosted function. The provider patches the language runtime. The function's role can read every bucket in the account, and one bucket of customer images is readable by anyone on the internet because a test left it that way. The lab wants to skip the review because it no longer owns a server. What is still the lab's?",
+    "choices": [
+      "The runtime patches. A function review starts by inspecting the provider's language build.",
+      "The function's role and the bucket that was left open. Removing the server did not remove those choices, and the runtime patch does not set them.",
+      "Nothing. Without a server there is no setting the lab can get wrong.",
+      "The provider's visitor log, which the lab should file each week in place of the old server review."
+    ],
+    "correctIndex": 1,
+    "explanation": "The provider patches the runtime they operate. The lab still set a role that can read every bucket, and the lab still left a bucket of customer images open. Those settings did not disappear when the server did. There is no runtime patch that chooses the lab's role. A visitor log at the provider's building does not close a world-readable bucket.",
+    "choiceRationales": [
+      "The runtime patch is the provider's work. Starting the review there studies the layer that is not the open bucket or the wide role.",
+      "The role and the open bucket are still the lab's settings. The provider's runtime patch does not choose either one, and the missing server does not erase them.",
+      "The function still has a role, and the bucket still has an exposure. Both are settings the lab can get wrong without owning a server.",
+      "A visitor log records people at the provider's building. It does not narrow the function's role or close the bucket."
+    ]
+  },
+  {
+    "id": "d3-040",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "stem": "A law firm moved mail to a hosted service on Friday and closed the project with the line that the provider runs the service. On Monday a departed clerk's rule is still forwarding client matter notes to a personal address, and any help-desk account can open any mailbox. What should the owner do with the closed project?",
+    "choices": [
+      "Leave it closed. Forwarding rules and mailbox rights traveled with the servers and are now the provider's standing policy.",
+      "Ask the provider to change the clerk's name so the forward no longer matches a person.",
+      "Reopen the list of settings the firm can still change. The forward and the help-desk role are on that list, and the move did not transfer them.",
+      "Delete the firm's domain name so the hosted service cannot receive mail until the forward expires on its own."
+    ],
+    "correctIndex": 2,
+    "explanation": "Moving the service does not move every decision. The firm can still edit a mailbox rule and can still decide which help-desk accounts open mailboxes. Those two settings are the Monday findings, and they remain the firm's. The provider running the service does not make a customer forward into the provider's policy. A name change and a deleted domain do not fix the rule or the role.",
+    "choiceRationales": [
+      "The provider runs the mail service. The firm still owns the forward the clerk left behind and the help-desk role that can open every mailbox.",
+      "Renaming the clerk does not remove a rule that copies matter notes to a personal address, and it does not narrow the help-desk role.",
+      "The firm lists what it can still mis-set after the move. The forward and the broad help-desk role are on that list and have to be changed by the firm.",
+      "Deleting the domain stops mail. It does not correct the rule or the role, and it is not required for those two settings to be fixed."
+    ]
   }
 ]

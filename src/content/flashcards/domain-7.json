@@ -68,5 +68,103 @@
     "sectionId": "d7-s06",
     "front": "How do RPO, RTO, site types, and a tabletop differ?",
     "back": "RPO is the data-loss window. RTO is the time to restore. The business sets both.\nHot is fast and costly, warm is partial, cold is cheap and slow. Pick what meets the RTO at an accepted cost.\nA tabletop practices decisions. A failover test shows the other site actually runs."
+  },
+  {
+    "id": "d7-c11",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "front": "During an alarm, what must a door on the exit path do?",
+    "back": "Open so people can leave. On an evacuation path, fail-safe means the way out works when power or the alarm fails.\nA lock that stays shut to protect records or to hold visitors is fail-secure on the wrong door."
+  },
+  {
+    "id": "d7-c12",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "front": "The service dies at a known peak and there is no attack indicator. What kind of control is missing?",
+    "back": "Capacity monitoring with a threshold and a response.\nRunning out of room is an availability failure. A firewall rule does not add capacity."
+  },
+  {
+    "id": "d7-c13",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "front": "Who chooses RPO and RTO, and which recovery site fits?",
+    "back": "The business sets both. RPO is how much data you can lose. RTO is how long you can wait to work again.\nUse the site that meets the RTO at a cost the business accepts."
+  },
+  {
+    "id": "d7-c14",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "front": "Who may tell customers or the press what happened during an incident?",
+    "back": "Only the people the plan names, using facts that have been confirmed.\nEveryone else routes the question. A partial early account becomes the story."
+  },
+  {
+    "id": "d7-c15",
+    "domainId": 7,
+    "sectionId": "d7-s02",
+    "front": "What does a ready incident plan have on the day you need it?",
+    "back": "Current contacts, a way to assemble, and roles people have seen.\nA retired vendor, a dead bridge, or a war room you cannot reach is a preparation failure."
+  },
+  {
+    "id": "d7-c16",
+    "domainId": 7,
+    "sectionId": "d7-s02",
+    "front": "The service was restored the same day and the same failure returned. What was skipped?",
+    "back": "The learn step. Recovery puts the service back.\nLearning changes the checklist, the detection, or the training so that path is harder next time."
+  },
+  {
+    "id": "d7-c17",
+    "domainId": 7,
+    "sectionId": "d7-s03",
+    "front": "What is wrong with a custody log that skips the hour an item changed hands?",
+    "back": "That hour cannot be explained. Custody is who held the item, when, and how it was protected from change.\nA conclusion about guilt does not repair the gap."
+  },
+  {
+    "id": "d7-c18",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "front": "Verification fails after an approved change. What is the next move?",
+    "back": "Run the back-out that was written on the request, confirm the known-good state, and record it on the same change.\nA prior approval does not mean a broken result has to stay until the next meeting."
+  },
+  {
+    "id": "d7-c19",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "front": "The engineer who wrote a change approves it herself. What check is missing?",
+    "back": "A different person who assesses impact and approves.\nThe change path separates the requester from the approver. Calling the rule small does not remove that split."
+  },
+  {
+    "id": "d7-c20",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "front": "Log sources disagree by hours. When can you state the order of events?",
+    "back": "After the clocks share a source, or after a measured offset is written down.\nUntil then the order is a guess. Shifting timestamps by eye in a slide does not fix it."
+  },
+  {
+    "id": "d7-c21",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "front": "One rule fires hundreds of times and the owner closes them unread. What comes before a new platform?",
+    "back": "Tune or narrow the noisy rule, and look at a sample of what was closed without review.\nAnother product that ingests the same noise does not give the queue back to the owner."
+  },
+  {
+    "id": "d7-c22",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "front": "Timeouts track a known rush and no intrusion indicator is present. Which playbook applies?",
+    "back": "Capacity. Watch the load and the user-visible result, then add room or shed load on purpose.\nTreating the peak as an attack leaves the next one unchanged."
+  },
+  {
+    "id": "d7-c23",
+    "domainId": 7,
+    "sectionId": "d7-s06",
+    "front": "The backup is in another city, and the production admin credential can change it. What is that copy?",
+    "back": "Still inside the same failure domain. Another city is not offline, and it is not immutable.\nA protected copy is one those credentials cannot alter or delete."
+  },
+  {
+    "id": "d7-c24",
+    "domainId": 7,
+    "sectionId": "d7-s06",
+    "front": "A tabletop ends inside the RTO window. What did that prove, and can the RTO change to match the meeting?",
+    "back": "It proved the discussion finished. It did not prove the other site can run.\nThe business sets the RTO. The length of a meeting does not rewrite it."
   }
 ]

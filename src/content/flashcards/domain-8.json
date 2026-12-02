@@ -68,5 +68,103 @@
     "sectionId": "d8-s06",
     "front": "Which data-handling shortcuts fail even when they look efficient?",
     "back": "Dev, test, and production stay separate. Production data in dev is a data-handling failure.\nLogs record security events and omit passwords and full card numbers.\nDisk encryption does not replace a least-privilege database account."
+  },
+  {
+    "id": "d8-c11",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "front": "When is a timeout's outcome a security requirement?",
+    "back": "When a check exists to stop a bad action, an unanswered check has to refuse the action.\nWrite that failure mode down and test it.\nApproving because the check did not answer makes the check optional."
+  },
+  {
+    "id": "d8-c12",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "front": "Why can a green acceptance suite still miss a security gap?",
+    "back": "The suite only proves the cases someone wrote.\nA refusal the product must enforce needs its own requirement and a test that fails when the refusal is absent."
+  },
+  {
+    "id": "d8-c13",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "front": "A signed-in browser submits an action the user did not start. What is missing?",
+    "back": "A check that this site's own page started the action.\nThe session cookie only names who is signed in.\nUse a per-request token the other site cannot supply, or a cookie that is not sent on a cross-site request.\nOutput encoding is a different defect's control."
+  },
+  {
+    "id": "d8-c14",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "front": "What does a green pipeline gate prove?",
+    "back": "That a known-bad pattern the gate checks was not seen in what it scanned.\nIt is not approval to ship.\nIt does not see designs, settings, or paths the check never looked at."
+  },
+  {
+    "id": "d8-c15",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "front": "A dynamic scan of the running site came back clean. What might it have missed?",
+    "back": "Roles, routes, and states it never exercised.\nAn anonymous walk does not review signed-in administration or an API it did not call."
+  },
+  {
+    "id": "d8-c16",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "front": "A developer closed a finding by saying the code changed. What evidence is still missing?",
+    "back": "A repeat of the check that saw the defect, aimed at the artifact you will ship.\nThe author's note is a claim.\nAn outage is a poor way to learn the defect is still there."
+  },
+  {
+    "id": "d8-c17",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "front": "Why is pinning the libraries you name directly not the whole inventory?",
+    "back": "The build also ships what those libraries pull in.\nThe inventory has to name that tree, at the versions this release resolved.\nA direct pin does not freeze a component it never lists."
+  },
+  {
+    "id": "d8-c18",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "front": "What makes an artifact identity production can trust?",
+    "back": "The artifact comes from the reviewed pipeline, is signed there, and production rejects anything that fails that check.\nA laptop image pushed beside the pipeline does not have that identity."
+  },
+  {
+    "id": "d8-c19",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "front": "The release builds whatever a branch name points at, and people can still commit. What do you know?",
+    "back": "You do not know which revision tomorrow's build will produce.\nBuild an immutable revision the ticket names.\nA branch name is a moving pointer, not an identity."
+  },
+  {
+    "id": "d8-c20",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "front": "Where should a private package be allowed to come from?",
+    "back": "From the internal registry, on purpose.\nIf that registry cannot answer, the build stops.\nWhichever public registry answers first can hand you a different component with the same name."
+  },
+  {
+    "id": "d8-c21",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "front": "The service reads an account id from a token and does not check a signature. What failed?",
+    "back": "The token is only a claim until the service verifies who issued it and that it was meant for this API.\nDecoding is not verification.\nObject authorization still happens after that."
+  },
+  {
+    "id": "d8-c22",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "front": "The database volume is encrypted, and one query returns another tenant's rows. What failed?",
+    "back": "Encryption protects the media.\nTenant isolation is a constraint the query and the authorization around it have to enforce.\nA disk key does not add the missing tenant check."
+  },
+  {
+    "id": "d8-c23",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "front": "A secret was copied into an image, then omitted from the next build. What remains?",
+    "back": "The old image, every registry copy, and every cluster that already pulled it.\nRotate the secret and stop writing secrets into layers.\nA clean latest build does not recall the copies."
+  },
+  {
+    "id": "d8-c24",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "front": "Dev and production share a database password, or a masked export still has account numbers. What rule broke?",
+    "back": "Environments stay separate, including credentials. Development must not hold the secret that opens production.\nClearing a name does not make rows synthetic.\nData that still identifies a customer does not belong in shared development."
   }
 ]

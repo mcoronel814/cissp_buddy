@@ -68,5 +68,103 @@
     "sectionId": "keys-trust",
     "front": "What does a CA actually bind, and what does measured boot check?",
     "back": "A CA binds a name to a public key for a validity window.\nRevoke when the private key leaves custody. Do not wait for expiry.\nCustody of the next private key is still the hard problem.\nMeasured boot checks the startup chain before you trust the system. Disk encryption does not do that."
+  },
+  {
+    "id": "d3-c11",
+    "domainId": 3,
+    "sectionId": "models",
+    "front": "What does a Chinese Wall follow, and what does a dollar cap miss?",
+    "back": "The wall follows that person. A colleague who has not seen the other side is not already behind it.\nIt is not a clearance stamped on the client for the whole firm.\nA program that caps an amount is only the well-formed check.\nClark-Wilson still wants a different person to approve the change."
+  },
+  {
+    "id": "d3-c12",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "front": "When a file must stay hidden and must reject a change, what do you ask for?",
+    "back": "Ask for both properties.\nEncryption hides the bytes. By itself it does not prove they arrived unaltered.\nA hash can show a change if you trust the digest's path, and it does not hide the file.\nUse encryption the reader can undo, plus a check that fails if the ciphertext was modified."
+  },
+  {
+    "id": "d3-c13",
+    "domainId": 3,
+    "sectionId": "crypto-choice",
+    "front": "Why can a shared message code fail a dispute between the two holders?",
+    "back": "If both sides know the secret, either side can produce the code.\nThe code shows that a holder of the secret touched the file. It does not show which holder.\nA longer secret that both sides still know has the same limit.\nA signature with a private key only one side holds is what an outsider can attribute."
+  },
+  {
+    "id": "d3-c14",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "front": "Where should a private key be created, and what does mailing it mean?",
+    "back": "Create it where the owner will keep it.\nA registrar that emails the private key has already broken custody.\nThe certificate binds the name to the public key. It should not carry the private key.\nDates on that certificate do not repair the mailing."
+  },
+  {
+    "id": "d3-c15",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "front": "What fails a certificate besides the printed end date?",
+    "back": "The name has to be this system. A trusted, current, unrevoked certificate for a sold or neighboring name is still the wrong binding.\nRevocation has to be consulted. A cached acceptance until expiry ignores a key the issuer already pulled.\nTurning the check off to speed a login leaves that gap in place."
+  },
+  {
+    "id": "d3-c16",
+    "domainId": 3,
+    "sectionId": "keys-trust",
+    "front": "What refuses an unsigned loader, and where does a release key sit?",
+    "back": "Secure boot stops startup when the next component is not signed by a trusted key.\nA measurement that still lets the machine finish booting is a record, not that refusal.\nDisk encryption does not choose the loader.\nA release key belongs in a module that requires two people, not in a file plus a wiki passphrase."
+  },
+  {
+    "id": "d3-c17",
+    "domainId": 3,
+    "sectionId": "physical",
+    "front": "How do you stop a follow-in without trapping people?",
+    "back": "A two-door vestibule should admit one badged person at a time.\nOn alarm it unlocks so occupants can leave.\nA sign, or a camera reviewed next month, does not stop today's follower.\nA vestibule that stays locked on alarm can trap the person inside."
+  },
+  {
+    "id": "d3-c18",
+    "domainId": 3,
+    "sectionId": "physical",
+    "front": "What does a newer badge reader fail to stop at a site?",
+    "back": "Water. A basement on a street that has already flooded is a placement failure.\nThe reader controls who badges in. It does not move the archive uphill.\nEncrypting a label does not keep film, paper, or racks dry.\nThe floor above a machine and a pipe over an aisle are the same kind of question."
+  },
+  {
+    "id": "d3-c19",
+    "domainId": 3,
+    "sectionId": "physical",
+    "front": "What has to happen before suppression in an occupied room?",
+    "back": "Warn people and give them a way out before a discharge.\nDo not treat soaking an occupied aisle as the only plan.\nMore heads aimed at a person still working makes that worse.\nA lock that holds them in on alarm is the wrong failure, and shutting suppression off leaves the fire unanswered."
+  },
+  {
+    "id": "d3-c20",
+    "domainId": 3,
+    "sectionId": "physical",
+    "front": "What is a dark camera, a propped closet, and a generator each missing?",
+    "back": "A camera needs light, and people need to see the walk. More cameras in the dark do not restore either.\nA closet that holds the switches is a zone. A propped door and a coat pile invite the floor inside. A console password does not replace the door.\nA generator that needs a minute does not cover a one-second drop. Pair it with a ride-through supply for the gap, and keep the generator for the long outage."
+  },
+  {
+    "id": "d3-c21",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "front": "On infrastructure you rent, who patches the guest system?",
+    "back": "You do. The provider patches the hosts and the hypervisor they operate.\nMoving the virtual machine did not transfer the guest operating system.\nA host patch does not close a hole in the guest.\nA virtual machine still runs the operating system the company installed."
+  },
+  {
+    "id": "d3-c22",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "front": "What stays yours when the vendor runs the application?",
+    "back": "Accounts, how wide an export is, and whether a link requires a sign-in.\nThe vendor patches the application they operate. You do not patch their servers.\nTheir patch does not absorb a role you granted.\nA link you turned on is not private because the product is hosted."
+  },
+  {
+    "id": "d3-c23",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "front": "Who closes a debug path, a wide function role, and an open bucket?",
+    "back": "The team that set them.\nA provider can patch the language runtime and still leave those decisions with you.\nRemoving the server does not remove the role or the bucket.\nA title that says confidential does not stop a path from returning rows."
+  },
+  {
+    "id": "d3-c24",
+    "domainId": 3,
+    "sectionId": "shared-cloud",
+    "front": "What does a data-center badge not separate, and what does a migration not move?",
+    "back": "Two jobs on the same nodes. Payroll is not isolated from an untrusted build because the building has a guard.\nPlace the sensitive job on nodes that do not also run that untrusted work.\nAfter a move, list the settings you can still change.\nA mailbox forward and a help-desk role that can open every mailbox are still on that list."
   }
 ]

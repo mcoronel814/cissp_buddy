@@ -48,18 +48,23 @@ describe("question bank", () => {
     }
   });
 
-  it("gives domain 1 enough questions and cards in every section", () => {
-    const guide = getGuide(1);
-    const floor = SECTION_CARD_FLOOR[1];
-    expect(guide).toBeTruthy();
-    expect(floor).toBe(4);
-    const domainQuestions = questions.filter((question) => question.domainId === 1);
-    expect(domainQuestions.length).toBeGreaterThanOrEqual(MIN_QUESTIONS[1]);
-    for (const section of guide!.sections) {
-      const cards = flashcards.filter((card) => card.domainId === 1 && card.sectionId === section.id);
-      const items = domainQuestions.filter((question) => question.sectionId === section.id);
-      expect(cards.length, section.id).toBeGreaterThanOrEqual(floor!);
-      expect(items.length, `${section.id} questions`).toBeGreaterThanOrEqual(4);
+  it("gives every deepened domain enough questions and cards in every section", () => {
+    for (const domain of DOMAINS) {
+      const floor = SECTION_CARD_FLOOR[domain.id];
+      if (floor === undefined) continue;
+      const guide = getGuide(domain.id);
+      expect(guide, domain.name).toBeTruthy();
+      expect(floor, domain.name).toBeGreaterThanOrEqual(4);
+      const domainQuestions = questions.filter((question) => question.domainId === domain.id);
+      expect(domainQuestions.length, domain.name).toBeGreaterThanOrEqual(MIN_QUESTIONS[domain.id]);
+      for (const section of guide!.sections) {
+        const cards = flashcards.filter(
+          (card) => card.domainId === domain.id && card.sectionId === section.id,
+        );
+        const items = domainQuestions.filter((question) => question.sectionId === section.id);
+        expect(cards.length, `${domain.name} ${section.id}`).toBeGreaterThanOrEqual(floor);
+        expect(items.length, `${domain.name} ${section.id} questions`).toBeGreaterThanOrEqual(4);
+      }
     }
   });
 

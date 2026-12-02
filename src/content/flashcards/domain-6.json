@@ -68,5 +68,103 @@
     "sectionId": "other-peoples-evidence",
     "front": "What must be set before a third-party test, and how do source review and runtime testing differ?",
     "back": "Management sets scope, data-handling rules, and an emergency stop.\nThe tester does not widen scope mid-job.\nSource review can show a defect on a path a short run never takes.\nRuntime testing can show configuration and behavior the source alone does not prove."
+  },
+  {
+    "id": "d6-c11",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "front": "When is a pass-or-fail review an audit, and when is an outside firm still not auditing?",
+    "back": "An audit checks practice against a stated criterion and is independent of the operators.\nA hardening review by someone who does not run the servers can be that audit.\nAn outside firm hired to reach a goal under rules of engagement is a penetration test.\nIndependence without a criterion does not turn the goal into an audit."
+  },
+  {
+    "id": "d6-c12",
+    "domainId": 6,
+    "sectionId": "three-words-that-are-not-synonyms",
+    "front": "Why is a confirmed scanner match still a scan, and why is the operator's briefing not an audit?",
+    "back": "A safe check that confirms a known weakness is still an automated search.\nA calendar entry does not create a goal or rules of engagement.\nThe person who runs a process can assess it and advise.\nThat person's account of their own process is not an independent audit."
+  },
+  {
+    "id": "d6-c13",
+    "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
+    "front": "What does a repeating scripted transaction prove about a service?",
+    "back": "It proves the path the script actually walks, at the times it runs.\nA dummy booking that returns a page supports that booking and that page.\nIt does not speak for access checks, payments, or screens the script never calls.\nA quiet pager is not a penetration test and not an audit opinion."
+  },
+  {
+    "id": "d6-c14",
+    "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
+    "front": "What does a high test-coverage percentage clear?",
+    "back": "It describes which code the tests executed.\nIt does not clear a branch the suite never entered.\nA refund path that was never run is still untested, whatever the percentage is.\nA high number does not execute the missing branch."
+  },
+  {
+    "id": "d6-c15",
+    "domainId": 6,
+    "sectionId": "what-a-test-can-prove",
+    "front": "Why can two passing test suites miss a defect between the services?",
+    "back": "Each suite supports the cases it actually ran.\nA bad account number passed from billing to tax lives in the handoff.\nIf neither suite calls that handoff, both green results are silent about it.\nGreen plus green does not test the seam."
+  },
+  {
+    "id": "d6-c16",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "front": "What does an expired risk acceptance still allow?",
+    "back": "It allows nothing to continue by silence.\nThe decision ended on the expiry.\nThe item comes back until it is fixed or accepted again by the owner who carries the risk, with a new end date.\nA freeze is not an extension."
+  },
+  {
+    "id": "d6-c17",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "front": "When is a false-positive close the right disposition?",
+    "back": "When the condition cannot be reproduced and the evidence shows it is absent.\nKeep that evidence on the ticket.\nA weakness you did reproduce is not a false positive and stays open.\nDeleting the disproof only makes the next scan start the same argument."
+  },
+  {
+    "id": "d6-c18",
+    "domainId": 6,
+    "sectionId": "what-a-manager-does-with-a-finding",
+    "front": "What must still be true when a finding is marked fixed, duplicate, or out of contract?",
+    "back": "Fixed means the original condition was retested and no longer works.\nDuplicate means every affected asset is still listed on the surviving record.\nA report from outside the company is validated and tracked.\nNo contract and no launch date erase a real condition."
+  },
+  {
+    "id": "d6-c19",
+    "domainId": 6,
+    "sectionId": "false-results-and-sampling",
+    "front": "A fair sample of change tickets found no missing approval. What can you claim?",
+    "back": "You can claim what the sampled tickets showed.\nYou cannot claim the unsampled tickets are clean.\nZero in the draw is not a census of the rest.\nA sample supports a bounded statement, not a proof that exceptions are absent."
+  },
+  {
+    "id": "d6-c20",
+    "domainId": 6,
+    "sectionId": "false-results-and-sampling",
+    "front": "A sample of volunteer laptops in one office was fully patched. Who does that speak for?",
+    "back": "The volunteers whose machines were examined.\nNot the laptops nobody brought.\nNot the offices that were not visited.\nA convenient sample is assurance about the convenient set."
+  },
+  {
+    "id": "d6-c21",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "front": "Which recovery numbers show that a job ran, and which show that recovery works?",
+    "back": "Nightly backup jobs that report success are a performance result for those jobs.\nA restore of the database is the result that speaks to recovery.\nA review date on a failover plan is not a timed failover.\nDo not present a green job slide or a document date as a recovery you did not test."
+  },
+  {
+    "id": "d6-c22",
+    "domainId": 6,
+    "sectionId": "metrics",
+    "front": "Which figures can stay side by side, and which figure should leave the pack?",
+    "back": "Training completion can be perfect while a drill still collects passwords. Report both.\nA close-and-reopen inside a deadline is not remediation of the weakness.\nA count that would not change any decision if it moved is decoration.\nKeep the number that would change a fix, a test, or an acceptance."
+  },
+  {
+    "id": "d6-c23",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "front": "What do you read in a provider's controls report besides the cover?",
+    "back": "The period the opinion covers, and the months after it that are not covered.\nThe exceptions, especially on a control you plan to rely on.\nThe carve-outs, which are topics this report does not speak for.\nA familiar logo does not extend the period or fill a carve-out."
+  },
+  {
+    "id": "d6-c24",
+    "domainId": 6,
+    "sectionId": "other-peoples-evidence",
+    "front": "What is a vendor questionnaire, an old vendor test, and leftover production data?",
+    "back": "A questionnaire is the vendor's own account, not an independent audit.\nA vendor test supports its goal, its platform, and its date, not your later tenant.\nA finding does not let the tester keep production rows past the agreed destruction date.\nHandling rules survive the report."
   }
 ]

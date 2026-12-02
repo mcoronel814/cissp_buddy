@@ -358,5 +358,445 @@
       "A shared login cannot show which person acted. Identical access does not require identical identity.",
       "Informal password sharing is an unowned credential. Waiting does not justify it, and the role can be granted now."
     ]
+  },
+  {
+    "id": "d5-019",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "The night pharmacy uses one login named pharm-night for whoever is covering the controlled-substance cabinet. Four technicians know the password. After a count discrepancy, the log shows pharm-night dispensed the dose, and the director says accountability is satisfied because the password was correct. What can the security manager actually claim?",
+    "choices": [
+      "The correct password picked out one technician, so the log already names the person who dispensed the dose.",
+      "Authentication failed. A password shared by four people cannot succeed, so the dispense should be discarded as a false accept.",
+      "The password authenticated the shared login. It did not identify which technician dispensed the dose, so accountability still fails.",
+      "The completed dispense is the authorization, and it proves the cabinet identified a specific technician before it released the dose."
+    ],
+    "correctIndex": 2,
+    "explanation": "Authentication can succeed for a login that several people know. Accountability still needs a unique identity and a record that ties the action to one person. The log shows that the shared secret was used. It does not show which of the four technicians used it.",
+    "choiceRationales": [
+      "Four people can present that password. A correct secret on a shared name does not select one technician.",
+      "A shared password can be correct. This is not a biometric decision, and a false accept is not what the log is showing.",
+      "The shared login was authenticated. Without a unique identity, the log cannot hold one technician responsible for the dose.",
+      "A completed dispense does not name the person. The cabinet recorded a shared login, not a proven individual technician."
+    ]
+  },
+  {
+    "id": "d5-020",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "A contractor is due to start on Monday. On Friday the hiring manager asks identity staff to email a VPN password so the laptop can be tested over the weekend. No one has compared the contractor to a government identification or to the signed agreement. What should the identity lead decide?",
+    "choices": [
+      "Do not issue the credential until staff have confirmed which person will hold the account and recorded that on it.",
+      "Send the password. The hiring manager's email authenticates the contractor, so the credential is only a convenience.",
+      "Send the password now, and treat Monday's identification check as the decision about which networks the VPN may reach.",
+      "Skip the identity check. The contract authenticates the contractor, and only a badged employee needs a person bound to the account."
+    ],
+    "correctIndex": 0,
+    "explanation": "A credential should be issued only after staff have confirmed which person will hold the account and recorded that confirmation. The manager's email says who they expect to start. It does not establish that the human, the mailbox, or the laptop is that person. What the account may reach is a later authorization decision, and it does not replace the confirmation.",
+    "choiceRationales": [
+      "The password waits until staff have confirmed which person will hold the account and recorded that confirmation on it.",
+      "A request to send a password is not authentication of the contractor. It skips the step that binds a person to the account.",
+      "Checking identification establishes who the person is. It is not the decision about which networks the VPN account may reach.",
+      "A contractor who receives a credential needs the same binding of person to account. The contract names a deal, not the human at the keyboard."
+    ]
+  },
+  {
+    "id": "d5-021",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "Every employee who passes the portal password sees a button that resets the payroll administrator account. The developer says a successful portal login is permission to press every button on the page. What correction should the security manager require?",
+    "choices": [
+      "Leave the button as it is. Portal authentication authorizes every action the portal can perform, including an administrative reset.",
+      "Keep the button for every employee, and require the portal password a second time. Repeating the secret authorizes the reset.",
+      "Remove the button for every role, including payroll operations, because an authenticated person must never reset an administrative account.",
+      "Keep the portal login as proof of identity, and show the reset only to a role that is separately allowed to reset that account."
+    ],
+    "correctIndex": 3,
+    "explanation": "Passing the portal password proves identity for the portal. It does not decide which buttons that identity may use. Resetting the payroll administrator is a separate, higher-impact action and needs its own allow decision. The payroll operations role can still receive the button. An employee who only logged in should not see it.",
+    "choiceRationales": [
+      "Proof at the portal does not grant every action behind it. The administrative reset is its own allow decision.",
+      "Typing the same password twice is still one authentication. It does not authorize a different and broader action.",
+      "The defect is the missing allow decision, not a ban on every reset. A role that is permitted to reset the account can still have the button.",
+      "The portal login stands as proof of identity. Authority to reset the payroll administrator has to be granted separately."
+    ]
+  },
+  {
+    "id": "d5-022",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "A medication cart presents a certificate that names the cart to the wireless network. Nurses sign charts on the cart without a personal login. After a dosing error, the log shows only the cart. The nursing director says the certificate identified the nurse because the cart is assigned to a ward. What should the security manager say?",
+    "choices": [
+      "The certificate authenticated the nurse. A device assigned to a ward is the same identity as the nurse working that ward.",
+      "The certificate identified and authenticated the cart. It did not identify which nurse signed the chart.",
+      "The certificate authorized every chart on the ward, so the missing personal login does not affect who can be held responsible.",
+      "Use the published shift roster as the proof. If the roster names a nurse, the cart certificate has already authenticated that person."
+    ],
+    "correctIndex": 1,
+    "explanation": "A device certificate is the cart's identity, not the clinician's. Authentication of the cart can succeed completely and still leave the chart signature unattached to a person. Accountability for the dose needs the nurse's unique identity in the record. A roster says who was scheduled. It is not proof of who signed.",
+    "choiceRationales": [
+      "Several nurses can use one cart during a shift. Ward assignment does not turn the cart certificate into a nurse's identity.",
+      "The proof that succeeded belongs to the cart. The log never received a claim of which nurse acted.",
+      "A network certificate for the cart does not decide which charts may be signed, and it does not name the signer.",
+      "A roster is a schedule, not a factor the nurse presented at the cart. It cannot put a unique identity on the signature."
+    ]
+  },
+  {
+    "id": "d5-023",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "An auditor watches a billing clerk open a claim file and asks the team to name the subject and the object of that access. The file-share owner says the file is the subject because it is the asset being protected, and the clerk is the object because policy is aimed at staff. What correction should the security manager give?",
+    "choices": [
+      "The clerk, or the process acting for the clerk, is the subject. The claim file is the object being used.",
+      "The file is the subject because protection always attaches to data, and people are only objects of that protection.",
+      "The subject is whichever owner granted the share. The clerk and the claim file are both resources, so neither one is acting.",
+      "Those words apply only after mandatory labels are added. An ordinary read under an owner grant has no subject and no object."
+    ],
+    "correctIndex": 0,
+    "explanation": "The subject is the active party requesting access. The object is the resource being accessed. The clerk is acting on the claim file, so the clerk is the subject and the file is the object. How valuable the file is does not swap those roles, and the terms do not wait for a mandatory label.",
+    "choiceRationales": [
+      "The clerk is the active party and the claim file is the resource. That is the subject and the object of this access.",
+      "Importance of the data does not make the file the requester. The clerk is the one asking to open it.",
+      "The owner who granted the share is not the party making this request. The clerk is acting, and the file is the resource.",
+      "Labels are not required before these words mean something. An ordinary read still has a requester and a resource."
+    ]
+  },
+  {
+    "id": "d5-024",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "The benefits site logs every login and every bank-detail change. A product owner wants to remove the rule that limits who may change a payout account, because the log will show the change and therefore the change was allowed. Can the log replace that rule?",
+    "choices": [
+      "Yes. A record of the change is the authorization, written down after the payout account was updated.",
+      "Yes, if a supervisor reads the log the next day. Next-day review authorizes the change that already completed.",
+      "No. The log supports accountability after the action. It does not decide whether the action was allowed.",
+      "No, unless the member's name is in the log. A name recorded after the change is the allow decision, so a separate rule would only repeat it."
+    ],
+    "correctIndex": 2,
+    "explanation": "The log records what a proven identity did, which is what accountability needs after the fact. Authorization is the decision about whether that identity may change the payout account. A complete log of a bad change helps the investigation and still describes an action the rule should have blocked. Reading the log the next day does not reach back and allow it.",
+    "choiceRationales": [
+      "Writing the event down does not grant the right. The record and the allow decision are different controls.",
+      "A next-day review can find a bad change. It is not the decision that allows or denies the change when it is made.",
+      "The log can name who changed the payout account. It cannot stand in for the rule that should have allowed or denied the change.",
+      "A name in the log identifies who acted. Identification after the fact is not the allow decision, so the rule is still required."
+    ]
+  },
+  {
+    "id": "d5-025",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "An internal billing API is about to ship with no allow rules. The developer wants every authenticated service account to call every method unless a rule explicitly denies it, so the first release stays easy to integrate. What should the security manager require before go-live?",
+    "choices": [
+      "Keep the open default. Authentication of the service account is the same decision as permission to call every method.",
+      "Deny only callers that present no credential. Any account with a valid secret should be able to call every method.",
+      "Allow every method for this release, then delete surprising rows from the log each month. That deletion is the control.",
+      "Default to deny. Allow a call only when a rule grants that specific method to that service account."
+    ],
+    "correctIndex": 3,
+    "explanation": "Authorization is an allow decision for a proven identity, not the absence of a deny. The service account has proved which account it is and has not yet been granted any particular method. Starting from deny, then granting the methods that job needs, keeps unused authority out of the first release. Editing the log later does not stop a call that already ran.",
+    "choiceRationales": [
+      "A proven service identity is not a grant of every method. Proof and permission are separate decisions.",
+      "Blocking only unauthenticated callers still leaves every authenticated account with full use of the API.",
+      "Deleting a log row after the month ends does not stop the method when it is called. A record is not an allow rule.",
+      "The design should deny the call until a rule grants that specific method to that service account."
+    ]
+  },
+  {
+    "id": "d5-026",
+    "domainId": 5,
+    "sectionId": "identity-is-not-access",
+    "stem": "The pay portal asks for an employee number and, if that number is on file, shows the pay stub. The number is printed on each badge and on the posted shift schedule. The payroll lead says this is authentication, because a stranger would have to read the badge or the schedule first. What should the security manager say?",
+    "choices": [
+      "The lead is right. An employee number that staff treat as unlisted is a knowledge factor, so a matching row authenticates the person.",
+      "The number is only a claim. Until the person presents a factor that proves the claim, the portal must not show the stub.",
+      "Add a second employee number to the form. Two identifiers are two factors, so the stub can be shown with no further proof.",
+      "The posted schedule makes the number something the employee has. Reading it is a possession factor paired with the badge."
+    ],
+    "correctIndex": 1,
+    "explanation": "The employee number is identification, a claim of who the person is. It is printed on badges and schedules, so it is not a secret, and a matching row only shows that the number exists. The portal still does not know whether the human at the keyboard is that employee. It needs a real factor as proof before it shows the stub.",
+    "choiceRationales": [
+      "An identifier printed on a badge is not a secret factor. Finding the row does not prove the requester is that employee.",
+      "The portal has a claim and a matching record. It still lacks proof of the person, so the stub stays withheld.",
+      "A second identifier is another claim, not a different category of evidence, and it still does not prove the person.",
+      "A schedule posted for the shift is not a token the employee possesses. Reading a published number is not a second factor."
+    ]
+  },
+  {
+    "id": "d5-027",
+    "domainId": 5,
+    "sectionId": "factors",
+    "stem": "The settlement desk proposes a hardware token and a PIN. A project manager says the PIN can be dropped because the serial number printed on the back of the token is already a second secret. Is the token alone multifactor?",
+    "choices": [
+      "No. Keep the PIN. The token is something the clerk has, and the PIN is something the clerk knows.",
+      "Yes. Drop the PIN. The serial number is something the clerk knows, so the token by itself is already two factors.",
+      "Yes. Drop the PIN. When two clerks share one token, each clerk counts as a biometric factor for the other.",
+      "Yes, but only if the serial number is longer than the PIN. The longer of the two values is the second factor."
+    ],
+    "correctIndex": 0,
+    "explanation": "A factor is a category of evidence the person presents. The token is possession. The PIN is knowledge. Together they are multifactor. The serial number is an identifier stuck to the token. Anyone who takes the token takes the number with it, and the clerk is not proving a separate secret. Sharing the device adds no new category.",
+    "choiceRationales": [
+      "Possession of the token and knowledge of the PIN are two categories, which is what multifactor requires.",
+      "The serial number travels with the token. It is not a secret the clerk knows apart from having the device.",
+      "Two people using one device is shared possession. A coworker is not a biometric presented at login.",
+      "Length does not decide the category. A PIN of any length is still something the clerk knows."
+    ]
+  },
+  {
+    "id": "d5-028",
+    "domainId": 5,
+    "sectionId": "factors",
+    "stem": "After a run of guessed passwords, the help desk adds the question about the name of the user's first team lead and calls the portal multifactor. The answer is stored beside the password, and many of those names appear on the company anniversary page. Did the control earn that name?",
+    "choices": [
+      "Yes. A question about a person the user once worked with is something the user is, in the same category as a fingerprint.",
+      "Yes. Storing the answer in a second directory column creates a second factor, because each column is a category.",
+      "Yes, whenever the user has copied the answer into a notebook. The notebook is something the user has, so the question becomes possession.",
+      "No. The password and the team lead's name are both something the person knows, and the name is often public."
+    ],
+    "correctIndex": 3,
+    "explanation": "Something you know, used twice, is not multifactor. The extra question asks for a remembered fact, the same category as the password. Names on the anniversary page can be presented by someone else. A second factor would be a different category, such as a device the person has or a biometric. Writing the answer in a notebook does not change what the question asks for.",
+    "choiceRationales": [
+      "A remembered name is not a body characteristic. The user is recalling a fact, which is knowledge.",
+      "A second directory column does not change the evidence. Both values are still something the user knows.",
+      "A notebook does not turn the question into a token. The check still asks for knowledge, and the note makes that knowledge easier to take.",
+      "Both checks are knowledge, and the anniversary page shows the second answer is a weak secret. The design repeats one factor."
+    ]
+  },
+  {
+    "id": "d5-029",
+    "domainId": 5,
+    "sectionId": "factors",
+    "stem": "The benefits site will require a password and a session that comes from the corporate network. No token, phone, or biometric is planned. The product owner calls this multifactor and says the network is something the user has, because the user has a desk on that network. What should the security manager conclude?",
+    "choices": [
+      "It is multifactor. The corporate network is something the user has, and the password is something the user knows.",
+      "It is not multifactor. The password is the only factor. The network can still be enforced as a rule about the request.",
+      "It is multifactor because the office is something the user is. Working in the building is a biometric characteristic.",
+      "It is multifactor on weekdays only. The business calendar turns the network check into a possession factor."
+    ],
+    "correctIndex": 1,
+    "explanation": "A factor is evidence the person presents: something they know, something they have, or something they are. The password is knowledge. The corporate network is a condition of the request. It can be worth enforcing as a rule, and it is not a device in that person's possession. Anyone who can reach the network presents the same condition, which does not prove a second category for one user.",
+    "choiceRationales": [
+      "A desk on a network is not a token the user presents. The network does not travel with one person the way a device does.",
+      "One knowledge check is one factor. Network location can be a rule about where the request comes from, and that rule is not a second factor.",
+      "A building is not a body characteristic. Something you are is a biometric, not the place the session starts.",
+      "The day of the week does not convert a network check into something the user has. Time can be its own rule, and it is still not a factor."
+    ]
+  },
+  {
+    "id": "d5-030",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "stem": "During a fundraising campaign, one gift officer can create a new payee and can also approve the first grant paid to that payee. No money has gone missing. The foundation director wants both actions left with that officer so grants go out the same day, and calls the pair a single campaign role. What should the security manager require?",
+    "choices": [
+      "Keep both actions on the officer. A campaign role may include every step at the desk, and same-day payment is a reason to leave them joined.",
+      "Give both actions to a second officer as well. Two people who can each create a payee and approve the grant are a working split.",
+      "Split the actions so the person who creates the payee cannot approve the grant. One officer should not hold both.",
+      "Rename the role to separated campaign lead. The new title separates the duties even though the same officer still does both."
+    ],
+    "correctIndex": 2,
+    "explanation": "Creating the payee and approving the grant to that payee are incompatible duties, because one person could invent a payee and release money to it. Separation of duties puts those actions on different people. A role title does nothing if one membership still carries both permissions. A same-day campaign does not make the combination safe.",
+    "choiceRationales": [
+      "Speed is a staffing problem. It does not make payee creation and grant approval safe in the same hands.",
+      "If each officer can complete both steps, either person can finish the whole payment alone. That copies the risk rather than splitting it.",
+      "The officer who creates the payee must not be the officer who approves the grant. Those permissions have to come apart.",
+      "Renaming the role leaves both permissions with one person. Separation is about who can do which action, not the title."
+    ]
+  },
+  {
+    "id": "d5-031",
+    "domainId": 5,
+    "sectionId": "access-models",
+    "stem": "A researcher is cleared for an entire propulsion program, and her role includes every work package under that label. She is assigned only the nozzle package. The data owner says the clearance already permits the rest, so a narrower grant would fight the label. What should the security manager decide?",
+    "choices": [
+      "Treat the clearance as a ceiling. Grant the nozzle package she is assigned, and do not grant the other packages.",
+      "The owner is right. A clearance requires the organization to open every package at that label, and a narrower grant would violate it.",
+      "Apply the limit only to passwords she might learn. Files under a clearance are available to anyone who holds the clearance.",
+      "Copy the other packages to her laptop so the clearance is easier to use. Local copies are outside the decision about the role."
+    ],
+    "correctIndex": 0,
+    "explanation": "A clearance sets the most the researcher could be allowed to see. It is not an order to grant every package under that label. Her assignment needs the nozzle package. Least privilege and need to know cut the grant to that work. The other packages would be unused authority, even where the label would have permitted a request.",
+    "choiceRationales": [
+      "She is assigned the nozzle package. The wider clearance is the ceiling, not a reason to grant every other package under the label.",
+      "Fitting the grant to the assignment does not violate the label. The label does not require the organization to hand out the maximum.",
+      "Need to know is about which information the job requires. It is not limited to passwords, and a clearance does not replace it.",
+      "Copying the other packages widens access. A laptop copy does not make the grant match the assigned package."
+    ]
+  },
+  {
+    "id": "d5-032",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "stem": "A salesperson is walked out at 2 p.m. The ticket to disable the account sits in the Sunday batch. Company email is still open on the phone. The sales director says Sunday is soon enough because the person is no longer in the building. What should the security manager do?",
+    "choices": [
+      "Wait for Sunday. The door checklist is already closed, and the weekly identity batch is the scheduled way to finish an exit.",
+      "Rename the mailbox and leave the password working, so the phone session ends on its own without a disable.",
+      "Disable the building badge today and leave email until Sunday. The weekly batch is the control for remote access.",
+      "Disable the account now, including the session still open on the phone. Departure is not a weekend batch."
+    ],
+    "correctIndex": 3,
+    "explanation": "Access ends when the person leaves, not when a weekly job next runs. The phone session is still that salesperson's email. Disablement has to stop use the same day, including sessions that are already open. Taking a badge at the door helps the building, and it does not cover an account that is still signed in.",
+    "choiceRationales": [
+      "Closing the door checklist does not disable the account. A leaver with a working login is still an open account, and Sunday leaves days of access.",
+      "A new mailbox name does not revoke the password or the open session. The account stays usable from the phone.",
+      "A badge disable leaves email and the phone session live. The identity has to be cut off even after the building card is dead.",
+      "Same-day disablement, including the live phone session, matches the hour the person actually left."
+    ]
+  },
+  {
+    "id": "d5-033",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "stem": "Each quarter, managers attest to about four hundred entitlements. Most of them click Approve all before the afternoon is over. The audit lead asks whether the review did its job. What should the security manager say?",
+    "choices": [
+      "It did. A finished attestation proves every entitlement matches the current job, however fast the button was used.",
+      "It did not. Approving the whole extract without comparing it to the job leaves privilege creep in place.",
+      "It did, because four hundred rows cannot be read. Past a certain size, bulk approval is a completed review.",
+      "Retire the review. A manager who trusts the team has already done the comparison, so removals are optional."
+    ],
+    "correctIndex": 1,
+    "explanation": "An access review compares current rights with the current job and removes what does not belong. Approve all skips that comparison. The attestation file can be complete while the extra rights are untouched. A real review is expected to take access away. Trust in the team is not the comparison.",
+    "choiceRationales": [
+      "A click that blesses every row does not show that anyone compared a grant to a job. Finishing the form is not the review.",
+      "Extra rights survive when reviewers do not look. The control requires a real comparison and removal of what the job does not need.",
+      "A large extract is a reason to scope the work so someone can examine it. It is not a reason to call bulk approval a success.",
+      "Trust does not compare rights to the job. The review exists so unused authority is removed even for a trusted person."
+    ]
+  },
+  {
+    "id": "d5-034",
+    "domainId": 5,
+    "sectionId": "join-move-leave",
+    "stem": "A former warehouse lead is rehired into a junior receiving job. Identity staff propose turning the old account back on with the warehouse-admin, buyer, and safety-officer rights still attached from the earlier employment. The hiring manager wants the speed. What should identity staff do?",
+    "choices": [
+      "Turn the old account on unchanged. Those rights were approved once, so the new job inherits them.",
+      "Turn the old account on and add the junior receiving role beside the old rights, so none of the earlier jobs are lost.",
+      "Grant the junior receiving role that matches the new job. Do not restore rights accumulated in the earlier employment.",
+      "Restore the old rights, label them temporary, and let the annual review decide whether a junior still needs them."
+    ],
+    "correctIndex": 2,
+    "explanation": "A rehire is access for the job being filled now, not a revival of every grant the person once held. Warehouse-admin, buyer, and safety-officer belonged to other jobs. Restoring that set imports privilege creep on the first day. Grant the junior receiving role and leave the old rights off. Speed is not a reason to hand back unused authority.",
+    "choiceRationales": [
+      "A prior approval matched a prior job. It is not a license that automatically follows the person into a narrower job.",
+      "Adding the new role without removing the old ones stacks every former job onto the junior receiving job.",
+      "The new job is junior receiving. That role is what should be granted, without the rights accumulated earlier.",
+      "Calling the old rights temporary still leaves them in force. The new job does not need them, and the annual review is the wrong moment for the first decision."
+    ]
+  },
+  {
+    "id": "d5-035",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "stem": "A clinic portal will let physicians continue through a personal email provider. The vendor says a deliverable email is enough proof that the person may practice, and that the provider should also send the list of charts to unlock. The agreement covers only assertion of the email address. What should the security manager insist on?",
+    "choices": [
+      "Accept the email assertion only within the agreement. The hospital still checks the license and still decides which charts open.",
+      "Skip the hospital license check, because a deliverable email already proves identity, and keep the chart decision local.",
+      "Accept the provider's chart list as the authorization and skip the license check, so the first login is not delayed.",
+      "Refuse the provider and collect each physician's personal email password into the hospital directory."
+    ],
+    "correctIndex": 0,
+    "explanation": "The provider can assert an email address, and only inside the agreement. A mailbox that accepts mail is not a license to practice. Which charts open is an authorization decision the hospital makes after it has checked the physician's license. Accepting the provider's chart list would give that decision away. Federation does not require the hospital to store the personal passwords.",
+    "choiceRationales": [
+      "The email claim can be accepted within the agreement. The hospital still checks the license and still decides which charts open.",
+      "A deliverable email supports the email claim only. It does not show a license to practice, so the hospital's license check stays.",
+      "A chart list supplied by the provider hands the hospital's allow decision to the other party. The agreement never covered charts.",
+      "Federation is how the hospital avoids collecting the other party's passwords. The email assertion can still be used inside the agreement."
+    ]
+  },
+  {
+    "id": "d5-036",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "stem": "A partner calls the retailer's order API with an access scope that only allows reading orders. The partner's developer says the scope proves the caller is the partner's authenticated administrator and is therefore enough to issue refunds. The retailer received the scope and no identity assertion. What should the security manager decide?",
+    "choices": [
+      "Treat the scope as authentication of the partner administrator. A scope the partner requested can only have been issued to that person.",
+      "Treat the scope as single sign-on for the retailer. One scope is one authentication opened for every retailer application.",
+      "Treat the scope as delegated permission to read orders, not as proof of who is calling. Require an identity assertion, and decide any refund locally.",
+      "Ignore identity whenever a scope is present. A scope is meant to replace both the assertion and the local allow decision."
+    ],
+    "correctIndex": 2,
+    "explanation": "The scope names a slice of API access that was delegated, here the reading of orders. It does not name a person and it does not authenticate one. An identity assertion is still how the retailer learns who is calling. A refund is a broader action than reading orders, and the retailer decides that action locally even after an assertion arrives.",
+    "choiceRationales": [
+      "A permission string is not a person. The delegation was permission to read orders, not proof of an administrator's identity.",
+      "Single sign-on is one authentication opening many applications. A read scope on one API is not that pattern, and it is not an identity.",
+      "The scope does not establish who is calling. The retailer still needs an identity assertion, and a refund remains a local allow decision.",
+      "A scope does not remove the need to know who is calling or the need to authorize a refund. It describes one delegated permission."
+    ]
+  },
+  {
+    "id": "d5-037",
+    "domainId": 5,
+    "sectionId": "federation-and-single-sign-on",
+    "stem": "The workforce identity provider will be offline for six hours on Saturday. Every application depends on it, and none keep a local password. An operations lead wants one shared password posted in the all-hands channel so anyone can sign in during the outage. What should the security manager approve instead?",
+    "choices": [
+      "Post the shared password. An outage pauses accountability until the provider returns, and the channel message records who might have signed in.",
+      "Issue individual local emergency accounts to named people for the critical applications, and disable them when the provider returns.",
+      "Let each application accept any name an employee types, with no secret, because the outage is short and the typed name is the claim the provider would have made.",
+      "Have staff sign in with the application administrator account so the lack of a local password stays invisible during the six hours."
+    ],
+    "correctIndex": 1,
+    "explanation": "Single sign-on concentrates availability in the identity provider, so a planned outage is a real gap. The fallback still has to name a person. A password in an all-hands channel is a shared secret with no actor. Individual local emergency accounts, issued to named people and disabled when the provider returns, keep a unique identity for those hours. Each application still decides what that person may do.",
+    "choiceRationales": [
+      "An outage does not pause the need to know who acted. A channel post is not an identity and it is not a record of each session.",
+      "The provider's reach is why the outage spreads. Named local emergency accounts keep a unique identity and are disabled when the provider is back.",
+      "A typed name is only a claim. Accepting it with no proof drops authentication for the duration of the outage.",
+      "A shared administrator login hides which employee acted and widens what they can do. It is not a controlled fallback."
+    ]
+  },
+  {
+    "id": "d5-038",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "stem": "Database administrators remain in the production sysadmin group all day so they never have to request access. Most of that day is mail and tickets. A schema change happens a few times a month. Audit asks why the membership never turns off. What should the security manager change?",
+    "choices": [
+      "Leave the membership in place all day. Mail and tickets are safer when production sysadmin rights are already on.",
+      "Replace the named administrator accounts with one shared sysadmin password stored in a drawer, and use that password for the whole day.",
+      "Keep the all-day membership and stop logging administrative work, because permanent rights already record who is allowed to act.",
+      "Grant sysadmin only for the change window, then remove it. All-day membership should not be the steady state."
+    ],
+    "correctIndex": 3,
+    "explanation": "Privileged access is elevated for the task and then removed. A few schema changes a month do not justify sysadmin on the identity that also reads mail and works tickets all day. Elevation for the window makes the right available for the change without leaving it on for every other hour. A shared password, or a missing log, would make the actor harder to name.",
+    "choiceRationales": [
+      "Ordinary mail and tickets should not run with production administrative rights. All-day membership spreads those rights across the whole shift.",
+      "A shared password drops the named person from the action. It does not fix rights that stay turned on when no change is underway.",
+      "Permanent rights are the exposure, not a record of the change. Stopping the log removes the account of who acted.",
+      "Elevate for the schema change and remove it afterward, so sysadmin is not the identity used for the rest of the day."
+    ]
+  },
+  {
+    "id": "d5-039",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "stem": "Engineers want their everyday accounts added to the domain administrators group so they can skip a second login. Those same accounts read external mail and browse the web. The infrastructure director says a second account wastes effort, because it is the same person either way. What should the security manager require?",
+    "choices": [
+      "Keep administration on a separate account, used only for that work, and leave mail and browsing on the everyday account.",
+      "Put domain administration on the everyday account. A second account weakens accountability by giving one person two names.",
+      "Leave the everyday account in the administrators group, and rely on the mail program to keep those sessions from being privileged.",
+      "Remove the named accounts and run domain administration from one shared login written on the whiteboard."
+    ],
+    "correctIndex": 0,
+    "explanation": "The same engineer can hold two unique accounts: one for ordinary work and one that is used when administering. Mail and the web are where a session is most exposed, and that session should not be a domain administrator. The administrative account does not hide the person when it belongs only to that engineer and the privileged session is logged. Skipping a second login is not a reason to keep standing admin rights on the mail account.",
+    "choiceRationales": [
+      "Mail and browsing stay on the everyday account. Administrative work uses a different account that is not that daily session.",
+      "Two accounts that both belong only to one engineer can still be tied to that person. The split keeps admin rights off the mail session.",
+      "A mail program does not limit privilege. Domain admin on the everyday account is standing privilege in the session that reads mail.",
+      "A shared login on a whiteboard erases which engineer acted. Avoiding a second account is not a reason to give up a unique administrative identity."
+    ]
+  },
+  {
+    "id": "d5-040",
+    "domainId": 5,
+    "sectionId": "privileged-access-and-sessions",
+    "stem": "Senior operators, who already have individual administrative accounts, want their sessions left out of privileged-session logging because of their years with the company. Junior operators would still be logged. Last quarter a bad production change by a senior operator has no session record. What should the security manager decide?",
+    "choices": [
+      "Exempt the senior operators. Years of service stand in for a session log, and logging them would dismiss that experience.",
+      "Log only the junior operators, and accept a chat note from seniors describing the change they believe they made.",
+      "Log every privileged session, including the seniors. The log is what ties that named administrative account to the change.",
+      "Stop logging the juniors as well, so the policy treats every operator the same, and rely on the change ticket alone."
+    ],
+    "correctIndex": 2,
+    "explanation": "An individual administrative account supplies the name. The session log is what ties that name to the change. Seniority does not replace the log, and the missing record is from a senior operator. Logging nobody would make the gap equal and wider. A chat note, or a ticket that says a change was requested, is not the session record.",
+    "choiceRationales": [
+      "Tenure is not a record of the change. The gap that already exists is a senior operator, which an exemption would leave in place.",
+      "A chat note is voluntary and separate from the session. Leaving seniors out of the log drops the record for the higher-impact operators.",
+      "Every privileged session needs a log, including sessions run by senior staff, so the named account is tied to the change.",
+      "Stopping the junior logs removes accountability for them too. A change ticket is a request, not a record of the privileged session."
+    ]
   }
 ]

@@ -298,5 +298,505 @@
       "Those three questions cover the ongoing trust: the update channel, the exit if the vendor vanishes, and the right to test before real reliance.",
       "Blocking every update leaves the clinic unable to receive fixes. The useful question is how updates arrive and how they are checked, not whether change is forbidden."
     ]
+  },
+  {
+    "id": "d8-016",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "stem": "A benefits team writes acceptance tests for a successful enrollment and a successful payment. Nobody writes a test for an enrollment that should be refused, such as a member who is already covered or a payment the fraud check cannot approve. The release passes. A reviewer asks what the suite actually proved. What is the gap?",
+    "choices": [
+      "The suite proved the product is safe, because every written test passed and the refusals were never specified.",
+      "Refusals are an operations problem, so they belong in a runbook after launch rather than in acceptance tests.",
+      "The behaviors the product must refuse were never requirements, so the suite could not fail when they were missing.",
+      "Acceptance tests should be deleted. Only a production outage can confirm a refusal works."
+    ],
+    "correctIndex": 2,
+    "explanation": "A requirement the product must enforce includes the refusal, an owner, and a test that fails when the refusal is absent. A suite of happy paths stays green while those refusals are missing. A runbook after launch and a production outage are the expensive way to learn the same gap. Deleting tests removes the only evidence the team had.",
+    "choiceRationales": [
+      "Passing tests show the written cases succeeded. They say nothing about a refusal nobody wrote down, so a green suite is not a safety conclusion.",
+      "A refusal the product has to enforce is a requirement with a test, not a note for operations to discover after members are already enrolled.",
+      "The gap is in the requirements. If the refusal is not specified and tested, the release can pass while the product still accepts the case it should have turned away.",
+      "Removing the suite does not create the missing refusal. Waiting for an outage is how a missing requirement becomes a customer incident."
+    ]
+  },
+  {
+    "id": "d8-017",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "stem": "The checkout service asks a fraud service whether to take the payment. When that call times out, checkout approves the payment so the sale is not delayed. The sponsor says this is an availability feature and that security can tune it after the quarter's numbers. What should have been decided before the code was written?",
+    "choices": [
+      "The failure mode of the fraud decision is a requirement. If the check cannot run, the payment is refused, and a test covers that timeout.",
+      "Timeouts should approve every payment, because a security check that delays revenue is not allowed to change the outcome.",
+      "The fraud service should be removed so checkout has no failure mode to specify.",
+      "A banner on the receipt should tell the customer the payment might be reversed, which replaces the missing decision."
+    ],
+    "correctIndex": 0,
+    "explanation": "What the system does when a security check cannot complete is part of the design, not a tuning knob for later. For a decision that exists to stop a bad payment, the safe failure is to refuse and record why. That behavior needs a requirement and a test. Approving on timeout makes the check optional. A banner does not refuse the payment, and deleting the fraud service deletes the control.",
+    "choiceRationales": [
+      "The timeout behavior is a requirement with a test. A check that cannot run should refuse the payment rather than invent an approval the fraud service never gave.",
+      "Revenue pressure explains why the team wants to approve, but it does not turn a failed security check into an approval. The requirement is written so that pressure has an answer before the code lands.",
+      "Removing the fraud service avoids specifying a timeout by abandoning the control. The design still has to say what checkout does when the check cannot be completed.",
+      "A receipt banner informs the customer after the payment was taken. It is not the refusal the fraud decision was supposed to provide."
+    ]
+  },
+  {
+    "id": "d8-018",
+    "domainId": 8,
+    "sectionId": "d8-s01",
+    "stem": "The scheduling service and the record service are built by different teams. Each team says the other one checks that the caller may open that patient's chart. A joint demo uses a test account that can open every chart, and the gap is called a test convenience. Who had the requirement?",
+    "choices": [
+      "Neither team, because a check between two services is a hosting concern and appears only after the first incident.",
+      "The demo account, because a shared test login is the control that limits which charts can be opened.",
+      "Whichever team has time in the last sprint, since a boundary check can be added without being written down.",
+      "One named owner. The requirement has to say which service refuses a chart the caller may not open, and a test has to prove it."
+    ],
+    "correctIndex": 3,
+    "explanation": "A boundary neither team owns is a requirement that was never written. The demo account that can open every chart hides the gap instead of testing it. Someone has to be named as the service that enforces the rule, and a test has to show a caller being refused. Leaving it to the last sprint or to an incident is how the check stays missing.",
+    "choiceRationales": [
+      "The check is an application requirement at the boundary between the two services. Waiting for an incident means both teams shipped a trust they never specified.",
+      "A shared test login that can open every chart is the opposite of a control. It lets the demo succeed while the authorization rule is still unowned.",
+      "Spare time in a late sprint is not an owner. A requirement without a name and a test is the same gap the demo just walked past.",
+      "Naming the service that refuses the chart, and testing that refusal, is how the boundary becomes a requirement instead of an assumption each team makes about the other."
+    ]
+  },
+  {
+    "id": "d8-019",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "stem": "A member who is already signed in to the benefits site visits a page on another site. That page causes the member's browser to submit a cancellation of the member's coverage to the benefits site. The benefits site accepts it because the session cookie is present. Encoding of page output was reviewed last month. What is the defect?",
+    "choices": [
+      "Cross-site scripting. The other site stored markup that the benefits site must encode on the way out.",
+      "The benefits site treats a request as the member's own action whenever the session cookie is present, with no check that the benefits site itself started the action.",
+      "Injection into the coverage database, because a cancellation is a write.",
+      "A missing disk-encryption key on the member's laptop, which would have blocked the browser from sending the cookie."
+    ],
+    "correctIndex": 1,
+    "explanation": "The browser attached a valid session to a request the member did not intend, and the server treated the session as proof the member asked for the cancellation. The control is a check that the action came from the benefits site's own page, such as a per-request token the other site cannot supply, or a same-site cookie setting that withholds the session on a cross-site request. Output encoding addresses content that runs in a browser. It does not bind this cancellation to an intentional action. Disk encryption does not inspect the request.",
+    "choiceRationales": [
+      "Encoding stops a page from treating untrusted content as code. Here the other site did not need the benefits site to run markup. It needed the benefits site to honor a session the browser attached automatically.",
+      "A session shows who the browser is signed in as. It does not show that this cancellation was started by the benefits site. The server has to require evidence the other site cannot supply.",
+      "A write is not automatically injection. Injection would mean the request's data was executed as a query or a command. This server ran a real cancellation for a real session without confirming intent.",
+      "Encrypting the laptop disk does not decide whether a cross-site request may use the session. The cookie was sent by the browser to the site that issued it, which is ordinary session behavior the control has to account for."
+    ]
+  },
+  {
+    "id": "d8-020",
+    "domainId": 8,
+    "sectionId": "d8-s02",
+    "stem": "A clinic export page lets staff download a report by name. The handler joins that name to the export folder and reads whatever path results. A staff account retrieves a file that was never placed in the export folder, from elsewhere on the server. Quality says the page is fine because the link on the screen only lists real reports. What is the response that matches the defect?",
+    "choices": [
+      "Encrypt every file on the server with one shared key and leave the handler as it is.",
+      "Move the link to a different menu so the request looks shorter.",
+      "Store the report names in a slow hash so the file system will refuse unexpected names.",
+      "Have the server choose the file from a known list, or resolve the path and refuse anything outside the export folder. The account that reads files should not be able to open the rest of the server."
+    ],
+    "correctIndex": 3,
+    "explanation": "The handler trusts a name from the request to build a path, so the link on the screen is not the control. The server has to map the request to a file it intended to offer, or confirm the resolved path stays inside the export folder, and the process account should not be able to read unrelated files. A shared disk key does not change how the path is chosen. A hash of the name is not a directory boundary.",
+    "choiceRationales": [
+      "A key around the files does not stop the handler from opening a path the request named. The application reads through its own account, which is the account that just left the export folder.",
+      "A different menu still sends a name the handler joins onto a path. The screen never was the boundary.",
+      "Hashing a file name does not tell the server which directory is allowed. The file system will not apply a password hash as an access rule.",
+      "The defect is the server letting the request decide the path. An allow-list or a resolved path that must stay in the export folder, plus a file account that cannot read everything else, matches that defect."
+    ]
+  },
+  {
+    "id": "d8-021",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "The clinic portal's pipeline is green. The only security check in the pipeline blocks one known-bad pattern in application code. The release manager says a green run is the sign-off, and cancels the design review because the gate already passed. What did the green run establish?",
+    "choices": [
+      "That the one pattern the gate looks for was not present in what it scanned. It is not approval to ship, and it did not review design, configuration, or paths the check ignores.",
+      "That every role, route, and production setting has been exercised and found safe.",
+      "That the dependency tree is acceptable because the gate compiles the service.",
+      "That a design review would be a duplicate, because a pipeline gate understands whether a business rule is in the right tier."
+    ],
+    "correctIndex": 0,
+    "explanation": "A gate proves the condition it was written to detect, on the inputs it was given. One known-bad pattern being absent is useful and narrow. It does not sign the release, it does not walk authenticated routes, and it does not decide whether a rule lives in the right place. Compilation is not a dependency decision. People still review the design the gate cannot name.",
+    "choiceRationales": [
+      "The green run means that check did not fire. Sign-off is a person accepting what remains, including everything the gate never looked at.",
+      "A pattern match in source does not sign in as each role or read the production configuration. Those remain unreviewed when the pipeline is green.",
+      "Compiling shows the build resolved. It does not inventory libraries or decide whether a flagged one matters. This gate was not aimed at that question.",
+      "The gate looks for a pattern it was given. It does not know whether a refund rule, a tenant boundary, or a failure mode sits in the right component. That is why the design review stays on the list."
+    ]
+  },
+  {
+    "id": "d8-022",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "A dynamic scan of the scheduling site reports no findings. The scan never signed in. Administration, chart export, and the partner API were outside the routes it requested. The vendor of the scanner marks the site acceptable. What is the right use of this report?",
+    "choices": [
+      "Accept it as coverage of the whole product, because a running site was observed and the tool finished.",
+      "Treat it as proof that authentication is unnecessary, since the anonymous pages were quiet.",
+      "Treat it as information about the anonymous routes that were actually requested, and schedule review of the signed-in and API paths the scan did not touch.",
+      "Replace the report with a source scan and assume the source scan sees the same runtime routes."
+    ],
+    "correctIndex": 2,
+    "explanation": "A dynamic review reports what that run did. An anonymous pass says nothing about administration, export, or the partner API. The report is still useful for the routes it hit. It is not a tour of the product, and a source review does not become a runtime tour just because the dynamic one was narrow.",
+    "choiceRationales": [
+      "The tool finished the job it was given. The job did not include the signed-in product, so a quiet report is not whole-product coverage.",
+      "Quiet anonymous pages do not speak to whether sign-in is required. The pages that need a session were never asked to refuse or allow anything.",
+      "Keep the result for the routes that were requested, and do not pretend the unrequested administration, export, and API paths were reviewed.",
+      "Reading source can find patterns in code and still miss a setting that appears only when the site is deployed. It does not inherit the dynamic scan's route list."
+    ]
+  },
+  {
+    "id": "d8-023",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "Static review of the scheduling service is clean. The bucket policy, the debug flag, and the admin login live in a deployment template the static review never opened. A lead says the clean review covers the release because the template is not application code. What did the clean review leave out?",
+    "choices": [
+      "Nothing. Static review evaluates the running configuration by reading the service's source files.",
+      "The deployed shape. A review that never opens the template cannot see a public bucket, a debug flag, or a default login that the template turns on.",
+      "Only spelling in comments, which is the purpose of reading the template.",
+      "The signature on the artifact, which static review is supposed to mint."
+    ],
+    "correctIndex": 1,
+    "explanation": "Static review sees the code it is pointed at and does not see a configuration that exists only in the deployment template. The release includes that template. Leaving it out leaves the public bucket, the debug flag, and the default login unreviewed. Static review does not sign artifacts, and it is not a spelling pass.",
+    "choiceRationales": [
+      "Source review does not execute or load the template. A clean pass on the service files can sit next to a template that opens storage to the internet.",
+      "The template is part of what this release deploys. If the review did not read it, the settings it contains are not covered by the clean result.",
+      "The point of opening the template is to see the settings the running system will have. Spelling is incidental.",
+      "Signatures are a pipeline and production concern. A static review does not create one, and a signature would not by itself show that the template is safe."
+    ]
+  },
+  {
+    "id": "d8-024",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "An application lets a clerk both enter a new bank account for a clinic and approve that change. Scanners that look for injection, encoding, and library versions report nothing. The team closes security review. What did those tools fail to judge?",
+    "choices": [
+      "Whether the database volume is encrypted at rest.",
+      "Whether the bank-account field is a number, which would have proved the workflow is sound.",
+      "Whether the change was described in the scanner vendor's brochure.",
+      "Whether the workflow itself should allow one person to submit and approve the same payment destination. That is a design question the tools were not built to name."
+    ],
+    "correctIndex": 3,
+    "explanation": "Injection, encoding, and library inventory can all be quiet while a single clerk can redirect a clinic's payments. That is a design flaw a person can see by walking the workflow. Disk encryption does not split the two duties. A data type does not make the approval real. The brochure is not a review of this system.",
+    "choiceRationales": [
+      "Encryption of the volume protects media. It does not stop the same clerk from entering an account and approving it.",
+      "The field's type is unrelated to who may approve. A well-typed account number can still be approved by the person who typed it.",
+      "Marketing material from the scanner vendor does not describe this clinic's approval rule, and it cannot close the review.",
+      "The tools answered the questions they know how to ask. Separation of the two actions is a design rule someone has to check because the scanners will not name it."
+    ]
+  },
+  {
+    "id": "d8-025",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "A clinic will rely on a vendor's lab-result API. The contract permits a security test, and the vendor schedules it against the public marketing site only. The API the clinic will call is out of scope, and the vendor says the marketing site stands in for the product. What should the clinic insist on?",
+    "choices": [
+      "A test of the interfaces the clinic will actually use, including the lab-result API, before the clinic depends on them.",
+      "A test of the marketing site's font files, because those files are the product.",
+      "Cancellation of every test, since a contract sentence is itself evidence the API is safe.",
+      "A promise that the API will never be tested by anyone, so the vendor's schedule stays simple."
+    ],
+    "correctIndex": 0,
+    "explanation": "The right to test is about the software you will rely on. A marketing site is not a stand-in for the lab-result API. The contract sentence that permits a test does not perform the test, and forbidding tests throws away the right the clinic needed. Scope the test at the interfaces the clinic will call.",
+    "choiceRationales": [
+      "Those are the interfaces whose failure would expose lab results. The assessment has to reach them, not a public page that shares the vendor's logo.",
+      "Font files on a marketing site do not answer how the API authenticates a clinic or whether one clinic can read another's results.",
+      "Permission to test is not the test. A sentence in the contract cannot show that the API enforces the clinic's boundary.",
+      "Giving up the test leaves the clinic about to depend on an interface nobody was allowed to examine. A simpler schedule is not a reason to skip it."
+    ]
+  },
+  {
+    "id": "d8-026",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "A scripted walk of the claims portal submits well-formed pages and reports success. A separate pass sends malformed and oversized fields the script never used. Several of those requests return stack traces, and one leaves a half-written claim. Leadership wants to drop the malformed pass because the scripted walk was green. What does the malformed pass add, and what does it still not show?",
+    "choices": [
+      "It proves every authorization rule, so the design review can be retired.",
+      "It replaces the need to encode output, because a crash means the browser cannot run content.",
+      "It shows how error handling behaves on input the happy path never sends. It does not prove who may open which claim.",
+      "It shows the database is encrypted, because a stack trace appears only on encrypted disks."
+    ],
+    "correctIndex": 2,
+    "explanation": "Unexpected input is a different test from a happy-path walk. The malformed pass earned its place by exposing stack traces and a partial write, which are error-handling failures. It still did not sign in as two different users and try to open each other's claims. Authorization remains a separate question. A stack trace is disclosure of internals, not evidence of encryption, and a crash is not output encoding.",
+    "choiceRationales": [
+      "Malformed fields do not walk the authorization matrix. A design review of who may read a claim is still required.",
+      "Encoding is what keeps a comment from running as page code. A crash on an oversized field neither performs that encoding nor makes it unnecessary.",
+      "Keep the pass for what it found: the service handled unexpected input by leaking internals and writing a partial claim. Do not treat that as a test of object authorization.",
+      "Stack traces are the service describing its internals to the caller. Encryption of the disk is a different control and is not demonstrated by an error page."
+    ]
+  },
+  {
+    "id": "d8-027",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "Static review flagged a claims query built by joining user input into the statement. The developer deletes the ticket and writes that the query was rewritten. Nobody runs the review again, and the next release ships. The lead says a closed ticket is the evidence. What evidence is actually missing?",
+    "choices": [
+      "A new logo on the ticket, which is what makes a security finding closed.",
+      "A repeated run of the check that flagged the query, aimed at the code that is about to ship.",
+      "A production outage, which is the only confirmation a query change is real.",
+      "Permission for the same person who wrote the query to be the only one who may close it, with no record."
+    ],
+    "correctIndex": 1,
+    "explanation": "A finding is closed when the condition that raised it is gone in the artifact you will ship. The author's note is a claim. Re-running the static check, or an equivalent review of that query, is the evidence. An outage is a bad time to learn the join is still there. Letting the author close it alone, with no record and no repeat of the check, is how the note replaces the evidence.",
+    "choiceRationales": [
+      "Branding on the ticket does not inspect the query. The check that saw the joined input has to be able to run again and come back quiet, or a reviewer has to show the separated statement in the shipping code.",
+      "That repeated check is the missing evidence. The ticket text says the query changed. The release needs the review to agree, on the code that is actually going out.",
+      "Waiting for an outage confirms the finding in the most expensive way. The check can be repeated before the release.",
+      "The author is a poor sole closer. The record exists so someone besides the note can see the defect is gone. A private close with no repeat check erases the finding instead of resolving it."
+    ]
+  },
+  {
+    "id": "d8-028",
+    "domainId": 8,
+    "sectionId": "d8-s03",
+    "stem": "A library scan of the repository labels a component as used only for development. The production image is built by copying the entire workspace, and a reviewer who opens the image finds that component present. The team says the label means production is unaffected. What should happen to the label?",
+    "choices": [
+      "It should be trusted, because a development label is a decision about the running image.",
+      "It should be deleted from the tool so the component disappears from the image.",
+      "It should be printed on the release page as proof the component cannot run.",
+      "It should be checked against the artifact that production will run. A label in the repository is not an inventory of the image."
+    ],
+    "correctIndex": 3,
+    "explanation": "Dependency review lists what it was pointed at and applies the labels it knows. The image is a different artifact. If the build copies the workspace in, a development label does not keep the component off the production system. The inventory that matters is the one taken from what you ship. Deleting a row in the scanner does not remove a file from the image.",
+    "choiceRationales": [
+      "The label describes how the repository file classified the component. The image was built by copying more than that classification considered, so the label is not a finding about the running system.",
+      "Removing a row from the report leaves the copied component in the image. The build has to stop shipping it, and the image has to be inspected to confirm.",
+      "A line on the release page repeats the label. It does not look inside the image, which is where the component was found.",
+      "Reconcile the report with the image production runs. What shipped is the inventory. The repository label is only a hint about intent."
+    ]
+  },
+  {
+    "id": "d8-029",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "The shipping service pins every library it names directly. A security review lists only those direct names. One of them pulls in a second library the service never mentions, at whatever version was current when the build ran, and that second library is what the process actually loads. What is incomplete?",
+    "choices": [
+      "The inventory. Pinning and listing only the direct names misses the tree those libraries bring in, including the version the build resolved that day.",
+      "The service, which should be rewritten with no libraries so an inventory cannot be wrong.",
+      "The pin file, which should use a floating range so the second library is always newer.",
+      "Nothing. A direct pin covers every component the process can load, by definition."
+    ],
+    "correctIndex": 0,
+    "explanation": "You ship what the build resolved, not only the names you typed. A direct pin does not freeze the libraries that package pulls in unless the lock covers them too and the inventory lists them. A floating range makes the gap wider. Banning every library is not how a real service is built. The complete inventory names the tree, at the versions in this release.",
+    "choiceRationales": [
+      "The loaded component is the one the direct library pulled in. If it is not pinned and not listed, the review looked at a smaller product than production runs.",
+      "Services are built with libraries. The control is to name the whole tree at fixed versions, not to pretend a service can ship with an empty tree.",
+      "A floating range lets the next build change the component. That is the opposite of knowing what this release contains.",
+      "The scenario is the counterexample. The process loaded a library the direct list never named, at a version the direct pin did not freeze."
+    ]
+  },
+  {
+    "id": "d8-030",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "The clinic's build fetches an internal package by name. The build agents are willing to take that name from the public registry if the internal one is slow. Last week a public package with the same name was newer, and the agent installed it. The package compiled. What should the build require?",
+    "choices": [
+      "Whichever registry answers first, because a successful compile shows the package is the internal one.",
+      "A verbal confirmation from the developer who first typed the package name.",
+      "The internal package only from the internal registry, with the build failing closed when that registry cannot be reached.",
+      "A rename of the application so public registries will stop matching package names."
+    ],
+    "correctIndex": 2,
+    "explanation": "The component's identity includes where it is allowed to come from. A build that accepts the same name from a public registry will eventually install a different artifact. Compile success only shows something built. The agent should resolve that package from the internal registry alone and stop when the internal registry is unavailable, rather than silently substituting another source.",
+    "choiceRationales": [
+      "The first answer can be a different package that happens to compile. Speed is not identity, and a green compile is not proof of origin.",
+      "A person's memory of the original name does not constrain the agent that ran today. The registry has to be pinned in the build, where it can be rechecked.",
+      "Origin is part of the pin. If the approved registry cannot answer, the build stops. It does not shop the same name on a public index.",
+      "The application's name is not what the agent resolved. The package name collided. Renaming the clinic's product would not tell the agent which registry is allowed."
+    ]
+  },
+  {
+    "id": "d8-031",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "Production is supposed to run only images the pipeline builds and signs. An engineer can also tag an image built on a laptop and push it to the same registry, and the cluster will run it. Yesterday that path was used to save time on a one-line fix. What is missing?",
+    "choices": [
+      "A zip password emailed with the image name, which the cluster can trust as a signature.",
+      "A cluster rule that rejects images the pipeline did not sign, and removal of the side path that lets a laptop push a runnable tag.",
+      "Permission for every engineer to disable signature checks when the change is one line.",
+      "A second registry with no access control, so emergency fixes have a home that production prefers."
+    ],
+    "correctIndex": 1,
+    "explanation": "A signature only helps if production refuses what the pipeline did not sign, and if people cannot put a runnable image beside that path. The laptop push is an unreviewed build with no record. A mailed password is not a signature. An exception that turns the check off for small changes, or a registry with no access control, restores the side path the incident just used.",
+    "choiceRationales": [
+      "A password in email is something anyone who sees the message can reuse. The cluster would be trusting shared knowledge, not a signature tied to the pipeline.",
+      "The cluster has to enforce the rule the team already stated, and the registry path that bypasses the pipeline has to go away. Otherwise the signature policy describes a pipeline nobody is required to use.",
+      "A one-line change is still a change to what production runs. An exception that skips the check is the side path with a shorter excuse.",
+      "A registry anyone can push to, and that production prefers, is a second bypass. Emergencies need a fast reviewed pipeline, not an unsigned door."
+    ]
+  },
+  {
+    "id": "d8-032",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "The pipeline installs dependencies and then deploys with a credential that can change production. The install step runs each package's setup actions on the same agent, with that credential in the environment. A lead says this is efficient because the agent needs the credential eventually. What split is required?",
+    "choices": [
+      "Put the production credential in the repository so every developer machine matches the agent.",
+      "Let the package setup actions deploy to production directly, and retire the pipeline.",
+      "Print the credential in the install log so reviewers can see that the agent had it.",
+      "Keep production credentials out of the step that runs third-party setup actions. The deploy step that needs the credential should be separate and should not execute those actions."
+    ],
+    "correctIndex": 3,
+    "explanation": "Installing a dependency means running code the pipeline did not write, often with scripts the package author supplied. That step must not hold a credential that can change production. The deploy step can hold the credential and should do only the deploy. Sharing the credential with the install, printing it, or checking it into the repository spreads the secret the split exists to protect.",
+    "choiceRationales": [
+      "The repository is the wrong place for a production credential, and copying it to every laptop widens the same mistake the agent is already making.",
+      "Handing deploy rights to package setup actions removes the boundary entirely. The pipeline's job is to keep untrusted install work away from production rights.",
+      "A log line is another copy of the credential, usually retained and often readable by more people than the agent. Reviewers do not need to see the secret to review the pipeline.",
+      "The install step and the production credential do not belong together. Split them so code from a package cannot use the deploy right, and so the deploy step is not also an installer."
+    ]
+  },
+  {
+    "id": "d8-033",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "The release job builds whatever the branch named release points at when the job starts. Developers can still commit to that branch. Tuesday's production image and Thursday's image share the branch name and not the contents. The change ticket cites the branch. What should the job build instead?",
+    "choices": [
+      "An immutable revision the ticket names, so the bits that were reviewed are the bits that ship, and a later commit cannot move them.",
+      "Whatever is newest on any branch, so the branch name can be retired.",
+      "A developer's laptop copy, labeled with the same branch name after the fact.",
+      "The branch, but with the commit history rewritten each night so Tuesday and Thursday look identical."
+    ],
+    "correctIndex": 0,
+    "explanation": "A branch name is a moving pointer. If people can still commit, the pipeline is not building the revision that was reviewed. The job should check out a specific revision, and the ticket should name it. Building whatever is newest, a laptop tree, or rewriting history so two images look the same all destroy the link between review and what production runs.",
+    "choiceRationales": [
+      "The revision does not move when someone commits later. Production can be tied to the change that was approved, and the branch can keep moving without changing Tuesday's release.",
+      "Newest on any branch is a less controlled moving target. Retiring the name without pinning a revision makes the input even harder to reconstruct.",
+      "A laptop copy is not the reviewed source, and labeling it with the branch name pretends it is the revision the ticket cited.",
+      "Rewriting history so two different images share a story hides the difference. The honest fix is to build one named revision and keep it."
+    ]
+  },
+  {
+    "id": "d8-034",
+    "domainId": 8,
+    "sectionId": "d8-s04",
+    "stem": "Application code requires a second person to approve a change. The dependency file and the pipeline definition do not. An engineer updates both, the build fetches a different library, and the new pipeline step runs. No one else looked. The engineer says the product code did not change, so review did not apply. What was wrong with that rule?",
+    "choices": [
+      "Nothing. Only files that contain business logic can affect the product customers run.",
+      "The dependency file should be reviewed, but the pipeline definition is documentation and can stay exempt.",
+      "Both files change what production runs. They belong under the same review as application code, because a library swap or a pipeline edit is a product change.",
+      "Review should be removed from application code too, so all files follow the faster path."
+    ],
+    "correctIndex": 2,
+    "explanation": "The product is the artifact the pipeline produces from the dependencies it resolved. Changing either input changes production even when the application source looks untouched. Exempting those files creates a silent path around the review the team thought it had. Dropping review on application code would widen that path rather than close it.",
+    "choiceRationales": [
+      "Customers run the built artifact, not the subset of files the team calls business logic. A different library or a different build step changes that artifact.",
+      "The pipeline definition is how the artifact is made. An unreviewed edit there can change steps, credentials, or tests. It is not documentation sitting beside the product.",
+      "The rule should cover the dependency file and the pipeline definition. Otherwise the review on application code is optional for anyone willing to change the build instead.",
+      "The failure is an exemption, not an excess of review. Making application code as unreviewed as the pipeline removes the control that still existed."
+    ]
+  },
+  {
+    "id": "d8-035",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "stem": "A partner API reads the account number from a token and returns that account's orders. It does not check a signature, an issuer, or an audience. A tester alters the account number inside the token and receives another customer's orders. The team says the API is authenticated because a token was present. What is missing?",
+    "choices": [
+      "Disk encryption on the API host, which would have made the altered token fail to decode.",
+      "Verification that the token was issued by the expected party for this API, before any account number inside it is trusted. The object check still applies after that.",
+      "A design that trusts any token the caller can modify, because modifiable tokens are easier to debug.",
+      "Removal of issuer checks forever, so partners are not blocked when they edit tokens."
+    ],
+    "correctIndex": 1,
+    "explanation": "A token is a claim until the service verifies it. Decoding a field is not that verification. The service must check the signature and that the token was meant for this API from the expected issuer, and then still decide whether that caller may have that account. Trusting a caller-editable token is how the tester read another customer's orders. Disk encryption does not validate tokens.",
+    "choiceRationales": [
+      "Disk encryption protects stored media if the host is taken. It does not inspect a token, and the API already decoded the token without the disk key having to fail.",
+      "Verify origin and audience first so a rewritten account number is rejected. Then authorize the object. Presence of a token-shaped value is not authentication.",
+      "A token the caller can rewrite is not a credential. Easier debugging is how this API ended up trusting the account number the tester typed.",
+      "Issuer and audience checks are the verification this incident skipped. Removing them leaves every altered token as acceptable as an honest one."
+    ]
+  },
+  {
+    "id": "d8-036",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "stem": "A profile API copies the request body onto the customer record and saves it. Callers are supposed to update a phone number. A tester includes a role field and a credit limit in the same body, and both are stored. The screen the customer uses does not show those fields. What is the defect?",
+    "choices": [
+      "Cross-site scripting, because a phone number was accepted from a browser.",
+      "Injection, because the body was valid structured data.",
+      "A missing content security policy, which would have filtered the extra fields.",
+      "The server applied fields the caller must not set. It needs an allow-list of fields this caller may change, and it must ignore or refuse the rest."
+    ],
+    "correctIndex": 3,
+    "explanation": "The screen hid role and credit limit, and the server still persisted them because it bound the whole body. The control is to name the fields this operation may write and to drop everything else. A content security policy governs what a browser may load, not which columns an API writes. Structured data is not injection by itself, and a phone-number update is not cross-site scripting.",
+    "choiceRationales": [
+      "Nothing in this request ran as page code in someone else's browser. The write succeeded on the server because the server accepted extra fields.",
+      "Injection would mean the body was treated as a query or a command. Here the body was treated as a record, and the record included fields the caller should not have been able to set. That is an authorization limit on the shape of the write.",
+      "A content security policy does not see this request and does not edit the record. The API would still copy the role field with a strict browser policy in place.",
+      "Allow only the phone number for this caller. Role and credit limit are not the caller's to set, and hiding them on the screen does not enforce that."
+    ]
+  },
+  {
+    "id": "d8-037",
+    "domainId": 8,
+    "sectionId": "d8-s05",
+    "stem": "Two clinics share one scheduling database. The volume is encrypted. A report query filters on a date and forgets the clinic identifier, so clinic A downloads clinic B's appointments. The author says encryption isolates the tenants. What isolates a tenant?",
+    "choices": [
+      "The query and the authorization around it. Every read has to be constrained to the caller's clinic. Encryption of the volume does not add that constraint.",
+      "The disk key alone. Any query on an encrypted volume returns only the caller's rows.",
+      "A banner in the report that asks the reader to ignore other clinics' names.",
+      "Removing clinic identifiers from the rows so the download cannot be scoped and therefore cannot leak."
+    ],
+    "correctIndex": 0,
+    "explanation": "Encryption protects the media if someone carries the disk away. The application decrypts to run the query, and a query with no clinic constraint returns both clinics. Tenant isolation is that constraint, enforced on every read, not a property of the disk key. A banner does not filter rows. Stripping the identifier makes the scope impossible to enforce and leaves the other clinic's appointments in the file.",
+    "choiceRationales": [
+      "The missing clinic predicate is the defect. Put it in the query and in the authorization check that builds the query. The volume can stay encrypted and still fail this report if the predicate is absent.",
+      "The disk key unwraps the volume for the database, not for a single clinic. Once the application can read the volume, a broad query is just a broad query.",
+      "The download already contains the other clinic's appointments. A request to ignore them is not a filter and not a control.",
+      "Without the clinic identifier, the service cannot prove a row belongs to the caller. Deleting it hides the label and keeps the data. The fix is to constrain on the identifier, not to drop it."
+    ]
+  },
+  {
+    "id": "d8-038",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "stem": "A build copies a cloud token into the image so the container can reach storage. Someone notices, and the next build omits the file. The old image remains in the registry, two clusters pulled it, and a contractor's laptop has a copy of the layers. The author says the secret is gone because the latest build is clean. What is still true?",
+    "choices": [
+      "The latest build being clean rewrites every registry copy and every cluster that already pulled the image.",
+      "Renaming the image repository invalidates the token inside the old layers.",
+      "The token has to be rotated, the old images discarded or blocked, and future builds must not copy secrets into layers. Cleaning the tip of the build does not collect the copies.",
+      "Encrypting the contractor's laptop is enough, and the token can stay active for the clusters that already have it."
+    ],
+    "correctIndex": 2,
+    "explanation": "A secret in an image layer is in every copy of that layer. The next build is a new artifact. It does not edit the registry, the clusters, or the laptop. Rotate the token so those copies stop working, stop the old image from being pulled, and change the build so secrets are supplied at runtime instead of written into the image. A rename does not change the token. One encrypted laptop leaves the clusters untouched.",
+    "choiceRationales": [
+      "Registry entries and running clusters keep the layers they already stored. A new build is another artifact. It is not a recall of the old one.",
+      "The token is inside the layer. The repository name is only how a client finds the image. Existing copies authenticate with the token regardless of a rename.",
+      "Treat every pull as a disclosure. Rotation makes the baked-in value useless, and the build has to stop creating new copies. Blocking the old image matters because someone can still start it.",
+      "The clusters that pulled the image do not become safe because one laptop is encrypted. Leaving the token active preserves the access the layers already grant."
+    ]
+  },
+  {
+    "id": "d8-039",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "stem": "Development and production use one database password so a configuration file can be copied between them without edits. Contractors on the development project know the password. A lead says this is acceptable because the development network is not production, and the password is long. What rule does the shared password break?",
+    "choices": [
+      "The rule that development must be reachable from the public internet so contractors do not need a password.",
+      "The rule that environments are separate, including their credentials. A development population must not hold the secret that opens production.",
+      "The rule that production and development must share a host name before either may store data.",
+      "The rule that a long password may be used in only one region of the country."
+    ],
+    "correctIndex": 1,
+    "explanation": "Separate environments exist so access to the loose one is not access to the real data. The same password collapses that separation: anyone trusted with development holds production. Length does not matter once the secret is shared with the wider group. Copying a file without edits is convenience, not a reason to reuse the credential. The passwords have to differ, and production's has to be rotated now that contractors know it.",
+    "choiceRationales": [
+      "Exposing development to the internet would spread access further. Contractors already knowing the production password is the problem to fix, not a reason to remove authentication.",
+      "Distinct credentials are part of the separation. Development can keep its own password. Production's password cannot be the one printed in the shared configuration.",
+      "Shared host names make it easier to hit the wrong environment. They are not a prerequisite for storing data, and they do not justify a shared password.",
+      "Geography is not the control. A long password used by both environments is still one secret in two trust zones. The zones need different secrets."
+    ]
+  },
+  {
+    "id": "d8-040",
+    "domainId": 8,
+    "sectionId": "d8-s06",
+    "stem": "To reproduce a billing bug, an engineer exports production rows into the shared development database and clears the patient-name column. Account numbers, dates of birth, and claim descriptions remain. The export is labeled anonymous. Contractors can query it. What is wrong with the label?",
+    "choices": [
+      "Nothing. Removing the name makes the rows synthetic, so the development access model is a match.",
+      "The export should also have been larger than production, or it does not count as a test.",
+      "Anonymous means the file was renamed, so the remaining columns are out of scope.",
+      "The rows still identify patients and describe their claims. Development needs synthetic data that reproduces the bug without production identifiers. Clearing one column is not that."
+    ],
+    "correctIndex": 3,
+    "explanation": "Anonymous is a claim about whether a person can still be singled out, not a claim about which column was deleted. Account numbers and dates of birth, next to claim text, identify patients. Those rows do not belong in a shared development database contractors can query. Build a synthetic set that keeps the shape of the bug and drops the real identifiers. Renaming the file or growing the extract does not change what the columns reveal.",
+    "choiceRationales": [
+      "The name was only one identifier. The account number and date of birth still point at a person, and the claim text may do it alone. The access model for development was not built for that.",
+      "Size is not sensitivity. A larger copy of production would be a worse copy, not a safer one.",
+      "The label on the file does not reclassify the columns. Scope follows the data, and this data is still production patient data with one field blanked.",
+      "Synthetic data can be shaped like the failing bill without being anyone's real account. That is the set that belongs in shared development. The cleared-name export does not qualify."
+    ]
   }
 ]

@@ -68,5 +68,103 @@
     "sectionId": "classification-and-handling",
     "front": "How should a backup be classified?",
     "back": "The same as the data it can restore.\nA copy is not automatically public, and not automatically a level higher.\nEncryption is a handling method, not a lower label."
+  },
+  {
+    "id": "d2-c11",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "front": "What makes asset security a management problem?",
+    "back": "Management sets the levels, the handling rules, and the consequences.\nPractitioners apply that scheme.\nA tool can tag a file. It cannot decide the harm.\nA label people cannot live with will be ignored."
+  },
+  {
+    "id": "d2-c12",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "front": "Why does an unowned share fail before any product is bought?",
+    "back": "Unidentified information has no classification and no custodian.\nAn owner is the person who answers for the harm.\nA scanner can find the share. It does not name that person."
+  },
+  {
+    "id": "d2-c13",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "front": "What is wrong with one label name and two handling rules?",
+    "back": "A level is the handling that follows the name.\nIf Internal means two mail rules, the handler has to guess.\nOne scheme means one set of duties for every unit."
+  },
+  {
+    "id": "d2-c14",
+    "domainId": 2,
+    "sectionId": "why-it-is-management",
+    "front": "Does a weekend copy leave the program?",
+    "back": "The extract is still the information.\nIt needs the label and the handling the records require.\nAn unmanaged laptop is not approved because the copy is temporary.\nMaking the copy does not make the engineer the owner."
+  },
+  {
+    "id": "d2-c15",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "front": "Data owner versus the person who owns the server?",
+    "back": "The data owner classifies and authorizes use.\nThe server owner runs the platform that has to meet the label.\nPatching the host is not a reason to lower the records."
+  },
+  {
+    "id": "d2-c16",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "front": "What may a processor decide about purpose?",
+    "back": "A processor handles data for the purpose the business already set.\nA new purpose, such as a product sold to other customers, is not theirs to add.\nThe business that sets the purpose has to approve the change."
+  },
+  {
+    "id": "d2-c17",
+    "domainId": 2,
+    "sectionId": "roles-around-data",
+    "front": "Who may approve an exception while the owner is away?",
+    "back": "A named deputy, if the owner delegated that authority explicitly.\nIt does not fall to every employee, and it does not fall to the custodian.\nCounsel can describe a duty without being written in as the owner."
+  },
+  {
+    "id": "d2-c18",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "front": "A log line, a phone, and a ticket. What do they share?",
+    "back": "Each is a new copy in its own state.\nDatabase encryption does not wrap a cleartext log.\nServer disk encryption does not wrap a phone backup.\nA ticket stores whatever a screenshot placed there."
+  },
+  {
+    "id": "d2-c19",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "front": "What does folder encryption actually cover?",
+    "back": "The files inside the folder, at rest.\nA hibernation image stored outside that folder is a different copy.\nThe open workbook was in use in memory before that image was written.\nName the file the encryption really wraps."
+  },
+  {
+    "id": "d2-c20",
+    "domainId": 2,
+    "sectionId": "where-data-sits",
+    "front": "What does a protected upload path cover?",
+    "back": "The path, while the bytes are moving.\nThe object at rest at the destination needs its own control.\nA locked channel does not set the destination permissions.\nIt also does not change the label."
+  },
+  {
+    "id": "d2-c21",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "front": "A retention date arrives during a legal hold. What stops?",
+    "back": "Destruction stops for the records the hold names.\nThe schedule is still the default for everything else.\nThe hold notice is not a substitute for the records.\nRenaming a folder does not release the hold."
+  },
+  {
+    "id": "d2-c22",
+    "domainId": 2,
+    "sectionId": "retention-and-sanitization",
+    "front": "What does end of support change?",
+    "back": "The vendor will not fix the product.\nThe data is still in the system and still classified.\nKeeping it is a recorded acceptance plus tighter exposure, or a replacement.\nEnd of support is not the same event as destruction."
+  },
+  {
+    "id": "d2-c23",
+    "domainId": 2,
+    "sectionId": "classification-and-handling",
+    "front": "Classification versus need-to-know?",
+    "back": "The level sets how the information must be handled.\nNeed-to-know still limits who, inside that level, gets this file.\nA matching mark is not access for the whole department.\nRemoving the label is not how you shrink the audience."
+  },
+  {
+    "id": "d2-c24",
+    "domainId": 2,
+    "sectionId": "privacy-and-vendors",
+    "front": "Purpose, location, and the end of a vendor contract?",
+    "back": "A new use is a new purpose, even when the column already exists.\nA copy in a new region needs the owner and the contract.\nWhen the contract ends, require return or destruction you can account for.\nA certificate does not make those decisions."
   }
 ]

@@ -358,5 +358,445 @@
       "A wireless key is not an API inspector and does not belong on this path between the integration and the vendor.",
       "Flow membership was already satisfied. A control that terminates or otherwise understands the protocol is what can see the excessive request, and you pay for that visibility."
     ]
+  },
+  {
+    "id": "d4-019",
+    "domainId": 4,
+    "sectionId": "boundaries",
+    "stem": "A retailer put the public catalog, the order service, and the card vault in one zone because the diagram called that zone the DMZ and the slide called the DMZ the secure network. A flaw in the catalog let a caller reach the vault without crossing another rule. Leadership wants the zone used properly before anyone orders another firewall. What should change?",
+    "choices": [
+      "Move the vault onto the guest wireless network so it sits closer to the outside, which is where a secure zone is supposed to live.",
+      "Rename the zone to internal and leave the catalog and the vault on the same addresses. The new name supplies the trust the diagram was missing.",
+      "Treat that zone as limited trust for systems that must face the outside. Keep the vault out of it, and make any path from the catalog to the vault an owned allow.",
+      "Delete the rules between the catalog and the vault. Traffic inside a zone labeled DMZ is already inspected by the label, so another control would only slow the catalog."
+    ],
+    "correctIndex": 2,
+    "explanation": "A screened subnet is a limited-trust place for systems the outside must reach. It is not a vault and not a synonym for safe. The catalog was exposed, and because the vault shared the zone the caller never met a second decision. The vault belongs behind a further boundary, and a path from the catalog has to be an allow someone owns. Renaming the zone, moving the vault onto guest wireless, or trusting the label does not create that decision.",
+    "choiceRationales": [
+      "Guest wireless is a less trusted network, not a home for card data. Moving the vault there gives more callers a chance at it.",
+      "The word on the diagram is not a control. The catalog and the vault on the same addresses is the path that already reached the data.",
+      "The public tier can live in a limited-trust zone. The vault stays behind a further boundary, and a session from the catalog has to be an allow someone owns.",
+      "The zone name did not look at the session. That is why a catalog flaw could open a path straight to the vault."
+    ]
+  },
+  {
+    "id": "d4-020",
+    "domainId": 4,
+    "sectionId": "placement",
+    "stem": "The claims gateway uses private addresses, and a device rewrites those addresses on the way to the internet. The network lead deleted the inbound rules on that basis and left the claims ports reachable from anywhere, arguing that the rewrite is the security control. What was confused?",
+    "choices": [
+      "Address rewriting is not a decision about which conversations are allowed. Private addresses and translation do not replace a default of deny.",
+      "Translation encrypts the claims session, so the inbound rules were only adding delay to a channel that was already protected.",
+      "A private source address is an employee credential. A packet that presents one has already authenticated, and the open ports are the identity check.",
+      "Remove the rewrite device and publish every claims host with a public address and no filter, because an address you can see is the same thing as a policy."
+    ],
+    "correctIndex": 0,
+    "explanation": "Translation changes how an address is written on a packet. It can sit beside a firewall policy, and it does not do the policy's job. It does not encrypt the session, and it does not prove who sent the traffic. Deleting the inbound rules left an allow that translation will not refuse. Giving every host a public address with no filter removes both the rewrite and the decision.",
+    "choiceRationales": [
+      "Hiding or mapping a private range is not an allow and not a deny. The claims ports are still reachable from anywhere, and the rewrite does not close them.",
+      "Changing an address is not a protected channel. The claims traffic is not encrypted because a device rewrote a header field.",
+      "A source address is not a person. Treating a private range as authentication is the trust mistake a rule base is there to prevent.",
+      "Public addresses with no filter drop both the rewrite and the decision. Being able to see an address does not decide which flows may exist."
+    ]
+  },
+  {
+    "id": "d4-021",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "A freight company protects the hop between its mail server and a customs broker's mail server. A dispatcher forwarded the same thread, attachments included, to a personal mailbox, and the company mailbox backup held the messages in the clear. The project marked transport protection complete. What did that scope miss?",
+    "choices": [
+      "Mail servers are not permitted to protect a hop. The company should have put a wireless passphrase on the mail servers instead of protecting the path.",
+      "A forward stays covered, because hop encryption remains attached to the message no matter which mailbox later receives a copy.",
+      "The personal mailbox is inside the company hop, because the dispatcher was an employee on the day the message was forwarded.",
+      "The hop covered only the path between those two servers. The mailbox, the backup, and the forward were outside it. Protect the message itself if the content has to survive that hop."
+    ],
+    "correctIndex": 3,
+    "explanation": "Encryption between two mail servers ends when that session ends. The message is then a stored object. It can sit in a mailbox, land in a backup, and leave again as a forward the original hop does not cover. If the content must stay confidential after delivery, the message needs its own protection, such as encryption the endpoints apply to the content. A wireless passphrase is not that control, and the dispatcher's employment does not extend the hop.",
+    "choiceRationales": [
+      "Mail servers can protect a hop. The miss was treating that one hop as the whole requirement, and a wireless passphrase does not protect a stored message.",
+      "The forward is a new copy on a path the original session does not cover. Hop protection does not travel with the content into the next mailbox.",
+      "The dispatcher being employed does not place a personal mailbox inside the server-to-server session. The forward had already left that session.",
+      "One protected path between two mail servers leaves the stored message and later copies exposed. Content that must outlive the hop needs protection of its own."
+    ]
+  },
+  {
+    "id": "d4-022",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "Two plants of a water utility share a site-to-site tunnel. The file service at the far plant was changed to skip sign-in for any address that arrives through the tunnel, on the claim that the tunnel had already proved the caller. A misused kiosk at the near plant copied a maintenance share overnight. What should the file service require?",
+    "choices": [
+      "Nothing further. A tunnel authenticates every person and every request that uses it, so a sign-in on the share was duplicate work.",
+      "Authenticate and authorize the request at the file service. The tunnel protects the path between the plants. It does not name the kiosk user or approve the copy.",
+      "Replace the tunnel with a passphrase printed in both plant lobbies, and leave the share open to anyone who knows that passphrase.",
+      "Turn the tunnel off and publish the file service on the internet. A public service is easier to watch than a private path between the plants."
+    ],
+    "correctIndex": 1,
+    "explanation": "A site-to-site tunnel is a protected path between two networks. Hosts on the near side, including a kiosk, can send through it without each packet proving who is at the keyboard. The tunnel did the job it was built for. The file service still has to decide which caller may copy the share. A lobby passphrase or a public listener does not create that decision.",
+    "choiceRationales": [
+      "The tunnel established a path, not a person and not permission to copy the share. The kiosk used the opening the skipped sign-in had created.",
+      "Path protection and the file decision are different controls. The service still has to know the caller and whether that caller may take the files.",
+      "A printed passphrase is a group secret, and an open share trusts whoever has it. That repeats the mistake of trusting arrival instead of the request.",
+      "Publishing the service removes the channel and adds a public door. Easier watching does not identify the kiosk or authorize the copy."
+    ]
+  },
+  {
+    "id": "d4-023",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "A law firm's desk phones share the office network with the rest of the firm. A troubleshooter plugged into a closet switch and could play back a client call, because the voice media was not protected. The telecom lead says calls that stay inside the office do not need a protected channel. What is the right expectation?",
+    "choices": [
+      "Internal is a location, not a channel. Voice that must stay confidential needs protection on the path it travels, including a path between two desks.",
+      "Leave the media unprotected and forbid staff from using closet jacks. A jack nobody is allowed to touch cannot be a place a call is heard.",
+      "A mail authentication record on the firm domain protects phone calls. Publishing that record stops a closet capture from containing audio.",
+      "Move the phones onto guest wireless and print the guest passphrase on each handset. That passphrase is the voice protection."
+    ],
+    "correctIndex": 0,
+    "explanation": "The closet was inside the office, and the call was still intelligible on the wire. Confidentiality has to be a property of the voice channel, not a hope that nobody plugs into a switch. A protected media channel, commonly SRTP for the call audio, matches that path. Mail authentication records do not encrypt calls, and a guest passphrase is a shared wireless secret rather than protection for the audio.",
+    "choiceRationales": [
+      "The playback happened on an internal switch. Protect the media on that path, or accept that a closet port can hear the call.",
+      "A rule against touching a jack does not protect the audio. The office location was treated as the channel, and the playback showed it is not one.",
+      "Mail records help receivers judge messages that claim a domain. They do not protect a phone call crossing a closet switch.",
+      "A printed guest passphrase does not make call audio confidential, and it places the phones on a network built for visitors."
+    ]
+  },
+  {
+    "id": "d4-024",
+    "domainId": 4,
+    "sectionId": "channels",
+    "stem": "At a supplier conference, staff laptops used the venue resolver. It returned a wrong address for the company benefits portal, and several people typed credentials before they heeded a certificate warning. A proposal adds DNSSEC to the company zone so the venue can no longer see which names staff look up. What does that change?",
+    "choices": [
+      "DNSSEC encrypts each lookup end to end, so the venue resolver cannot see the name and cannot hand back a wrong address.",
+      "DNSSEC isolates each laptop on the venue wireless. Once the zone is signed, the portal password is no longer required.",
+      "DNSSEC lets a validating resolver reject an altered answer for the zone. It does not hide the query from the resolver that was asked. Lookup privacy is a separate path, and the portal still has to authenticate itself.",
+      "DNSSEC replaces the benefits password. A signed record is the employee, so staff should stop entering credentials on that portal."
+    ],
+    "correctIndex": 2,
+    "explanation": "DNSSEC gives a validating resolver a way to check that DNS data came from the zone and was not altered. It does not encrypt the question, so a venue resolver that is asked the name still sees the name. Staff who need lookup privacy have to send the query on a path they trust, which is a different control from signing the zone. The certificate warning was the portal authenticating itself. A signed DNS record does not sign a person in.",
+    "choiceRationales": [
+      "Signing a record does not encrypt the lookup. The resolver that is asked can still see the name, and a visible query is a different problem from an altered answer.",
+      "DNSSEC does not segment wireless, and it does not retire the portal login. It is a check on DNS data, not an admission design.",
+      "The signature answers whether the record is intact and from the zone. The venue still sees queries sent to it. Privacy of the lookup and sign-in at the portal remain separate decisions.",
+      "A signed DNS record can help a validating resolver find the real portal. It is not an employee credential, and it does not replace authentication on the site."
+    ]
+  },
+  {
+    "id": "d4-025",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "An inline checker on a fabrication line's partner-upload path was down for a reboot. A file the checker would have dropped was accepted anyway, because the path passes traffic when the checker cannot decide. The line lead says production cannot stop for a reboot, and also says the file should never have arrived. What has to be written down?",
+    "choices": [
+      "Leave the behavior unwritten, so each reboot can pick whichever outcome seems safer in the moment.",
+      "This path fails open: a dead checker lets traffic through, which keeps the line up and leaves a gap. If an uninspected file is intolerable, the path has to fail closed, and the stop that causes is part of the choice.",
+      "Fail closed means the checker rewrites the file into a safe format when it dies, so the bad file would have been converted rather than passed or stopped.",
+      "Remove the checker. A device that can reboot should not sit on a path, and an unwritten pass is the same thing as a decision recorded in advance."
+    ],
+    "correctIndex": 1,
+    "explanation": "Fail open passes traffic when the device cannot judge. Fail closed stops it. The upload path did the first, so the file arrived and the line kept moving. The lead is asking for both outcomes at once, and they conflict. The design has to name which one it refuses, and it should do that before the next reboot. A dead checker does not gain the ability to rewrite a file, and removing the checker abandons the inspection instead of choosing how it fails.",
+    "choiceRationales": [
+      "The file arrived under a behavior nobody had written down. Leaving the next reboot to improvisation is how the same argument starts again.",
+      "Passing traffic keeps the line up and skips the inspection. Stopping traffic blocks the uninspected file and creates downtime. One of those is the stated design.",
+      "Fail closed is a stop. A checker that is down does not acquire a new ability to convert the file into something safe.",
+      "Every device can reboot. Taking the checker off the path avoids the choice between a gap and a stop by giving up the control."
+    ]
+  },
+  {
+    "id": "d4-026",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "A hospital detection console still has several hundred alerts open from the last two weeks. Nobody is assigned to them. The overnight contract only requires that the appliance stay powered and licensed. Leadership tells an auditor the hospital detects intrusions because the appliance is installed. What is missing?",
+    "choices": [
+      "A second appliance from another vendor, watching the same traffic, with the same queue and still nobody assigned to either box.",
+      "Louder paging. If every employee were paged each hour about the untouched queue, the missing owner would stop mattering.",
+      "A longer subscription. Detection is complete once the license has more than a year left, whether or not anyone reads the alerts.",
+      "An owner who acts on the score. A sensor nobody works is a log. The license and the power light are not a detection practice."
+    ],
+    "correctIndex": 3,
+    "explanation": "Detection includes what the organization does after the score. Alerts that sat for two weeks with no assigned person did not give the hospital a response. Another unowned appliance, a page sent to everyone, or a longer contract does not name that person. Until someone is accountable for the queue and the next step, the accurate description is that alerts are being stored.",
+    "choiceRationales": [
+      "A second queue with no owner is another log. The gap is the missing accountability, not the missing brand of appliance.",
+      "Paging the whole hospital does not assign the work. It trains people to ignore the noise and still names nobody who must act.",
+      "The subscription can keep the appliance current. It does not read an alert or choose what the hospital will do about one.",
+      "Someone has to own the queue and the next step. Hardware that is merely powered and paid for has not become an operated control."
+    ]
+  },
+  {
+    "id": "d4-027",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "A network sensor on an architecture firm's uplink is supposed to notice a prohibited drawing type leaving the firm. The drawing went out inside a protected web session to a storage site. The sensor ticket says the session was inspected and the drawing was not present. A capture of that session shows only the protected payload. What can the sensor honestly claim?",
+    "choices": [
+      "It saw a protected session on the path it watches. It did not see the drawing. Reporting that the content was absent overstates what was on the wire.",
+      "Channel protection is irrelevant to a network sensor. It rebuilds every file from any session without being a party to that session.",
+      "The sensor failed because it is not a firewall. A hub in its place will reveal the drawing, because a hub understands a protected payload.",
+      "Move the sensor to the guest wireless and aim it at visitor phones. That is the same path as the storage session, so the drawing will appear there."
+    ],
+    "correctIndex": 0,
+    "explanation": "The sensor can describe traffic that crosses it, in the form that traffic has on the wire. A protected session does not hand over the drawing, so a ticket that says the drawing was absent confuses an unreadable payload with a content check. Seeing the file takes a point that is allowed to see it, such as the endpoint or a deliberate and limited break of that session, and that point costs more than a passive look at ciphertext.",
+    "choiceRationales": [
+      "The capture matches the limit. The sensor can describe the session it observed, and it cannot describe a drawing it never received in the clear.",
+      "Protection is the reason the drawing was not visible. The sensor does not receive a separate copy of what the channel was built to conceal.",
+      "A hub repeats frames. It does not read a protected payload, and putting a hub on the path is not an inspection design.",
+      "Guest wireless is not the path this upload used. Moving the sensor there leaves the uplink session unwatched."
+    ]
+  },
+  {
+    "id": "d4-028",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "An anomaly sensor paged a research lab at night because an approved archive job sent far more data to the usual vault than the past month's baseline. The signature sensor stayed quiet. The on-call lead wants the anomaly sensor removed so an approved job cannot page anyone again. What is the useful reading?",
+    "choices": [
+      "The anomaly sensor was defective. An approved change is invisible to every detector, so the job should not have produced a score at all.",
+      "The quiet signature sensor proves the archive was altered in transit. Signatures are supposed to page whenever a change ticket is approved.",
+      "Anomaly detection flags a departure from the baseline, including a job you approved, until that baseline is updated. A signature stays quiet when it has no matching pattern. Neither result is a reason to remove the anomaly sensor.",
+      "Turn both sensors off. A page during an approved job shows that baselines are not permitted on this network."
+    ],
+    "correctIndex": 2,
+    "explanation": "Anomaly detection compares activity with a picture of normal. A much larger archive job looks unusual until someone includes it in that picture. A signature sensor looks for patterns it already holds, so a large legitimate transfer often stays quiet, and that silence is not evidence the archive was altered. The page is a prompt to confirm the ticket and update the baseline. It is not a verdict that departure detection should be retired.",
+    "choiceRationales": [
+      "Approved work can still depart from the baseline the sensor holds. The page reported that departure. It did not claim the change ticket was fake.",
+      "A quiet signature means no known pattern fired. It does not prove the archive was tampered with, and it is not required to alert on every approved job.",
+      "Confirm the job, then bring the baseline in line with it. Keep anomaly detection for departures nobody approved. The signature answered a different question by staying quiet.",
+      "Removing both sensors drops the signal. A baseline that needs an update is a tuning task, not a reason to stop looking for departures."
+    ]
+  },
+  {
+    "id": "d4-029",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "An insurer's only network sensor sits on the internet edge and watches traffic that enters or leaves. Two application servers in the same zone copied a customer extract between them all afternoon. The extract never crossed the edge, and no alert fired. Where was the detection blind?",
+    "choices": [
+      "There was no blind spot. An edge sensor sees every internal copy, because servers mirror their conversations to the internet by default.",
+      "The sensor watched the edge, and this copy stayed inside. Watch the path the extract actually used, or build the network so that path has to cross a point you watch.",
+      "Delete the local logs on both servers so the missing alert cannot be reviewed. The edge sensor then becomes the full record of the afternoon.",
+      "Aim that same edge sensor at the public marketing pages. Those pages stand in for a copy between two internal servers."
+    ],
+    "correctIndex": 1,
+    "explanation": "A sensor scores traffic that crosses its vantage point. The afternoon copy stayed between two servers in one zone and never reached the internet edge, so this design could not see it. Detection has to sit on the conversation that matters, or the zone has to force that conversation across a point you already watch. Deleting the server logs, or pointing the sensor at the marketing site, does not create a vantage on the extract.",
+    "choiceRationales": [
+      "Internal conversations are not mirrored to the internet as a side effect of having an edge. The sensor cannot score a flow that never arrived there.",
+      "The unseen path is the one between the two servers. Place a watch on it, or segment so the copy cannot happen without crossing a watch you operate.",
+      "Erasing the server logs removes a local record. It does not teach the edge sensor about a flow it did not see.",
+      "Marketing pages are a different conversation. Inspecting them leaves the server-to-server copy exactly where it was."
+    ]
+  },
+  {
+    "id": "d4-030",
+    "domainId": 4,
+    "sectionId": "detect",
+    "stem": "A packaging line loads a partner configuration file only after an inline checker approves it. During a trial, technicians left a bypass in place so the line would never wait on the checker. A bad file reached the controller. The safety owner says an unapproved file is worse than a delay. How should the path behave when the checker cannot do its job?",
+    "choices": [
+      "Stay on the bypass. The line should accept any file rather than wait, because a moving line outranks an unapproved configuration.",
+      "Keep the bypass, and aim the checker at a copy after the controller has already loaded the file.",
+      "Move the checker onto the guest wireless, where a missed file draws less attention, and leave the partner path with no checker.",
+      "Fail closed. If the checker cannot approve the file, the file does not pass. The delay is the cost of refusing a configuration nobody inspected."
+    ],
+    "correctIndex": 3,
+    "explanation": "The safety owner already ranked an unapproved file as worse than a wait. Fail closed matches that ranking: when the checker cannot decide, the file stops. The trial bypass did the opposite and delivered the file to the controller. Looking at a copy after the load, or moving the checker off the partner path, still gives the controller the file first.",
+    "choiceRationales": [
+      "The bypass is how the bad file arrived. The safety owner already said a wait is preferable to loading a configuration nobody approved.",
+      "A look after the controller has loaded the file misses the decision the owner asked for. The bypass remains the path the file actually takes.",
+      "A checker that does not sit on the partner path cannot hold the file back. Guest wireless is not a vantage on that upload.",
+      "The file waits until the checker can accept it. That spends a delay to avoid the uninspected load the owner refused."
+    ]
+  },
+  {
+    "id": "d4-031",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "A city clerk office hid the staff wireless name and allows only listed hardware addresses to join. Leadership calls that pair employee authentication. A review found the name still present in ordinary traffic from laptops that had already joined, and a hardware address is only a value the joining device states. What are these two settings?",
+    "choices": [
+      "Obscurity and a list of stated hardware addresses. Neither one identifies an employee the office can revoke, and hiding the name does not keep it from devices that use the network.",
+      "Per-person credentials. A hardware address is issued to one employee, expires with the badge, and cannot be stated by any other device.",
+      "A substitute for a segment. Once the name is hidden, every successful join is supposed to land in the payroll zone, and that placement is the control.",
+      "Disk encryption. A hidden wireless name protects data at rest on laptops that might join later, so the data-at-rest review can be closed."
+    ],
+    "correctIndex": 0,
+    "explanation": "Hiding the network name does not make it a secret from devices that use it, because their ordinary traffic still carries the name. A hardware address is a field the device presents, not a person who was hired and not a secret that ends when that person leaves. Both are weak filters at most. The office still needs authentication it can revoke for a single person, and it still needs a real boundary behind the radio. Neither setting encrypts a disk.",
+    "choiceRationales": [
+      "The review matched the limits. The name showed up in normal use, and the address list never named an employee or gave a clean way to revoke one person.",
+      "The address is stated by the device that wants to join. It is not tied to a badge, and it does not expire because someone left the office.",
+      "Hiding the name does not create a zone. Landing those joins in payroll would enlarge the blast, not finish an authentication design.",
+      "The wireless name has nothing to do with disk encryption. Closing a data-at-rest review on that basis leaves the disks unchanged."
+    ]
+  },
+  {
+    "id": "d4-032",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "At a credit-union retreat, several staff joined a wireless name that matched the guest name used at the branches and typed work passwords into a portal that looked familiar. The branch network was not at the hotel. The help desk wants a rule that a matching name proves the network is theirs. What should the rule say instead?",
+    "choices": [
+      "A matching name is proof. Staff should join faster next time so the session is up before anyone has time to doubt the portal.",
+      "Print the branch wireless passphrase on the retreat badges. Any network that shows the guest name becomes the real one once that passphrase is entered.",
+      "A displayed name is not the credit union network. Use a remote-access path that authenticates the credit union concentrator, and do not type work passwords into a portal that only looks familiar.",
+      "Turn off certificate and name warnings on travel laptops so a lookalike portal does not slow the retreat down."
+    ],
+    "correctIndex": 2,
+    "explanation": "Whoever operates an access point chooses the name it shows. A match to the branch guest name, in a hotel, did not put staff on the branch network. The familiar portal collected passwords because the name was treated as identity. Travel use should go through a concentrator the credit union authenticates, and a password prompt on a network the credit union does not operate is a place to stop. Turning warnings off removes the signal that the far end is not the expected one.",
+    "choiceRationales": [
+      "Joining faster spends the password sooner. Speed does not turn a name chosen by someone else into the credit union network.",
+      "Entering the branch passphrase on an untrusted network gives that network a group secret. It does not prove the access point belongs to the credit union.",
+      "The branches were not at the hotel. A concentrator the credit union authenticates is a path staff can use, and a borrowed name is not that path.",
+      "Certificate and name warnings are how a lookalike can be noticed. Disabling them makes the next familiar portal easier to accept."
+    ]
+  },
+  {
+    "id": "d4-033",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "A veterinary chain moved the staff wireless to a current WPA generation and left a single passphrase in the on-call ticket. The closeout says the generation supplies per-person identity, so individual wireless accounts were cancelled. A leaver's laptop still joins a week later. What is still true?",
+    "choices": [
+      "The generation converts the passphrase into a personal certificate, so cancelling the account should have stopped that laptop without any other change.",
+      "The passphrase is a sound control because the ticket system records who last viewed it. A view log is the same check as a unique sign-in at the moment of joining.",
+      "Reset the leaver's payroll password and leave the shared passphrase as it is. The laptop joined with the cancelled account, so the passphrase was not on the path.",
+      "Passphrase mode still proves knowledge of a group secret. The generation can protect the radio and still not name the person. Identity you can revoke when someone leaves is a separate decision."
+    ],
+    "correctIndex": 3,
+    "explanation": "A current WPA generation can protect the link. Passphrase mode still admits any device that knows the one secret, and cancelling an account does not touch a laptop that already has that secret. Identity you can revoke is a per-person design, typically enterprise authentication with 802.1X, not a side effect of choosing a newer generation. A log of who opened the ticket is not consulted when the laptop joins.",
+    "choiceRationales": [
+      "The passphrase did not become a personal certificate, and the cancelled account was not what the join checked. The laptop still held the shared secret.",
+      "A record of who opened a ticket is not checked when a device associates. The leaver did not need to open the ticket again in order to join.",
+      "The laptop joined after the account was cancelled, which shows the account was not the join check. A payroll reset may matter for payroll, and it leaves the wireless secret in place.",
+      "The leaver still possessed the group secret. Link protection did not notice the cancelled account, because passphrase mode was not checking that account."
+    ]
+  },
+  {
+    "id": "d4-034",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "A museum guest network shows a page where visitors accept house rules and type an email address. The network lead counts each acceptance as an identified visitor and routes that wireless onto the subnet with the collections servers, because the visitor signed in. What is the page, and where should guests sit?",
+    "choices": [
+      "The page is strong authentication. An email address the visitor typed is a credential the museum checked, so the collections subnet is an appropriate destination.",
+      "The page is a notice, not an identity. The address is whatever the visitor typed. Guests still need their own segment, with no route to the servers except an allow someone owns.",
+      "The page encrypts the collections servers at the moment a visitor accepts it, so those servers have to share the guest subnet for the encryption to apply.",
+      "Retire the guest network and hand visitors the staff passphrase. One network is simpler to run, and the acceptance page can come down."
+    ],
+    "correctIndex": 1,
+    "explanation": "The page collects a click and an address the visitor invented. The museum did not prove who that person is. Routing the guest network onto the collections subnet treats the click as a reason to erase the boundary. Guests can keep a notice page and still sit in a segment that does not wander into the servers. Giving them the staff passphrase removes the separation rather than repairing the page.",
+    "choiceRationales": [
+      "Nothing checked the typed address. A click plus self-declared text is not a verified credential, and the collections subnet is not a guest destination.",
+      "Keep the page if the museum wants visitors to see the house rules, and stop calling the click a sign-in. The guest segment is what keeps that click away from the servers.",
+      "A browser page does not encrypt server disks. Sharing a subnet with the collections servers is not an encryption feature.",
+      "The staff passphrase would make visitors interchangeable with staff. Folding the two networks together removes the segment the servers need."
+    ]
+  },
+  {
+    "id": "d4-035",
+    "domainId": 4,
+    "sectionId": "wireless-remote",
+    "stem": "A training center checks disk encryption and patch level before a laptop may join the staff wireless. The lobby still has open Ethernet jacks on that same staff network for visiting instructors. An instructor plugged in and reached the file servers with no check. The project owner says admission is finished because the wireless work is finished. What is unfinished?",
+    "choices": [
+      "Admission has to cover the ports a person can actually use. The lobby jacks are another door onto the staff network, and the wireless check never saw them.",
+      "The jacks are already authenticated. A cable proves the identity of the person holding the plug, so posture checks belong only on the radio.",
+      "Print the staff wireless passphrase above the jacks so instructors stop using the cables. The passphrase extends the wireless check to the wire.",
+      "Turn disk encryption off on staff laptops. The instructor path shows that posture checks are what push people toward other ports."
+    ],
+    "correctIndex": 0,
+    "explanation": "The posture check ran only on a wireless join. The lobby jacks placed the instructor's machine on the staff network without that check. A cable does not name the person holding it. Posting the wireless passphrase does not inspect the jack, and removing disk encryption does not close the port. Those jacks need the same admission decision, or they need to land somewhere other than the staff network.",
+    "choiceRationales": [
+      "The instructor used a path the wireless project never included. The staff network still has a door with no posture check in front of it.",
+      "The cable did not identify the instructor. A port a visitor can plug into raises the same admission question as the radio.",
+      "A passphrase on the wall is a shared secret for the wireless network. It does not check the Ethernet jack or the instructor machine.",
+      "The bypass happened because the jack was open, not because the disks were encrypted. Removing encryption weakens the laptops and leaves the jack."
+    ]
+  },
+  {
+    "id": "d4-036",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "A courthouse bought a second internet circuit and described the pair as redundant. Both circuits use the same building entry and the same conduit. A construction cut of that conduit took both circuits down together. Leadership wants the second invoice to count as diversity. What should the availability review say?",
+    "choices": [
+      "The second invoice is diversity. Paying two providers is enough even when one cut removes both paths at the same time.",
+      "The pair failed because both circuits were lit. Keep the spare unplugged in the same conduit so a cut can find only the live one.",
+      "The circuits shared a fate. Diversity means one cut, one entry, or one upstream outage does not take every path. Two contracts in one conduit are still one failure.",
+      "Drop the second circuit and keep the single conduit. One circuit cannot fail as a pair, so less connectivity meets the availability goal."
+    ],
+    "correctIndex": 2,
+    "explanation": "The cut showed a shared fate: one physical entry carried both providers. Diversity means the failure you designed for leaves another path up. A second bill did not put the second fiber in a different entry. An unplugged spare in the same conduit is still destroyed by the same event, and cancelling the second circuit returns the courthouse to the single point the extra circuit was bought to remove.",
+    "choiceRationales": [
+      "Both paths died together because they occupied the same entry. The invoice did not create a second place for the fiber to arrive.",
+      "A dark spare in the same conduit is cut with the live circuit, and it is not ready when the live one fails. Unplugging it does not build another route.",
+      "Count the pair as diverse only when the cut you care about leaves one path working. This pair failed that test at the building entry.",
+      "One circuit in one conduit is the original single point. Fewer paths do not become diversity just because they can no longer fail together."
+    ]
+  },
+  {
+    "id": "d4-037",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "A university admissions office published a policy telling other mail systems to reject messages that fail the university domain checks. The systems that send decision letters and visit reminders had no sender authorization and no signatures. The next morning, high schools started rejecting legitimate admissions mail. What went wrong?",
+    "choices": [
+      "The policy encrypts the decision letters, and the high schools rejected them because they cannot store encrypted mail. Stop sending decision letters.",
+      "Receivers were told to reject failures before real admissions mail could pass. Authorize the sending systems, sign the mail, confirm legitimate messages pass, and only then require rejection.",
+      "The rejects prove the high schools are lookalike domains. Register those school names and the decision letters will be delivered again.",
+      "The policy applies only to campus guest wireless. The mail failed because the wireless passphrase expired and should be printed again."
+    ],
+    "correctIndex": 1,
+    "explanation": "A DMARC reject policy asks other systems to discard mail that fails the domain checks. Those checks depend on SPF and DKIM being published and aligned for the systems that actually send. Without that, legitimate decision mail fails, and receivers that honor the policy reject it. Authorize the real senders, sign the mail, and watch that real messages pass before you tell receivers to reject failures. A cousin high-school name and a campus passphrase do not explain this reject.",
+    "choiceRationales": [
+      "The policy tells receivers how to treat mail that claims the domain. It does not encrypt the letter, and stopping the letters does not authorize the systems that send them.",
+      "The high schools followed the policy the university published, and real mail could not pass a check the university had not set up. Authorize and sign first, then require rejection.",
+      "Schools rejecting the university mail does not make those schools lookalike domains. Missing sender authorization and missing signatures explain the rejects.",
+      "A campus passphrase does not publish mail authorization, and it does not tell a high school mail system what to do with a decision letter."
+    ]
+  },
+  {
+    "id": "d4-038",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "A co-op spare site can run the records application, but every site, including the spare, depends on one resolving server that exists only at the primary office. When that office link was cut, the spare site stayed up and still could not resolve the records name. The failover notes list the application and never mention resolution. What belongs in the design?",
+    "choices": [
+      "One resolver in the primary office is the right coupling. Name service should fail whenever the office the spare is meant to survive fails.",
+      "Pin every address into staff laptops and turn resolution off permanently, so a cut at the primary office cannot affect a name again.",
+      "Move the only resolver onto the guest wireless network. Visitor networks remain available because visitors bring their own phones.",
+      "Resolution is part of whether records are reachable. The spare needs a resolving path that does not live only in the failed office, and the failover notes have to include it."
+    ],
+    "correctIndex": 3,
+    "explanation": "A spare application that cannot resolve its own name is not available. Name service sat in the same failure domain as the primary office, so one cut took the office and the spare's ability to find the records service. The notes stopped at the application and skipped a dependency the application cannot run without. A resolving path that survives that office belongs in the design and in the failover you claim to have practiced. Frozen laptop addresses, or a single resolver moved to guest wireless, do not provide that path.",
+    "choiceRationales": [
+      "Sharing a fate with the failed office is the outage the spare was bought to avoid. Name service was left on the wrong side of the cut.",
+      "Pinned addresses break as soon as a service moves, and the rest of the systems still need resolution. The spare dependency is still there.",
+      "Guest wireless is not a resilient home for the only resolver. Moving that single server does not give the spare a path that survives the office.",
+      "Give the spare a resolving path that stays up when the primary office does not, and include that path in the same failover as the application."
+    ]
+  },
+  {
+    "id": "d4-039",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "During a flood of traffic against a transit agency pass-sales site, on-call staff blocked, at the upstream filter, every address in the three regions where most riders live. The flood eased, and so did legitimate pass sales. A week later the block is still in place because nobody owns its removal. What should the response have kept in view?",
+    "choices": [
+      "Filter the flood and decide what must stay reachable. A standing block on the rider population is an outage the agency chose, and it needs an owner and an end.",
+      "Leave the regional block in place for good. A site riders cannot reach cannot be flooded, so the availability problem is solved.",
+      "Shrink the origin link to a trickle and remove the upstream filter. Riders who still connect will prove that the flood has ended.",
+      "Put the administrative login on the flooded public page and turn the upstream filter off, so staff can watch the site from home."
+    ],
+    "correctIndex": 0,
+    "explanation": "Upstream filtering sheds volume the origin cannot serve. The regions in the block are also the riders the site exists to serve, and a block that is still there a week later is no longer an incident action. Drop or narrow the flood, keep a path for real sales, and put a named owner and an end on any emergency filter. A permanent lockout of riders, a thinner origin link, or an admin login on the saturated page makes the outage the new design.",
+    "choiceRationales": [
+      "The flood and the riders were treated as the same traffic. Shed what you must, keep the service people came for, and do not let an emergency block outlive the incident without a decision.",
+      "A site the riders cannot reach is the availability failure. Refusing the customer base in order to starve the flood abandons the service the filter was meant to protect.",
+      "A thinner origin link reduces legitimate capacity. Removing the upstream filter leaves the origin to absorb whatever still arrives.",
+      "An administrative login on the public page fails along with the page. Turning off the upstream filter removes the place where excess load can be shed."
+    ]
+  },
+  {
+    "id": "d4-040",
+    "domainId": 4,
+    "sectionId": "availability",
+    "stem": "A warehouse has called a spare firewall ready for a year because the diagram shows it and the invoice is paid. When the primary failed, the spare came online with the deny-all template left from installation. No traffic passed, and the outage ran longer than a single firewall would have. What should change about how that spare is counted?",
+    "choices": [
+      "Count the diagram. A spare that has never passed traffic is available once the rack label and the paid invoice exist.",
+      "Remove the spare from the design. The switchover is what lengthened the outage, so practicing a second path is the risk to eliminate.",
+      "Count the spare only after a switchover has carried real traffic under the policy you intend to run, recently enough to catch drift. An unexercised deny-all is not capacity.",
+      "Copy every allow onto the spare, including any temporary allow-any, and stop switching over to it. Two equally wide policies cannot fail a failover."
+    ],
+    "correctIndex": 2,
+    "explanation": "A spare improves availability only if it can carry the warehouse traffic when the primary stops. This one could not. The policy on it was still the installer deny-all, and nobody had switched to it while the primary was healthy. The diagram recorded a purchase, not a working path. Practice the failover onto the rules you mean to enforce. Removing the spare leaves the next failure with one path, and copying an allow-any makes the exercise easier by abandoning the decision the firewall exists to make.",
+    "choiceRationales": [
+      "The label and the invoice did not forward a session. The spare's availability showed up only when the switch was tried, and the try failed.",
+      "The longer outage came from a spare that refused every flow. Dropping the spare leaves the next failure with no second path at all.",
+      "Exercise the failover and require the spare to enforce the real policy. Until that has worked, the second chassis is not redundant capacity.",
+      "Copying an allow-any onto both boxes lets a switchover succeed by not deciding. That is not the spare the diagram claimed to provide."
+    ]
   }
 ]

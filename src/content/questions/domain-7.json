@@ -358,5 +358,445 @@
       "A long data-loss window, even if accepted in writing, does not protect the copies you keep. This proposal has not stated that acceptance anyway.",
       "Remote storage can be sound if a copy is unreachable from the production admin path and restores are tested. The mistake is the sync design, not the fact of a remote location."
     ]
+  },
+  {
+    "id": "d7-019",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A chemical plant's badge vendor wants the lobby turnstiles to stay locked during any alarm so visitors cannot walk in. The safety officer notes that those same turnstiles are the only exit from the locker corridor, and last month's drill left a crew stacked at a door that would not open. Facilities asks security which failure mode to require in the contract. What should security require?",
+    "choices": [
+      "Stay locked on every alarm, because a visitor who slips in during a drill is a worse outcome than a short wait at the door.",
+      "Remove the turnstiles and rely on a camera, because any powered door is incompatible with leaving the building.",
+      "Open on a life-safety alarm so people can leave, and put visitor control on a door that is not the evacuation route.",
+      "Leave the failure mode unset and accept the vendor default, because a contract should not describe how a door behaves."
+    ],
+    "correctIndex": 2,
+    "explanation": "A door on the way out has to work when the alarm is real. For that path, fail-safe means people can leave when power drops or the life-safety alarm trips. Fail-secure, which keeps a door locked to protect the process floor, belongs on an entry that is not the evacuation route. Last month's drill already showed what a locked exit does to a crew. An unset default is how that behavior gets delivered.",
+    "choiceRationales": [
+      "Keeping visitors out does not outweigh a crew that cannot leave the locker corridor. The drill already treated the locked door as a life-safety failure.",
+      "Powered doors can be required to open for egress. Taking out every controlled door is a larger change than the alarm needs, and a camera does not open an exit.",
+      "The alarm that means get out has to release the exit. Entry control stays, on a door people do not need for evacuation.",
+      "An unset default is how the locked failure would ship. The contract is where operations states the life-safety behavior."
+    ]
+  },
+  {
+    "id": "d7-020",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A pharmacy technician enters the duress code at the counter. The procedure pages the security desk and the pharmacist on duty, who then lock the inner pharmacy from the staff side and call law enforcement without calling the counter back. The store manager, watching the lobby camera, wants to phone the technician and ask whether the code was a mistake before anyone else is notified. What should the pharmacist do?",
+    "choices": [
+      "Follow the silent response. Do not call the counter back, and let the inner lock and the law-enforcement call proceed as written.",
+      "Call the counter and cancel the page if the technician says the afternoon looks ordinary.",
+      "Announce the duress code on the store speaker so customers can leave in an orderly way.",
+      "Wait for a second employee to confirm the code, because a single button press is too thin a reason to involve the police."
+    ],
+    "correctIndex": 0,
+    "explanation": "A duress code is used when the person at the counter cannot speak freely. Calling back, or putting the code on the store speaker, tells whoever is creating the threat that help was requested. The procedure already chose the silent path: protect the inner pharmacy and call law enforcement. A false alarm is an accepted cost of that design. Waiting for a second confirmation leaves the technician alone with the original request unacted on.",
+    "choiceRationales": [
+      "The written response exists so staff do not improvise a callback that exposes the person under duress. The pharmacist runs that path.",
+      "A callback forces the technician to perform being fine in front of whoever caused the code. That is the exposure the silent procedure is there to avoid.",
+      "A speaker announcement turns a silent alarm into a public one and can escalate the lobby before law enforcement arrives.",
+      "The procedure treats one code as enough to start. Requiring a second confirmation is a new rule invented while someone is already asking for help."
+    ]
+  },
+  {
+    "id": "d7-021",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A city permit office told contractors that an application file will not lose more than fifteen minutes of uploads, and a council resolution says the counter must take applications again within two hours of a site loss. The only copy is a nightly batch to a cold warehouse, and equipping that warehouse has taken two days in every drill. The operations lead is asked which commitment the current design already misses. What should the lead say?",
+    "choices": [
+      "Neither commitment is missed, because a council resolution and a contractor notice are announcements until a real outage occurs.",
+      "Only the two-hour counter target is missed. The fifteen-minute upload promise is satisfied by having a nightly job at all.",
+      "Only the fifteen-minute promise is missed. A cold warehouse is fast enough for a two-hour return to the counter by definition.",
+      "Both. A nightly copy can lose a day of uploads, and a cold warehouse that takes two days to equip cannot reopen the counter in two hours."
+    ],
+    "correctIndex": 3,
+    "explanation": "The fifteen-minute figure is an RPO, the data-loss window. The two-hour figure is an RTO, the time allowed to take applications again. The business already set both. Nightly replication cannot keep data loss inside fifteen minutes, and a cold site that takes two days cannot meet a two-hour return. Operations designs to those numbers or takes them back to the people who own the promises. Waiting for an outage to discover the miss is how the office fails contractors in public.",
+    "choiceRationales": [
+      "A resolution and a public promise are operational targets. They are already in force on the afternoon the design cannot meet them.",
+      "The nightly job keeps yesterday's file, not the last fifteen minutes. The two-hour target is also missed, because the warehouse is not equipped in time.",
+      "A cold site that takes days cannot meet a two-hour return. The upload promise fails as well, because the copy runs only at night.",
+      "The copy is too infrequent for the data-loss window, and the site is too slow for the time-to-operate window. Both commitments fail on the design that exists today."
+    ]
+  },
+  {
+    "id": "d7-022",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "During a regional power brownout, an airline's crew-scheduling desk stays up on a desktop UPS that lasts about twelve minutes. The operations note says scheduling must be taking crew assignments again within thirty minutes of a power loss. A second server is imaged and sitting in a closet at a station ninety minutes away. The facilities chief calls that closet server high availability. What should the operations manager say?",
+    "choices": [
+      "Agree. A second server anywhere is high availability, and twelve minutes of UPS covers a thirty-minute target on its own.",
+      "The closet server is a spare, not a live redundant node. It cannot be in service inside thirty minutes, so the design does not meet the target the airline wrote down.",
+      "Shut the scheduling desk off at the first flicker so the UPS is preserved for hallway lighting.",
+      "Rewrite the thirty-minute target to ninety minutes in the note, matching the drive, and treat the target as met."
+    ],
+    "correctIndex": 1,
+    "explanation": "High availability means the service continues, or returns, inside the window the business set, by a second path that can already take the work. A spare that has to be fetched from another station is a recovery asset with a travel time. Twelve minutes of UPS does not bridge a ninety-minute drive to a thirty-minute target. Lengthening the written target to fit the spare is a business decision, not an edit operations makes during the brownout so the label will fit.",
+    "choiceRationales": [
+      "A server in a distant closet does not take assignments when the first one dies. The UPS is shorter than both the target and the drive.",
+      "The spare cannot meet the thirty-minute clock, so the high-availability label misstates the design. The manager should name what the closet server actually is.",
+      "Turning scheduling off at the first flicker creates the outage the UPS was meant to ride through. Lighting and the desk are both loads to plan.",
+      "The airline set thirty minutes. Staff do not quietly lengthen it to a drive time while the brownout is underway."
+    ]
+  },
+  {
+    "id": "d7-023",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A transit agency's schedule app is guaranteed, in the vendor contract, to answer queries within one second for all but four hours a year. Operations takes the app down for six hours every month for a database rebuild and does not list those hours as maintenance the contract excludes. The director says the guarantee is the vendor's problem. What is the operational issue?",
+    "choices": [
+      "There is no issue, because a one-second target applies only when the cause is an attacker and not when the work was planned.",
+      "The rebuild should move to a laptop that staff carry, so the outage does not appear on any clock.",
+      "Planned downtime counts against the yearly four hours unless the contract excludes it. Six hours a month already spends that allowance many times over, and someone has to own the gap.",
+      "The one-second target should be deleted from the contract so the rebuild can happen whenever the database looks slow."
+    ],
+    "correctIndex": 2,
+    "explanation": "A service target is a clock. Hours the app is down for a rebuild are hours it did not answer, unless the agreement carves those hours out. Six hours a month is about seventy-two hours a year, against an allowance of four. Calling the gap the vendor's problem does not create a carve-out nobody wrote. Operations either changes the rebuild so the target can hold, or the people who own the contract change the target.",
+    "choiceRationales": [
+      "The target is about the app answering. A planned rebuild still uses the allowance. The cause does not have to be an intrusion.",
+      "Moving the rebuild to a laptop hides where the work ran. It does not keep the app answering, and it adds an unmanaged copy of the data.",
+      "Without an exclusion, maintenance is downtime. The current rebuild exceeds the yearly allowance, so the work and the contract do not describe the same service.",
+      "Deleting the target to fit a convenient rebuild discards the number the agency asked for. The overrun has to be visible to the owner of the contract first."
+    ]
+  },
+  {
+    "id": "d7-024",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "The continuity plan lets only the on-call director declare a move to the alternate freight yard, and the trigger is a yard-system outage past forty-five minutes. The director is the only name on the rotation and is on a flight. Local supervisors can see that the trigger has been met. The plan's last page lists an executive to call if the director cannot be reached. A supervisor proposes to declare the move personally to save time. What should the group do?",
+    "choices": [
+      "Use the written escalation to reach someone who already has authority, and treat the single-name rotation as a preparation gap to fix once the yard is moving.",
+      "Let the supervisor declare, because anyone holding a copy of the procedure inherits the director's authority when a plane is involved.",
+      "Wait until the director lands, and do not call the executive, because an escalation would embarrass the on-call rotation.",
+      "Close the alternate yard so there is nothing to declare and the plan cannot be violated."
+    ],
+    "correctIndex": 0,
+    "explanation": "Authority to declare is assigned in advance so a tired crew does not invent it at 1 a.m. The plan already names the next person when the director cannot be reached, and that path is the procedure for this night. The single-name rotation is a preparation failure: one flight removed the only person allowed to start the move. That gap gets fixed after the trucks are moving. It is not a reason to skip the escalation that was written for an unreachable director.",
+    "choiceRationales": [
+      "The escalation exists for this case. Follow it, then fix the rotation so the next flight cannot remove the only person allowed to declare.",
+      "Holding the procedure does not transfer the authority the plan placed on a named role. A personal declaration is a different decision from the one the plan authorized.",
+      "The trigger has already been met. Refusing the escalation that the plan lists stalls the yard to protect the look of the rotation.",
+      "Closing the alternate yard removes the recovery path. The problem is who may start the move, not whether the alternate yard should exist."
+    ]
+  },
+  {
+    "id": "d7-025",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A grocery chain's only offsite copy of the store inventory database is a tape the office manager drives home on Fridays and keeps on a shelf in an unlocked garage. The recovery target says a store must look up inventory within four hours of a site loss. The manager lives forty minutes away and is sometimes out of town on weekends. The IT lead calls the garage an offsite rotation. What is the gap?",
+    "choices": [
+      "There is no gap, because a tape that leaves the building is offsite, and offsite automatically meets a four-hour lookup.",
+      "The tape should move back to the server room so the drive is shorter and the copy sits next to the people who restore it.",
+      "Inventory lookups should be suspended on weekends so the manager's travel cannot affect the target.",
+      "The copy is not reliably retrievable inside four hours, and a garage shelf is not a controlled store. Someone on duty has to be able to reach a protected tape, with a sign-out, inside the window."
+    ],
+    "correctIndex": 3,
+    "explanation": "Offsite means the copy survives a loss of the building and can be obtained inside the recovery window by someone who is actually on duty. A personal garage fails the retrieval test whenever the manager is away, and it leaves the tape outside any custody or environmental control. Putting the tape back in the server room makes it share the building's fate. The four-hour target stays. The storage has to be designed to that clock.",
+    "choiceRationales": [
+      "Leaving the building is only part of an offsite copy. If the person holding the tape cannot be reached, the four-hour lookup fails even though the tape exists.",
+      "A tape in the server room is not offsite. A fire or flood that takes the site takes the copy the recovery depends on.",
+      "Closing weekend lookups hides a weak rotation. It does not give the stores a copy someone can fetch, and weekend trade is not the defect.",
+      "Retrieval by someone on duty, inside four hours, with the tape protected and signed out, is the operational requirement. The garage meets none of those reliably."
+    ]
+  },
+  {
+    "id": "d7-026",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A payroll supervisor has been the only person to build the bonus file and to reconcile the bank draft for six years. She declines a planned two-week handoff to a trained peer because year-end is too easy to get wrong in someone else's hands. Audit asks operations what to do with that objection. What is the right position?",
+    "choices": [
+      "Leave both tasks with her. Six years without a known error is the control, and a second person would only add mistakes.",
+      "Require the handoff to the trained peer. One person who both builds the payment and reconciles it is a single point of failure and a fraud exposure, and the peer has to run the file while she can still correct it.",
+      "Postpone every handoff until after year-end, accepting that the rotation never occurs in the week the file actually matters.",
+      "Drop the bank reconciliation for the two weeks of the handoff so the peer cannot fail a comparison."
+    ],
+    "correctIndex": 1,
+    "explanation": "The handoff is job rotation and a survivability check at the same time. A second person has to be able to build the file before the day the supervisor is absent, or the payment clock depends on one employee. The same person building the payment and reconciling the bank is also a separation-of-duties gap: the check on the file is performed by its author. Fear of mistakes is a reason to review the peer's first run, not a reason to keep both duties fused. Dropping the reconciliation removes the check. Postponing through every year-end means the rotation never happens when the dollars are real.",
+    "choiceRationales": [
+      "A quiet six years is not evidence the next absence or the next altered file will be caught. One person remains both the process and the review.",
+      "The peer runs the file while the supervisor can still correct it, and the long-fused duties get a second pair of eyes. That is the rotation audit is asking for.",
+      "Year-end is when a second trained person matters most. Moving the handoff past every busy week keeps the single point of failure in place for the real event.",
+      "Removing the reconciliation makes the handoff look smoother by deleting the comparison that would catch a bad file. The check stays."
+    ]
+  },
+  {
+    "id": "d7-027",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A water utility's radio channel for field crews shares a link with a nightly bulk upload of meter photos. During a main break, the photo job saturates the link and dispatch cannot reach the crew already on site. An engineer proposes to treat all packets the same so no application gets special treatment. What should operations require instead?",
+    "choices": [
+      "Give dispatch a protected share of the link so a bulk photo transfer cannot crowd out the channel crews need during a break.",
+      "Cancel radio dispatch and have crews rely on personal phones, because a congested link means the radio is obsolete.",
+      "Stop every meter-photo upload, including on quiet nights, so the link stays empty all year.",
+      "Raise the photo job above dispatch, because an automated transfer is more reliable than a person speaking."
+    ],
+    "correctIndex": 0,
+    "explanation": "On a shared link, the traffic that keeps crews responding has to survive congestion. Treating every packet alike lets a bulk photo job erase dispatch during a main break. Giving dispatch a protected share is the availability control for the function the utility cannot pause. The photo job can be shaped or moved to a quiet window. It does not need to be abolished, and it should not outrank the crew on site.",
+    "choiceRationales": [
+      "A protected share keeps the break response on the air while the photo transfer yields. That matches the work that cannot wait.",
+      "Personal phones are an unplanned bypass. They may help one crew and still leave dispatch without a designed channel, on devices the utility does not control.",
+      "The photo job is legitimate work on quiet nights. The defect is that it can saturate the link when dispatch needs it, not that the photos exist.",
+      "Automation is not a reason to outrank the crew at a main break. The bulk job is the traffic that should yield."
+    ]
+  },
+  {
+    "id": "d7-028",
+    "domainId": 7,
+    "sectionId": "d7-s01",
+    "stem": "A museum's ticketing site is down on a holiday weekend, and customers are watching the public status page. The marketing lead, who is not on the spokesperson list, posts that no reservations were lost and that the fault belongs to a partner. Engineering has not finished the count, and the partner has not been asked. The incident plan says customer statements come only from the named speaker, using facts the incident lead has confirmed. What should the incident lead do?",
+    "choices": [
+      "Leave the post up. Taking it down would admit uncertainty, and visitors prefer a confident sentence.",
+      "Have every agent paste the same post into chats so the story stays consistent while the count is unfinished.",
+      "Remove or correct the post through the named speaker, and limit the next statement to what engineering has actually confirmed.",
+      "Announce that the partner has accepted blame, so the original post becomes true after the fact."
+    ],
+    "correctIndex": 2,
+    "explanation": "Public statements during an incident come from the people the plan names, and they use confirmed facts. A post that denies lost reservations and assigns fault, before either fact is known, becomes the account visitors will repeat. The lead stops that account from standing and puts the next words through the named speaker. Repeating an unconfirmed post does not make it consistent in any useful sense. It makes the guess official.",
+    "choiceRationales": [
+      "A confident wrong post is what visitors and the partner will measure the museum against. Uncertainty for an hour is cheaper than a false clearance.",
+      "Agents are not a workaround for the spokesperson list. Pasting the post outward spreads a count nobody has finished.",
+      "The plan already names the speaker and the standard for facts. The unconfirmed claim comes down, and the replacement says only what the count supports.",
+      "Assigning blame to a partner who has not been asked creates a second unconfirmed statement. Later agreement, if it comes, does not repair the first one."
+    ]
+  },
+  {
+    "id": "d7-029",
+    "domainId": 7,
+    "sectionId": "d7-s04",
+    "stem": "A network engineer drafts a firewall change, marks it approved under her own name, and implements it the same afternoon. The change charter says the person who builds a change does not approve it, and a second engineer with no stake in the request does the assessment. She says the charter is a delay and applies only to changes she considers risky. This one is a small allow-rule. What should the operations manager require?",
+    "choices": [
+      "Allow it, and record a standing exception that small rules she writes are pre-approved by her role.",
+      "Stop the practice. A second person assesses and approves before implementation, including a small allow-rule, and this afternoon's rule is reviewed as a deviation if it is already live.",
+      "Let her keep approving her own work, but require a longer ticket title so an auditor can see she thought about it.",
+      "Delete the assessment step from the charter so the written rule matches the habit."
+    ],
+    "correctIndex": 1,
+    "explanation": "The change path separates the person who wants the change from the person who agrees it may happen. That split is how a small allow-rule gets a second look at what it opens. The engineer does not get to define a private waiver by calling the rule small. If the rule is already in place, it is an unapproved change: recorded, assessed, and backed out if the assessment fails. Editing the charter to match the habit removes the check instead of performing it.",
+    "choiceRationales": [
+      "A standing self-approval for rules she calls small lets the requester draw the exception. The charter already refused that shortcut.",
+      "Assessment and approval stay with someone who did not build the change. A rule that skipped the path is reviewed, not quietly adopted as the new normal.",
+      "A longer title adds text from the same person. The missing control is a second judgment, not a more detailed sentence.",
+      "Rewriting the charter to bless self-approval documents the loss of the check. The charter changes when the company decides the check is wrong, not when one afternoon is inconvenient."
+    ]
+  },
+  {
+    "id": "d7-030",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "After a vendor outage, an analyst builds a timeline from the badge system, the VPN concentrator, and the finance application. The badge clock is set by hand to local time, the VPN clock is about two hours ahead, and the application stamps events in UTC without labeling the zone. The draft shows a contractor badging in after the file already left. Counsel asks whether that order can be stated as fact. What should the operations lead say?",
+    "choices": [
+      "Yes. Three sources are more reliable than one, so disagreement among the clocks can be ignored.",
+      "Yes, if the analyst picks the badge clock as the standard and shifts the other two by eye in the slide.",
+      "No. Log collection should stop until every device is replaced with hardware that cannot drift.",
+      "Not yet. Clocks have to share a common source, or a measured offset has to be written down, before the order of events is asserted."
+    ],
+    "correctIndex": 3,
+    "explanation": "A timeline is only as good as the clocks you are comparing. Sources that disagree by hours, or that omit the zone, can reverse what happened first. The lead does not let a slide become the sequence counsel will repeat. Synchronized time, or an offset someone actually measured, is what makes the order defensible. New hardware is not required to stop overclaiming what these logs can show, and collection should continue while the clocks are fixed.",
+    "choiceRationales": [
+      "More sources do not repair clocks that disagree. Three timelines that cannot be aligned are three guesses about order.",
+      "Shifting stamps by eye in a slide is not a measured offset. Counsel would be stating a correction nobody checked against a time source.",
+      "Collection continues. The fix is a common time source and an honest limit on the current logs, not a period with no record at all.",
+      "The order of events waits on clocks that can be compared. Until then the lead says what is known and what the timestamps cannot yet support."
+    ]
+  },
+  {
+    "id": "d7-031",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "A manufacturing plant keeps security logs only on each line PC's local disk, and the night procedure wipes that disk whenever a PC is reimaged. Last quarter a line PC was reimaged during an investigation and the week's logs went with it. The plant manager says local logs are simpler than shipping events to a collector. What should change?",
+    "choices": [
+      "Forward logs to a separate collector as they are generated, and keep that collector outside the rebuild path so an image wipe does not erase the record.",
+      "Print the local logs each morning and store the paper in the cabinet under the line PC.",
+      "Stop reimaging line PCs so the local disk can remain the only record for the life of the machine.",
+      "Copy the logs to a second folder on the same disk and treat that folder as the backup of the log."
+    ],
+    "correctIndex": 0,
+    "explanation": "A log that lives only on the host it describes disappears when that host is rebuilt, crashed, or taken over. Forwarding events as they occur puts the record where the night wipe does not reach. A morning printout in the same cabinet is already late and shares the fate of that spot on the line. Refusing to reimage protects a disk by giving up the way the plant returns a PC to a known state. A second folder on the disk that is about to be wiped dies in the same job.",
+    "choiceRationales": [
+      "A collector that receives the events before the wipe is what lets an investigation survive the rebuild. The record has to leave the machine that gets reimaged.",
+      "Paper printed in the morning misses the hours since the last print and sits next to the asset you may lose. It is not a collector.",
+      "Reimaging is how the plant returns a line PC to a known build. The log design has to survive that procedure rather than forbid it.",
+      "A second folder on the disk that the procedure wipes is the same copy. Both names disappear together."
+    ]
+  },
+  {
+    "id": "d7-032",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "An inline prevention device between auto dealers and a parts catalog starts dropping a catalog protocol the dealers have used for years, immediately after a signature bundle is applied. Parts lookups fail at the counter. The vendor notes call the new signature more aggressive. The on-call lead can set that signature to alert-only or roll the bundle back. A technician wants the drops left in place so the new signature is fully enforced. What should the lead do?",
+    "choices": [
+      "Leave the drops in place until the next planned window, because a published signature bundle may not be touched for operational impact.",
+      "Power the device off so no signature, old or new, can affect the catalog, and leave it off until the vendor visits.",
+      "Roll the bundle back or set the new signature to alert-only, restore the lookups, and record the exception until the signature is tuned against the known protocol.",
+      "Add a permanent bypass for all dealer traffic so the device never sees the catalog again."
+    ],
+    "correctIndex": 2,
+    "explanation": "A prevention control in the traffic path can take the service down. A new signature that blocks a protocol the dealers have used for years is a failed verification of that detection change. The back-out is to stop blocking while the signature is corrected, either by rollback or by alerting on that signature alone. The rest of the device can keep working. Leaving the counters dark treats enforcement as more important than the catalog the control is there to protect. A permanent bypass for every dealer makes the device blind on the path that matters.",
+    "choiceRationales": [
+      "The effect on a known protocol is the verification. Keeping a failed result until a later window extends an outage the lead can already reverse.",
+      "Shutting the whole device off to solve one signature drops every other detection on that path. The scope of the fix is the new signature.",
+      "Restoring the known protocol, and writing down the exception, is how prevention stays in the path without outranking the parts counter.",
+      "A standing bypass so dealer traffic is invisible makes the aggressive signature harmless by abandoning the control. Tuning is narrower than that."
+    ]
+  },
+  {
+    "id": "d7-033",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "A security engineer wants a decoy file share, filled with fake payroll files and named like the real payroll share, on the same network segment. The aim is to see who touches a share no employee should open. Payroll staff already mistype that name about once a week. The engineer has not told payroll or the help desk, and nobody is assigned to the alert. What should the operations manager decide?",
+    "choices": [
+      "Deploy it tonight. Any employee who opens the decoy can be treated as an incident, and a response plan can wait for the first alert.",
+      "Do not put a lookalike where ordinary mistypes will land. If a decoy is used, place it where payroll users have no reason to go, tell the help desk, and name who responds when it is touched.",
+      "Rename the real payroll share to the decoy name so there is only one folder and the engineer can watch actual work.",
+      "Give the decoy the same permissions as the real share so the alert volume proves the sensor is working."
+    ],
+    "correctIndex": 1,
+    "explanation": "A decoy, the idea behind a honeypot, is useful when the people who touch it are not the people doing the job. A lookalike payroll name on the production segment turns a weekly typo into a false alarm and can put staff on an incident path for ordinary work. If the company wants the sensor, it sits where legitimate users do not land, the help desk knows it exists, and someone owns the alert. Success is not a high count of payroll clerks. Renaming the real share makes the decoy the production system.",
+    "choiceRationales": [
+      "Deploying into the typo path means the first alerts are payroll staff. Treating those as incidents, with no plan, punishes normal work.",
+      "Separation from real users, a warned help desk, and a named responder are the conditions for turning the decoy on. The manager should require them first.",
+      "Renaming the real folder makes the decoy the place staff put actual payroll. The sensor and the production share would be the same thing.",
+      "Matching production permissions invites the people the sensor is not trying to catch. Alert volume from legitimate users shows a bad placement, not a healthy sensor."
+    ]
+  },
+  {
+    "id": "d7-034",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "A retail security team subscribes to an indicator feed and automatically blocks every address the feed marks as hostile. On a Saturday the feed includes a range that belongs to the chain's card processor, and stores cannot authorize payments. The feed vendor says entries can be wrong for hours. The on-call analyst wants the block left in place because the feed is the control. What should the lead do?",
+    "choices": [
+      "Keep the block until the vendor edits the feed. An automatic subscription should not be overridden by local knowledge of a partner.",
+      "Block the processor on purpose every weekend so stores practice a day without card sales.",
+      "Drop every external feed and delete the block list, because outside indicators are never safe to consult.",
+      "Remove the processor range now, restore authorizations, and change the blocking rule so a partner the company depends on cannot be cut off without a person."
+    ],
+    "correctIndex": 3,
+    "explanation": "An outside indicator is an input to operations, not an order to cut off a partner you already know. Automatic blocking ties the stores' ability to take payments to a feed its own vendor says can be wrong. The lead restores the processor and puts a guard on the automation: a protected list of dependencies, or a person, before a block can hit them. Discarding every feed throws away useful warning. Keeping the outage treats the feed as more authoritative than the card path.",
+    "choiceRationales": [
+      "Local knowledge that this range is the processor outranks a feed entry. Waiting on the vendor extends an outage the company can end.",
+      "Forcing stores to fail payments is not a drill. It punishes customers to avoid overriding a bad entry.",
+      "Feeds can still help when a person, or a protected list of partners, stands between an entry and a block on a critical path. The failure is the unattended cut-off.",
+      "Restore payments, then stop the feed from severing a known dependency on its own. That is the operational correction."
+    ]
+  },
+  {
+    "id": "d7-035",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "A logistics company logs every query clerks run against the shipment database and keeps those logs for seven days because the disk is small. Counsel says a customer dispute about a missing pallet can be raised for up to a year, and the dispute depends on showing who looked at the shipment. The administrator wants to keep the seven-day setting and hope any dispute arrives inside the week. What should operations change?",
+    "choices": [
+      "Size retention to the dispute window, or keep the shipment-query records in a store that lasts the year, and stop treating disk size as the retention decision.",
+      "Turn query logging off so the disk never fills and there is nothing for a dispute to request.",
+      "Keep seven days, and write in the runbook that counsel should not ask for older queries.",
+      "Retain logs forever on the same small disk by compressing them until the collector stops accepting new events."
+    ],
+    "correctIndex": 0,
+    "explanation": "Retention follows why the log exists. If the company may have to show who viewed a shipment for a year, seven days of queries cannot answer a dispute raised in month eight. Disk size is a capacity problem to solve, not the policy. Stopping the logging removes the record the dispute needs. Instructing counsel not to ask does not shorten the customer's time to raise one. Compressing until new events are refused saves old lines by going blind going forward.",
+    "choiceRationales": [
+      "The year-long dispute is the requirement. Retention, or a separate store for those query records, has to cover it. The disk gets larger or the records move.",
+      "Ending query logs makes later disputes unanswerable on the facts. The disk is spared and the purpose of the log is gone.",
+      "A runbook line to counsel does not change how long a customer has to complain. The records still have to exist for that period.",
+      "Filling the only disk until new logs are refused leaves the company without current events. An unlimited pile on a disk that is already small is not a design."
+    ]
+  },
+  {
+    "id": "d7-036",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "A behavior-analytics tool flags a benefits specialist's account for file access from a city sixty miles away at 2 a.m., which is unusual for her. The tool's default action disables the account and emails her director a note that calls it confirmed insider theft. The analyst has not checked the storm roster. The company runs a backup benefits desk in that city, and specialists are sometimes assigned there overnight. What should the analyst do before any automatic disable or accusatory note goes out?",
+    "choices": [
+      "Let the default action run. Unusual location and hour are enough to call it theft, and the email saves a phone call.",
+      "Disable every benefits account at both sites so the pattern cannot be limited to one person.",
+      "Check the storm roster and the backup desk before treating the flag as theft. Hold the automatic disable and the email until a person confirms whether the access was assigned.",
+      "Delete the flag so the director never sees a possible false alarm."
+    ],
+    "correctIndex": 2,
+    "explanation": "User-behavior analytics produces a lead, not a finding that someone stole files. A backup desk and an overnight roster are ordinary explanations the tool does not know. Disabling the account may still be right if the access was not assigned, and that decision waits on a check that takes minutes. The email must not say the theft is confirmed before the check. Deleting the flag destroys the lead. Disabling every specialist is far wider than one unusual login.",
+    "choiceRationales": [
+      "The default email states a conclusion the analyst has not established. An odd city and hour are a reason to look, not a completed case.",
+      "A wide disable stops benefits work at two sites because one account was odd. If containment is needed, it starts with the account that was flagged.",
+      "The roster is cheap to check and expensive to skip. The analyst confirms whether the night was assigned before an automatic action calls the specialist a thief.",
+      "Deleting the flag hides a lead that still matters if the roster does not explain the access. The flag stays while the context is checked."
+    ]
+  },
+  {
+    "id": "d7-037",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "Staff forward suspicious mail attachments to a shared inbox that an intern opens on a regular workstation joined to the domain. Last month an attachment ran there and the workstation began calling out to an unfamiliar address. The intern says the only way to see if a sample is real is to open it. A sandbox appliance is already licensed and unused. What should the mail lead require?",
+    "choices": [
+      "Keep opening samples on the domain workstation, but only after hours, so fewer people are online to notice.",
+      "Run samples in the sandbox, isolated from the domain, and treat a live opening on a joined workstation as a mistake.",
+      "Ask the apparent sender whether the attachment is safe, and open it on the workstation if they say yes.",
+      "Forward each sample to every analyst so several people can open it and compare what they see."
+    ],
+    "correctIndex": 1,
+    "explanation": "An untrusted attachment is examined where it cannot run with a domain session. The licensed sandbox is that place, and it is already paid for. Opening the file on a joined workstation is how last month's call-out started. Doing it after hours only changes who is around to notice. A reply from the apparent sender is not an analysis, especially when the sender may be forged. Sending the sample to more analysts repeats the same opening on more joined machines.",
+    "choiceRationales": [
+      "After hours does not isolate the workstation. The attachment still runs in a domain session, which is the path that called out last month.",
+      "The sandbox is the controlled place to run the file. The lead should require it and stop live openings on machines joined to the domain.",
+      "A reply from the apparent sender is not a verdict. The message may be forged, and a yes would still leave the file running on a domain PC.",
+      "More people opening the sample creates more chances to infect a joined workstation. Comparison belongs on the sandbox result, not on a chain of forwards."
+    ]
+  },
+  {
+    "id": "d7-038",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "The alert queue has a named owner. She closes about nine hundred alerts a shift by marking them benign without opening them. Almost all of them are the same VPN-reconnect rule. A director wants to buy a second correlation platform so the team can see more. What should operations do first?",
+    "choices": [
+      "Buy the second platform. A queue that large proves the company does not own enough products.",
+      "Delete the queue and stop retaining VPN logs, because a reconnect is normal and normal events should not be logged.",
+      "Copy the reconnect rule into three more tools so the volume looks consistent everywhere.",
+      "Tune or suppress the reconnect rule that is burying the owner, and review a sample of what was closed unread, before adding another platform."
+    ],
+    "correctIndex": 3,
+    "explanation": "A named owner is not a working queue when one noisy rule consumes the shift. Tuning that rule, and looking at a sample of the alerts that were closed without being read, is how the cases underneath become visible again. A second platform ingests the same noise under a new license. Stopping VPN logging entirely discards a source the next investigation may need. Copying the rule into more tools multiplies the unread clicks. Noise is reduced on purpose. It is not solved by seeing it twice.",
+    "choiceRationales": [
+      "Another platform that receives the same reconnect events gives the owner two piles of the same alert. The volume is a rule problem, not a missing product.",
+      "A reconnect can be normal and still be worth retaining. The defect is a rule that pages a person for every one of them, not the existence of the log.",
+      "Spreading the noisy rule makes the unread work consistent and larger. Consistency of noise is not a tuning outcome.",
+      "Narrow the rule that is drowning the shift, and sample what was dismissed unread, before spending money to collect the same flood again."
+    ]
+  },
+  {
+    "id": "d7-039",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "The nightly backup of a research file store opens a long-lived connection to an address the company has never documented, and the volume is far larger than the store. The backup owner says egress monitoring is unnecessary because traffic the company sent must be legitimate. The connection was not in the backup design on file. What should the monitoring lead do?",
+    "choices": [
+      "Treat the undocumented outbound flow as a lead. Check it with the owner against the filed design, and be ready to cut the session if it is not the backup.",
+      "Ignore outbound traffic as a class. Monitoring is only for inbound connections from addresses the company does not know.",
+      "Add the unknown address to the allow list immediately so the page stops, and investigate the destination next quarter.",
+      "Shut the research store down until an analyst has read every file, because any large transfer is a completed theft."
+    ],
+    "correctIndex": 0,
+    "explanation": "Outbound is where copies of the data leave. A job the company started is not the same thing as a destination the company approved. The filed backup design is the baseline for this session. A new address and a volume that does not match the store are reasons to verify quickly and to interrupt the session if the owner cannot account for them. Ignoring outbound gives up the view that would catch a job that was altered. Allow-listing the address to silence the page hides the lead. Freezing the store and reading every file is a much larger step than confirming one connection.",
+    "choiceRationales": [
+      "The lead uses the filed design as the check. If the destination is not the backup, the session is cut. If it is, the design is updated so the next night is not a surprise.",
+      "Inbound watches do not see a job pushing data out. Egress monitoring is the view that matches this alert.",
+      "An allow-list entry made to clear a page, before anyone explains the address, teaches the system to ignore the next unexplained destination as well.",
+      "A large transfer is a reason to verify one session and possibly stop it. It is not, by itself, a reason to freeze the store and read every file first."
+    ]
+  },
+  {
+    "id": "d7-040",
+    "domainId": 7,
+    "sectionId": "d7-s05",
+    "stem": "An operations manager reviews detection once a year, during the external audit, and otherwise leaves rules, signatures, and thresholds untouched. Between audits the company adds a clinic VPN and retires a lab network, but the rules still describe last year's drawing. The manager calls ongoing attention extra because the audit already covers monitoring. What is the gap?",
+    "choices": [
+      "There is no gap. An annual audit is continuous monitoring as long as the report is filed on time.",
+      "Detection should be disabled between audits so stale rules cannot fire, and enabled only during the audit week.",
+      "Someone has to update and review detection as the network changes, on a cadence that fits that rate of change, rather than waiting for the yearly visit to find rules aimed at a network that no longer exists.",
+      "The audit firm should staff the alert queue for the rest of the year as part of the annual engagement."
+    ],
+    "correctIndex": 2,
+    "explanation": "Monitoring stays useful when the picture of what is normal, and what is alerted, keeps up with the network you actually run. A clinic VPN the rules do not know, and a retired lab they still describe, means detection is aimed at last year. The annual audit can sample that problem. It does not watch the queue in March, and it does not become the owner of the rules. Turning detection off between visits creates a longer blind period. The firm was hired to assess, not to be the operations rotation.",
+    "choiceRationales": [
+      "A yearly report is a point in time. Keeping up means the rules change when the VPN arrives and when the lab is retired, and someone looks at what those rules produce in between.",
+      "Silencing detection except during audit week leaves the other weeks without the control. Stale rules are fixed by maintenance, not by turning the lights off.",
+      "The gap is ownership of detection between audits. Update the rules when the network changes, and review them often enough that a new path is not invisible for a year.",
+      "An annual engagement does not move the queue to the auditor. The company still needs a person who maintains detection as operations work."
+    ]
   }
 ]
